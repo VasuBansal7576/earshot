@@ -1,0 +1,316 @@
+{
+  "real-normal": {
+    "frames": 960000,
+    "seconds": 60.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -20.60685439208733,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 60.18726695794612,
+    "round_trip_ms": {
+      "median": 23.967333500000002,
+      "p99": 25.027863420000003,
+      "max": 105.631333,
+      "min": 0.500958
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 10008,
+    "rendered_ladder": {
+      "2": 9894,
+      "0": 48,
+      "1": 58
+    },
+    "eligible_ai_candidate": {
+      "2": 9894,
+      "0": 48,
+      "1": 58
+    },
+    "host_held_blocks": 8,
+    "min_output_processing_slack_ms": -44.108209,
+    "negative_output_processing_slack": 1,
+    "max_limiter_gr_db": 7.29429,
+    "alarms_delta": 2
+  },
+  "real-moderate": {
+    "frames": 960000,
+    "seconds": 60.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 1,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [
+      0
+    ],
+    "overall_rms_dbfs": -20.245635845173894,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 60.18892287509516,
+    "round_trip_ms": {
+      "median": 23.977063,
+      "p99": 25.045042260000002,
+      "max": 102.922333,
+      "min": 0.40225
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 10011,
+    "rendered_ladder": {
+      "2": 9938,
+      "0": 30,
+      "1": 32
+    },
+    "eligible_ai_candidate": {
+      "2": 9938,
+      "0": 30,
+      "1": 32
+    },
+    "host_held_blocks": 11,
+    "min_output_processing_slack_ms": -43.775458,
+    "negative_output_processing_slack": 1,
+    "max_limiter_gr_db": 14.77078,
+    "alarms_delta": 2
+  },
+  "real-kills": {
+    "frames": 960000,
+    "seconds": 60.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -20.70289665411157,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 60.14532012492418,
+    "round_trip_ms": {
+      "median": 23.9690835,
+      "p99": 24.45713125,
+      "max": 105.335625,
+      "min": 10.674875
+    },
+    "restart_ms": {
+      "median": 124.6755625,
+      "min": 116.610458,
+      "max": 140.056208,
+      "definition": "host SSH kill request start to HTTP observation of replacement AI initialized"
+    },
+    "kill_count": 20,
+    "trace_records": 10011,
+    "rendered_ladder": {
+      "2": 9697,
+      "0": 20,
+      "1": 283
+    },
+    "eligible_ai_candidate": {
+      "2": 9697,
+      "0": 20,
+      "1": 283
+    },
+    "host_held_blocks": 11,
+    "min_output_processing_slack_ms": -43.133208,
+    "negative_output_processing_slack": 1,
+    "max_limiter_gr_db": 7.61101,
+    "alarms_delta": 2
+  },
+  "real-storm": {
+    "frames": 240000,
+    "seconds": 15.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -22.449974121879045,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 15.808751540957019,
+    "round_trip_ms": {
+      "median": 23.8355205,
+      "p99": 24.45471425,
+      "max": 5013.363042,
+      "min": 0.259625
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 2625,
+    "rendered_ladder": {
+      "2": 1765,
+      "0": 730,
+      "1": 5
+    },
+    "eligible_ai_candidate": {
+      "2": 1765,
+      "0": 730,
+      "1": 5
+    },
+    "host_held_blocks": 125,
+    "min_output_processing_slack_ms": -47.834542,
+    "negative_output_processing_slack": 1,
+    "max_limiter_gr_db": 7.29412,
+    "alarms_delta": 1
+  },
+  "real-loud": {
+    "frames": 240000,
+    "seconds": 15.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -21.988914905503492,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 15.110097999917343,
+    "round_trip_ms": {
+      "median": 23.9725415,
+      "p99": 24.48879767,
+      "max": 99.146792,
+      "min": 0.348208
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 2505,
+    "rendered_ladder": {
+      "2": 2478,
+      "0": 13,
+      "1": 9
+    },
+    "eligible_ai_candidate": {
+      "2": 2478,
+      "0": 13,
+      "1": 9
+    },
+    "host_held_blocks": 5,
+    "min_output_processing_slack_ms": -42.8,
+    "negative_output_processing_slack": 1,
+    "max_limiter_gr_db": 43.9959,
+    "alarms_delta": 2
+  },
+  "real-siren": {
+    "frames": 240000,
+    "seconds": 15.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -18.870443110566434,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 15.098553042160347,
+    "round_trip_ms": {
+      "median": 23.974458499999997,
+      "p99": 24.455220589999996,
+      "max": 102.770542,
+      "min": 16.865083
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 2507,
+    "rendered_ladder": {
+      "2": 2493,
+      "0": 7
+    },
+    "eligible_ai_candidate": {
+      "2": 2493,
+      "0": 7
+    },
+    "host_held_blocks": 7,
+    "min_output_processing_slack_ms": -42.429959,
+    "negative_output_processing_slack": 1,
+    "max_limiter_gr_db": 5.87696,
+    "alarms_delta": 3
+  },
+  "real-storm-ai-cores": {
+    "frames": 240000,
+    "seconds": 15.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -22.817855254681216,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 15.065856624860317,
+    "round_trip_ms": {
+      "median": 23.948166999999998,
+      "p99": 24.44159559,
+      "max": 79.934875,
+      "min": 18.544417
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 2501,
+    "rendered_ladder": {
+      "2": 1663,
+      "1": 3,
+      "0": 834
+    },
+    "eligible_ai_candidate": {
+      "2": 1663,
+      "1": 3,
+      "0": 834
+    },
+    "host_held_blocks": 1,
+    "min_output_processing_slack_ms": 5.794792,
+    "negative_output_processing_slack": 0,
+    "max_limiter_gr_db": 3.33239,
+    "alarms_delta": 1
+  },
+  "real-hang": {
+    "frames": 160032,
+    "seconds": 10.002,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -24.189567931958326,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 10.069480582838878,
+    "round_trip_ms": {
+      "median": 23.974917,
+      "p99": 24.438263499999998,
+      "max": 101.447084,
+      "min": 0.365458
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 1670,
+    "rendered_ladder": {
+      "2": 1325,
+      "0": 6,
+      "1": 336
+    },
+    "eligible_ai_candidate": {
+      "2": 1325,
+      "0": 6,
+      "1": 336
+    },
+    "host_held_blocks": 3,
+    "min_output_processing_slack_ms": -43.520583,
+    "negative_output_processing_slack": 1,
+    "max_limiter_gr_db": 3.50603,
+    "alarms_delta": 0
+  },
+  "siren_latency": {
+    "chaos_request_ns": 861915128375,
+    "estimated_first_injected_seq": 319,
+    "estimated_first_injected_arrival_ns": 861921013583,
+    "first_safety_seq": 0,
+    "first_safety_class": 1,
+    "first_safety_arrival_ns": 859971066667,
+    "first_safety_finish_ns": 860025920167,
+    "input_block_latency_ms": -1949.946916,
+    "request_to_first_safety_finish_ms": -1889.208208,
+    "onset_uncertainty_ms": 6,
+    "definition": "First input publication at/after guest chaos timestamp estimates physical injection onset, with one 6ms block uncertainty. First flagged output trace gives class and publication/finish timestamps."
+  }
+}

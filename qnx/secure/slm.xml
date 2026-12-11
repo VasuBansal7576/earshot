@@ -1,0 +1,9 @@
+<SLM:system xmlns:SLM="http://www.qnx.com/SLM">
+  <!-- Optional QNX System Launch and Monitor config, not called QPLMS.
+       Runtime acceptance initially uses the tiny waitpid supervisor. -->
+  <SLM:component name="earshot-ai">
+    <SLM:command>/data/earshot/earshot-ai</SLM:command>
+    <SLM:args>1000</SLM:args>
+    <SLM:repair>restart</SLM:repair>
+  </SLM:component>
+</SLM:system>

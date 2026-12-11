@@ -1,0 +1,310 @@
+{
+  "real-normal": {
+    "frames": 960000,
+    "seconds": 60.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -19.90021429389407,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 60.05779508291744,
+    "round_trip_ms": {
+      "median": 23.978229,
+      "p99": 24.98308733,
+      "max": 78.126833,
+      "min": 17.630333
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 10001,
+    "rendered_ladder": {
+      "2": 9993,
+      "0": 4,
+      "1": 3
+    },
+    "eligible_ai_candidate": {
+      "2": 9993,
+      "0": 4,
+      "1": 3
+    },
+    "host_held_blocks": 1,
+    "min_output_processing_slack_ms": 5.877084,
+    "negative_output_processing_slack": 0,
+    "max_limiter_gr_db": 7.37787,
+    "alarms_delta": 2
+  },
+  "real-moderate": {
+    "frames": 960000,
+    "seconds": 60.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 1,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [
+      0
+    ],
+    "overall_rms_dbfs": -17.8105939715979,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 60.06094104191288,
+    "round_trip_ms": {
+      "median": 23.968854,
+      "p99": 24.98892033,
+      "max": 73.091208,
+      "min": 14.57175
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 10002,
+    "rendered_ladder": {
+      "2": 9995,
+      "1": 4,
+      "0": 1
+    },
+    "eligible_ai_candidate": {
+      "2": 9995,
+      "1": 4,
+      "0": 1
+    },
+    "host_held_blocks": 2,
+    "min_output_processing_slack_ms": 5.806416,
+    "negative_output_processing_slack": 0,
+    "max_limiter_gr_db": 14.78872,
+    "alarms_delta": 2
+  },
+  "real-kills": {
+    "frames": 960000,
+    "seconds": 60.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -20.02889148275653,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 60.05534129193984,
+    "round_trip_ms": {
+      "median": 23.97625,
+      "p99": 25.01637875,
+      "max": 77.395792,
+      "min": 19.116666
+    },
+    "restart_ms": {
+      "median": 122.20656249999999,
+      "min": 117.973917,
+      "max": 129.0375,
+      "definition": "host SSH kill request start to HTTP observation of replacement AI initialized"
+    },
+    "kill_count": 20,
+    "trace_records": 10001,
+    "rendered_ladder": {
+      "2": 9752,
+      "1": 247,
+      "0": 1
+    },
+    "eligible_ai_candidate": {
+      "2": 9752,
+      "1": 247,
+      "0": 1
+    },
+    "host_held_blocks": 1,
+    "min_output_processing_slack_ms": 5.768083,
+    "negative_output_processing_slack": 0,
+    "max_limiter_gr_db": 7.37255,
+    "alarms_delta": 2
+  },
+  "real-storm": {
+    "frames": 240000,
+    "seconds": 15.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -21.87072598451322,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 15.057277792133391,
+    "round_trip_ms": {
+      "median": 23.974916999999998,
+      "p99": 25.00170116,
+      "max": 78.206917,
+      "min": 21.678583
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 2501,
+    "rendered_ladder": {
+      "2": 1667,
+      "0": 833
+    },
+    "eligible_ai_candidate": {
+      "2": 1667,
+      "0": 833
+    },
+    "host_held_blocks": 1,
+    "min_output_processing_slack_ms": 5.872792,
+    "negative_output_processing_slack": 0,
+    "max_limiter_gr_db": 7.29611,
+    "alarms_delta": 1
+  },
+  "real-loud": {
+    "frames": 240000,
+    "seconds": 15.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -19.95807677653132,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 15.058544207829982,
+    "round_trip_ms": {
+      "median": 23.971937500000003,
+      "p99": 25.048757919999996,
+      "max": 79.894333,
+      "min": 19.567833
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 2501,
+    "rendered_ladder": {
+      "2": 2499,
+      "1": 1
+    },
+    "eligible_ai_candidate": {
+      "2": 2499,
+      "1": 1
+    },
+    "host_held_blocks": 1,
+    "min_output_processing_slack_ms": 5.877,
+    "negative_output_processing_slack": 0,
+    "max_limiter_gr_db": 44.00042,
+    "alarms_delta": 1
+  },
+  "real-siren": {
+    "frames": 240000,
+    "seconds": 15.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -18.024975929928004,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 15.058533958159387,
+    "round_trip_ms": {
+      "median": 23.977875,
+      "p99": 25.05215916,
+      "max": 79.4385,
+      "min": 20.969833
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 2501,
+    "rendered_ladder": {
+      "2": 2500
+    },
+    "eligible_ai_candidate": {
+      "2": 2500
+    },
+    "host_held_blocks": 1,
+    "min_output_processing_slack_ms": 5.864125,
+    "negative_output_processing_slack": 0,
+    "max_limiter_gr_db": 7.29611,
+    "alarms_delta": 2
+  },
+  "real-storm-ai-cores": {
+    "frames": 240000,
+    "seconds": 15.0,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -21.88280140817467,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 15.077180207939819,
+    "round_trip_ms": {
+      "median": 23.972875,
+      "p99": 24.436632499999998,
+      "max": 99.7235,
+      "min": 0.34975
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 2505,
+    "rendered_ladder": {
+      "2": 1662,
+      "0": 837,
+      "1": 1
+    },
+    "eligible_ai_candidate": {
+      "2": 1662,
+      "0": 837,
+      "1": 1
+    },
+    "host_held_blocks": 5,
+    "min_output_processing_slack_ms": -42.853875,
+    "negative_output_processing_slack": 1,
+    "max_limiter_gr_db": 7.2947,
+    "alarms_delta": 1
+  },
+  "real-hang": {
+    "frames": 160032,
+    "seconds": 10.002,
+    "silent_blocks": 0,
+    "near_silent_blocks": 0,
+    "post_startup_near_silent_blocks": 0,
+    "near_silent_indices": [],
+    "overall_rms_dbfs": -21.945571169098702,
+    "peak": 0.5011872053146362,
+    "peak_dbfs": -6.0000004906757844,
+    "ceiling_dbfs": -6.0,
+    "elapsed_s": 10.0683424170129,
+    "round_trip_ms": {
+      "median": 23.98225,
+      "p99": 24.42658156,
+      "max": 102.019958,
+      "min": 0.362125
+    },
+    "restart_ms": null,
+    "kill_count": 0,
+    "trace_records": 1670,
+    "rendered_ladder": {
+      "2": 1325,
+      "0": 6,
+      "1": 336
+    },
+    "eligible_ai_candidate": {
+      "2": 1325,
+      "0": 6,
+      "1": 336
+    },
+    "host_held_blocks": 3,
+    "min_output_processing_slack_ms": -43.398875,
+    "negative_output_processing_slack": 1,
+    "max_limiter_gr_db": 5.105,
+    "alarms_delta": 0
+  },
+  "siren_latency": {
+    "chaos_request_ns": 1667026685417,
+    "estimated_first_injected_seq": 325,
+    "estimated_first_injected_arrival_ns": 1667029010042,
+    "first_safety_seq": 409,
+    "first_safety_class": 1,
+    "first_safety_arrival_ns": 1667533230500,
+    "first_safety_finish_ns": 1667539771458,
+    "input_block_latency_ms": 504.220458,
+    "request_to_first_safety_finish_ms": 513.086041,
+    "onset_uncertainty_ms": 6,
+    "definition": "First input publication at/after guest chaos timestamp estimates physical injection onset, with one 6ms block uncertainty. First flagged output trace gives class and publication/finish timestamps."
+  }
+}

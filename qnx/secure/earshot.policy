@@ -1,0 +1,164 @@
+ability network/privport;
+ability network/rawsocket;
+ability network/reuseport;
+ability network/ipsec;
+ability network/admin;
+ability network/jailroot;
+ability iofunc/dup;
+# Earshot development profile: ONLY the AI role is confined.
+# The default role remains deliberately permissive for mkqnximage/SSH tooling.
+# This is not a production system policy. Output shm uses root-owned 0600 DAC;
+# no output handle is opened by AI. Public resource-manager channels, including
+# io-sock, are labeled public_service_t and cannot be newly connected by AI.
+# AI opens its required fds/maps before transitioning.
+attribute base_services;
+type default, base_services;
+type sshd_privsep_t, base_services;
+type earshot_ai_t;
+type public_service_t;
+allow base_services self:ability {
+    nonroot
+    unlock
+    network/privport
+    network/rawsocket
+    network/reuseport
+    network/ipsec
+    network/admin
+    network/jailroot
+    iofunc/dup
+    spawn_setuid
+    spawn_setgid
+    setuid
+    setgid
+    getid
+    pathspace
+    reboot
+    cpumode
+    runstate
+    confset
+    rsrcdbmgr
+    session
+    umask
+    event
+    rlimit
+    mem_add
+    mem_phys
+    mem_special
+    mem_global
+    mem_peer
+    mem_lock
+    spawn
+    fork
+    prot_exec
+    wait
+    msg_queue
+    clockset
+    dumper
+    interrupt
+    kpipe_create
+    io
+    trace
+    priority
+    connection
+    schedule
+    signal
+    timer
+    pgrp
+    map_fixed
+    path_trust
+    swap
+    rconstraint
+    child_newapp
+    public_channel
+    aps_root
+    able_create
+    runstate_burst
+    default_timer_tolerance
+    xprocess_query
+    chroot
+    power
+    prot_write_and_exec
+    srandom
+    hyp
+    rlimit_peer
+    channel_connect
+    mac_policy
+    settypeid
+    able_priv
+    xprocess_able
+    xprocess_debug
+    xprocess_mem_read
+    high_resolution_timer
+    untrusted_exec
+    server_monitor
+    sigev_thread
+    privreg
+    mountifs
+    container_create
+    container_destroy
+    container_query
+    setcontainerid
+};
+allow base_services { default sshd_privsep_t earshot_ai_t public_service_t }:channel connect;
+allow_attach default / public_service_t;
+allow_attach default /... public_service_t;
+allow_attach default all:/ public_service_t;
+allow_attach default all:/... public_service_t;
+allow_attach default all+:/ public_service_t;
+allow_attach default all+:/... public_service_t;
+allow_attach default link:/ public_service_t;
+allow_attach default link:/... public_service_t;
+allow_attach default link+:/ public_service_t;
+allow_attach default link+:/... public_service_t;
+allow_attach default pipe:/ public_service_t;
+allow_attach default pipe:/... public_service_t;
+allow_attach default pipe+:/ public_service_t;
+allow_attach default pipe+:/... public_service_t;
+allow_attach default shmem:/ public_service_t;
+allow_attach default shmem:/... public_service_t;
+allow_attach default shmem+:/ public_service_t;
+allow_attach default shmem+:/... public_service_t;
+allow_attach default mqueue:/ public_service_t;
+allow_attach default mqueue:/... public_service_t;
+allow_attach default mqueue+:/ public_service_t;
+allow_attach default mqueue+:/... public_service_t;
+allow_attach default socket:/ public_service_t;
+allow_attach default socket:/... public_service_t;
+allow_attach default socket+:/ public_service_t;
+allow_attach default socket+:/... public_service_t;
+allow_attach default sem:/ public_service_t;
+allow_attach default sem:/... public_service_t;
+allow_attach default sem+:/ public_service_t;
+allow_attach default sem+:/... public_service_t;
+allow_attach default photon:/ public_service_t;
+allow_attach default photon:/... public_service_t;
+allow_attach default photon+:/ public_service_t;
+allow_attach default photon+:/... public_service_t;
+allow_attach default dumper:/ public_service_t;
+allow_attach default dumper:/... public_service_t;
+allow_attach default dumper+:/ public_service_t;
+allow_attach default dumper+:/... public_service_t;
+allow_attach default mount:/ public_service_t;
+allow_attach default mount:/... public_service_t;
+allow_attach default mount+:/ public_service_t;
+allow_attach default mount+:/... public_service_t;
+allow_attach default tymem:/ public_service_t;
+allow_attach default tymem:/... public_service_t;
+allow_attach default tymem+:/ public_service_t;
+allow_attach default tymem+:/... public_service_t;
+allow_attach default mq:/ public_service_t;
+allow_attach default mq:/... public_service_t;
+allow_attach default mq+:/ public_service_t;
+allow_attach default mq+:/... public_service_t;
+allow_link base_services /...;
+allow earshot_ai_t default:channel connect;
+allow earshot_ai_t self:ability {
+    nonroot
+    mem_lock
+    prot_exec
+    map_fixed
+    rconstraint
+};
+
+derive_type default privsep sshd_privsep_t;
+derive_type sshd_privsep_t privsep sshd_privsep_t;

@@ -1,0 +1,64 @@
+CC = qcc -Vgcc_ntoaarch64le
+PIPELINE ?= stub
+SAFETY ?= stub
+AI ?= stub
+CPPFLAGS = -Iinclude -I../models
+CFLAGS = -std=c11 -D_QNX_SOURCE -O2 -g -Wall -Wextra -Wno-misleading-indentation
+LDLIBS = -lm -lsocket -lsecpol
+BUILD = build/$(PIPELINE)-$(SAFETY)-$(AI)
+PROGRAMS = earshot-io earshot-ai earshot-safety earshot-out earshot-ctl earshot-chaos earshot-supervisor earshot-trace
+ifeq ($(PIPELINE),stub)
+CPPFLAGS += -DSTUB_PIPELINE
+else
+CORE = $(BUILD)/core.a
+endif
+ifeq ($(SAFETY),stub)
+CPPFLAGS += -DSTUB_SAFETY
+else
+CORE = $(BUILD)/core.a
+endif
+ifeq ($(AI),stub)
+CPPFLAGS += -DSTUB_AI
+AI_OBJ =
+else ifeq ($(AI),ort)
+AI_OBJ = $(BUILD)/ai_ort.o
+else
+$(error AI=$(AI) unsupported; use stub or ort)
+endif
+COMMON = $(BUILD)/common.o $(BUILD)/stubs.o $(CORE)
+all: $(PROGRAMS:%=$(BUILD)/%)
+	cp $(BUILD)/earshot-ai $(BUILD)/earshot-ai-big
+	cp $(BUILD)/earshot-ai $(BUILD)/earshot-ai-small
+$(BUILD):
+	mkdir -p $@
+$(BUILD)/%.o: src/%.c $(wildcard include/*.h) | $(BUILD)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+CORE_SRC = safety limiter fit ladder mixer pipeline adapter
+CORE_OBJ = $(CORE_SRC:%=$(BUILD)/core-%.o)
+CORE_RENAMES =
+ifeq ($(PIPELINE),stub)
+CORE_RENAMES += -Dpipeline_init=unused_pipeline_init -Dpipeline_configure=unused_pipeline_configure -Dpipeline_process=unused_pipeline_process
+endif
+ifeq ($(SAFETY),stub)
+CORE_RENAMES += -Dsafety_init=unused_safety_init -Dsafety_process=unused_safety_process
+endif
+$(BUILD)/core-%.o: ../core/%.c $(wildcard ../core/*.h) | $(BUILD)
+	$(CC) $(CFLAGS) -fno-tree-vectorize $(CORE_RENAMES) -I../core -c $< -o $@
+$(BUILD)/core.a: $(CORE_OBJ)
+	ntoaarch64-ar rcs $@ $^
+$(BUILD)/earshot-io: $(BUILD)/io.o $(COMMON)
+	$(CC) $^ $(LDLIBS) -o $@
+$(BUILD)/earshot-ai: $(BUILD)/ai.o $(AI_OBJ) $(COMMON)
+	$(CC) $^ $(LDLIBS) -o $@
+$(BUILD)/earshot-safety: $(BUILD)/safety.o $(COMMON)
+	$(CC) $^ $(LDLIBS) -o $@
+$(BUILD)/earshot-out: $(BUILD)/out.o $(COMMON)
+	$(CC) $^ $(LDLIBS) -o $@
+$(BUILD)/earshot-ctl: $(BUILD)/ctl.o $(COMMON)
+	$(CC) $^ $(LDLIBS) -o $@
+$(BUILD)/earshot-chaos: $(BUILD)/chaos.o $(COMMON)
+	$(CC) $^ $(LDLIBS) -o $@
+$(BUILD)/earshot-supervisor: $(BUILD)/supervisor.o $(COMMON)
+	$(CC) $^ $(LDLIBS) -o $@
+$(BUILD)/earshot-trace: $(BUILD)/trace.o $(COMMON)
+	$(CC) $^ $(LDLIBS) -o $@
