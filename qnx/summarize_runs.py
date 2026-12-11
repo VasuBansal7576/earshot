@@ -59,5 +59,5 @@ for name,color,label in [('real-loud','#c04b53','+40 dB AI attack'),('real-siren
 axes[2].set_title('Fault captures: actual returned audio, including recovery');axes[2].set_xlim(0,15);axes[2].set_ylim(-65,0)
 for ax in axes:ax.grid(alpha=.18);ax.set_ylabel('RMS (dBFS)');ax.set_xlabel('Captured audio time (s)');ax.legend(loc='lower left',fontsize=9,ncol=2)
 fig.suptitle('Earshot application measurements · simulated scene · no playback',fontsize=13)
-fig.savefig(ROOT/'qnx/screens/output-rms.png',dpi=160)
+fig.savefig(ROOT/'qnx/screens/output-rms-pre-retune.png',dpi=160)
 print(json.dumps(summary,indent=2))

@@ -9,11 +9,11 @@ SSH=['ssh','-p','2222','-i',str(ROOT/'infra/state/ssh/guest'),'-o','BatchMode=ye
 def stats():
     with urllib.request.urlopen('http://127.0.0.1:7001/stats',timeout=2) as r:return json.load(r)
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--name',default='stub-baseline');p.add_argument('--kills',type=int,default=0);p.add_argument('--seconds',type=float,default=60);p.add_argument('--chaos',choices=['cpu_storm','hang_ai','loud_attack','inject_siren']);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--name',default='stub-baseline');p.add_argument('--kills',type=int,default=0);p.add_argument('--seconds',type=float,default=60);p.add_argument('--wav',type=Path);p.add_argument('--chaos',choices=['cpu_storm','hang_ai','loud_attack','inject_siren']);a=p.parse_args()
     folder=ROOT/'bridge/out'/a.name;folder.mkdir(parents=True,exist_ok=True)
     before=stats();records=[]
     with (folder/'bridge.log').open('w') as log:
-        proc=subprocess.Popen([str(ROOT/'world/.venv/bin/python'),str(ROOT/'bridge/earshot_world.py'),'--seconds',str(a.seconds),'--no-play','--capture',str(folder)],stdout=log,stderr=subprocess.STDOUT)
+        proc=subprocess.Popen([str(ROOT/'world/.venv/bin/python'),str(ROOT/'bridge/earshot_world.py'),'--seconds',str(a.seconds),'--no-play','--capture',str(folder)]+(['--wav',str(a.wav)] if a.wav else []),stdout=log,stderr=subprocess.STDOUT)
         try:
             time.sleep(2)
             if a.chaos:
@@ -48,7 +48,7 @@ def main():
     input_rms=np.sqrt(np.mean(xb.astype(float)**2,axis=(1,2)));output_rms=np.sqrt(np.mean(yb.astype(float)**2,axis=(1,2)))
     near_mask=(input_rms>1e-3)&(output_rms<1e-5)
     near_silent=int(np.sum(near_mask));post_startup_near_silent=int(np.sum(near_mask[2:]))
-    s=dict(name=a.name,input_frames=len(x),output_frames=len(y),sample_rate=sr,sample_exact=exact,
+    s=dict(name=a.name,source_wav=str(a.wav.resolve()) if a.wav else str(ROOT/'world/out/talk_with_friend/mix_binaural.wav'),input_frames=len(x),output_frames=len(y),sample_rate=sr,sample_exact=exact,
            waveform_shift_samples=0 if exact else None,unexpected_silent_blocks=unexpected,near_silent_blocks=near_silent,post_startup_near_silent_blocks=post_startup_near_silent,startup_guard_frames=128,near_silent_definition='input block RMS above -60 dBFS and output below -100 dBFS; diagnostic threshold',output_rms_dbfs=float(20*np.log10(max(1e-30,np.sqrt(np.mean(y.astype(float)**2))))),
            bridge=summary,guest_before=before,guest_after=after,kill_count=sum('kill' in r for r in records),chaos_action=a.chaos)
     if a.kills:

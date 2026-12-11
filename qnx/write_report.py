@@ -2,7 +2,9 @@
 from pathlib import Path
 import json
 ROOT=Path(__file__).resolve().parents[1];Q=ROOT/'qnx';s=json.loads((Q/'evidence/acceptance-summary.json').read_text())
-p=Q/'REPORT.md';old=p.read_text();base=old[:old.index('## Real engine and secure profile')].replace('Work in progress, 2026-12-11.','Runtime implementation and bounded validation, 2026-12-11/12.')
+p=Q/'REPORT.md';old=p.read_text()
+if '<!-- SHIPPING FOLLOWUP START -->' in old:raise SystemExit('Shipping report present; use write_shipping_report.py to preserve current detector evidence')
+base=old[:old.index('## Real engine and secure profile')].replace('Work in progress, 2026-12-11.','Runtime implementation and bounded validation, 2026-12-11/12.')
 r='''## Real QNX runtime and final integrated runs
 
 The final running build uses **real ONNX Runtime big/last and small/last**, the

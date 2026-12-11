@@ -1,0 +1,146 @@
+{
+  "shipping-siren-isolated": {
+    "frames": 160032,
+    "captured_seconds": 10.002,
+    "fit": "normal",
+    "preset": "cafe",
+    "output_rms_dbfs": -17.279882168803834,
+    "exact_zero_blocks": 0,
+    "unexpected_silent_blocks": 0,
+    "near_silent_total": 0,
+    "near_silent_post_startup": 0,
+    "startup_guard_frames": 128,
+    "source_loops": 0,
+    "safety_episodes": [
+      {
+        "start_seq": 409,
+        "start_arrival_ns": 2054895110792,
+        "classes": [
+          1
+        ],
+        "end_seq": 1178,
+        "end_arrival_ns": 2059509008750,
+        "start_audio_s": 2.454,
+        "end_audio_s": 7.074
+      }
+    ],
+    "safety_episode_count": 1,
+    "nonzero_safety_trace_blocks": 770,
+    "peak_dbfs": -6.0000004906757844,
+    "minimum_output_processing_slack_ms": 5.860458,
+    "negative_output_processing_slack_records": 0,
+    "trace_records": 1668,
+    "alarms_counter_delta": 1,
+    "capture_sha256": {
+      "in.wav": "68355c9513fbac0f062b5089436da88ae415f8556a5527d36ad42fc6b46840ed",
+      "out.wav": "88fbd5ceb004fea9225952c52ed1b672bf4925a2ac272d927cdb20ef8bbdc078",
+      "trace.jsonl": "8f09f823c0071166821a87674c53f0f151225a6398d5c6014e0acbe7c3fad687"
+    }
+  },
+  "shipping-moderate": {
+    "frames": 960000,
+    "captured_seconds": 60.0,
+    "fit": "moderate",
+    "preset": "cafe",
+    "output_rms_dbfs": -17.81101813075197,
+    "exact_zero_blocks": 0,
+    "unexpected_silent_blocks": 0,
+    "near_silent_total": 1,
+    "near_silent_post_startup": 0,
+    "startup_guard_frames": 128,
+    "source_loops": 1,
+    "safety_episodes": [
+      {
+        "start_seq": 2108,
+        "start_arrival_ns": 2075583017083,
+        "classes": [
+          1
+        ],
+        "end_seq": 3880,
+        "end_arrival_ns": 2086215008625,
+        "start_audio_s": 12.648,
+        "end_audio_s": 23.286
+      },
+      {
+        "start_seq": 7108,
+        "start_arrival_ns": 2105583226750,
+        "classes": [
+          1
+        ],
+        "end_seq": 8880,
+        "end_arrival_ns": 2116215797042,
+        "start_audio_s": 42.648,
+        "end_audio_s": 53.286
+      }
+    ],
+    "safety_episode_count": 2,
+    "nonzero_safety_trace_blocks": 3546,
+    "peak_dbfs": -6.0000004906757844,
+    "minimum_output_processing_slack_ms": 5.84975,
+    "negative_output_processing_slack_records": 0,
+    "trace_records": 10001,
+    "alarms_counter_delta": 2,
+    "capture_sha256": {
+      "in.wav": "3a2ca2742edf6214e46512c2cec609a70c5ac49972e06722f33514d190c714bd",
+      "out.wav": "463714841e6e57b97f6f5b1a4c5b184e70fecb4c40b2ff450dae2052e388cbd7",
+      "trace.jsonl": "e0acfdcfb03e42076421a99ff2043bfab3186b59da41a681d069d3158afd55fe"
+    },
+    "known_source_siren_windows_s": [
+      [
+        12,
+        21
+      ],
+      [
+        42,
+        51
+      ]
+    ],
+    "unmatched_episode_count": 0,
+    "interpretation": "Original scene includes a siren; report true-danger episodes rather than call them false alerts. 2.5s matching allowance covers detector hold/block timing, not a detector-rate estimate."
+  },
+  "shipping-moderate-alarm-free": {
+    "frames": 960000,
+    "captured_seconds": 60.0,
+    "fit": "moderate",
+    "preset": "cafe",
+    "output_rms_dbfs": -19.58202165104154,
+    "exact_zero_blocks": 0,
+    "unexpected_silent_blocks": 0,
+    "near_silent_total": 1,
+    "near_silent_post_startup": 0,
+    "startup_guard_frames": 128,
+    "source_loops": 1,
+    "safety_episodes": [],
+    "safety_episode_count": 0,
+    "nonzero_safety_trace_blocks": 0,
+    "peak_dbfs": -6.0000004906757844,
+    "minimum_output_processing_slack_ms": 5.755667,
+    "negative_output_processing_slack_records": 0,
+    "trace_records": 10002,
+    "alarms_counter_delta": 0,
+    "capture_sha256": {
+      "in.wav": "7066f5c99e2f93e4017010f4f0247c430afcb6e64ff69a03988140c345af5a79",
+      "out.wav": "ebd417cdee1d586732f39ab4d76a6b6fe87dc5a9147812571273c3bf51fba96d",
+      "trace.jsonl": "93afbd8175fa41170a9a05dafb0b29e2d0889cf913464db29202d29ace5d7ea4"
+    },
+    "false_alert_episodes": 0,
+    "expected_false_alert_episodes": 0,
+    "expected_zero_check_passed": true,
+    "source_metadata": "bridge/out/shipping-alarm-free-cafe-source/source.json"
+  },
+  "siren_latency": {
+    "valid_fresh_onset": true,
+    "guest_request_ns": 2054383805750,
+    "estimated_onset_seq": 324,
+    "estimated_onset_arrival_ns": 2054385086250,
+    "first_flag_seq": 409,
+    "first_flag_class": 1,
+    "first_flag_arrival_ns": 2054895110792,
+    "first_flag_finish_ns": 2054901255125,
+    "onset_to_flag_input_ms": 510.024542,
+    "request_to_flag_output_finish_ms": 517.449375,
+    "onset_uncertainty_ms": 6,
+    "meets_50ms_target": false,
+    "definition": "First input publication at/after guest action is estimated injected-audio onset. Block resolution is6ms. Class must be0 before onset; earlier active flags invalidate latency."
+  }
+}

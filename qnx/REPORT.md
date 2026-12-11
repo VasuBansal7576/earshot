@@ -5,6 +5,139 @@ application code and transport on this setup, not QNX itself or another OS.
 Research prototype on simulated scenes; no medical/safety validation.
 No Mac speaker/earbud output was played during automated tests (`--no-play`).
 
+<!-- SHIPPING FOLLOWUP START -->
+## Shipping detector follow-up — 2026-12-12
+
+The running guest now uses the **retuned shipping detector** from the current
+core working-tree sources. All preceding runs on the pinned pre-retune core.a
+were finished before rebuilding. Ran only `make -C core unit`, then the QNX
+core.a/application build and deployment. **No `make test`, `make heldout`, or
+held-out scorer was run.** The core owner's separate held-out results remain
+in `core/REPORT.md`; this section is controlled guest integration evidence.
+
+Shipping QNX core archive SHA256:
+`26a50a8d9da2541645799516f63dd51985c1c345be0255a2c4b44520ed41b805`.
+Exact source and deployed-binary hashes: `qnx/evidence/shipping/build-manifest.json`.
+The old archive/report/evidence remain under `qnx/build/pre-retune` and
+`qnx/evidence/pre-retune`. No Git commit was made.
+
+### Actual build/run output
+
+Commands: `make -C core unit`, `make -C qnx qnx PIPELINE=real SAFETY=real AI=ort`,
+`make -C qnx deploy PIPELINE=real SAFETY=real AI=ort`, then
+`world/.venv/bin/python qnx/run_shipping_acceptance.py`. All exited0.
+
+```text
+safety fast clean first_siren_s=0.336 first_T3_s=1.152 first_T4_s=0.780
+safety PASS clean_siren_T3_T4_horn=detected fixed_tone_decoy=rejected hold_expiry=pass
+limiter release PASS overload_release=next_quiet_block quiet_blocks=500 silence_to_speech=immediate
+limiter PASS attacks=10000 peak=0.501187205 ceiling=0.501187234 max_command_gain_rise_db=0.100000000 faults=1445
+fit PASS analytic_and_FIR_max_error_db=0.000000000 bypass=exact FIR_impulse=pass
+ladder PASS random_blocks=10000 switches=6222 max_adjacent_jump=0.023233715 threshold=0.040 stale_late_nonfinite=pass
+mixer PASS stereo_residual=preserved max_gain_rise_db=1.000000000 mute=exact
+pipeline raw-only transparency PASS blocks=1000 max_error=0.000000000
+pipeline PASS blocks=1000 danger_with_muted_sliders=exercised peak=0.085337810 current_peak_limiter=pass fault_silence=pass
+adapter PASS exact_QNX_ABI config_mute_danger_fit_ceiling=pass
+
+```
+
+```text
+START shipping-siren-isolated
+CAPTURED shipping-siren-isolated frames 160032 rms_dbfs -17.28 exact_silent 0 near_silent_total 0 near_silent_post_startup 0 trace_records 1668
+START shipping-moderate
+CAPTURED shipping-moderate frames 960000 rms_dbfs -17.811 exact_silent 0 near_silent_total 1 near_silent_post_startup 0 trace_records 10001
+START shipping-moderate-alarm-free
+CAPTURED shipping-moderate-alarm-free frames 960000 rms_dbfs -19.582 exact_silent 0 near_silent_total 1 near_silent_post_startup 0 trace_records 10002
+SHIPPING CAPTURES COMPLETE
+
+```
+
+### Isolated siren injection
+
+The10.002s capture uses the first part of the café scene, before its built-in
+siren at12s. Chaos adds a real swept siren in guest IO, and the detector produces
+the safety flag. It is not a forced flag. The flag was0 before onset.
+
+```json
+{
+  "valid_fresh_onset": true,
+  "guest_request_ns": 2054383805750,
+  "estimated_onset_seq": 324,
+  "estimated_onset_arrival_ns": 2054385086250,
+  "first_flag_seq": 409,
+  "first_flag_class": 1,
+  "first_flag_arrival_ns": 2054895110792,
+  "first_flag_finish_ns": 2054901255125,
+  "onset_to_flag_input_ms": 510.024542,
+  "request_to_flag_output_finish_ms": 517.449375,
+  "onset_uncertainty_ms": 6,
+  "meets_50ms_target": false,
+  "definition": "First input publication at/after guest action is estimated injected-audio onset. Block resolution is6ms. Class must be0 before onset; earlier active flags invalidate latency."
+}
+```
+
+First nonzero safety flag: **class1, seq409**, input publication `2054895110792`ns, output finish `2054901255125`ns. Estimated injected-audio onset is seq324 at `2054385086250`ns. Measured input-onset-to-flag latency: **510.025ms ± one6ms block**. Guest action-to-flagged-output finish: **517.449ms**. **The50ms target remains unmet.** Earlier pre-retune observations used different phases/state conditions, so these single-run numbers are not a controlled before/after speed comparison.
+
+### 60s café, moderate fitting, and the false-alert control
+
+The unchanged `talk_with_friend` recording contains a known siren at12–21s.
+Looping its30s waveform twice gives danger windows12–21s and42–51s. Therefore
+its nonzero safety episodes cannot all be labeled false alerts. The original
+scene was run exactly as requested; a separately labeled alarm-free control
+was also run to test the expected-zero condition.
+
+The control subtracts the existing same-gain stereo `siren_passing.wav` stem
+from the decoded mix. No normalization or filtering is applied; independent
+PCM16 quantization can leave a small residual. Inputs/recipe/hashes are in
+`bridge/out/shipping-alarm-free-cafe-source/source.json`. It is a controlled
+demo check, not a held-out set or an hourly false-alert-rate estimate. Both
+captures contain30s of unique source audio looped twice, with café +6/−20dB,
+fit moderate, and playback disabled.
+
+| Shipping capture | Frames | Nonzero safety episodes | Exact-zero blocks | Near-silent total / post-startup | Output RMS dBFS |
+|---|---:|---:|---:|---:|---:|
+| Original café with known siren | 960000 | 2 | 0 | 1 / 0 | -17.811 |
+| Siren-stem-subtracted café control | 960000 | 0 | 0 | 1 / 0 | -19.582 |
+
+Original-scene episodes (`safety_class !=0`, contiguous nonzero trace records):
+
+| Class | Start s | End s | Start / end source sequence |
+|---|---:|---:|---:|
+| [1] | 12.648 | 23.286 | 2108 / 3880 |
+| [1] | 42.648 | 53.286 | 7108 / 8880 |
+
+These two class1 episodes align with the known siren passages and detector hold; no additional episodes were observed. The alarm-free control has **0 episodes**, so its expected-zero check **PASSES**.
+
+The single near-silent block in each moderate-fitting capture is the initial block during64-sample alignment plus the fitting FIR startup. All samples remain in WAV/RMS measurements; the diagnostic's128-frame startup boundary is explicit. There are **0 near-silent blocks afterward**, **0 exact-zero blocks**, and **0 negative output-processing slack records**. Minimum processing slack was 5.850ms for the original and 5.756ms for the control.
+
+![Shipping detector output RMS and safety episodes](screens/output-rms-shipping.png)
+
+Shipping plot: `/Users/vasu/Desktop/Earshot/qnx/screens/output-rms-shipping.png`.
+Green shading marks known source sirens; red shading marks observed safety
+activity. Full one-second RMS values: `qnx/evidence/shipping/rms-levels.csv`.
+Raw captures and traces are in `bridge/out/shipping-siren-isolated/`,
+`shipping-moderate/` and `shipping-moderate-alarm-free/`; derived results and
+all episode timestamps: `qnx/evidence/shipping/summary.json`.
+
+### Shipping guest status
+
+```text
+{"t":"stats","src":"RAW","engine":"onnxruntime","pipeline":"core_real","safety_engine":"core_real","in_dbfs":-42.837,"out_dbfs":-46.624,"gr_db":0.000,"peak_dbfs":-36.523,"ceiling_dbfs":-6.0,"silent_blocks":0,"alarms":3,"last_alarm":{"type":"siren","t":1797014487.577431},"safety":false,"slack_ms":[5.9684,5.9696,5.9646,5.9568,5.9672,5.9687,5.9699,5.9701,5.9703,5.9700,5.9699,5.9703,5.9705,5.9566,5.9623,5.9702,5.9702,5.9395,5.9397,5.9200],"miss_ai":15,"miss_host":7,"clamped":7005,"preset":"cafe","g_voice_db":6.0,"g_rest_db":-20.0,"profile":"moderate","empathy":"normal","blocks":21671,"restarts":0,"ai_pid":9748509,"ai_ready_pid":9748509,"small_pid":9756702,"small_ready_pid":9756702,"small_restarts":0,"tx_drops":0,"trace_lost":0,"late_ticks":2}
+     pid tid name                         prio STATE          Blocked                     
+ 9674774   1 ./earshot-safety              63f RECEIVE        1                           
+     pid type            
+ 9748509 earshot_ai_t    
+     pid type            
+ 9756702 earshot_ai_t    
+
+```
+
+Earlier fault results below are explicitly **pre-retune detector; pipeline
+results unaffected**. They have not been relabeled as shipping-detector fault
+retests. The shipping detector has been redeployed and left running; no reboot
+was needed for this follow-up.
+<!-- SHIPPING FOLLOWUP END -->
+
 ## Completed stub transport acceptance (standard guest)
 
 QNX 8.0.0 aarch64le under qnx-hvf, Mac M4, 4 guest vCPUs/2 GiB. The 30-second
@@ -126,9 +259,11 @@ meters. 390x844 CSS viewport screenshot: `qnx/screens/stub-live.png` (the source
 Retina capture is retained as `stub-live-2x.png`). This shows the stub runtime,
 not AI separation. Raw per-block trace pulled to `qnx/logs/trace-stub.jsonl`.
 
-## Real QNX runtime and final integrated runs
+## Pre-retune detector: earlier runtime and fault runs
 
-The final running build uses **real ONNX Runtime big/last and small/last**, the
+**Pre-retune detector; pipeline results unaffected.** The following kill, hang, CPU-storm and loudness results belong to the earlier detector build. The mixer, fitting, limiter and fault-handling implementations are unchanged; detector alert/override timing is assessed separately in the shipping follow-up above.
+
+These earlier runs used **real ONNX Runtime big/last and small/last**, the
 real portable C11 core mixer/ladder/NAL-R fitting/limiter, and the real non-AI
 safety engine. Big runs FIFO20 on cores1–2 (including its ORT helper); small
 FIFO21 on core3. Output FIFO62, safety FIFO63 and IO FIFO61 use core0. The
@@ -136,7 +271,7 @@ engine gets AGC-normalized stereo, returns mono64 samples late, and the wrapper
 restores the source sample's gain through its64-sample gain FIFO. New source
 sequences reset neural/AGC and detector stream state. Output flushes bounded
 sample history into scratch; no profile redesign, heap or AI wait occurs in
-its output handler. The real core source archive is pinned to the pre-retuning
+its output handler. For these earlier runs, the core source archive was pinned to the pre-retuning
 build associated with **a11bda2**; archive SHA256:
 `b8191d8e7c2dff2edf6be9ce537ea6026c47f7783f91f8ec19d049aa7e7bf659`.
 No held-out scoring or `core test`/`heldout` target was run by this task.
@@ -173,11 +308,30 @@ It is not exact-zero; the diagnostic explicitly retains that initial block and
 uses a documented128-frame startup boundary for the post-startup count. No
 samples/warmup were removed from any WAV or RMS plot.
 
+Actual final runner output (no playback):
+
+```text
+START real-normal
+PASS real-normal frames 960000 near_silent 0 rms_dbfs -19.9 trace_records 10001
+START real-moderate
+PASS real-moderate frames 960000 near_silent 1 rms_dbfs -17.811 trace_records 10002
+START real-storm
+PASS real-storm frames 240000 near_silent 0 rms_dbfs -21.871 trace_records 2501
+ALL INTEGRATED RUNS COMPLETED
+START real-kills
+PASS real-kills frames 960000 near_silent 0 rms_dbfs -20.029 trace_records 10001
+START real-loud
+PASS real-loud frames 240000 near_silent 0 rms_dbfs -19.958 trace_records 2501
+START real-siren
+PASS real-siren frames 240000 near_silent 0 rms_dbfs -18.025 trace_records 2501
+ALL INTEGRATED RUNS COMPLETED
+```
+
 ### RMS over time
 
-![Actual one-second output levels](screens/output-rms.png)
+![Pre-retune one-second output levels](screens/output-rms-pre-retune.png)
 
-Plot: `/Users/vasu/Desktop/Earshot/qnx/screens/output-rms.png`.
+Pre-retune plot: `/Users/vasu/Desktop/Earshot/qnx/screens/output-rms-pre-retune.png`.
 All one-second values: `qnx/evidence/rms-levels.csv`. Levels follow the scene
 and repeat on its second30s pass; there is no cumulative fade toward silence.
 These are waveform RMS measurements, not subjective intelligibility scores.
@@ -246,7 +400,7 @@ No QPLMS binary/docs were found. SDK SLM was found and included in the profile,
 but **the tested restart mechanism is the small waitpid supervisor**, one per
 AI worker. No QPLMS or SLM supervision result is claimed.
 
-### Final guest evidence
+### Earlier guest evidence (pre-retune detector)
 
 Actual commands: `uname -a`, `ls /dev/earshot`, `cat /dev/earshot/stats`,
 `pidin -p <each process>`, runmasks/types and repeated start:

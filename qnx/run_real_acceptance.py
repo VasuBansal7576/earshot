@@ -9,7 +9,7 @@ def run(cmd,**kw):return subprocess.run([str(x) for x in cmd],check=True,**kw)
 files=sorted(list((ROOT/'qnx/src').glob('*.[ch]'))+list((ROOT/'qnx/include').glob('*.h'))+list((ROOT/'qnx/build/real-real-ort').glob('earshot-*'))+[ROOT/'models/qnx_ort/production.tar',ROOT/'models/agc.h'])
 manifest={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}
 manifest['pinned_core_archive_sha256']=hashlib.sha256((ROOT/'qnx/build/real-real-ort/core.a').read_bytes()).hexdigest()
-manifest['core_source_revision']='a11bda2 (pre-retuning pinned archive; later workspace thresholds intentionally excluded)'
+manifest['core_source_revision']='a11bda2 (pre-retuning pinned archive)' if manifest['pinned_core_archive_sha256']=='b8191d8e7c2dff2edf6be9ce537ea6026c47f7783f91f8ec19d049aa7e7bf659' else 'not recorded; archive hash is authoritative'
 (ROOT/'qnx/logs/integrated-build-sha256.json').write_text(json.dumps(manifest,indent=2)+'\n')
 tests=[('real-normal','normal',60,[]),('real-moderate','moderate',60,[]),('real-kills','normal',60,['--kills','20']),('real-storm','normal',15,['--chaos','cpu_storm']),('real-loud','normal',15,['--chaos','loud_attack']),('real-siren','normal',15,['--chaos','inject_siren'])]
 if len(sys.argv)>1:tests=[t for t in tests if t[0] in sys.argv[1:]]
