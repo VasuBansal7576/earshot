@@ -336,3 +336,53 @@ git -C vendor/clarity-src checkout 9df6486fb0bddc7619b3b99f1b3a5c72c109a3ec
 .venv/bin/python hearing_aid_chain.py out/clean.wav moderate $SCRATCH/chain.wav
 ```
 Use a scratch directory for temporary output. The scripts take paths as arguments.
+
+## QNX outputs
+
+Scope: the 78 canonical captures in `bridge/out/haspi/score_index.json`, taken from `bridge/out/haspi/`. Captures are listed only by the index. Superseded attempts and calibration probes are not scored. Results are scored by `score_qnx.py` and `empathy_qnx.py`. Outputs are in `out/qnx/`.
+
+Scoring convention: CEC2, same as §7. HASPI v2 better-ear against the anechoic dry target stem (`target_dry_stem`). The listener audiogram goes inside HASPI. Speech at 65 dB SPL. Seed `md5(scene_id) % 1e8`, shared by all conditions of a scene. The unaided condition is the scene mix with no processing, scored with the moderate audiogram. MSBG is not scored.
+
+Alignment: the measured delay in `meta.json`, `latency_samples`, is 174 for every capture (64 alignment + 110 FIR group delay). It is shifted before scoring. HASPI's own alignment (no shift) is also reported. They differ by more than 0.001 on 1 of 78 captures (`scene_0008_kitchen`, fitted RAW: 0.3451 meta vs 0.3433 own). Mean difference +0.00002. A waveform cross-correlation lag gives 174 samples on 75 captures and 173 on 3. The `in.wav` of every capture matches its scene mix exactly (max abs diff 0.0).
+
+### Scores (HASPI v2, better ear, CEC2)
+
+| Set | Condition | Profile | n | Mean | 95% CI (mean) | Median | 95% CI (median) | Ladder BIG share | Ladder RAW share |
+|---|---|---|---:|---:|---|---:|---|---:|---:|
+| demo (30 s) | Earshot | mild | 6 | 0.904 | 0.826 to 0.971 | 0.923 | 0.793 to 0.995 | 0.998 | 0.001 |
+| demo (30 s) | Earshot | moderate | 6 | 0.834 | 0.714 to 0.940 | 0.865 | 0.661 to 0.977 | 0.996 | 0.001 |
+| demo (30 s) | Earshot | sloping_hf | 6 | 0.877 | 0.792 to 0.956 | 0.888 | 0.752 to 0.990 | 0.998 | 0.000 |
+| eval (6 s) | Earshot (AI on) | moderate | 30 | 0.627 | 0.511 to 0.739 | 0.707 | 0.587 to 0.804 | 0.996 | 0.001 |
+| eval (6 s) | fitted RAW (no AI) | moderate | 30 | 0.517 | 0.406 to 0.628 | 0.536 | 0.345 to 0.689 | 0.000 | 1.000 |
+| eval (6 s) | unaided mix | moderate | 30 | 0.537 | 0.442 to 0.634 | 0.532 | 0.384 to 0.617 | — | — |
+
+The demo rows have no unaided or RAW baseline, so they can't be compared with the eval rows. The eval Earshot and demo moderate rows are different scenes.
+
+### Paired differences (eval, moderate, n = 30)
+
+| Comparison | Mean diff | 95% CI (mean) | Median diff | Earshot worse / better |
+|---|---:|---|---:|---|
+| Earshot − fitted RAW | +0.111 | +0.058 to +0.166 | +0.076 | 2 / 28 |
+| Earshot − unaided | +0.090 | +0.036 to +0.149 | +0.066 | 6 / 24 |
+| fitted RAW − unaided | −0.020 | −0.056 to +0.016 | −0.017 | 18 / 12 |
+
+Earshot is worse than unaided on 6 of 30 scenes: `scene_0005_talk_with_friend`, `scene_0006_cafe`, `scene_0013_street`, `scene_0018_cafe`, `scene_0024_cafe`, `scene_0026_kitchen`. Earshot is worse than fitted RAW on `scene_0006_cafe` and `scene_0026_kitchen`.
+
+Reading: in this set, fitting alone (RAW) does not beat unaided. Its CI includes zero. The AI path adds about +0.11 over RAW and about +0.09 over unaided, and both CIs exclude zero. These are simulated scenes scored by an intelligibility index, not measured listener outcomes.
+
+### Skipped and flagged captures
+
+- Skipped by `exclude_from_haspi` or midstream host repeats: **0** (`skipped` in `summary.json` is empty). Every index entry had `host_repeat_before_end_count = 0`.
+- `host_contention_suspected = true`: ai_mild 3/6, ai_moderate 6/36, ai_sloping_hf 3/6, raw_moderate 0/30. The flag is a diagnostic from the capture report. These captures are scored and not excluded. No sensitivity analysis without them was run.
+
+### Empathy clips
+
+`out/qnx/empathy/manifest.json`. Six demo scenes at fit moderate, listener L0004. Each scene has four 30.0 s stereo 44.1 kHz 16-bit WAVs: `a_unaided_msbg`, `b_earshot_msbg`, `c_mix_normal`, `d_earshot_normal`. MSBG is a simulation (pyclarity 0.9.0), not a clinical model, and is not scored. MSBG is run at 65 dB SPL speech, with one gain taken from the unaided mix and shared with the Earshot output. Each scene has one shared output gain, so the loudest clip peaks at −3.0 dBFS and the relative levels are kept. The Earshot clips are shifted by the 174-sample latency; their last 174 samples are zero-filled because the 30 s capture ends there (recorded in the manifest).
+
+### Caveats
+
+- Eval scenes are 6 s (n = 30). Demo scenes are 30 s (n = 6 per fit). These are single utterances per scene, not a held-out set.
+- The reference is the dry stem, so this follows CEC2. The §7.2 wet-reference caveat does not apply here.
+- Earlier smoke runs on `bridge/out/real-normal` and `real-moderate` were **talk_with_friend**, not the café scene. They are not in the batch results.
+- The fixed latency (174) is the one `meta.json` reports for every condition. It is not measured per scene. The cross-correlation check agrees to within 1 sample.
+- HASPI is one seed per scene, not a sweep. Results are not compared with published CEC scores.
