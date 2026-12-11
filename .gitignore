@@ -35,3 +35,5 @@ models/logs/
 *.onnx
 *.pt
 hearing/downloads/
+infra/vm/
+infra/bin/

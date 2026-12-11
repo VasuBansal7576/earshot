@@ -1,0 +1,7 @@
+downloads/
+logs/
+vendor/
+state/
+qnx-hvf-runtime/
+vm/
+*.core
