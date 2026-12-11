@@ -1,0 +1,41 @@
+#include "limiter.h"
+#include <string.h>
+void limiter_init(Limiter *s, double ceiling, double cap, double rise) {
+    memset(s, 0, sizeof(*s));
+    s->ceiling = isfinite(ceiling) && ceiling > 0 ? fmin(ceiling, 1) : es_gain(-6);
+    s->max_gain_db = isfinite(cap) ? es_clamp(cap, -120, 40) : 0;
+    s->rise_db = isfinite(rise) ? es_clamp(rise, 0, 12) : .1;
+    s->gain_db = fmin(0, s->max_gain_db);
+}
+void limiter_process(Limiter *s, const float *in, float *out, double requested) {
+    double peak = 0;
+    int bad = !isfinite(requested);
+    for (int i = 0; i < ES_SAMPLES; i++) {
+        bad |= !isfinite(in[i]);
+        if (isfinite(in[i]))
+            peak = fmax(peak, fabs((double)in[i]));
+    }
+    s->input_peak = peak;
+    s->output_peak = 0;
+    if (bad) {
+        memset(out, 0, ES_SAMPLES * sizeof(float));
+        s->faults++;
+        s->reduction_db = 120;
+        return;
+    }
+    double want = fmin(es_clamp(requested, -2000, 40), s->max_gain_db);
+    double limit = peak > 0 ? es_db(s->ceiling / peak) : want;
+    double next = fmin(want, fmin(limit, s->gain_db + s->rise_db));
+    s->gain_db = next;
+    s->reduction_db = fmax(0, want - next);
+    double gain = es_gain(next);
+    /* Round ceiling toward zero so conversion to float cannot exceed it. */
+    float ceiling = (float)s->ceiling;
+    if ((double)ceiling > s->ceiling)
+        ceiling = nextafterf(ceiling, 0);
+    for (int i = 0; i < ES_SAMPLES; i++) {
+        double x = (double)in[i] * gain;
+        out[i] = (float)es_clamp(x, -ceiling, ceiling);
+        s->output_peak = fmax(s->output_peak, fabs(out[i]));
+    }
+}

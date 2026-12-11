@@ -37,3 +37,4 @@ models/logs/
 hearing/downloads/
 infra/vm/
 infra/bin/
+core/out/

@@ -1,0 +1,10 @@
+out/*.o
+out/*.a
+out/*.dylib
+out/test_*
+out/bench_safety
+out/safety_bench_ns.bin
+out/sanitized/
+.tools/
+.uv-cache/
+__pycache__/
