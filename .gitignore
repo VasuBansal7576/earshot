@@ -25,6 +25,8 @@ infra/vendor/
 infra/qnx-hvf-runtime/
 infra/state/
 infra/logs/
+infra/vm/
+infra/bin/
 models/upstream/
 models/downloads/
 models/.uv-cache/
@@ -32,3 +34,4 @@ models/logs/
 *.npy
 *.onnx
 *.pt
+hearing/downloads/

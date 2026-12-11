@@ -1,0 +1,246 @@
+{
+  "description": "NAL-R insertion gains (dB) per band for each profile and ear, the reference for a C implementation.",
+  "source": {
+    "library": "pyclarity",
+    "pyclarity_version": "0.9.0",
+    "module": "clarity/enhancer/nalr.py (class NALR)",
+    "clarity_repo_commit": "9df6486fb0bddc7619b3b99f1b3a5c72c109a3ec",
+    "formula": "x_ave = 0.05*CL if CL<=180 else 9+0.116*(CL-180), CL = HL500+HL1k+HL2k; gain = x_ave + 0.31*HL + bias, bias = [-17,-8,1,-1,-2,-2] dB, clipped at 0 dB"
+  },
+  "nfir": 220,
+  "sample_rate": 44100,
+  "bands_hz": [
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    6000
+  ],
+  "profiles": {
+    "mild": {
+      "left": {
+        "hl_db_at_bands": [
+          25.0,
+          35.0,
+          25.0,
+          25.0,
+          40.0,
+          35.0
+        ],
+        "insertion_gain_db": [
+          0.0,
+          7.1,
+          13.0,
+          11.0,
+          14.65,
+          13.1
+        ],
+        "fir_measured_gain_db": [
+          2.783,
+          7.441,
+          12.464,
+          11.224,
+          14.522,
+          13.131
+        ],
+        "max_abs_fir_vs_analytic_db": 2.783
+      },
+      "right": {
+        "hl_db_at_bands": [
+          20.0,
+          20.0,
+          20.0,
+          15.0,
+          35.0,
+          35.0
+        ],
+        "insertion_gain_db": [
+          0.0,
+          0.95,
+          9.95,
+          6.4,
+          11.6,
+          11.6
+        ],
+        "fir_measured_gain_db": [
+          0.39,
+          2.54,
+          9.111,
+          6.746,
+          11.504,
+          11.6
+        ],
+        "max_abs_fir_vs_analytic_db": 1.59
+      }
+    },
+    "moderate": {
+      "left": {
+        "hl_db_at_bands": [
+          30.0,
+          35.0,
+          30.0,
+          45.0,
+          50.0,
+          60.0
+        ],
+        "insertion_gain_db": [
+          0.0,
+          8.35,
+          15.8,
+          18.45,
+          19.0,
+          22.1
+        ],
+        "fir_measured_gain_db": [
+          3.372,
+          8.927,
+          15.576,
+          18.376,
+          19.111,
+          22.039
+        ],
+        "max_abs_fir_vs_analytic_db": 3.372
+      },
+      "right": {
+        "hl_db_at_bands": [
+          25.0,
+          35.0,
+          35.0,
+          40.0,
+          55.0,
+          55.0
+        ],
+        "insertion_gain_db": [
+          0.0,
+          8.35,
+          17.35,
+          16.9,
+          20.55,
+          20.55
+        ],
+        "fir_measured_gain_db": [
+          3.391,
+          9.278,
+          16.772,
+          17.067,
+          20.482,
+          20.55
+        ],
+        "max_abs_fir_vs_analytic_db": 3.391
+      }
+    },
+    "sloping_hf": {
+      "left": {
+        "hl_db_at_bands": [
+          15.0,
+          15.0,
+          25.0,
+          35.0,
+          55.0,
+          65.0
+        ],
+        "insertion_gain_db": [
+          0.0,
+          0.4,
+          12.5,
+          13.6,
+          18.8,
+          21.9
+        ],
+        "fir_measured_gain_db": [
+          0.227,
+          2.73,
+          11.901,
+          13.776,
+          18.826,
+          21.839
+        ],
+        "max_abs_fir_vs_analytic_db": 2.33
+      },
+      "right": {
+        "hl_db_at_bands": [
+          20.0,
+          20.0,
+          30.0,
+          45.0,
+          60.0,
+          60.0
+        ],
+        "insertion_gain_db": [
+          0.0,
+          2.95,
+          15.05,
+          17.7,
+          21.35,
+          21.35
+        ],
+        "fir_measured_gain_db": [
+          1.15,
+          5.033,
+          14.591,
+          17.756,
+          21.282,
+          21.35
+        ],
+        "max_abs_fir_vs_analytic_db": 2.083
+      }
+    },
+    "normal_hearing": {
+      "left": {
+        "hl_db_at_bands": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "insertion_gain_db": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fir_measured_gain_db": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_abs_fir_vs_analytic_db": 0.0
+      },
+      "right": {
+        "hl_db_at_bands": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "insertion_gain_db": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fir_measured_gain_db": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_abs_fir_vs_analytic_db": 0.0
+      }
+    }
+  }
+}

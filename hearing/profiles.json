@@ -1,0 +1,143 @@
+{
+  "frequencies_hz": [
+    250,
+    500,
+    1000,
+    2000,
+    3000,
+    4000,
+    6000,
+    8000
+  ],
+  "units": "dB HL",
+  "note": "Audiogram frequencies follow Clarity's DEFAULT_CLARITY_AUDIOGRAM_FREQUENCIES. HASPI resamples internally to 250,500,1k,2k,4k,6k; NAL-R to the same six. Profile names are local labels.",
+  "profiles": {
+    "mild": {
+      "description": "Mild: 15-40 dB HL across 250-8000 Hz, both ears",
+      "severity_clarity_l": "MILD",
+      "severity_clarity_r": "MILD",
+      "source": {
+        "kind": "Clarity listener audiogram (copied verbatim)",
+        "repo": "https://github.com/claritychallenge/clarity",
+        "commit": "9df6486fb0bddc7619b3b99f1b3a5c72c109a3ec",
+        "file": "tests/test_data/metadata/listeners.json",
+        "listener_id": "L0091",
+        "licence": "MIT (Clarity repo LICENSE)"
+      },
+      "left_db_hl": [
+        25,
+        35,
+        25,
+        25,
+        30,
+        40,
+        35,
+        40
+      ],
+      "right_db_hl": [
+        20,
+        20,
+        20,
+        15,
+        30,
+        35,
+        35,
+        40
+      ]
+    },
+    "moderate": {
+      "description": "Moderate: 30-60 dB HL, rising with frequency, both ears",
+      "severity_clarity_l": "MODERATE",
+      "severity_clarity_r": "MODERATE",
+      "source": {
+        "kind": "Clarity listener audiogram (copied verbatim)",
+        "repo": "https://github.com/claritychallenge/clarity",
+        "commit": "9df6486fb0bddc7619b3b99f1b3a5c72c109a3ec",
+        "file": "tests/test_data/metadata/listeners.json",
+        "listener_id": "L0004",
+        "licence": "MIT (Clarity repo LICENSE)"
+      },
+      "left_db_hl": [
+        30,
+        35,
+        30,
+        45,
+        55,
+        50,
+        60,
+        50
+      ],
+      "right_db_hl": [
+        25,
+        35,
+        35,
+        40,
+        50,
+        55,
+        55,
+        55
+      ]
+    },
+    "sloping_hf": {
+      "description": "Sloping high-frequency: 15-25 dB HL at 250-500 Hz rising to 55-80 dB HL at 3-8 kHz",
+      "severity_clarity_l": "MODERATE",
+      "severity_clarity_r": "SEVERE",
+      "source": {
+        "kind": "Clarity listener audiogram (copied verbatim)",
+        "repo": "https://github.com/claritychallenge/clarity",
+        "commit": "9df6486fb0bddc7619b3b99f1b3a5c72c109a3ec",
+        "file": "tests/test_data/metadata/listeners.json",
+        "listener_id": "L0022",
+        "licence": "MIT (Clarity repo LICENSE)"
+      },
+      "left_db_hl": [
+        15,
+        15,
+        25,
+        35,
+        55,
+        55,
+        65,
+        65
+      ],
+      "right_db_hl": [
+        20,
+        20,
+        30,
+        45,
+        55,
+        60,
+        60,
+        80
+      ]
+    },
+    "normal_hearing": {
+      "description": "Reference: 0 dB HL at all frequencies. Used as the normal-hearing baseline for HASPI (not one of the three requested profiles).",
+      "severity_clarity_l": "NOTHING",
+      "severity_clarity_r": "NOTHING",
+      "source": {
+        "kind": "constructed (all zeros)"
+      },
+      "left_db_hl": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_db_hl": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
