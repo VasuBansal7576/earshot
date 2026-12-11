@@ -1,0 +1,20 @@
+../world/.venv/bin/python tests/check_targets.py
+development detection_rate value=0.994 limit=0.99: PASS
+development false_alarms_per_hour value=9 limit=10: PASS
+development wail_p50_s value=0.576713648298977 limit=1: PASS
+development wail_p99_s value=2.7221080679042466 limit=2: FAIL
+development yelp_p50_s value=0.7060742452702504 limit=1: PASS
+development yelp_p99_s value=2.988407728423182 limit=2: FAIL
+development hilo_p50_s value=0.9767134339383841 limit=1: PASS
+development hilo_p99_s value=4.152292849757174 limit=2: FAIL
+development T3_p50_s value=1.1720682147029404 limit=1.6: PASS
+heldout detection_rate value=1.0 limit=0.99: PASS
+heldout false_alarms_per_hour value=19 limit=10: FAIL
+heldout wail_p50_s value=0.6114215494685169 limit=1: PASS
+heldout wail_p99_s value=3.025016432605963 limit=2: FAIL
+heldout yelp_p50_s value=0.7008688786832211 limit=1: PASS
+heldout yelp_p99_s value=2.87014814139885 limit=2: FAIL
+heldout hilo_p50_s value=1.04597868203428 limit=1: FAIL
+heldout hilo_p99_s value=3.224831153029395 limit=2: FAIL
+heldout T3_p50_s value=1.1625684857644023 limit=1.6: PASS
+make: *** [acceptance] Error 1

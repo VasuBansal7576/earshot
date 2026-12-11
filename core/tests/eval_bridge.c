@@ -12,6 +12,16 @@ void eval_safety(const float *input, int blocks, int *classes, int *active) {
         active[b] = r.active;
     }
 }
+void eval_safety_modes(const float *input, int blocks, int *classes, int *active, int *provisional,
+                       int *confirmed) {
+    for (int b = 0; b < blocks; b++) {
+        SafetyResult r = safety_state_process(&detector, input + b * ES_SAMPLES);
+        classes[b] = r.class_id;
+        active[b] = r.active;
+        provisional[b] = detector.provisional;
+        confirmed[b] = detector.confirmed_class;
+    }
+}
 void eval_fit_gains(const double *hl, double *analytic, double *response, double *taps) {
     Fit s;
     fit_init(&s, hl, hl);

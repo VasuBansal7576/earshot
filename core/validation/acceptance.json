@@ -1,0 +1,128 @@
+[
+  {
+    "set": "development",
+    "criterion": "detection_rate",
+    "value": 0.994,
+    "limit": 0.99,
+    "passed": true
+  },
+  {
+    "set": "development",
+    "criterion": "false_alarms_per_hour",
+    "value": 9,
+    "limit": 10,
+    "passed": true
+  },
+  {
+    "set": "development",
+    "criterion": "wail_p50_s",
+    "value": 0.576713648298977,
+    "limit": 1,
+    "passed": true
+  },
+  {
+    "set": "development",
+    "criterion": "wail_p99_s",
+    "value": 2.7221080679042466,
+    "limit": 2,
+    "passed": false
+  },
+  {
+    "set": "development",
+    "criterion": "yelp_p50_s",
+    "value": 0.7060742452702504,
+    "limit": 1,
+    "passed": true
+  },
+  {
+    "set": "development",
+    "criterion": "yelp_p99_s",
+    "value": 2.988407728423182,
+    "limit": 2,
+    "passed": false
+  },
+  {
+    "set": "development",
+    "criterion": "hilo_p50_s",
+    "value": 0.9767134339383841,
+    "limit": 1,
+    "passed": true
+  },
+  {
+    "set": "development",
+    "criterion": "hilo_p99_s",
+    "value": 4.152292849757174,
+    "limit": 2,
+    "passed": false
+  },
+  {
+    "set": "development",
+    "criterion": "T3_p50_s",
+    "value": 1.1720682147029404,
+    "limit": 1.6,
+    "passed": true
+  },
+  {
+    "set": "heldout",
+    "criterion": "detection_rate",
+    "value": 1.0,
+    "limit": 0.99,
+    "passed": true
+  },
+  {
+    "set": "heldout",
+    "criterion": "false_alarms_per_hour",
+    "value": 19,
+    "limit": 10,
+    "passed": false
+  },
+  {
+    "set": "heldout",
+    "criterion": "wail_p50_s",
+    "value": 0.6114215494685169,
+    "limit": 1,
+    "passed": true
+  },
+  {
+    "set": "heldout",
+    "criterion": "wail_p99_s",
+    "value": 3.025016432605963,
+    "limit": 2,
+    "passed": false
+  },
+  {
+    "set": "heldout",
+    "criterion": "yelp_p50_s",
+    "value": 0.7008688786832211,
+    "limit": 1,
+    "passed": true
+  },
+  {
+    "set": "heldout",
+    "criterion": "yelp_p99_s",
+    "value": 2.87014814139885,
+    "limit": 2,
+    "passed": false
+  },
+  {
+    "set": "heldout",
+    "criterion": "hilo_p50_s",
+    "value": 1.04597868203428,
+    "limit": 1,
+    "passed": false
+  },
+  {
+    "set": "heldout",
+    "criterion": "hilo_p99_s",
+    "value": 3.224831153029395,
+    "limit": 2,
+    "passed": false
+  },
+  {
+    "set": "heldout",
+    "criterion": "T3_p50_s",
+    "value": 1.1625684857644023,
+    "limit": 1.6,
+    "passed": true
+  }
+]

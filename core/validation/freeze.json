@@ -1,0 +1,39 @@
+{
+  "frozen_utc": "2026-12-11T18:01:40.876132+00:00",
+  "development_event_seed": 20261211,
+  "heldout_event_seed": 20360107,
+  "heldout_background_seeds": [
+    900000,
+    900065
+  ],
+  "heldout_scene_count": 66,
+  "heldout_seen_before_freeze": false,
+  "compiler_flags": "-std=c11 -O2 -Wall -Wextra -Werror -pedantic",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.3.2)\nTarget: arm64-apple-darwin25.2.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "files": {
+    "core/Makefile": "a808e70d485dfd713e7bc403b363f19cce4e78584578607c6fa4f4a86549d776",
+    "core/adapter.c": "9b7a3b8ba9e4e14021aadbdc6d57d1edaf7690ed2eaac0c025360c96f4e8946a",
+    "core/adapter.h": "0695ffe276230b0116c77cfbaace8007f44c06253a6d2154c6e2a88e80415ccc",
+    "core/common.h": "e65b3165c20dfed40e98129c0dcfe020024c7d6e11bdebc98a851715d8586151",
+    "core/fit.c": "43311b4b47d6dbb0963fc14cbc8eec6122204cb92fb19b5c4b365de5a944cc19",
+    "core/fit.h": "392ad0ca8aa8edae556f0e1b528bca437f8dfb0b7de56d284b5355335d25fa83",
+    "core/ladder.c": "c88bae9a36b8b83bea221860bb0d8cfa747c505ab6c2abab12092f7fc3f25a2b",
+    "core/ladder.h": "86b5aceeaff3ec8096694eaea5b09a0c945273c78d865b875fe9780d06077203",
+    "core/limiter.c": "a0373bf0f6853a58c6aa1f6f3f082dc1cf042de225f5bdec28f043263e7f13ef",
+    "core/limiter.h": "afef6eb6cec54af72e05d0347d42c065276566b3a4b970c85823c8c5938ab05d",
+    "core/mixer.c": "a8c67ccfcda486bb87a35e4742776669db5398f0e2a004898ea613118064a8ef",
+    "core/mixer.h": "9f433f6f1f8c055ceb23cb474033d2c53ffbe14c66a5ec844eef924fbaafbb79",
+    "core/pipeline.c": "7c35e6c5fc78c1e74cb111f358d322c1cff1f0f0a09fbcd7a2d41f7f18e74d55",
+    "core/pipeline.h": "8ae37ed4fdf8e30f1d90a1bb80aa8f765c574a2efd1eea4c43aa543491159894",
+    "core/safety.c": "05df133ca2d5119b3b74407eaf3354be1278462e386752a41a005076a1d89df5",
+    "core/safety.h": "800725c6d52a86c278aae6887f567669c7241dabfb16ad529dada38231711178",
+    "core/tests/eval_bridge.c": "73471d09c0de7765b370fa1afaeab803ef5e49087846a568b15c6cf62efd0e8a",
+    "core/tests/evaluate.py": "a70880cadc53f87f8e2295b5b9810fdc277f462779211a126d6235eef7221ce7",
+    "core/tests/make_heldout.py": "086c511210c96080ad63e15bf0376a04fb9f431fbbf2cb6b2a1e360718c00b2d",
+    "world/scenes.py": "4f82a9fade20521db1902894cceccb1bc041f7e47f1b691e625f74a9cc179ae9",
+    "world/sources.py": "170a0b4af5897695f794bffcb7df39d1aa077a3aac3d8d09bd8620be49217bd1",
+    "world/spatial.py": "dd976cf3ffc3ff1d7bb1988f90b5c3eab9965bcfc67cbf6535bf7a2cf64440b7",
+    "world/synth.py": "74b8831aa58007376cc35751ea90bbf2cc412c3700e55e7c01e6013f0f0a5784"
+  },
+  "bridge_sha256_on_freeze_host": "4d8789d76c05d4da9636e1fc6a6469fc691f13849b8f1fa02eedcf855ccc5c4c"
+}

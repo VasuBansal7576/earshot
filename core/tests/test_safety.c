@@ -7,6 +7,7 @@ int main(void) {
     float in[192];
     double phase = 0;
     int hit = 0;
+    double first_siren = 0, first_smoke = 0, first_co = 0;
     for (int b = 0; b < 1000; b++) {
         for (int i = 0; i < 96; i++) {
             double t = (b * 96 + i) / 16000.0, f = 1000 + 400 * sin(2 * ES_PI * 2.8 * t);
@@ -14,6 +15,10 @@ int main(void) {
             in[2 * i] = in[2 * i + 1] = (float)(.2 * sin(phase));
         }
         SafetyResult r = safety_state_process(&s, in);
+        if (!hit && r.active && r.class_id == SAFETY_SIREN) {
+            first_siren = (b + 1) * .006;
+            assert(s.provisional);
+        }
         hit |= r.active && r.class_id == SAFETY_SIREN;
     }
     assert(hit);
@@ -31,6 +36,10 @@ int main(void) {
             in[2 * i] = in[2 * i + 1] = (float)(on * .2 * sin(2 * ES_PI * 3100 * t));
         }
         SafetyResult r = safety_state_process(&s, in);
+        if (!hit && r.active && r.class_id == SAFETY_SMOKE_T3) {
+            first_smoke = (b + 1) * .006;
+            assert(s.provisional);
+        }
         hit |= r.active && r.class_id == SAFETY_SMOKE_T3;
     }
     assert(hit);
@@ -43,6 +52,8 @@ int main(void) {
             in[2 * i] = in[2 * i + 1] = (float)(on * .2 * sin(2 * ES_PI * 3100 * t));
         }
         SafetyResult r = safety_state_process(&s, in);
+        if (!hit && r.active && r.class_id == SAFETY_CO_T4)
+            first_co = (b + 1) * .006;
         hit |= r.active && r.class_id == SAFETY_CO_T4;
     }
     assert(hit);
@@ -67,6 +78,9 @@ int main(void) {
         }
         assert(!safety_state_process(&s, in).active);
     }
+    assert(first_siren <= 1.0 && first_smoke <= 1.6 && first_co <= .95);
+    printf("safety fast clean first_siren_s=%.3f first_T3_s=%.3f first_T4_s=%.3f\n", first_siren,
+           first_smoke, first_co);
     printf(
         "safety PASS clean_siren_T3_T4_horn=detected fixed_tone_decoy=rejected hold_expiry=pass\n");
     return 0;

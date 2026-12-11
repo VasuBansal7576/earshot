@@ -14,6 +14,14 @@ typedef struct {
     unsigned hold_blocks;
 } SafetyResult;
 typedef struct {
+    float frequency[128], quality[128];
+    double last_frequency;
+    unsigned age, missing;
+} SirenTrack;
+typedef struct {
+    SirenTrack tracks[12];
+    unsigned track_pos;
+    unsigned char ridges[128][24];
     float history[2][256];
     double window[256], tw_re[128], tw_im[128];
     unsigned pos;
@@ -24,6 +32,8 @@ typedef struct {
     unsigned alarm_pos;
     int horn_blocks, enable_horn;
     unsigned hold;
+    int provisional;
+    SafetyClass confirmed_class;
     SafetyClass class_id;
     uint64_t faults;
     /* Diagnostic fields for repeatable evaluation. */

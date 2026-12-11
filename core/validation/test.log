@@ -1,0 +1,35 @@
+safety fast clean first_siren_s=0.294 first_T3_s=1.152 first_T4_s=0.780
+safety PASS clean_siren_T3_T4_horn=detected fixed_tone_decoy=rejected hold_expiry=pass
+limiter PASS attacks=10000 peak=0.501187205 ceiling=0.501187234 max_gain_rise_db=0.100000000 faults=1445
+fit PASS analytic_and_FIR_max_error_db=0.000000000 bypass=exact FIR_impulse=pass
+ladder PASS random_blocks=10000 switches=6222 max_adjacent_jump=0.023233715 threshold=0.040 stale_late_nonfinite=pass
+mixer PASS stereo_residual=preserved max_gain_rise_db=1.000000000 mute=exact
+pipeline raw-only transparency PASS blocks=1000 max_error=0.000000000
+pipeline PASS blocks=1000 danger_with_muted_sliders=exercised peak=0.050888624 total_gain_cap_and_slew=pass fault_silence=pass
+adapter PASS exact_QNX_ABI config_mute_danger_fit_ceiling=pass
+clang -I. -std=c11 -O2 -Wall -Wextra -Werror -pedantic tests/bench_safety.c out/libearshot_core.a -lm -o out/bench_safety
+../world/.venv/bin/python tests/evaluate.py
+evaluation backgrounds alarm_free=66 excluded_danger=134
+safety background duration_s=3600 false_events=9 false_alarms_per_hour=9.000 active_s=18.090
+safety events processed=100/500
+safety events processed=200/500
+safety events processed=300/500
+safety events processed=400/500
+safety events processed=500/500
+safety summary {"alarm_free_scene_count": 66, "any_danger_detected": 497, "background_unique_duration_s": 396.0, "classes": {"T3": {"detected": 100, "events": 100, "p50_latency_s": 1.1720682147029404, "p99_latency_s": 2.181375072022765, "rate": 1.0}, "T4": {"detected": 98, "events": 100, "p50_latency_s": 0.7193914198270925, "p99_latency_s": 0.9231195590913774, "rate": 0.98}, "hilo": {"detected": 99, "events": 100, "p50_latency_s": 0.9767134339383841, "p99_latency_s": 4.152292849757174, "rate": 0.99}, "wail": {"detected": 100, "events": 100, "p50_latency_s": 0.576713648298977, "p99_latency_s": 2.7221080679042466, "rate": 1.0}, "yelp": {"detected": 100, "events": 100, "p50_latency_s": 0.7060742452702504, "p99_latency_s": 2.988407728423182, "rate": 1.0}}, "detected_correct_class": 497, "detection_rate": 0.994, "events": 500, "excluded_danger_scene_count": 134, "false_active_s": 18.09, "false_alarms_per_hour": 9, "p50_latency_s_detected_only": 0.7831314903133484, "p99_latency_s_detected_only": 3.4654851571981182}
+fit reference PASS profiles_ears=8 max_formula_db=0.000000000 max_live_FIR_db=0.000000000 original_NPZ_convolution_max_error=1.49e-08
+compressor PASS steady_state_curves=20 high_level_attenuation_increases=4/4
+pipeline RAW WAV frames=480064 peak=0.501187205 faults=0 delayed_raw_max_error=0.306491017 file=out/talk_with_friend_raw_pipeline.wav
+evaluation complete elapsed_s=11.947 safety_acceptance_99pct=PASS
+./out/bench_safety
+safety timing M4 blocks=1000000 p50_us=4.000 p99_us=5.000 worst_observed_us=50.000 over_6ms=0 elapsed_s=4.066 hits=648308
+../world/.venv/bin/python tests/evaluate.py --scene-root out/heldout_scenes --seed 20360107 --tag heldout --safety-only --verify-freeze out/detector_freeze.json
+evaluation backgrounds alarm_free=66 excluded_danger=0
+safety background duration_s=3600 false_events=19 false_alarms_per_hour=19.000 active_s=38.364
+safety events processed=100/500
+safety events processed=200/500
+safety events processed=300/500
+safety events processed=400/500
+safety events processed=500/500
+safety summary {"alarm_free_scene_count": 66, "any_danger_detected": 500, "background_unique_duration_s": 396.0, "classes": {"T3": {"detected": 100, "events": 100, "p50_latency_s": 1.1625684857644023, "p99_latency_s": 2.2431967498722103, "rate": 1.0}, "T4": {"detected": 100, "events": 100, "p50_latency_s": 0.7194578674242178, "p99_latency_s": 6.516199990115097, "rate": 1.0}, "hilo": {"detected": 100, "events": 100, "p50_latency_s": 1.04597868203428, "p99_latency_s": 3.224831153029395, "rate": 1.0}, "wail": {"detected": 100, "events": 100, "p50_latency_s": 0.6114215494685169, "p99_latency_s": 3.025016432605963, "rate": 1.0}, "yelp": {"detected": 100, "events": 100, "p50_latency_s": 0.7008688786832211, "p99_latency_s": 2.87014814139885, "rate": 1.0}}, "detected_correct_class": 500, "detection_rate": 1.0, "events": 500, "excluded_danger_scene_count": 0, "false_active_s": 38.364000000000004, "false_alarms_per_hour": 19, "p50_latency_s_detected_only": 0.7743727738231297, "p99_latency_s_detected_only": 3.224831153029393}
+safety evaluation heldout complete elapsed_s=11.521
