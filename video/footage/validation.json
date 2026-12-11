@@ -1,0 +1,187 @@
+{
+  "clips": [
+    {
+      "file": "terminal_system.mp4",
+      "duration_s": 23.167,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "153d66f25771b5c24da2ae517b54b0f87fe449301d9be8cb03f12757634a4b1c"
+    },
+    {
+      "file": "terminal_kills.mp4",
+      "duration_s": 23.167,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "c807251c41b41eb77168aab57b2a40c1059e19bc8b561de1b31ea0f356ca14dd"
+    },
+    {
+      "file": "terminal_security.mp4",
+      "duration_s": 20.1,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "56246c2a7f49d150d0ea67046ac98c994dce9e82c584c40a9785e4a6cd22335a"
+    },
+    {
+      "file": "terminal_storm.mp4",
+      "duration_s": 18.167,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "7cb584d0ca31a45847a01a6b3fa4e7fe62fbf0c03364f65902a7d5ed01f17531"
+    },
+    {
+      "file": "terminal_loud.mp4",
+      "duration_s": 18.133,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "d216f1b919000eb51734ec5486b7b104bea90e2a624899869cf8e03286c4be84"
+    },
+    {
+      "file": "terminal_siren.mp4",
+      "duration_s": 18.133,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "a0287e5e9d9dc467764e0687b994abb90ca00582d095cced1e087850027a6ada"
+    },
+    {
+      "file": "phone_mix.mp4",
+      "duration_s": 25.7,
+      "dimensions": [
+        780,
+        1688
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "9f78ca2598d3b2ff6b3bb0023eb055937a6088f750e145aca1ececef9697fa85"
+    },
+    {
+      "file": "phone_laws_timing.mp4",
+      "duration_s": 24.033,
+      "dimensions": [
+        780,
+        1688
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "a2159d1ef6a0c46a2f19f877d1e9966c1970242f6b4d1ffa39dd61244be9b12f"
+    },
+    {
+      "file": "phone_chaos.mp4",
+      "duration_s": 24.0,
+      "dimensions": [
+        780,
+        1688
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "327cd7513e42d5b524f578a2e51113d5b18eedb91a07635821bd369ed9d05c81"
+    },
+    {
+      "file": "phone_fit.mp4",
+      "duration_s": 24.0,
+      "dimensions": [
+        780,
+        1688
+      ],
+      "full_decode": "pass",
+      "frame_export": "pass",
+      "frame_visual_review": "readable; no visible secrets",
+      "source_input_sample_exact": true,
+      "input_output_frames_match": true,
+      "all_output_finite": true,
+      "output_ceiling_pass": true,
+      "terminal_text_secret_pattern_scan": "pass",
+      "mp4_sha256": "30f782f0fff7d10670980f048a4f80687bce49448e2f4aaa736dd61aba5d82c6"
+    }
+  ],
+  "canonical_clip_count": 10,
+  "all_mp4_files_canonical": true,
+  "source_scenes": [
+    "cafe",
+    "home_alone",
+    "kitchen",
+    "park",
+    "street",
+    "talk_with_friend"
+  ],
+  "mp4s_contain_audio": false,
+  "audio_delivery": "Separate untouched in.wav/out.wav for every clip; MP4s intentionally silent for editing",
+  "note": "No speaker playback was used. Full decoding verifies every frame; representative frame visual inspection is separately recorded. Pattern scan does not claim universal secret detection."
+}

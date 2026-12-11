@@ -44,7 +44,7 @@ Observed output:
       [EVENT] kind=chaos: Hang AI (SIGSTOP 2s) -> BIG -> SMALL (0 silent blocks)
 [CMD] {"t": "chaos", "action": "cpu_storm"} -> OK (src=SMALL, preset=cafe, safety=True, gr_db=20.0, profile=sloping, empathy=loss)
       [EVENT] kind=chaos: CPU storm (5s) -> ladder stepped down BIG -> SMALL
-[RECOVERY] {'t': 'event', 'kind': 'restart', 'msg': 'QPLMS restarted earshot-ai-big; warmed 4 blocks -> BIG', 'ts': 1797010191.603}
+[RECOVERY] {'t': 'event', 'kind': 'restart', 'msg': '(mock) supervisor restarted earshot-ai-big; warmed 4 blocks -> BIG', 'ts': 1797010191.603}
 [RESTORED] src=BIG silent_blocks=0
 ALL TESTS PASSED
 ```

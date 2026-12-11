@@ -1,0 +1,3802 @@
+{
+  "created_utc": "2026-12-11T19:45:36.469051+00:00",
+  "root": "/Users/vasu/Desktop/Earshot/video/footage",
+  "real_guest": true,
+  "playback_enabled": false,
+  "guest_rebooted": false,
+  "terminal_text_modified": false,
+  "clips": [
+    {
+      "id": "terminal_system",
+      "file": "terminal_system.mp4",
+      "duration_s": 23.167,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "what_it_shows": "Live QNX identity, process priorities/last CPU, BIG runmask, resource manager and stats",
+      "script_beats": [
+        "qnx",
+        "proof"
+      ],
+      "scene": "kitchen",
+      "start_time_utc": "2026-12-11T19:34:14.377911+00:00",
+      "capture_start_time_utc": "2026-12-11T19:34:02.979286+00:00",
+      "live_guest_proof": "terminal_system/live-proof.txt",
+      "guest_telemetry": "terminal_system/telemetry.jsonl",
+      "input_audio": "terminal_system/in.wav",
+      "output_audio": "terminal_system/out.wav",
+      "audio_duration_s": 35.004,
+      "audio_at_video_start_s": 11.296,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/terminal_system.png",
+      "method": "asciinema real SSH -T interactive QNX sh, agg dark theme, H.264; contiguous cut at live clear-screen, original cast retained unchanged",
+      "delivery_encoding": {
+        "format": "1920x1080 H.264, 30fps"
+      },
+      "observed": {
+        "audio_seconds": 35.004,
+        "input_frames": 560064,
+        "output_frames": 560064,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 0,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 1214,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 0,
+        "source_histogram_sampled": {
+          "RAW": 3,
+          "SMALL": 3,
+          "BIG": 1208
+        },
+        "max_limiter_reduction_db": 8.309,
+        "safety_observed": false
+      },
+      "key_events": [
+        {
+          "video_t_s": 12.655,
+          "audio_t_s": 23.951,
+          "src": "SMALL",
+          "restarts": 0,
+          "ai_pid": 14385181,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.685,
+          "audio_t_s": 23.982,
+          "src": "BIG",
+          "restarts": 0,
+          "ai_pid": 14385181,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 13.302,
+          "audio_t_s": 24.598,
+          "src": "SMALL",
+          "restarts": 0,
+          "ai_pid": 14385181,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 13.333,
+          "audio_t_s": 24.629,
+          "src": "BIG",
+          "restarts": 0,
+          "ai_pid": 14385181,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 20.019,
+          "audio_t_s": 31.316,
+          "src": "SMALL",
+          "restarts": 0,
+          "ai_pid": 14385181,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 20.046,
+          "audio_t_s": 31.343,
+          "src": "BIG",
+          "restarts": 0,
+          "ai_pid": 14385181,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [],
+      "fault_events": [],
+      "guest_trace": null,
+      "commands_capture_relative": [
+        {
+          "t": 6.051,
+          "kind": "command",
+          "command": "s() { cat /dev/earshot/stats | awk -F, '{for(i=1;i<=NF;i++)if($i ~ /\"(src|out_dbfs|silent_blocks|restarts|blocks|peak_dbfs|clamped|gr_db|safety)\":/)printf \"%s \",$i;print \"\"}' ; }; export PS1='QNX # '; export ENV=/dev/null; set -o emacs; "
+        },
+        {
+          "t": 11.29,
+          "kind": "command",
+          "command": "clear"
+        },
+        {
+          "t": 11.595,
+          "kind": "command",
+          "command": "uname -a"
+        },
+        {
+          "t": 12.77,
+          "kind": "command",
+          "command": "pidin sched | grep -E 'pid tid|earshot-(io|out|safety|ai|ctl)'"
+        },
+        {
+          "t": 16.066,
+          "kind": "command",
+          "command": "pidin -p earshot-ai-big rmasks"
+        },
+        {
+          "t": 17.709,
+          "kind": "command",
+          "command": "ls /dev/earshot"
+        },
+        {
+          "t": 19.016,
+          "kind": "command",
+          "command": "cat /dev/earshot/stats"
+        },
+        {
+          "t": 34.001,
+          "kind": "command",
+          "command": "exit"
+        }
+      ],
+      "sha256": {
+        "terminal_system.mp4": "153d66f25771b5c24da2ae517b54b0f87fe449301d9be8cb03f12757634a4b1c",
+        "terminal_system/in.wav": "4e9e2ac05db9961ec1028edc8b49087911e538f9b39335425d2777526f222da9",
+        "terminal_system/out.wav": "a1c5e947557bc0158890655e7c11e16f4b2fcc10742f609b9148b5a99a25ed1e"
+      }
+    },
+    {
+      "id": "terminal_kills",
+      "file": "terminal_kills.mp4",
+      "duration_s": 23.167,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "what_it_shows": "Three real BIG AI SIGKILLs, fallback, supervisor replacement and uninterrupted output",
+      "script_beats": [
+        "law1"
+      ],
+      "scene": "cafe",
+      "start_time_utc": "2026-12-11T19:39:06.507379+00:00",
+      "capture_start_time_utc": "2026-12-11T19:38:55.098019+00:00",
+      "live_guest_proof": "terminal_kills/live-proof.txt",
+      "guest_telemetry": "terminal_kills/telemetry.jsonl",
+      "input_audio": "terminal_kills/in.wav",
+      "output_audio": "terminal_kills/out.wav",
+      "audio_duration_s": 35.004,
+      "audio_at_video_start_s": 11.154,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/terminal_kills.png",
+      "method": "asciinema real SSH -T interactive QNX sh, agg dark theme, H.264; contiguous cut at live clear-screen, original cast retained unchanged",
+      "delivery_encoding": {
+        "format": "1920x1080 H.264, 30fps"
+      },
+      "observed": {
+        "audio_seconds": 35.004,
+        "input_frames": 560064,
+        "output_frames": 560064,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 1,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 1221,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 3,
+        "source_histogram_sampled": {
+          "RAW": 66,
+          "SMALL": 55,
+          "BIG": 1100
+        },
+        "max_limiter_reduction_db": 12.621,
+        "safety_observed": true
+      },
+      "key_events": [
+        {
+          "video_t_s": 1.241,
+          "audio_t_s": 12.395,
+          "src": "BIG",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 3.369,
+          "audio_t_s": 14.523,
+          "src": "SMALL",
+          "restarts": 7,
+          "ai_pid": 43946013,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 3.4,
+          "audio_t_s": 14.554,
+          "src": "SMALL",
+          "restarts": 7,
+          "ai_pid": 52351005,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 3.489,
+          "audio_t_s": 14.643,
+          "src": "BIG",
+          "restarts": 7,
+          "ai_pid": 52351005,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.385,
+          "audio_t_s": 21.539,
+          "src": "SMALL",
+          "restarts": 8,
+          "ai_pid": 53301277,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.474,
+          "audio_t_s": 21.628,
+          "src": "BIG",
+          "restarts": 8,
+          "ai_pid": 53301277,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.78,
+          "audio_t_s": 22.934,
+          "src": "SMALL",
+          "restarts": 8,
+          "ai_pid": 53301277,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.808,
+          "audio_t_s": 22.962,
+          "src": "BIG",
+          "restarts": 8,
+          "ai_pid": 53301277,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.271,
+          "audio_t_s": 23.424,
+          "src": "BIG",
+          "restarts": 8,
+          "ai_pid": 53301277,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.343,
+          "audio_t_s": 28.497,
+          "src": "SMALL",
+          "restarts": 8,
+          "ai_pid": 53301277,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.374,
+          "audio_t_s": 28.527,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.435,
+          "audio_t_s": 28.588,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 20.504,
+          "audio_t_s": 31.658,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 20.53,
+          "audio_t_s": 31.684,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 20.979,
+          "audio_t_s": 32.133,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.013,
+          "audio_t_s": 32.167,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.075,
+          "audio_t_s": 32.229,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.102,
+          "audio_t_s": 32.256,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.13,
+          "audio_t_s": 32.283,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.156,
+          "audio_t_s": 32.31,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.216,
+          "audio_t_s": 32.37,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.245,
+          "audio_t_s": 32.399,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [],
+      "fault_events": [],
+      "guest_trace": "terminal_kills/trace-run.jsonl",
+      "commands_capture_relative": [
+        {
+          "t": 6.079,
+          "kind": "command",
+          "command": "s() { cat /dev/earshot/stats | awk -F, '{for(i=1;i<=NF;i++)if($i ~ /\"(src|out_dbfs|silent_blocks|restarts|blocks|peak_dbfs|clamped|gr_db|safety)\":/)printf \"%s \",$i;print \"\"}' ; }; export PS1='QNX # '; export ENV=/dev/null; set -o emacs; "
+        },
+        {
+          "t": 11.304,
+          "kind": "command",
+          "command": "clear"
+        },
+        {
+          "t": 11.609,
+          "kind": "command",
+          "command": "uname -a"
+        },
+        {
+          "t": 13.005,
+          "kind": "command",
+          "command": "slay -s KILL earshot-ai-big & for i in 1 2 3 4 5 6 7 8 9 10; do s; sleep 0.02; done"
+        },
+        {
+          "t": 14.858,
+          "kind": "kill_request"
+        },
+        {
+          "t": 20.002,
+          "kind": "command",
+          "command": "slay -s KILL earshot-ai-big & for i in 1 2 3 4 5 6 7 8 9 10; do s; sleep 0.02; done"
+        },
+        {
+          "t": 21.871,
+          "kind": "kill_request"
+        },
+        {
+          "t": 27.003,
+          "kind": "command",
+          "command": "slay -s KILL earshot-ai-big & for i in 1 2 3 4 5 6 7 8 9 10; do s; sleep 0.02; done"
+        },
+        {
+          "t": 28.847,
+          "kind": "kill_request"
+        },
+        {
+          "t": 34.005,
+          "kind": "command",
+          "command": "exit"
+        }
+      ],
+      "sha256": {
+        "terminal_kills.mp4": "c807251c41b41eb77168aab57b2a40c1059e19bc8b561de1b31ea0f356ca14dd",
+        "terminal_kills/in.wav": "e87a75b20e910c4cf1f7c43129d3cbd8af9583582b9dc1cb18553efaa7c5bf92",
+        "terminal_kills/out.wav": "d5d2706fe70d796e2e7100c3931a8eda9bdac9191ada654acde71b11a7b12991"
+      }
+    },
+    {
+      "id": "terminal_security",
+      "file": "terminal_security.mp4",
+      "duration_s": 20.1,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "what_it_shows": "Live earshot_ai_t identity and existing worker startup confinement probes (EPERM/EACCES/socket denial)",
+      "script_beats": [
+        "qnx"
+      ],
+      "scene": "park",
+      "start_time_utc": "2026-12-11T19:35:37.233643+00:00",
+      "capture_start_time_utc": "2026-12-11T19:35:25.774794+00:00",
+      "live_guest_proof": "terminal_security/live-proof.txt",
+      "guest_telemetry": "terminal_security/telemetry.jsonl",
+      "input_audio": "terminal_security/in.wav",
+      "output_audio": "terminal_security/out.wav",
+      "audio_duration_s": 32.004,
+      "audio_at_video_start_s": 11.36,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/terminal_security.png",
+      "method": "asciinema real SSH -T interactive QNX sh, agg dark theme, H.264; contiguous cut at live clear-screen, original cast retained unchanged",
+      "delivery_encoding": {
+        "format": "1920x1080 H.264, 30fps"
+      },
+      "observed": {
+        "audio_seconds": 32.004,
+        "input_frames": 512064,
+        "output_frames": 512064,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 1,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 1107,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 0,
+        "source_histogram_sampled": {
+          "RAW": 6,
+          "SMALL": 1,
+          "BIG": 1100
+        },
+        "max_limiter_reduction_db": 15.063,
+        "safety_observed": false
+      },
+      "key_events": [
+        {
+          "video_t_s": 15.017,
+          "audio_t_s": 26.376,
+          "src": "RAW",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 15.047,
+          "audio_t_s": 26.407,
+          "src": "BIG",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 15.66,
+          "audio_t_s": 27.02,
+          "src": "SMALL",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 15.691,
+          "audio_t_s": 27.05,
+          "src": "BIG",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [],
+      "fault_events": [],
+      "guest_trace": null,
+      "commands_capture_relative": [
+        {
+          "t": 6.056,
+          "kind": "command",
+          "command": "s() { cat /dev/earshot/stats | awk -F, '{for(i=1;i<=NF;i++)if($i ~ /\"(src|out_dbfs|silent_blocks|restarts|blocks|peak_dbfs|clamped|gr_db|safety)\":/)printf \"%s \",$i;print \"\"}' ; }; export PS1='QNX # '; export ENV=/dev/null; set -o emacs; "
+        },
+        {
+          "t": 11.353,
+          "kind": "command",
+          "command": "clear"
+        },
+        {
+          "t": 11.659,
+          "kind": "command",
+          "command": "pidin -p earshot-ai-big -f aN"
+        },
+        {
+          "t": 13.277,
+          "kind": "command",
+          "command": "pidin -p earshot-ai-big -f a_"
+        },
+        {
+          "t": 14.886,
+          "kind": "command",
+          "command": "grep -E 'secpol transition|denial|socket probe|AI ready' /data/earshot/logs/earshot-supervisor.log | tail -8"
+        },
+        {
+          "t": 20.157,
+          "kind": "command",
+          "command": "s"
+        },
+        {
+          "t": 31.004,
+          "kind": "command",
+          "command": "exit"
+        }
+      ],
+      "sha256": {
+        "terminal_security.mp4": "56246c2a7f49d150d0ea67046ac98c994dce9e82c584c40a9785e4a6cd22335a",
+        "terminal_security/in.wav": "a15dab671cf94d00ebe60933ddaa3f0c9c0ff976c90aad456234ab948f7b7457",
+        "terminal_security/out.wav": "d23c266821bc04679504932d5a5eb01a4618f67bbf39d6c49df247dd74bb9f43"
+      }
+    },
+    {
+      "id": "terminal_storm",
+      "file": "terminal_storm.mp4",
+      "duration_s": 18.167,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "what_it_shows": "Real 5s FIFO CPU contention on AI cores; RAW fallback and recovery",
+      "script_beats": [
+        "law1"
+      ],
+      "scene": "street",
+      "start_time_utc": "2026-12-11T19:36:11.498192+00:00",
+      "capture_start_time_utc": "2026-12-11T19:36:00.089338+00:00",
+      "live_guest_proof": "terminal_storm/live-proof.txt",
+      "guest_telemetry": "terminal_storm/telemetry.jsonl",
+      "input_audio": "terminal_storm/in.wav",
+      "output_audio": "terminal_storm/out.wav",
+      "audio_duration_s": 30.0,
+      "audio_at_video_start_s": 11.313,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/terminal_storm.png",
+      "method": "asciinema real SSH -T interactive QNX sh, agg dark theme, H.264; contiguous cut at live clear-screen, original cast retained unchanged",
+      "delivery_encoding": {
+        "format": "1920x1080 H.264, 30fps"
+      },
+      "observed": {
+        "audio_seconds": 30.0,
+        "input_frames": 480000,
+        "output_frames": 480000,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 1,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 1053,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 0,
+        "source_histogram_sampled": {
+          "RAW": 184,
+          "SMALL": 0,
+          "BIG": 869
+        },
+        "max_limiter_reduction_db": 9.763,
+        "safety_observed": true
+      },
+      "key_events": [
+        {
+          "video_t_s": 2.693,
+          "audio_t_s": 14.007,
+          "src": "RAW",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.061,
+          "audio_t_s": 15.374,
+          "src": "RAW",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 7.69,
+          "audio_t_s": 19.004,
+          "src": "BIG",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 15.362,
+          "audio_t_s": 26.675,
+          "src": "BIG",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [],
+      "fault_events": [
+        {
+          "action": "cpu_storm",
+          "guest_request_ns": 5391876355292,
+          "rc": 0,
+          "estimated_onset_seq": 2320,
+          "audio_t_s": 13.92,
+          "video_t_s": 2.607,
+          "onset_resolution_ms": 6,
+          "raw_audio_s": 13.926,
+          "recovery_big_audio_s": 18.924
+        }
+      ],
+      "guest_trace": "terminal_storm/trace-run.jsonl",
+      "commands_capture_relative": [
+        {
+          "t": 6.05,
+          "kind": "command",
+          "command": "s() { cat /dev/earshot/stats | awk -F, '{for(i=1;i<=NF;i++)if($i ~ /\"(src|out_dbfs|silent_blocks|restarts|blocks|peak_dbfs|clamped|gr_db|safety)\":/)printf \"%s \",$i;print \"\"}' ; }; export PS1='QNX # '; export ENV=/dev/null; set -o emacs; "
+        },
+        {
+          "t": 11.299,
+          "kind": "command",
+          "command": "clear"
+        },
+        {
+          "t": 11.611,
+          "kind": "command",
+          "command": "uname -a"
+        },
+        {
+          "t": 12.085,
+          "kind": "command",
+          "command": "echo cpu_storm > /dev/earshot/chaos; i=0; while [ $i -lt 80 ]; do s; sleep 0.1; i=$((i+1)); done"
+        },
+        {
+          "t": 14.192,
+          "kind": "chaos_request",
+          "action": "cpu_storm"
+        },
+        {
+          "t": 29.002,
+          "kind": "command",
+          "command": "exit"
+        }
+      ],
+      "sha256": {
+        "terminal_storm.mp4": "7cb584d0ca31a45847a01a6b3fa4e7fe62fbf0c03364f65902a7d5ed01f17531",
+        "terminal_storm/in.wav": "590d22b5ea8d87ef7a8734232a657971144ea315a27c2d4c7427dd3b196d24e5",
+        "terminal_storm/out.wav": "eb362d1b0a05041598f0335f5035ead66f17f3957a601321b596ca8401f62596"
+      }
+    },
+    {
+      "id": "terminal_loud",
+      "file": "terminal_loud.mp4",
+      "duration_s": 18.133,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "what_it_shows": "Real +40dB AI candidate attack; output peak limited to -6dBFS",
+      "script_beats": [
+        "law3"
+      ],
+      "scene": "kitchen",
+      "start_time_utc": "2026-12-11T19:38:30.675015+00:00",
+      "capture_start_time_utc": "2026-12-11T19:38:19.253233+00:00",
+      "live_guest_proof": "terminal_loud/live-proof.txt",
+      "guest_telemetry": "terminal_loud/telemetry.jsonl",
+      "input_audio": "terminal_loud/in.wav",
+      "output_audio": "terminal_loud/out.wav",
+      "audio_duration_s": 30.0,
+      "audio_at_video_start_s": 11.297,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/terminal_loud.png",
+      "method": "asciinema real SSH -T interactive QNX sh, agg dark theme, H.264; contiguous cut at live clear-screen, original cast retained unchanged",
+      "delivery_encoding": {
+        "format": "1920x1080 H.264, 30fps"
+      },
+      "observed": {
+        "audio_seconds": 30.0,
+        "input_frames": 480000,
+        "output_frames": 480000,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 0,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 1044,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 0,
+        "source_histogram_sampled": {
+          "RAW": 15,
+          "SMALL": 6,
+          "BIG": 1023
+        },
+        "max_limiter_reduction_db": 23.539,
+        "safety_observed": false
+      },
+      "key_events": [
+        {
+          "video_t_s": 7.446,
+          "audio_t_s": 18.743,
+          "src": "SMALL",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 7.476,
+          "audio_t_s": 18.773,
+          "src": "BIG",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 8.103,
+          "audio_t_s": 19.399,
+          "src": "RAW",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 8.13,
+          "audio_t_s": 19.427,
+          "src": "BIG",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.821,
+          "audio_t_s": 29.118,
+          "src": "SMALL",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.862,
+          "audio_t_s": 29.159,
+          "src": "RAW",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.895,
+          "audio_t_s": 29.191,
+          "src": "BIG",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.958,
+          "audio_t_s": 29.254,
+          "src": "SMALL",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.985,
+          "audio_t_s": 29.281,
+          "src": "RAW",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 18.016,
+          "audio_t_s": 29.312,
+          "src": "BIG",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 18.109,
+          "audio_t_s": 29.405,
+          "src": "SMALL",
+          "restarts": 6,
+          "ai_pid": 43946013,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [],
+      "fault_events": [
+        {
+          "action": "loud_attack",
+          "guest_request_ns": 5531072685958,
+          "rc": 0,
+          "estimated_onset_seq": 2325,
+          "audio_t_s": 13.95,
+          "video_t_s": 2.653,
+          "onset_resolution_ms": 6
+        }
+      ],
+      "guest_trace": "terminal_loud/trace-run.jsonl",
+      "commands_capture_relative": [
+        {
+          "t": 6.061,
+          "kind": "command",
+          "command": "s() { cat /dev/earshot/stats | awk -F, '{for(i=1;i<=NF;i++)if($i ~ /\"(src|out_dbfs|silent_blocks|restarts|blocks|peak_dbfs|clamped|gr_db|safety)\":/)printf \"%s \",$i;print \"\"}' ; }; export PS1='QNX # '; export ENV=/dev/null; set -o emacs; "
+        },
+        {
+          "t": 11.316,
+          "kind": "command",
+          "command": "clear"
+        },
+        {
+          "t": 11.623,
+          "kind": "command",
+          "command": "uname -a"
+        },
+        {
+          "t": 12.089,
+          "kind": "command",
+          "command": "echo loud_attack > /dev/earshot/chaos; i=0; while [ $i -lt 80 ]; do s; sleep 0.1; i=$((i+1)); done"
+        },
+        {
+          "t": 14.225,
+          "kind": "chaos_request",
+          "action": "loud_attack"
+        },
+        {
+          "t": 29.001,
+          "kind": "command",
+          "command": "exit"
+        }
+      ],
+      "sha256": {
+        "terminal_loud.mp4": "d216f1b919000eb51734ec5486b7b104bea90e2a624899869cf8e03286c4be84",
+        "terminal_loud/in.wav": "4d36cc2f2d2d833ea511982d7a230170b7ea951a4749a482e293776d4b3d0dd4",
+        "terminal_loud/out.wav": "001a4cc7a441798b9f701979ce4a08b0bbd26982f3c6921e6275bca3f80e8277"
+      }
+    },
+    {
+      "id": "terminal_siren",
+      "file": "terminal_siren.mp4",
+      "duration_s": 18.133,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "what_it_shows": "Real swept siren added to alarm-free kitchen input; detector safety flag appears",
+      "script_beats": [
+        "law2"
+      ],
+      "scene": "kitchen",
+      "start_time_utc": "2026-12-11T19:37:19.750593+00:00",
+      "capture_start_time_utc": "2026-12-11T19:37:08.301390+00:00",
+      "live_guest_proof": "terminal_siren/live-proof.txt",
+      "guest_telemetry": "terminal_siren/telemetry.jsonl",
+      "input_audio": "terminal_siren/in.wav",
+      "output_audio": "terminal_siren/out.wav",
+      "audio_duration_s": 30.0,
+      "audio_at_video_start_s": 11.332,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/terminal_siren.png",
+      "method": "asciinema real SSH -T interactive QNX sh, agg dark theme, H.264; contiguous cut at live clear-screen, original cast retained unchanged",
+      "delivery_encoding": {
+        "format": "1920x1080 H.264, 30fps"
+      },
+      "observed": {
+        "audio_seconds": 30.0,
+        "input_frames": 480000,
+        "output_frames": 480000,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 0,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 1051,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 0,
+        "source_histogram_sampled": {
+          "RAW": 9,
+          "SMALL": 1,
+          "BIG": 1041
+        },
+        "max_limiter_reduction_db": 8.44,
+        "safety_observed": true
+      },
+      "key_events": [
+        {
+          "video_t_s": 3.094,
+          "audio_t_s": 14.426,
+          "src": "BIG",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.936,
+          "audio_t_s": 16.268,
+          "src": "RAW",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.965,
+          "audio_t_s": 16.297,
+          "src": "BIG",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 8.876,
+          "audio_t_s": 20.208,
+          "src": "BIG",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.773,
+          "audio_t_s": 22.105,
+          "src": "SMALL",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.802,
+          "audio_t_s": 22.135,
+          "src": "BIG",
+          "restarts": 3,
+          "ai_pid": 19341341,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [],
+      "fault_events": [
+        {
+          "action": "inject_siren",
+          "guest_request_ns": 5460208445208,
+          "rc": 0,
+          "estimated_onset_seq": 2341,
+          "audio_t_s": 14.046,
+          "video_t_s": 2.714,
+          "onset_resolution_ms": 6,
+          "first_flag_seq": 2392,
+          "first_flag_audio_s": 14.352,
+          "first_flag_video_s": 3.02,
+          "estimated_onset_to_flag_ms": 305.984
+        }
+      ],
+      "guest_trace": "terminal_siren/trace-run.jsonl",
+      "commands_capture_relative": [
+        {
+          "t": 6.058,
+          "kind": "command",
+          "command": "s() { cat /dev/earshot/stats | awk -F, '{for(i=1;i<=NF;i++)if($i ~ /\"(src|out_dbfs|silent_blocks|restarts|blocks|peak_dbfs|clamped|gr_db|safety)\":/)printf \"%s \",$i;print \"\"}' ; }; export PS1='QNX # '; export ENV=/dev/null; set -o emacs; "
+        },
+        {
+          "t": 11.343,
+          "kind": "command",
+          "command": "clear"
+        },
+        {
+          "t": 11.647,
+          "kind": "command",
+          "command": "uname -a"
+        },
+        {
+          "t": 12.119,
+          "kind": "command",
+          "command": "echo inject_siren > /dev/earshot/chaos; i=0; while [ $i -lt 80 ]; do s; sleep 0.1; i=$((i+1)); done"
+        },
+        {
+          "t": 14.312,
+          "kind": "chaos_request",
+          "action": "inject_siren"
+        },
+        {
+          "t": 29.005,
+          "kind": "command",
+          "command": "exit"
+        }
+      ],
+      "sha256": {
+        "terminal_siren.mp4": "a0287e5e9d9dc467764e0687b994abb90ca00582d095cced1e087850027a6ada",
+        "terminal_siren/in.wav": "48c69ee934ae9b579aba570262ef23eaf61541fe12a1753406c56851d1ed4e95",
+        "terminal_siren/out.wav": "272eeeddb1abccf0ae4328004b7b9289f092f257f51a8346c79ad1a2d5bc6ba3"
+      }
+    },
+    {
+      "id": "phone_mix",
+      "file": "phone_mix.mp4",
+      "duration_s": 25.7,
+      "width": 780,
+      "height": 1688,
+      "codec": "h264",
+      "what_it_shows": "Live caf\u00e9 presets and both gain controls, with 30s same-run output audio",
+      "script_beats": [
+        "mix",
+        "empathy"
+      ],
+      "scene": "cafe",
+      "start_time_utc": "2026-12-11T19:39:46.560000+00:00",
+      "capture_start_time_utc": "2026-12-11T19:39:46.620270+00:00",
+      "live_guest_proof": "phone_mix/live-proof.txt",
+      "guest_telemetry": "phone_mix/telemetry.jsonl",
+      "input_audio": "phone_mix/in.wav",
+      "output_audio": "phone_mix/out.wav",
+      "audio_duration_s": 30.0,
+      "audio_at_video_start_s": -0.168,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/phone_mix.png",
+      "method": "T3 shared preview headless Chromium, 390x844 CSS, devicePixelRatio=2; live guest HTTP/WS, no mocks",
+      "delivery_encoding": {
+        "native_capture_or_trimmed_sha256": "4ccaab49ae12c81637c89bf51d0bc1d5310aea5531861d2ee319d6f8f8f336c2",
+        "delivery": "Constant 30fps H.264 transcode preserves real-time timing, picture and resolution. No overlays or text changes. Recorder original location is in recording.json."
+      },
+      "observed": {
+        "audio_seconds": 30.0,
+        "input_frames": 480000,
+        "output_frames": 480000,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 1,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 1032,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 0,
+        "source_histogram_sampled": {
+          "RAW": 15,
+          "SMALL": 16,
+          "BIG": 1001
+        },
+        "max_limiter_reduction_db": 13.29,
+        "safety_observed": true
+      },
+      "key_events": [
+        {
+          "video_t_s": 0.111,
+          "audio_t_s": -0.057,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 0.224,
+          "audio_t_s": 0.056,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 0.268,
+          "audio_t_s": 0.1,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 0.296,
+          "audio_t_s": 0.128,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 1.33,
+          "audio_t_s": 1.162,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 1.36,
+          "audio_t_s": 1.193,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.85,
+          "audio_t_s": 4.683,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.881,
+          "audio_t_s": 4.713,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.03,
+          "audio_t_s": 4.863,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.06,
+          "audio_t_s": 4.892,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.086,
+          "audio_t_s": 4.918,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.143,
+          "audio_t_s": 4.976,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.172,
+          "audio_t_s": 5.004,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.199,
+          "audio_t_s": 5.032,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "street",
+          "g_voice_db": 3.0,
+          "g_rest_db": -24.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.23,
+          "audio_t_s": 5.062,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "street",
+          "g_voice_db": 3.0,
+          "g_rest_db": -24.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.258,
+          "audio_t_s": 5.09,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "street",
+          "g_voice_db": 3.0,
+          "g_rest_db": -24.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.287,
+          "audio_t_s": 5.12,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "street",
+          "g_voice_db": 3.0,
+          "g_rest_db": -24.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.41,
+          "audio_t_s": 5.242,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "street",
+          "g_voice_db": 3.0,
+          "g_rest_db": -24.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.437,
+          "audio_t_s": 5.269,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "street",
+          "g_voice_db": 3.0,
+          "g_rest_db": -24.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.468,
+          "audio_t_s": 5.3,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "street",
+          "g_voice_db": 3.0,
+          "g_rest_db": -24.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 8.964,
+          "audio_t_s": 8.797,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "street",
+          "g_voice_db": 3.0,
+          "g_rest_db": -24.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 8.994,
+          "audio_t_s": 8.826,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "street",
+          "g_voice_db": 3.0,
+          "g_rest_db": -24.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 9.196,
+          "audio_t_s": 9.028,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "home",
+          "g_voice_db": 4.0,
+          "g_rest_db": -6.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.199,
+          "audio_t_s": 10.031,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 4.0,
+          "g_rest_db": -6.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.23,
+          "audio_t_s": 10.062,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 5.0,
+          "g_rest_db": -6.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.261,
+          "audio_t_s": 10.093,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 5.0,
+          "g_rest_db": -6.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.316,
+          "audio_t_s": 10.148,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 6.0,
+          "g_rest_db": -6.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.407,
+          "audio_t_s": 10.239,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 7.0,
+          "g_rest_db": -6.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.494,
+          "audio_t_s": 10.326,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 8.0,
+          "g_rest_db": -6.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.58,
+          "audio_t_s": 10.412,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 9.0,
+          "g_rest_db": -6.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 10.665,
+          "audio_t_s": 10.497,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -6.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.692,
+          "audio_t_s": 11.524,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -7.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.722,
+          "audio_t_s": 11.554,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -9.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.753,
+          "audio_t_s": 11.585,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -11.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.78,
+          "audio_t_s": 11.613,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -12.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.811,
+          "audio_t_s": 11.643,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -14.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.841,
+          "audio_t_s": 11.673,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -15.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.871,
+          "audio_t_s": 11.703,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -18.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.898,
+          "audio_t_s": 11.731,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -19.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.926,
+          "audio_t_s": 11.758,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.955,
+          "audio_t_s": 11.787,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -22.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.982,
+          "audio_t_s": 11.814,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -23.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.012,
+          "audio_t_s": 11.844,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -25.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.04,
+          "audio_t_s": 11.872,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -27.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.07,
+          "audio_t_s": 11.902,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -28.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.101,
+          "audio_t_s": 11.933,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -29.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.129,
+          "audio_t_s": 11.961,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -32.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.156,
+          "audio_t_s": 11.988,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -33.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.182,
+          "audio_t_s": 12.014,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -34.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.212,
+          "audio_t_s": 12.044,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.539,
+          "audio_t_s": 12.372,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 13.534,
+          "audio_t_s": 13.366,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 13.6,
+          "audio_t_s": 13.432,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 13.629,
+          "audio_t_s": 13.461,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 13.656,
+          "audio_t_s": 13.488,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 15.715,
+          "audio_t_s": 15.547,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 15.746,
+          "audio_t_s": 15.578,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.019,
+          "audio_t_s": 16.852,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.05,
+          "audio_t_s": 16.883,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.565,
+          "audio_t_s": 17.397,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.627,
+          "audio_t_s": 17.46,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.977,
+          "audio_t_s": 17.809,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 18.007,
+          "audio_t_s": 17.839,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.246,
+          "audio_t_s": 21.079,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.278,
+          "audio_t_s": 21.11,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.777,
+          "audio_t_s": 21.609,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 21.808,
+          "audio_t_s": 21.641,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 23.631,
+          "audio_t_s": 23.463,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "custom",
+          "g_voice_db": 10.0,
+          "g_rest_db": -35.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 25.203,
+          "audio_t_s": 25.035,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "focus",
+          "g_voice_db": 8.0,
+          "g_rest_db": -60.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [
+        {
+          "unix": 1797017986.670528,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "cafe",
+            "g_voice_db": 6.0,
+            "g_rest_db": -20.0
+          },
+          "video_t_s": 0.111,
+          "audio_t_s": -0.057
+        },
+        {
+          "unix": 1797017991.7593238,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "street",
+            "g_voice_db": 3.0,
+            "g_rest_db": -24.0
+          },
+          "video_t_s": 5.199,
+          "audio_t_s": 5.032
+        },
+        {
+          "unix": 1797017995.755889,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "home",
+            "g_voice_db": 4.0,
+            "g_rest_db": -6.0
+          },
+          "video_t_s": 9.196,
+          "audio_t_s": 9.028
+        },
+        {
+          "unix": 1797017996.758632,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 4.0,
+            "g_rest_db": -6.0
+          },
+          "video_t_s": 10.199,
+          "audio_t_s": 10.031
+        },
+        {
+          "unix": 1797017996.7902641,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 5.0,
+            "g_rest_db": -6.0
+          },
+          "video_t_s": 10.23,
+          "audio_t_s": 10.062
+        },
+        {
+          "unix": 1797017996.875883,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 6.0,
+            "g_rest_db": -6.0
+          },
+          "video_t_s": 10.316,
+          "audio_t_s": 10.148
+        },
+        {
+          "unix": 1797017996.967144,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 7.0,
+            "g_rest_db": -6.0
+          },
+          "video_t_s": 10.407,
+          "audio_t_s": 10.239
+        },
+        {
+          "unix": 1797017997.054004,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 8.0,
+            "g_rest_db": -6.0
+          },
+          "video_t_s": 10.494,
+          "audio_t_s": 10.326
+        },
+        {
+          "unix": 1797017997.139915,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 9.0,
+            "g_rest_db": -6.0
+          },
+          "video_t_s": 10.58,
+          "audio_t_s": 10.412
+        },
+        {
+          "unix": 1797017997.224771,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -6.0
+          },
+          "video_t_s": 10.665,
+          "audio_t_s": 10.497
+        },
+        {
+          "unix": 1797017998.251606,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -7.0
+          },
+          "video_t_s": 11.692,
+          "audio_t_s": 11.524
+        },
+        {
+          "unix": 1797017998.281674,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -9.0
+          },
+          "video_t_s": 11.722,
+          "audio_t_s": 11.554
+        },
+        {
+          "unix": 1797017998.312781,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -11.0
+          },
+          "video_t_s": 11.753,
+          "audio_t_s": 11.585
+        },
+        {
+          "unix": 1797017998.3404002,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -12.0
+          },
+          "video_t_s": 11.78,
+          "audio_t_s": 11.613
+        },
+        {
+          "unix": 1797017998.370965,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -14.0
+          },
+          "video_t_s": 11.811,
+          "audio_t_s": 11.643
+        },
+        {
+          "unix": 1797017998.4011,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -15.0
+          },
+          "video_t_s": 11.841,
+          "audio_t_s": 11.673
+        },
+        {
+          "unix": 1797017998.431149,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -18.0
+          },
+          "video_t_s": 11.871,
+          "audio_t_s": 11.703
+        },
+        {
+          "unix": 1797017998.458338,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -19.0
+          },
+          "video_t_s": 11.898,
+          "audio_t_s": 11.731
+        },
+        {
+          "unix": 1797017998.48604,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -20.0
+          },
+          "video_t_s": 11.926,
+          "audio_t_s": 11.758
+        },
+        {
+          "unix": 1797017998.514957,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -22.0
+          },
+          "video_t_s": 11.955,
+          "audio_t_s": 11.787
+        },
+        {
+          "unix": 1797017998.54191,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -23.0
+          },
+          "video_t_s": 11.982,
+          "audio_t_s": 11.814
+        },
+        {
+          "unix": 1797017998.5720818,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -25.0
+          },
+          "video_t_s": 12.012,
+          "audio_t_s": 11.844
+        },
+        {
+          "unix": 1797017998.5995362,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -27.0
+          },
+          "video_t_s": 12.04,
+          "audio_t_s": 11.872
+        },
+        {
+          "unix": 1797017998.629986,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -28.0
+          },
+          "video_t_s": 12.07,
+          "audio_t_s": 11.902
+        },
+        {
+          "unix": 1797017998.660875,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -29.0
+          },
+          "video_t_s": 12.101,
+          "audio_t_s": 11.933
+        },
+        {
+          "unix": 1797017998.688823,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -32.0
+          },
+          "video_t_s": 12.129,
+          "audio_t_s": 11.961
+        },
+        {
+          "unix": 1797017998.715513,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -33.0
+          },
+          "video_t_s": 12.156,
+          "audio_t_s": 11.988
+        },
+        {
+          "unix": 1797017998.741641,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -34.0
+          },
+          "video_t_s": 12.182,
+          "audio_t_s": 12.014
+        },
+        {
+          "unix": 1797017998.771847,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "custom",
+            "g_voice_db": 10.0,
+            "g_rest_db": -35.0
+          },
+          "video_t_s": 12.212,
+          "audio_t_s": 12.044
+        },
+        {
+          "unix": 1797018011.7625148,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "focus",
+            "g_voice_db": 8.0,
+            "g_rest_db": -60.0
+          },
+          "video_t_s": 25.203,
+          "audio_t_s": 25.035
+        },
+        {
+          "unix": 1797018014.2576509,
+          "action": "live_telemetry_control_ack",
+          "value": {
+            "preset": "cafe",
+            "g_voice_db": 6.0,
+            "g_rest_db": -20.0
+          },
+          "video_t_s": 27.698,
+          "audio_t_s": 27.53
+        }
+      ],
+      "fault_events": [],
+      "guest_trace": "phone_mix/trace-run.jsonl",
+      "commands_capture_relative": [],
+      "sha256": {
+        "phone_mix.mp4": "9f78ca2598d3b2ff6b3bb0023eb055937a6088f750e145aca1ececef9697fa85",
+        "phone_mix/in.wav": "8ff9d409fd711bf906c53125aa641f96067572c6653d1be957130b8431373212",
+        "phone_mix/out.wav": "0bb879aacd97d5b8dde0975d23945b075da6acc8919356697885cadba26fb848"
+      }
+    },
+    {
+      "id": "phone_laws_timing",
+      "file": "phone_laws_timing.mp4",
+      "duration_s": 24.033,
+      "width": 780,
+      "height": 1688,
+      "codec": "h264",
+      "what_it_shows": "Live three-law telemetry and timing view while talk_with_friend streams",
+      "script_beats": [
+        "law2",
+        "proof"
+      ],
+      "scene": "talk_with_friend",
+      "start_time_utc": "2026-12-11T19:40:28.693000+00:00",
+      "capture_start_time_utc": "2026-12-11T19:40:28.755239+00:00",
+      "live_guest_proof": "phone_laws_timing/live-proof.txt",
+      "guest_telemetry": "phone_laws_timing/telemetry.jsonl",
+      "input_audio": "phone_laws_timing/in.wav",
+      "output_audio": "phone_laws_timing/out.wav",
+      "audio_duration_s": 25.002,
+      "audio_at_video_start_s": -0.162,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/phone_laws_timing.png",
+      "method": "T3 shared preview headless Chromium, 390x844 CSS, devicePixelRatio=2; live guest HTTP/WS, no mocks",
+      "delivery_encoding": {
+        "native_capture_or_trimmed_sha256": "ae96f6acd262cbafc415761bf8b65f1d9df1d7eac3aea51ee74b8fa7b87adc9b",
+        "delivery": "Constant 30fps H.264 transcode preserves real-time timing, picture and resolution. No overlays or text changes. Recorder original location is in recording.json."
+      },
+      "observed": {
+        "audio_seconds": 25.002,
+        "input_frames": 400032,
+        "output_frames": 400032,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 1,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 861,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 0,
+        "source_histogram_sampled": {
+          "RAW": 14,
+          "SMALL": 11,
+          "BIG": 836
+        },
+        "max_limiter_reduction_db": 10.088,
+        "safety_observed": true
+      },
+      "key_events": [
+        {
+          "video_t_s": 0.111,
+          "audio_t_s": -0.051,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 0.228,
+          "audio_t_s": 0.066,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 2.222,
+          "audio_t_s": 2.06,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 2.25,
+          "audio_t_s": 2.088,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 3.302,
+          "audio_t_s": 3.14,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 3.333,
+          "audio_t_s": 3.171,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 3.564,
+          "audio_t_s": 3.402,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 3.595,
+          "audio_t_s": 3.433,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.034,
+          "audio_t_s": 3.872,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.062,
+          "audio_t_s": 3.9,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.85,
+          "audio_t_s": 4.688,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.92,
+          "audio_t_s": 4.758,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.992,
+          "audio_t_s": 4.83,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.023,
+          "audio_t_s": 4.861,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.924,
+          "audio_t_s": 5.761,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.95,
+          "audio_t_s": 5.788,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.981,
+          "audio_t_s": 5.819,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 6.25,
+          "audio_t_s": 6.088,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 6.281,
+          "audio_t_s": 6.119,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 6.312,
+          "audio_t_s": 6.15,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 7.707,
+          "audio_t_s": 7.545,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 7.735,
+          "audio_t_s": 7.573,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.437,
+          "audio_t_s": 11.275,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.463,
+          "audio_t_s": 11.301,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 11.494,
+          "audio_t_s": 11.332,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.896,
+          "audio_t_s": 12.734,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.956,
+          "audio_t_s": 12.794,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 12.986,
+          "audio_t_s": 12.824,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 13.282,
+          "audio_t_s": 13.12,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 13.309,
+          "audio_t_s": 13.147,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 16.28,
+          "audio_t_s": 16.118,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 16.311,
+          "audio_t_s": 16.149,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 16.338,
+          "audio_t_s": 16.176,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.293,
+          "audio_t_s": 17.131,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 17.322,
+          "audio_t_s": 17.16,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 18.28,
+          "audio_t_s": 18.118,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 18.311,
+          "audio_t_s": 18.149,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 23.294,
+          "audio_t_s": 23.132,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 23.322,
+          "audio_t_s": 23.16,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 23.56,
+          "audio_t_s": 23.398,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [
+        {
+          "action": "tab",
+          "unix": 1797018029.869,
+          "value": "laws",
+          "video_t_s": 1.176,
+          "audio_t_s": 1.014
+        },
+        {
+          "action": "tab",
+          "unix": 1797018041.87,
+          "value": "timing",
+          "video_t_s": 13.177,
+          "audio_t_s": 13.015
+        }
+      ],
+      "fault_events": [],
+      "guest_trace": "phone_laws_timing/trace-run.jsonl",
+      "commands_capture_relative": [],
+      "sha256": {
+        "phone_laws_timing.mp4": "a2159d1ef6a0c46a2f19f877d1e9966c1970242f6b4d1ffa39dd61244be9b12f",
+        "phone_laws_timing/in.wav": "c60b8427b3835b7bc50a0ef5846cac163381e50659e4fb464e5080bea54d6a80",
+        "phone_laws_timing/out.wav": "639a97c13bc87509acbb62266c74d0f7886384d3a8fe650e94d82d1492e51a5e"
+      }
+    },
+    {
+      "id": "phone_chaos",
+      "file": "phone_chaos.mp4",
+      "duration_s": 24.0,
+      "width": 780,
+      "height": 1688,
+      "codec": "h264",
+      "what_it_shows": "Phone-triggered real AI kill and recovery, live meters and law counters",
+      "script_beats": [
+        "law1"
+      ],
+      "scene": "kitchen",
+      "start_time_utc": "2026-12-11T19:41:22.476000+00:00",
+      "capture_start_time_utc": "2026-12-11T19:41:22.535297+00:00",
+      "live_guest_proof": "phone_chaos/live-proof.txt",
+      "guest_telemetry": "phone_chaos/telemetry.jsonl",
+      "input_audio": "phone_chaos/in.wav",
+      "output_audio": "phone_chaos/out.wav",
+      "audio_duration_s": 25.002,
+      "audio_at_video_start_s": -0.154,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/phone_chaos.png",
+      "method": "T3 shared preview headless Chromium, 390x844 CSS, devicePixelRatio=2; live guest HTTP/WS, no mocks",
+      "delivery_encoding": {
+        "native_capture_or_trimmed_sha256": "2234f57b25fe11230f71e86a1a2595eeda5179e758955714d799f222499846a6",
+        "delivery": "Constant 30fps H.264 transcode preserves real-time timing, picture and resolution. No overlays or text changes. Recorder original location is in recording.json."
+      },
+      "observed": {
+        "audio_seconds": 25.002,
+        "input_frames": 400032,
+        "output_frames": 400032,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 0,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 870,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 1,
+        "source_histogram_sampled": {
+          "RAW": 6,
+          "SMALL": 6,
+          "BIG": 858
+        },
+        "max_limiter_reduction_db": 7.742,
+        "safety_observed": false
+      },
+      "key_events": [
+        {
+          "video_t_s": 0.107,
+          "audio_t_s": -0.047,
+          "src": "RAW",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 0.222,
+          "audio_t_s": 0.069,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.204,
+          "audio_t_s": 4.051,
+          "src": "SMALL",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.234,
+          "audio_t_s": 4.08,
+          "src": "BIG",
+          "restarts": 9,
+          "ai_pid": 54226973,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.806,
+          "audio_t_s": 4.652,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.896,
+          "audio_t_s": 4.743,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.956,
+          "audio_t_s": 4.803,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 4.985,
+          "audio_t_s": 4.832,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 9.218,
+          "audio_t_s": 9.064,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 9.247,
+          "audio_t_s": 9.093,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 23.653,
+          "audio_t_s": 23.499,
+          "src": "RAW",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 23.68,
+          "audio_t_s": 23.526,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [
+        {
+          "action": "arm",
+          "unix": 1797018086.653,
+          "value": "kill_ai",
+          "video_t_s": 4.177,
+          "audio_t_s": 4.023
+        },
+        {
+          "action": "confirm",
+          "unix": 1797018087.253,
+          "value": "kill_ai",
+          "video_t_s": 4.777,
+          "audio_t_s": 4.623
+        },
+        {
+          "action": "tab",
+          "unix": 1797018091.653,
+          "value": "mix",
+          "video_t_s": 9.177,
+          "audio_t_s": 9.023
+        },
+        {
+          "action": "tab",
+          "unix": 1797018098.654,
+          "value": "laws",
+          "video_t_s": 16.178,
+          "audio_t_s": 16.024
+        }
+      ],
+      "fault_events": [
+        {
+          "action": "kill_ai",
+          "guest_request_ns": 5704951010500,
+          "rc": 0,
+          "estimated_onset_seq": 763,
+          "audio_t_s": 4.578,
+          "video_t_s": 4.732,
+          "onset_resolution_ms": 6
+        }
+      ],
+      "guest_trace": "phone_chaos/trace-run.jsonl",
+      "commands_capture_relative": [],
+      "sha256": {
+        "phone_chaos.mp4": "327cd7513e42d5b524f578a2e51113d5b18eedb91a07635821bd369ed9d05c81",
+        "phone_chaos/in.wav": "14085075b7d10d47f254da31a962e1bc60b254a252741ebd13ea0aee0b1c51fa",
+        "phone_chaos/out.wav": "0219f15edc1e5ba7dc7f07766993bf70e541d499b3bcb813bd863d4f2ef89161"
+      }
+    },
+    {
+      "id": "phone_fit",
+      "file": "phone_fit.mp4",
+      "duration_s": 24.0,
+      "width": 780,
+      "height": 1688,
+      "codec": "h264",
+      "what_it_shows": "Live fitting profile changes and audiogram view",
+      "script_beats": [
+        "mix",
+        "limits"
+      ],
+      "scene": "home_alone",
+      "start_time_utc": "2026-12-11T19:42:05.662000+00:00",
+      "capture_start_time_utc": "2026-12-11T19:42:05.721436+00:00",
+      "live_guest_proof": "phone_fit/live-proof.txt",
+      "guest_telemetry": "phone_fit/telemetry.jsonl",
+      "input_audio": "phone_fit/in.wav",
+      "output_audio": "phone_fit/out.wav",
+      "audio_duration_s": 30.0,
+      "audio_at_video_start_s": -0.152,
+      "sync_note": "WAVs retain all exact bridge samples. Start the WAV at audio_at_video_start_s for video t=0 (negative means video precedes audio). Terminal sync estimated from first typed character echo, uncertainty about 30ms; phone uses recorder UTC, bridge send clock anchor and ~24ms transport is in timing.csv. WAV axes are source sequence aligned; 174-sample shipping algorithmic delay remains in output.",
+      "frame": "frames/phone_fit.png",
+      "method": "T3 shared preview headless Chromium, 390x844 CSS, devicePixelRatio=2; live guest HTTP/WS, no mocks",
+      "delivery_encoding": {
+        "native_capture_or_trimmed_sha256": "8175b3b40f86aa62105cca83bb71f2c69d17f95be66631b19032515850d9b351",
+        "delivery": "Constant 30fps H.264 transcode preserves real-time timing, picture and resolution. No overlays or text changes. Recorder original location is in recording.json."
+      },
+      "observed": {
+        "audio_seconds": 30.0,
+        "input_frames": 480000,
+        "output_frames": 480000,
+        "output_peak_dbfs": -6.0000004906757844,
+        "output_exact_zero_blocks": 0,
+        "near_silent_blocks": 0,
+        "post_startup_near_silent_blocks": 0,
+        "telemetry_count": 1039,
+        "reported_silent_blocks_min": 0,
+        "reported_silent_blocks_max": 0,
+        "restart_delta": 0,
+        "source_histogram_sampled": {
+          "RAW": 7,
+          "SMALL": 20,
+          "BIG": 1012
+        },
+        "max_limiter_reduction_db": 10.858,
+        "safety_observed": true
+      },
+      "key_events": [
+        {
+          "video_t_s": 0.104,
+          "audio_t_s": -0.048,
+          "src": "RAW",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 0.219,
+          "audio_t_s": 0.067,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 5.197,
+          "audio_t_s": 5.045,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "mild"
+        },
+        {
+          "video_t_s": 7.018,
+          "audio_t_s": 6.866,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "mild"
+        },
+        {
+          "video_t_s": 7.397,
+          "audio_t_s": 7.245,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "mild"
+        },
+        {
+          "video_t_s": 7.426,
+          "audio_t_s": 7.274,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "mild"
+        },
+        {
+          "video_t_s": 7.68,
+          "audio_t_s": 7.528,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "mild"
+        },
+        {
+          "video_t_s": 7.712,
+          "audio_t_s": 7.56,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "mild"
+        },
+        {
+          "video_t_s": 10.179,
+          "audio_t_s": 10.027,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 10.651,
+          "audio_t_s": 10.499,
+          "src": "RAW",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 10.68,
+          "audio_t_s": 10.528,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 10.949,
+          "audio_t_s": 10.797,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 10.978,
+          "audio_t_s": 10.826,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 12.247,
+          "audio_t_s": 12.095,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 12.278,
+          "audio_t_s": 12.126,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 13.38,
+          "audio_t_s": 13.228,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 13.476,
+          "audio_t_s": 13.324,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 13.651,
+          "audio_t_s": 13.499,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 13.709,
+          "audio_t_s": 13.557,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 13.835,
+          "audio_t_s": 13.683,
+          "src": "RAW",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 13.865,
+          "audio_t_s": 13.713,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 13.925,
+          "audio_t_s": 13.773,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 14.072,
+          "audio_t_s": 13.92,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 14.104,
+          "audio_t_s": 13.952,
+          "src": "RAW",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 14.132,
+          "audio_t_s": 13.98,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 14.193,
+          "audio_t_s": 14.041,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "sloping"
+        },
+        {
+          "video_t_s": 15.197,
+          "audio_t_s": 15.044,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "normal"
+        },
+        {
+          "video_t_s": 15.81,
+          "audio_t_s": 15.658,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "normal"
+        },
+        {
+          "video_t_s": 15.838,
+          "audio_t_s": 15.686,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "normal"
+        },
+        {
+          "video_t_s": 18.405,
+          "audio_t_s": 18.253,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "normal"
+        },
+        {
+          "video_t_s": 18.436,
+          "audio_t_s": 18.284,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": true,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "normal"
+        },
+        {
+          "video_t_s": 18.812,
+          "audio_t_s": 18.66,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "normal"
+        },
+        {
+          "video_t_s": 20.189,
+          "audio_t_s": 20.037,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 20.315,
+          "audio_t_s": 20.163,
+          "src": "SMALL",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        },
+        {
+          "video_t_s": 20.346,
+          "audio_t_s": 20.194,
+          "src": "BIG",
+          "restarts": 10,
+          "ai_pid": 66723857,
+          "safety": false,
+          "preset": "cafe",
+          "g_voice_db": 6.0,
+          "g_rest_db": -20.0,
+          "profile": "moderate"
+        }
+      ],
+      "ui_events": [
+        {
+          "action": "profile",
+          "unix": 1797018126.837,
+          "value": "moderate",
+          "video_t_s": 1.175,
+          "audio_t_s": 1.023
+        },
+        {
+          "action": "profile",
+          "unix": 1797018130.838,
+          "value": "mild",
+          "video_t_s": 5.176,
+          "audio_t_s": 5.024
+        },
+        {
+          "action": "profile",
+          "unix": 1797018135.838,
+          "value": "sloping",
+          "video_t_s": 10.176,
+          "audio_t_s": 10.024
+        },
+        {
+          "action": "profile",
+          "unix": 1797018140.839,
+          "value": "normal",
+          "video_t_s": 15.177,
+          "audio_t_s": 15.025
+        },
+        {
+          "action": "profile",
+          "unix": 1797018145.838,
+          "value": "moderate",
+          "video_t_s": 20.176,
+          "audio_t_s": 20.024
+        }
+      ],
+      "fault_events": [],
+      "guest_trace": "phone_fit/trace-run.jsonl",
+      "commands_capture_relative": [],
+      "sha256": {
+        "phone_fit.mp4": "30f782f0fff7d10670980f048a4f80687bce49448e2f4aaa736dd61aba5d82c6",
+        "phone_fit/in.wav": "47feefe8346b772a8e0370baa8709bbdc1c21595eb9a39a6a5c9217132a0479c",
+        "phone_fit/out.wav": "bb2a3baa482f2a67eeee9f1c47581265f1958f1f4cbe52cbd40308d8eb06109f"
+      }
+    }
+  ],
+  "limits": [
+    "Phone footage uses T3 shared preview headless Chromium recorder (390x844 CSS, DPR2), rather than a standalone Playwright recordVideo script; native recorded output is 780x1688.",
+    "Guest SSH PTY requests close under secure profile; real interactive QNX sh is driven through SSH -T, with terminal rendering on the host.",
+    "Security denials are fresh workers existing startup self-probes, read live from supervisor log; no new attack code was written.",
+    "CPU storm observed BIG -> RAW -> BIG, rather than promising a SMALL step.",
+    "The unchanged phone Chaos hint incorrectly says QPLMS; actual restart uses the waitpid supervisor. Phone slider sweeps invoke real input handlers; they are automated value sweeps rather than recorded pointer drags.",
+    "No MSBG hearing-loss processing is applied; empathy audio labels must not imply a hearing-loss simulation.",
+    "These are application observations on an emulated research prototype, not clinical or OS performance validation.",
+    "_attempt* directories retain superseded captures and are excluded."
+  ]
+}

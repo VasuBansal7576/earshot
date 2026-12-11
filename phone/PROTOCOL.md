@@ -133,7 +133,7 @@ Sent when the user moves the **Voices** or **Everything else** slider. May conta
 
 | `action` | Label | Expected System Behavior |
 |---|---|---|
-| `"kill_ai"` | Kill AI | Kills `earshot-ai-big` (`SIGKILL`); ladder switches to `SMALL` or `RAW` with `0` silent blocks; QPLMS restarts AI and emits `restart` event when recovered. |
+| `"kill_ai"` | Kill AI | Kills `earshot-ai-big` (`SIGKILL`); ladder switches to `SMALL` or `RAW` with `0` silent blocks; the waitpid supervisor restarts AI and emits `restart` event when recovered. |
 | `"hang_ai"` | Hang AI (2 s) | Pauses AI (`SIGSTOP` for 2 s); ladder falls back to `SMALL`/`RAW` with `0` silent blocks; resumes cleanly after 2 s. |
 | `"cpu_storm"` | CPU storm (5 s) | Launches high-load CPU contention for 5 s; `slack_ms` drops, ladder steps down `BIG -> SMALL -> BIG`, `0` silent blocks. |
 | `"loud_attack"` | Loudness attack | Injects `+40 dB` full-scale AI spike; Law 3 limiter clamps output at `ceiling_dbfs`, increments `clamped`, increases `gr_db`. |
