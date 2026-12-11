@@ -15,7 +15,7 @@ Inside `/Users/vasu/Desktop/Earshot/world/` using a `uv`-managed Python 3.11 vir
    - `spatialize_static`, `spatialize_diffuse` (4-azimuth decorrelated surround bed), and `spatialize_moving` (20 ms hop Hann OLA for moving Doppler trajectories).
    - `make_room_rir` + `apply_room_reverb`: applies the identical linear stereo room impulse response to every stem and the mix so stems sum to `mix_binaural.wav`.
 3. **[`world/sources.py`](/Users/vasu/Desktop/Earshot/world/sources.py)** — Deterministic accessor for LibriSpeech `test-clean` (2,620 FLAC files across 40 speakers, CC BY 4.0), multi-talker babble builder (`build_babble_voices`, 8–12 non-overlapping speakers), and the 12 verified CC0 Freesound WAVs.
-4. **[`world/scenes.py`](/Users/vasu/Desktop/Earshot/world/scenes.py)** — Seeded scene generator with single-function level calibration (`configure_levels(target_speech_dbfs)` / `--target-speech-dbfs`) supporting 6 recipes:
+4. **[`world/scenes.py`](/Users/vasu/Desktop/Earshot/world/scenes.py)** — Seeded scene generator with single-function level calibration (`configure_levels(target_speech_dbfs)` / `--target-speech-dbfs`) supporting 6 recipes. Each scene writes `mix_binaural.wav`, per-source wet binaural stems (`stems/<source>.wav`), the anechoic HRTF-only CEC2 reference (`stems/target_speech_dry.wav`, sample-aligned at lag 0), and `scene.json` (recording `"target_dry_stem"`):
    - `cafe`: target talker at 0°/1.0 m, 2 other-table talkers, 8–12 voice LibriSpeech diffuse café babble, CC0 dishes, synthesized lo-fi café music, and a Doppler siren passing behind (`t=12.0..21.0 s` in 30 s demo).
    - `talk_with_friend`: target talker in front at 1.0 m, 2 other-table talkers, 8–12 voice LibriSpeech diffuse café babble, CC0 dishes, and a Doppler siren passing behind at a scripted time.
    - `street`: target talker, CC0 street ambience, Doppler passing car, CC0 car horn, Doppler passing siren.
@@ -80,18 +80,14 @@ Evaluation dataset: 200 seeded 6 s scenes in `/Users/vasu/Desktop/Earshot/world/
 [eval] generated 150/200 scenes
 [eval] generated 175/200 scenes
 [eval] generated 200/200 scenes
-Verified 6 demos + 200 eval scenes; max_stem_sum_err=0.000183
-Eval recipe counts: {'cafe': 34, 'street': 34, 'kitchen': 33, 'park': 33, 'home_alone': 33, 'talk_with_friend': 33}
-Eval HRTF counts: {'subject_003': 67, 'subject_021': 67, 'subject_165': 66}
-configure_levels(-21.0) speech RMS: 0.089125
-configure_levels(-16.0) speech RMS: 0.158489
-Determinism PASS (talk_with_friend, seed=777, -18 dBFS): sha256=da15cf3ff56a453c...
-out/preview/cafe.mp3: 44100,2,30.000000
-out/preview/home_alone.mp3: 44100,2,30.000000
-out/preview/kitchen.mp3: 44100,2,30.000000
-out/preview/park.mp3: 44100,2,30.000000
-out/preview/street.mp3: 44100,2,30.000000
-out/preview/talk_with_friend.mp3: 44100,2,30.000000
-398M	assets
-544M	out
+[xcorr] cafe             | lag_L=+0, r_L=0.9449 | lag_R=+0, r_R=0.9525
+[xcorr] street           | lag_L=+0, r_L=0.9890 | lag_R=+0, r_R=0.9827
+[xcorr] kitchen          | lag_L=+0, r_L=0.9089 | lag_R=+0, r_R=0.9290
+[xcorr] park             | lag_L=+0, r_L=0.9906 | lag_R=+0, r_R=0.9899
+[xcorr] home_alone       | lag_L=+0, r_L=0.9416 | lag_R=+0, r_R=0.9365
+[xcorr] talk_with_friend | lag_L=+0, r_L=0.9539 | lag_R=+0, r_R=0.9372
+Verified 6 demos + 200 eval scenes (total 206):
+  peak_lag_L set={0}, peak_lag_R set={0}
+  r_L range=[0.9064, 0.9948], r_R range=[0.9065, 0.9954]
+  max_stem_sum_err=0.000183
 ```

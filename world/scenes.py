@@ -649,25 +649,24 @@ def _build_home_alone(lib: SourceLibrary, duration_s: float, rng: np.random.Gene
         style="lofi",
     ))
 
-    # Optional soft speech (mutters/podcast/reading) on 50% of eval or in demo
-    if duration_s >= 20.0 or int(rng.integers(0, 2)) == 1:
-        speakers = lib.pick_speakers(rng, 1)
-        sp_end = 10.0 if duration_s >= 20.0 else duration_s - 0.5
-        sp_mono, sp_meta = lib.build_speech_track(
-            speakers[0], duration_s, 0.5, sp_end, rng, target_rms=levels["target_speech"] * 0.72
-        )
-        sources.append(SourceSpec(
-            source_id="target_speech",
-            category="target_speech",
-            mono=sp_mono,
-            onset_s=0.5,
-            offset_s=round(sp_end, 3),
-            spatial_mode="static",
-            azimuth_deg=-15.0,
-            elevation_deg=0.0,
-            distance_m=1.8,
-            source_info=sp_meta,
-        ))
+    # Soft speech (reading/podcast/voice) so every scene has a CEC2 anechoic target reference
+    speakers = lib.pick_speakers(rng, 1)
+    sp_end = 10.0 if duration_s >= 20.0 else duration_s - 0.5
+    sp_mono, sp_meta = lib.build_speech_track(
+        speakers[0], duration_s, 0.5, sp_end, rng, target_rms=levels["target_speech"] * 0.72
+    )
+    sources.append(SourceSpec(
+        source_id="target_speech",
+        category="target_speech",
+        mono=sp_mono,
+        onset_s=0.5,
+        offset_s=round(sp_end, 3),
+        spatial_mode="static",
+        azimuth_deg=-15.0,
+        elevation_deg=0.0,
+        distance_m=1.8,
+        source_info=sp_meta,
+    ))
 
     # Smoke alarm (T3 pattern ~3.1 kHz)
     sm_on = 4.5 if duration_s >= 20.0 else 0.8
@@ -760,6 +759,8 @@ def generate_scene(
     rir = make_room_rir(room_cfg["rt60_s"], rng, sr=SR, wet_db=room_cfg["wet_db"])
     n_samples = int(round(duration_s * SR))
     stems_bin: list[np.ndarray] = []
+    target_dry_bin: np.ndarray | None = None
+    target_dry_id: str | None = None
 
     for spec in specs:
         if spec.spatial_mode == "static":
@@ -781,6 +782,10 @@ def generate_scene(
         else:
             raise ValueError(spec.spatial_mode)
 
+        if spec.category == "target_speech":
+            target_dry_bin = dry_bin[:n_samples]
+            target_dry_id = spec.source_id
+
         wet_bin = apply_room_reverb(dry_bin, rir)[:n_samples]
         stems_bin.append(wet_bin)
 
@@ -795,6 +800,12 @@ def generate_scene(
 
     mix_scaled = (mix * scale).astype(np.float32)
     sf.write(str(out_dir / "mix_binaural.wav"), mix_scaled, SR, subtype="PCM_16")
+
+    target_dry_rel: str | None = None
+    if target_dry_bin is not None and target_dry_id is not None:
+        target_dry_rel = f"stems/{target_dry_id}_dry.wav"
+        dry_scaled = (target_dry_bin.astype(np.float64) * scale).astype(np.float32)
+        sf.write(str(out_dir / target_dry_rel), dry_scaled, SR, subtype="PCM_16")
 
     sources_json: list[dict[str, Any]] = []
     for spec, stem_arr in zip(specs, stems_bin):
@@ -845,6 +856,7 @@ def generate_scene(
         "channels": 2,
         "target_speech_dbfs": target_speech_dbfs,
         "mix_file": "mix_binaural.wav",
+        "target_dry_stem": target_dry_rel,
         "mix_level_dbfs": _rms_dbfs(mix_scaled),
         "global_gain_db": global_gain_db,
         "hrtf": {
