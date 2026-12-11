@@ -11,7 +11,7 @@ The full build spec is [`docs/earshot-plan-v3.html`](docs/earshot-plan-v3.html).
 
 ## The hackathon
 
-- **Deadline: Mon Dec 15 2026, 2:00 PM ET.** Submit early, because video uploads are slow.
+- **Deadline: Tue Dec 15 2026, 2:00 PM EST (Wed Dec 16, 00:30 IST).** Internal target: submitted by **Tue Dec 15, 18:00 IST**.
 - **Category:** Robotics & Medical. **Bonus:** Best use of QNX-specific technologies.
 - **Judging:**
   - Stage 1 is pass/fail.
@@ -34,8 +34,16 @@ The full build spec is [`docs/earshot-plan-v3.html`](docs/earshot-plan-v3.html).
 
 - One person, demoing alone in one room, with $0.
 - Hardware: an M4 MacBook Air (16 GB), a phone and boAt Bluetooth earbuds. No Raspberry Pi and no binaural mics.
-- **Unlock:** [qnx-hvf](https://github.com/zzunkie/qnx-hvf) (Apache-2.0) runs QNX 8.0 aarch64 under Apple's hypervisor at close to native speed. That makes the AI fast enough to run inside QNX on the Mac.
+- **Unlock:** [qnx-hvf](https://github.com/zzunkie/qnx-hvf) (tool and tests Apache-2.0; its patched QEMU is GPL-2.0-or-later) runs QNX 8.0 aarch64 under Apple's hypervisor at close to native speed. That makes the AI fast enough to run inside QNX on the Mac.
 - **Audio:** the café is a simulated 3D scene, which stands in for binaural ear mics. Because no real sound reaches the ear first, Bluetooth delay doesn't cause an echo.
+
+## Rules constraints (from docs/RULES_CHECK.md)
+
+- **Measurements:** publish timing and fault results for Earshot's own code only. Never frame them as a benchmark of QNX itself or a comparison against other OSes; the QNX licence restricts that.
+- **Scope:** Earshot is a research prototype run on simulated scenes, not a medical or safety device. This matters because the non-commercial licence restricts high-risk uses.
+- **Video:** under 3:00, public on YouTube, in English. It must show the real QNX guest running live, not audio computed beforehand.
+- **Repo:** public with the MIT licence detected. Pin model and asset revisions and hashes, and credit every dependency with its real licence.
+- **Freeze:** tag the submitted commit, and keep the repo, assets and video available until Jan 29 2027, 17:00 EST.
 
 ## The three laws (the core of the entry)
 
