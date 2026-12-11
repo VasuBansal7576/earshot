@@ -1,0 +1,9 @@
+.DS_Store
+*.onnx
+*.pt
+*.ckpt
+*.wav
+/models/weights/
+/build/
+/qnx800/
+.env

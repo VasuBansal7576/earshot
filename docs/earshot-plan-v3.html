@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earshot: the full build spec (v3, Dec 11 2026)</title>
+<style>
+  :root{
+    --ink:#0f1b2d; --ink2:#33415c; --muted:#5b6b85; --line:#dfe5ee;
+    --bg:#f7f8fb; --card:#ffffff; --teal:#0f8b8d; --teal-soft:#e3f4f4;
+    --amber:#e8590c; --amber-soft:#fff0e6; --navy:#16325c; --navy-soft:#e8eef8;
+    --red:#c92a2a; --green:#2b8a3e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--teal)}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:#eef2f7;border-radius:4px;padding:1px 5px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .4em}
+  h2{font-size:2rem}
+  h3{font-size:1.2rem}
+  h4{margin:1.6em 0 .2em;font-size:1.05rem;color:var(--navy)}
+  p{margin:.4em 0 1em}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:.6em}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .lead{font-size:1.12rem;color:var(--ink2);max-width:800px}
+  .small{font-size:.88rem;color:var(--muted)}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,27,45,.96);backdrop-filter:blur(6px)}
+  nav .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:12px;padding-bottom:12px}
+  nav a{color:#c9d3e3;text-decoration:none;font-size:.86rem}
+  nav a:hover{color:#fff}
+  nav .brand{color:#fff;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;margin-right:8px}
+
+  header.hero{background:radial-gradient(1200px 500px at 80% -10%,#1f4d7a 0,transparent 60%),linear-gradient(160deg,#0f1b2d 0,#16325c 100%);
+       color:#fff;padding:84px 0 76px}
+  .hero h1{font-size:clamp(2.2rem,5.2vw,3.7rem);margin-bottom:.25em}
+  .hero h1 em{font-style:normal;color:#ffb27a}
+  .hero .sub{font-size:1.2rem;color:#d4deee;max-width:720px}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .tag{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:.84rem;color:#e6ecf5}
+  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center}
+  .promise{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:22px 24px}
+  .promise>div{display:flex;gap:12px;align-items:flex-start;margin:10px 0;color:#e6ecf5}
+  .promise b{color:#fff}
+  .dot{flex:0 0 12px;height:12px;border-radius:50%;margin-top:7px}
+
+  .verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .verdict>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .verdict .n{font-family:Georgia,serif;font-size:1.45rem;color:var(--navy);line-height:1.15}
+  .verdict .hot .n{color:var(--amber)}
+
+  .tablewrap{overflow-x:auto;margin-top:20px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+  table{width:100%;border-collapse:collapse;min-width:820px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:.91rem}
+  th{background:#f1f4f9;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  tr.us td{background:var(--teal-soft)}
+  td.id{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--muted);white-space:nowrap}
+  .good{color:var(--green);font-weight:600}.bad{color:var(--red);font-weight:600}.warn{color:#8a5a00;font-weight:600}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+  .card .num{font-family:Georgia,serif;font-size:.95rem;color:var(--muted)}
+  .card.safety{border:2px solid var(--amber);background:var(--amber-soft)}
+  .card.hero2{border:2px solid var(--teal);background:var(--teal-soft)}
+  .card.navy{border:2px solid var(--navy);background:var(--navy-soft)}
+  .card .how{font-size:.87rem;color:var(--ink2);border-top:1px dashed #c6cfdc;padding-top:12px;margin-top:14px}
+  .card .how div{margin:.35em 0}
+
+  .diagram{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:26px}
+  .diagram svg{width:100%;height:auto;display:block}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .why div{background:var(--card);border-left:4px solid var(--navy);border-radius:8px;padding:16px 18px;font-size:.94rem}
+  .why div.amber{border-left-color:var(--amber)}
+  .why div.teal{border-left-color:var(--teal)}
+
+  .lat{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .stack{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:16px 0 8px;font-size:.8rem;font-weight:600}
+  .stack span{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden}
+  .axis{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+
+  .story{margin-top:26px;display:grid;gap:10px}
+  .beat{display:grid;grid-template-columns:92px 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;align-items:start}
+  .beat .tc{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--teal);font-size:.98rem}
+  .beat.hl{border-color:var(--amber);background:var(--amber-soft)}
+  .beat.hl .tc{color:var(--amber)}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .box ul,.box ol{margin:.4em 0 0;padding-left:1.2em}
+  .box li{margin:.4em 0}
+  .pill{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .pill.h{background:#ffe3e3;color:var(--red)} .pill.m{background:#fff3bf;color:#8a5a00} .pill.l{background:#d3f9d8;color:var(--green)} .pill.n{background:var(--navy-soft);color:var(--navy)}
+  .pill.core{background:var(--navy);color:#fff} .pill.edge{background:var(--amber);color:#fff} .pill.stretch{background:#e9ecef;color:#495057}
+
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:.9rem;color:var(--ink2)}
+  .legend span{display:flex;gap:8px;align-items:center}
+
+  .miracle{background:linear-gradient(160deg,#0b3d3e 0,#0f8b8d 140%);color:#e6f6f6;border-top:none}
+  .miracle h2{color:#fff}
+  .miracle .lead{color:#d2efef}
+  .miracle .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .miracle .grid div{border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:20px;background:rgba(255,255,255,.06)}
+  .miracle h3{color:#ffd8a8}
+  .miracle code{background:rgba(255,255,255,.14);color:#fff}
+  .miracle a{color:#c3fae8}
+
+  .vision{background:linear-gradient(160deg,#0f1b2d 0,#16325c 100%);color:#e6ecf5;border-top:none}
+  .vision h2{color:#fff}
+  .vision .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .vision .grid div{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;background:rgba(255,255,255,.04)}
+  .vision h3{color:#ffb27a}
+  .vision a{color:#9fe3e4}
+
+  .check li{list-style:none;margin-left:-1.2em;padding-left:1.8em;position:relative}
+  .check li::before{content:"☐";position:absolute;left:0;color:var(--teal);font-weight:700}
+
+  .sources ol{padding-left:1.3em;font-size:.86rem;color:var(--ink2)}
+  .sources li{margin:.35em 0}
+  footer{padding:32px 0;color:var(--muted);font-size:.85rem;text-align:center}
+
+  @media (max-width:860px){
+    .hero-grid,.two{grid-template-columns:1fr}
+    .verdict,.cards,.why,.vision .grid,.miracle .grid{grid-template-columns:1fr}
+    h2{font-size:1.6rem}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">Earshot · spec v3</span>
+  <a href="#miracle">The unlock</a>
+  <a href="#laws">Three laws</a>
+  <a href="#features">Every feature</a>
+  <a href="#arch">Architecture</a>
+  <a href="#latency">Latency</a>
+  <a href="#gate">Proof</a>
+  <a href="#field">vs the field</a>
+  <a href="#judging">Judging</a>
+  <a href="#video">Video</a>
+  <a href="#repo">Repo</a>
+  <a href="#limits">Limits</a>
+  <a href="#risks">Risks</a>
+  <a href="#you">Only you</a>
+  <a href="#sources">Sources</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" style="color:#7fd6d7">QNX Global Hackathon · Robotics &amp; Medical · full build spec · Dec 11 2026</div>
+      <h1>Earshot: it can <em>mute the world.</em><br>It can't make you deaf to danger.</h1>
+      <p class="sub">An open-source AI hearing aid on QNX 8.0. A 2026 research model separates the sounds around you every 6 ms. You choose what you hear. Three laws, enforced by QNX rather than by the AI, keep you safe when the AI is wrong, late or dead.</p>
+      <div class="tags">
+        <span class="tag">QNX 8.0 aarch64 on the M4's own CPU</span>
+        <span class="tag">AI in the 6 ms audio path</span>
+        <span class="tag">Real hearing-aid fitting (NAL-R)</span>
+        <span class="tag">Big → small → safe fallback</span>
+        <span class="tag">Mac + phone + earbuds, $0</span>
+      </div>
+    </div>
+    <div class="promise">
+      <div><span class="dot" style="background:#a5d8ff"></span><span><b>Law 1: never silent.</b> If the AI crashes or runs late, you still hear the world, within one 6 ms block.</span></div>
+      <div><span class="dot" style="background:#ffb27a"></span><span><b>Law 2: never deaf to danger.</b> Sirens and smoke alarms always get through, whatever the AI or the sliders say.</span></div>
+      <div><span class="dot" style="background:#ff8787"></span><span><b>Law 3: never too loud.</b> A loudness ceiling the AI can't reach. Even a broken AI can't hurt your ears.</span></div>
+      <p class="small" style="color:#b9c6da;margin:12px 0 0">Each law is a test that runs thousands of times under load. Every number in the README comes from its log.</p>
+    </div>
+  </div>
+</header>
+
+<!-- SUMMARY -->
+<section style="padding-top:48px">
+  <div class="wrap">
+    <div class="eyebrow">What we are building</div>
+    <h2>The only entry judges will hear, with proof as strong as the best entry they'll read</h2>
+    <p class="lead">Every top Robotics &amp; Medical entry is something you watch, like a ventilator or a robot arm, and their AI sits beside the control loop. Earshot's AI <i>is</i> the product: it changes what a person hears, live. Around it we build what no rival has: a real hearing-aid fitting, a three-step fallback instead of an on/off switch, and three safety laws that only make sense in someone's ear.</p>
+    <div class="verdict">
+      <div class="hot"><div class="n">Deadline: Mon Dec 15, 2:00 PM ET</div><p class="small">Submit early. Stage 1 is pass/fail on the required parts. Every feature below has a tier, so the core always ships.</p></div>
+      <div><div class="n">Targets</div><p class="small">Best of Robotics &amp; Medical ($4k) plus <i>Best use of QNX-specific technologies</i> ($3.5k). The Grand Prize ($10k) only if the proof is as strong as Tidal's.</p></div>
+      <div><div class="n">Cost: $0</div><p class="small">M4 MacBook Air, phone, boAt earbuds. Every model, dataset and tool here is free and open (MIT, Apache-2.0, CC BY, CC0).</p></div>
+    </div>
+    <div class="legend">
+      <span><span class="pill core">core</span> must ship; without it, the entry fails</span>
+      <span><span class="pill edge">edge</span> what puts us above the field</span>
+      <span><span class="pill stretch">stretch</span> if there's room; cut first</span>
+    </div>
+  </div>
+</section>
+
+<!-- MIRACLE -->
+<section id="miracle" class="miracle">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#c3fae8">The unlock (found Dec 11)</div>
+    <h2>QNX now runs on the Mac's real CPU, not a 60× slower emulator</h2>
+    <p class="lead">The old blocker: QEMU on Apple Silicon could only run QNX in software emulation, about 60× slower than real hardware (whisper-qnx: 10.6 s vs ~130 ms per command). That's far too slow for 6 ms audio blocks. On Dec 7 the entry <b>qnx-hvf</b> published three QEMU fixes that let QNX 8.0 aarch64 run under Apple's hypervisor at close to native speed. Their licence is Apache-2.0, and a prebuilt macOS arm64 QEMU is included.</p>
+    <div class="grid">
+      <div><h3>What they fixed</h3><p>A CPU ID field (<code>ID_AA64PFR0_EL1.GIC</code>) left at 0, so QNX's startup looked for the wrong interrupt controller. Memory accesses QEMU couldn't decode, which crashed it. And timer wake-ups rounded to whole milliseconds on macOS.</p></div>
+      <div><h3>What it measured</h3><p>A 1,000-per-second <code>SCHED_FIFO</code> loop went from missing 6,369–6,779 of 14,000 deadlines to missing 2–138, with no extra CPU use. Disk, network, ssh and TPM all work.</p></div>
+      <div><h3>What it means for us</h3><p>Aurchestra's small model ran at 4.47 ms per block on a Raspberry Pi 4. An M4 core is several times faster, so both models should fit in the 6 ms block, inside QNX, on your laptop. We confirm this with the first measurement before building anything else.</p></div>
+    </div>
+    <p class="small" style="color:#c9e9e9;margin-top:20px">Honest notes. It's untested on an M4 with macOS 26.2, so booting it is the first job. Their patches still show small timing misses, so we publish ours rather than claim perfect timing. qnx-hvf is in Developer Tooling, a different category; we credit them in the README, the video and CREDITS. Cloud alternative, ruled out: the QNX AMI on AWS costs $0.45/h in software on top of the server, and free AWS credits don't cover Marketplace software. GitHub's free Arm runners have no KVM.</p>
+  </div>
+</section>
+
+<!-- LAWS -->
+<section id="laws">
+  <div class="wrap">
+    <div class="eyebrow">The heart of the entry</div>
+    <h2>Earshot's three laws</h2>
+    <p class="lead">Rivals prove "the AI can crash and nothing bad happens." That's table stakes. These three promises only make sense for a device in your ear. Each is enforced by plain code and QNX features, never by the AI, and each has a test that runs thousands of times.</p>
+    <div class="cards">
+      <div class="card navy">
+        <div class="num">Law 1</div>
+        <h3>Never silent</h3>
+        <p>The AI may crash, hang or run late. You still hear the world, never a gap.</p>
+        <div class="how">
+          <div><b>Mechanism:</b> <code>earshot-out</code> runs on a hard 6 ms clock. It uses AI audio only if it's ready in time, otherwise it falls back down the ladder to passthrough. Every switch is an equal-power crossfade, so there are no clicks. QPLMS restarts a dead AI, which warms up its streaming state before fading back in.</div>
+          <div><b>Test:</b> <code>kill -9</code> the AI 1,000 times at random moments, plus 1,000 "AI hangs" (SIGSTOP).</div>
+          <div><b>Pass:</b> 0 silent blocks; longest gap ≤ 1 block; restart and fade-back times published.</div>
+        </div>
+      </div>
+      <div class="card safety">
+        <div class="num">Law 2</div>
+        <h3>Never deaf to danger</h3>
+        <p>Mute traffic, mute everything. A siren or smoke alarm still comes through, from the right direction.</p>
+        <div class="how">
+          <div><b>Mechanism:</b> <code>earshot-safety</code> is plain signal code with no AI, at the top priority (FIFO 63). It detects siren sweeps (wail, yelp, hi-lo), the smoke-alarm three-beep pattern and the CO four-beep pattern, and car horns. On detection, the raw sound from both ears goes through at full level, the AI mix is lowered 12 dB, and the phone flashes. It holds 2 s after the last detection.</div>
+          <div><b>Test:</b> 500 sirens and alarms at −10…+10 dB SNR with every slider at −∞, plus 1 hour of decoys (music, whistles, kettle, birds).</div>
+          <div><b>Pass:</b> ≥ 99% detected; p99 detection time published; output level ≥ input level; false alarms per hour published.</div>
+        </div>
+      </div>
+      <div class="card" style="border:2px solid var(--red);background:#fff5f5">
+        <div class="num">Law 3</div>
+        <h3>Never too loud</h3>
+        <p>No AI bug, slider or loud room can push sound above a safe ceiling or make it jump suddenly.</p>
+        <div class="how">
+          <div><b>Mechanism:</b> the last stage of <code>earshot-out</code> is a peak limiter with a hard ceiling, a cap on total gain, and a limit on how fast gain can rise (dB per block). Real hearing aids have a maximum output (MPO) for exactly this reason. secpol stops AI processes from writing to the output ring, so their audio must pass the limiter.</div>
+          <div><b>Test:</b> 10,000 "loudness attacks": a fault-injected AI outputs full-scale noise or +40 dB spikes, sliders at max, plus a loud-room scene.</div>
+          <div><b>Pass:</b> peak output never above the ceiling (max published to 0.01 dB); gain rise never above the slew limit; the attack is visible in the log.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">Everything that goes in</div>
+    <h2>Every feature, grouped by part</h2>
+    <p class="lead">Each row says what the feature does, how it's built and how we prove it. The tier says what gets cut first if we run short. <span class="pill core">core</span> <span class="pill edge">edge</span> <span class="pill stretch">stretch</span></p>
+
+    <h4>A · The hearing AI</h4>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Feature</th><th>What it does</th><th>How it's built</th><th>Proof</th><th>Tier</th></tr>
+      <tr><td class="id">A1</td><td><b>Aurchestra inside QNX</b></td><td>Separates binaural 16 kHz sound into tracks, one per sound type, every 6 ms block.</td><td>UW's MIT weights, exported to ONNX one step at a time with streaming state in and out. Run with ONNX Runtime on QNX, from QNX's own package or the qnx-ports recipe that another entry already built. Intra-op threads pinned.</td><td>Parity test: the same input through PyTorch on the Mac and ORT on QNX gives max error ≤ 1e-4 and output SNR ≥ 60 dB.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">A2</td><td><b>Reality mixer</b></td><td>A gain for each sound type, from −∞ to +12 dB: voices up, espresso off, birds up.</td><td>Gains applied in <code>earshot-out</code> per track, slew-limited so changes are smooth. Set from the phone, from <code>/dev/earshot/mix</code> or from a preset.</td><td>Mixer test: set gains, measure each track's level against ground-truth stems.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">A3</td><td><b>"What's around you" meters</b></td><td>Live chips on the phone showing which sounds are present right now, and how loud.</td><td>Energy of each separated track, using the 20-output checkpoint if it fits the time budget (else the 5 chosen classes). Free: no extra sound-event model.</td><td>Meter vs ground truth on scripted scenes (presence accuracy published).</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">A4</td><td><b>Three-step fallback ladder</b></td><td>Big model → small model → plain passthrough, chosen fresh every block. Quality slides down gently under load instead of cutting out.</td><td><code>earshot-ai-big</code> (1.9M params, ~12.3 dB) on cores 1–2 and <code>earshot-ai-small</code> (0.5M, ~10.8 dB) on core 3 both run every block. <code>earshot-out</code> picks the best one that's ready by the deadline, with crossfades between steps.</td><td>Load sweep: speech SNR gain vs CPU load, with time spent on each step. That's the chart nobody else has.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">A5</td><td><b>Presets</b></td><td>One tap: Café (voices up), Street (traffic down, safety on), Focus (everything but speech off), Nature (birds up), Home (knocks and alarms up).</td><td>Preset files on the QNX side, served by the resource manager.</td><td>Each preset applied in a scripted scene; before/after clips on the try-it page.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">A6</td><td><b>Streaming-state recovery</b></td><td>After a restart or overrun, the AI catches up cleanly instead of producing garbage.</td><td>Re-initialise the model's buffers, warm up for 4 blocks while muted, then crossfade in.</td><td>Part of the Law 1 test: no artefact spike after fade-in (measured).</td><td><span class="pill core">core</span></td></tr>
+    </table></div>
+
+    <h4>B · The hearing-aid layer (this makes it a hearing aid, not a sound filter)</h4>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Feature</th><th>What it does</th><th>How it's built</th><th>Proof</th><th>Tier</th></tr>
+      <tr><td class="id">B1</td><td><b>NAL-R fitting</b></td><td>Turns a hearing profile (audiogram) into the right boost for each pitch: the published prescription rule real audiologists use.</td><td>Written in C for <code>earshot-out</code>, checked against Clarity's MIT Python NAL-R implementation.</td><td>C vs reference gains within 0.1 dB at every band.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">B2</td><td><b>4-band compressor</b></td><td>Makes soft sounds audible without making loud sounds painful, as in real hearing aids.</td><td>Wide dynamic range compression in 4 bands, checked against Clarity's compressor.</td><td>Input/output curves plotted from the logs.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">B3</td><td><b>Loudness ceiling (Law 3)</b></td><td>Hard output ceiling, a total gain cap and a gain slew limit.</td><td>Last stage before output; no allocation, fixed work per block.</td><td>Law 3 test, 10,000 attacks.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">B4</td><td><b>Hearing-loss profiles</b></td><td>Built-in mild, moderate and sloping high-frequency audiograms for the demo and the tests.</td><td>Standard audiogram shapes, as in Clarity's listener sets.</td><td>Used in the HASPI scoring (H2).</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">B5</td><td><b>Phone hearing check</b></td><td>A 2-minute tone check through the earbuds that fills in your own profile. Labelled "uncalibrated, not medical".</td><td>Up-down tones at 250, 500, 1k, 2k, 4k and 6 kHz per ear. The result goes to <code>/dev/earshot/fit</code>.</td><td>Shown live in the video; never used for any accuracy claim.</td><td><span class="pill stretch">stretch</span></td></tr>
+    </table></div>
+
+    <h4>C · The safety lane (Law 2)</h4>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Feature</th><th>What it does</th><th>How it's built</th><th>Proof</th><th>Tier</th></tr>
+      <tr><td class="id">C1</td><td><b>Siren detector</b></td><td>Recognises wail, yelp and hi-lo sirens, including as they pass with a Doppler shift.</td><td>Band-pass 500–1,800 Hz, pitch tracking, then checks the pitch rises and falls at a siren's pace. Plain C, no AI.</td><td>Law 2 test (500 events, −10…+10 dB SNR).</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">C2</td><td><b>Smoke and CO alarm detector</b></td><td>Recognises the standard three-beep smoke pattern and four-beep CO pattern, high-pitched (~3 kHz) and low-pitched (520 Hz) alarms.</td><td>Narrow-band energy plus beep timing.</td><td>Law 2 test, with the "home alone" scene.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">C3</td><td><b>Car horn detector</b></td><td>Recognises a sustained loud horn.</td><td>Harmonic stack around 400–500 Hz, duration and level.</td><td>Street scene and decoy test.</td><td><span class="pill stretch">stretch</span></td></tr>
+      <tr><td class="id">C4</td><td><b>Danger override</b></td><td>On detection: raw sound from both ears at full level (direction kept), AI mix lowered 12 dB, phone alert, 2 s hold.</td><td><code>earshot-safety</code> writes a flag; <code>earshot-out</code> must obey it. The AI can't touch it (secpol).</td><td>Output level at least the input level during every event.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">C5</td><td><b>Bounded, measured compute</b></td><td>The detector always finishes fast, whatever the input.</td><td>No allocation, fixed loops, worst-case time measured over 1M blocks.</td><td>Worst-case execution time published.</td><td><span class="pill core">core</span></td></tr>
+    </table></div>
+
+    <h4>D · Never silent (Law 1)</h4>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Feature</th><th>What it does</th><th>How it's built</th><th>Proof</th><th>Tier</th></tr>
+      <tr><td class="id">D1</td><td><b>Deadline-driven output</b></td><td>Sound leaves on time every 6 ms, whatever the AI does.</td><td>A QNX timer pulse wakes <code>earshot-out</code> (FIFO 62); it never waits on the AI.</td><td>Deadline-miss count over 1M blocks.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">D2</td><td><b>Click-free switching</b></td><td>No pops when the ladder changes step or the safety lane takes over.</td><td>One-block equal-power crossfades.</td><td>Peak-to-neighbour artefact metric at each switch.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">D3</td><td><b>Automatic restart</b></td><td>A crashed AI comes back by itself.</td><td>QPLMS restarts it; it warms up (A6) and fades in.</td><td>Median and worst restart times published.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">D4</td><td><b>Host stall handling</b></td><td>If the Mac delivers audio late, QNX keeps time and logs it as a host fault, not a QNX miss.</td><td>A 2-block jitter buffer in <code>earshot-io</code>. Underruns are counted separately.</td><td>Host vs guest faults reported in separate columns.</td><td><span class="pill core">core</span></td></tr>
+    </table></div>
+
+    <h4>E · QNX system design (the "Best use of QNX" bonus)</h4>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Feature</th><th>What it does</th><th>How it's built</th><th>Proof</th><th>Tier</th></tr>
+      <tr><td class="id">E1</td><td><b>Small programs, fixed priorities and cores</b></td><td>Each job in its own process: io, safety, out, ai-big, ai-small, ctl, trace, chaos.</td><td>SCHED_FIFO priorities, <code>ThreadCtl</code> run masks, <code>mlockall</code>, pre-faulted memory.</td><td>Priority test: output at FIFO 62 vs FIFO 10 under CPU hogs.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">E2</td><td><b>Shared-memory rings and pulses</b></td><td>Audio moves between processes with no copies and no locks in the hot path.</td><td>Locked shared-memory rings (single writer each); QNX pulses for wake-ups.</td><td>Per-block hand-off times in the trace.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">E3</td><td><b><code>/dev/earshot</code> resource manager</b></td><td>The whole device is controlled through files: <code>mix</code>, <code>preset</code>, <code>fit</code>, <code>stats</code>, <code>laws</code>, <code>chaos</code>.</td><td><code>earshot-ctl</code>, a QNX resource manager. <code>echo speech=+6 &gt; /dev/earshot/mix</code> works from the shell.</td><td>Shown in the video and the codelab.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">E4</td><td><b>Boxed-in AI</b></td><td>The AI can't write to the output, touch the safety lane, use the network or gain privileges.</td><td>secpol types for each process; <code>procmgr_ability</code> drops everything the AI doesn't need.</td><td>Denial test: every forbidden action returns EPERM and is logged.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">E5</td><td><b>Full traceability</b></td><td>Every block leaves a record; the kernel's own trace backs it up.</td><td>Per-block JSONL (sequence, arrival, AI done times, ladder step, safety flag, peak, limiter reduction, slack), plus tracelogger and slog2.</td><td>Every README number links to the log line that produced it.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">E6</td><td><b>Kernel trace in the browser</b></td><td>A zoomable timeline of each block, and of the kill moment.</td><td>tracelogger output converted to Chrome trace JSON and opened in Perfetto's web UI.</td><td>Screenshot in the README; clip in the video.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">E7</td><td><b>Starts at boot</b></td><td>Power on, and Earshot is listening.</td><td>Started from the image's startup script; time to first sound measured.</td><td>Boot-to-sound time published.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">E8</td><td><b>A real QNX sound device</b></td><td>Audio enters QNX through a sound driver instead of the network.</td><td>QEMU's virtio-sound with CoreAudio, plus the Apache-2.0 <code>qnx-virtio-snd</code> driver from another entry (credited).</td><td>Same tests through both paths.</td><td><span class="pill stretch">stretch</span></td></tr>
+    </table></div>
+
+    <h4>F · The Mac side: <code>earshot-world</code></h4>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Feature</th><th>What it does</th><th>How it's built</th><th>Proof</th><th>Tier</th></tr>
+      <tr><td class="id">F1</td><td><b>Virtual scenes</b></td><td>3D sound worlds heard "through your ears": café, street, kitchen, park, home alone (smoke alarm).</td><td>Python, with sources placed in 3D using CIPIC head-related transfer functions (a head the model never trained on). Seeded and repeatable. Clean stems saved as ground truth.</td><td>Every scene's recipe and seed is in the repo.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">F2</td><td><b>Sound sources</b></td><td>Voices, background, music, siren with Doppler, smoke and CO beeps, horn.</td><td>LibriSpeech voices (CC BY 4.0), CC0 Freesound clips, music and alarms we synthesise ourselves.</td><td><code>ASSETS.md</code> lists every file's licence.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">F3</td><td><b>Audio bridge</b></td><td>Streams 96-sample stereo blocks into QNX and back.</td><td>TCP over QEMU port forwarding, with sequence numbers and timestamps. QNX owns the clock; the Mac follows it.</td><td>Host-side jitter logged separately (D4).</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">F4</td><td><b>Real-room mode</b></td><td>Your actual room, live or recorded: your voice, a siren played from the phone, a kettle.</td><td>The Mac's microphones, or a stereo recording made on the phone, fed through the same bridge.</td><td>Published clip, labelled "real room, no ground truth".</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">F5</td><td><b>Hearing-loss simulator (the empathy flip)</b></td><td>Lets judges hear the café as someone with moderate hearing loss does, then with Earshot.</td><td>Clarity's MIT MSBG simulator. Three versions of the same moment: normal hearing / with loss / with loss + Earshot (the simulator applied after Earshot's output).</td><td>HASPI scores for all three (H2).</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">F6</td><td><b>Exact audio capture</b></td><td>The video uses the true audio, not a Bluetooth re-recording.</td><td>Writes a WAV of everything it sends and receives; ffmpeg muxes it with the screen recording.</td><td>The video's audio matches the log.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">F7</td><td><b>Earbud playback</b></td><td>You wear the result live.</td><td>CoreAudio to the boAt earbuds. Bluetooth delay is real; it's stated and measured separately (H8).</td><td>On camera.</td><td><span class="pill core">core</span></td></tr>
+    </table></div>
+
+    <h4>G · The phone app (served by QNX itself)</h4>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Feature</th><th>What it does</th><th>How it's built</th><th>Proof</th><th>Tier</th></tr>
+      <tr><td class="id">G1</td><td><b>Mixer screen</b></td><td>Sliders for each sound type, live meters (A3), presets (A5).</td><td>A single HTML page plus WebSocket, served by <code>earshot-ctl</code> inside QNX and reached over home Wi-Fi through QEMU port forwarding.</td><td>Screen-mirrored in the video.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">G2</td><td><b>Laws panel</b></td><td>Three lights with live counters: silent blocks 0, alarms passed n/n, peak vs ceiling.</td><td>Reads <code>/dev/earshot/laws</code>.</td><td>Matches the gate log.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">G3</td><td><b>Ladder and timing view</b></td><td>Shows BIG / SMALL / SAFE live, with a sparkline of time to spare per block.</td><td>Reads <code>/dev/earshot/stats</code>.</td><td>Matches the trace.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">G4</td><td><b>Chaos panel</b></td><td>Buttons to break it on camera: kill the AI, hang the AI, CPU storm, loudness attack, inject siren, starve the AI.</td><td>Writes to <code>/dev/earshot/chaos</code>; <code>earshot-chaos</code> carries out each fault and logs it.</td><td>Every press is in the log with its outcome.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">G5</td><td><b>Fitting screen</b></td><td>Pick a hearing profile (B4) or run the check (B5); see the audiogram and NAL-R gain curve.</td><td>Writes to <code>/dev/earshot/fit</code>.</td><td>Gain curve matches B1's test.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">G6</td><td><b>Empathy switch</b></td><td>Normal / with hearing loss / with loss + Earshot.</td><td>Tells <code>earshot-world</code> which simulator path to play.</td><td>Same clips as F5.</td><td><span class="pill edge">edge</span></td></tr>
+    </table></div>
+
+    <h4>H · Measurement and quality</h4>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Feature</th><th>What it does</th><th>How it's built</th><th>Tier</th></tr>
+      <tr><td class="id">H1</td><td><b>Separation scores</b></td><td>SNR and SI-SNR gain per sound type, on 200 seeded scenes, bad classes included.</td><td>Ground-truth stems from F1.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">H2</td><td><b>Hearing-aid intelligibility scores</b></td><td>HASPI v2, the measure the Clarity hearing-aid challenges use, for normal / with loss / with loss + Earshot.</td><td>Clarity's MIT HASPI code on the Mac, run on audio QNX produced.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">H3</td><td><b>Million-block torture run</b></td><td>1,000,000 blocks (about 100 minutes) with random faults every few seconds.</td><td>A script drives <code>earshot-chaos</code>; results in one table.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">H4</td><td><b>Replay determinism</b></td><td>The same input and seed, with no faults, gives bit-identical output.</td><td>Fixed thread counts; hash of the output stream.</td><td><span class="pill stretch">stretch</span></td></tr>
+      <tr><td class="id">H5</td><td><b>Latency inside QNX</b></td><td>Sample in → sample out, for each lane and ladder step.</td><td><code>ClockCycles()</code> stamps; p50/p99/max.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">H6</td><td><b>Acoustic loop with the phone</b></td><td>Real-world delay from a sound in the room to the sound out of the Mac.</td><td>The phone plays a click near the Mac mic and records both it and the Mac speaker's output; the gap is the full delay. The method is in the README.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">H7</td><td><b>Fallback curve</b></td><td>Quality vs CPU load across the ladder (A4).</td><td>CPU hogs at rising priority; logs → chart.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">H8</td><td><b>Bluetooth delay, measured and stated</b></td><td>Separates QNX's delay from the earbuds' delay.</td><td>H6 with the Mac speaker vs the earbuds.</td><td><span class="pill edge">edge</span></td></tr>
+    </table></div>
+
+    <h4>I · What judges get</h4>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Feature</th><th>What it does</th><th>Tier</th></tr>
+      <tr><td class="id">I1</td><td><b>README by criterion</b></td><td>Headings that match the four judging criteria. Every claim links to the log line that proves it.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">I2</td><td><b>One command</b></td><td><code>make setup</code> (qnx-hvf QEMU + image), <code>make demo</code>, <code>make gate</code> → <code>PASS 18/18</code>.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">I3</td><td><b>Try-it page</b></td><td>GitHub Pages: every scene in every mode, sliders applied to stems QNX produced, the three law clips, logs to download. No install.</td><td><span class="pill edge">edge</span></td></tr>
+      <tr><td class="id">I4</td><td><b>BUILD / ASSETS / LIMITS / CREDITS</b></td><td>QNX version, target, toolchain; every asset's licence; honest limits; credit to UW Aurchestra, qnx-hvf, Clarity, LibriSpeech, CIPIC.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">I5</td><td><b>Video</b></td><td>Under 3 minutes, storyboard below.</td><td><span class="pill core">core</span></td></tr>
+      <tr><td class="id">I6</td><td><b>Codelab</b></td><td>"Put a neural network in a 6 ms audio loop on QNX", sent as a PR to <code>qnx/codelabs</code>.</td><td><span class="pill stretch">stretch</span></td></tr>
+      <tr><td class="id">I7</td><td><b>Upstream</b></td><td>M4 results reported back to qnx-hvf; a PR to UW's repo adding ONNX streaming export and QNX notes.</td><td><span class="pill stretch">stretch</span></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ARCH -->
+<section id="arch">
+  <div class="wrap">
+    <div class="eyebrow">Why QNX, shown, not told</div>
+    <h2>Nine small programs. The AI is the only one allowed to fail.</h2>
+    <p class="lead">Each program has one job, its own priority and its own core. Audio moves through locked shared-memory rings; wake-ups are QNX pulses. The rule: <b>the AI never touches the output.</b> Only <code>earshot-out</code> writes sound, and only after the loudness limiter.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Earshot process architecture">
+        <style>
+          .bx{rx:12;ry:12}
+          .lbl{font:600 15px -apple-system,Segoe UI,Roboto,sans-serif;fill:#0f1b2d}
+          .sm{font:12.5px -apple-system,Segoe UI,Roboto,sans-serif;fill:#33415c}
+          .wh{font:600 14px -apple-system,Segoe UI,Roboto,sans-serif;fill:#fff}
+          .ws{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:#e3f4f4}
+          .ar{stroke:#33415c;stroke-width:2;fill:none;marker-end:url(#a)}
+          .ard{stroke:#e8590c;stroke-width:2.2;fill:none;stroke-dasharray:6 4;marker-end:url(#a2)}
+        </style>
+        <defs>
+          <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#33415c"/></marker>
+          <marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#e8590c"/></marker>
+        </defs>
+        <!-- Mac -->
+        <rect x="10" y="20" width="180" height="310" class="bx" fill="#e8eef8" stroke="#16325c"/>
+        <text x="100" y="48" text-anchor="middle" class="lbl">Mac · earshot-world</text>
+        <text x="100" y="78" text-anchor="middle" class="sm">virtual scenes (3D audio)</text>
+        <text x="100" y="96" text-anchor="middle" class="sm">or real room (mic)</text>
+        <text x="100" y="114" text-anchor="middle" class="sm">2 ears · 16 kHz · 6 ms</text>
+        <text x="100" y="190" text-anchor="middle" class="sm">hearing-loss simulator</text>
+        <text x="100" y="208" text-anchor="middle" class="sm">HASPI scoring</text>
+        <text x="100" y="280" text-anchor="middle" class="sm">→ earbuds</text>
+        <text x="100" y="298" text-anchor="middle" class="sm">+ exact WAV for video</text>
+        <!-- Phone -->
+        <rect x="10" y="350" width="180" height="150" class="bx" fill="#fff0e6" stroke="#e8590c"/>
+        <text x="100" y="378" text-anchor="middle" class="lbl">Phone</text>
+        <text x="100" y="404" text-anchor="middle" class="sm">mixer · meters</text>
+        <text x="100" y="422" text-anchor="middle" class="sm">laws · ladder view</text>
+        <text x="100" y="440" text-anchor="middle" class="sm">chaos · fitting</text>
+        <text x="100" y="472" text-anchor="middle" class="sm">(page served by QNX)</text>
+        <!-- QNX -->
+        <rect x="220" y="10" width="770" height="500" class="bx" fill="#ffffff" stroke="#0f8b8d" stroke-width="2"/>
+        <text x="236" y="34" class="lbl" fill="#0f8b8d">QNX 8.0 aarch64 · QEMU + HVF (qnx-hvf) on the M4 · 4 vCPUs</text>
+        <!-- io -->
+        <rect x="240" y="60" width="150" height="80" class="bx" fill="#16325c"/>
+        <text x="315" y="90" text-anchor="middle" class="wh">earshot-io</text>
+        <text x="315" y="110" text-anchor="middle" class="ws">FIFO 61 · core 0</text>
+        <text x="315" y="127" text-anchor="middle" class="ws">owns the 6 ms clock</text>
+        <!-- ring -->
+        <rect x="420" y="60" width="140" height="80" class="bx" fill="#e3f4f4" stroke="#0f8b8d"/>
+        <text x="490" y="92" text-anchor="middle" class="lbl">input ring</text>
+        <text x="490" y="114" text-anchor="middle" class="sm">locked shared mem</text>
+        <!-- big / small -->
+        <rect x="600" y="40" width="170" height="60" class="bx" fill="#0f8b8d"/>
+        <text x="685" y="66" text-anchor="middle" class="wh">earshot-ai-big</text>
+        <text x="685" y="86" text-anchor="middle" class="ws">1.9M · FIFO 20 · cores 1–2</text>
+        <rect x="600" y="110" width="170" height="60" class="bx" fill="#3aa6a8"/>
+        <text x="685" y="136" text-anchor="middle" class="wh">earshot-ai-small</text>
+        <text x="685" y="156" text-anchor="middle" class="ws">0.5M · FIFO 21 · core 3</text>
+        <rect x="800" y="40" width="170" height="130" class="bx" fill="#ffffff" stroke="#c92a2a" stroke-dasharray="5 4"/>
+        <text x="885" y="70" text-anchor="middle" class="lbl" fill="#c92a2a">untrusted</text>
+        <text x="885" y="94" text-anchor="middle" class="sm">may crash, hang, be late</text>
+        <text x="885" y="112" text-anchor="middle" class="sm">can't write output</text>
+        <text x="885" y="130" text-anchor="middle" class="sm">no network, no abilities</text>
+        <text x="885" y="148" text-anchor="middle" class="sm">(secpol)</text>
+        <!-- safety -->
+        <rect x="375" y="200" width="170" height="70" class="bx" fill="#e8590c"/>
+        <text x="460" y="228" text-anchor="middle" class="wh">earshot-safety</text>
+        <text x="460" y="250" text-anchor="middle" font-size="12" fill="#fff0e6" font-family="-apple-system,sans-serif">no AI · FIFO 63 · core 0</text>
+        <!-- out -->
+        <rect x="600" y="200" width="370" height="90" class="bx" fill="#16325c"/>
+        <text x="785" y="226" text-anchor="middle" class="wh">earshot-out · FIFO 62 · core 0 · hard 6 ms deadline</text>
+        <text x="785" y="250" text-anchor="middle" font-size="11.5" fill="#c9d3e3" font-family="-apple-system,sans-serif">ladder pick (big → small → raw) → class mixer → danger override</text>
+        <text x="785" y="270" text-anchor="middle" font-size="11.5" fill="#c9d3e3" font-family="-apple-system,sans-serif">→ NAL-R fit + 4-band compressor → loudness limiter (Law 3)</text>
+        <!-- bottom row -->
+        <rect x="240" y="350" width="170" height="80" class="bx" fill="#f1f4f9" stroke="#5b6b85"/>
+        <text x="325" y="378" text-anchor="middle" class="lbl">earshot-ctl</text>
+        <text x="325" y="398" text-anchor="middle" class="sm">resource manager</text>
+        <text x="325" y="416" text-anchor="middle" class="sm">/dev/earshot/* · web</text>
+        <rect x="430" y="350" width="160" height="80" class="bx" fill="#f1f4f9" stroke="#5b6b85"/>
+        <text x="510" y="378" text-anchor="middle" class="lbl">QPLMS + secpol</text>
+        <text x="510" y="398" text-anchor="middle" class="sm">restarts the AI</text>
+        <text x="510" y="416" text-anchor="middle" class="sm">boxes it in</text>
+        <rect x="610" y="350" width="170" height="80" class="bx" fill="#f1f4f9" stroke="#5b6b85"/>
+        <text x="695" y="378" text-anchor="middle" class="lbl">earshot-trace</text>
+        <text x="695" y="398" text-anchor="middle" class="sm">tracelogger · slog2</text>
+        <text x="695" y="416" text-anchor="middle" class="sm">per-block JSONL</text>
+        <rect x="800" y="350" width="170" height="80" class="bx" fill="#fff5f5" stroke="#c92a2a"/>
+        <text x="885" y="378" text-anchor="middle" class="lbl">earshot-chaos</text>
+        <text x="885" y="398" text-anchor="middle" class="sm">kills · hangs · hogs</text>
+        <text x="885" y="416" text-anchor="middle" class="sm">loudness attacks</text>
+        <text x="236" y="480" class="sm">Priority order: safety 63 &gt; out 62 &gt; io 61 &gt; ctl, trace, chaos &gt; AI 20–21. The AI can use 100% of its cores and still can't delay a siren.</text>
+        <!-- arrows -->
+        <path d="M190 95 L238 95" class="ar"/>
+        <path d="M390 100 L418 100" class="ar"/>
+        <path d="M560 88 L598 72" class="ar"/>
+        <path d="M560 115 L598 138" class="ar"/>
+        <path d="M770 70 L790 70 L790 198" class="ar"/>
+        <path d="M685 170 L685 198" class="ar"/>
+        <path d="M465 140 L465 198" class="ar"/>
+        <path d="M545 240 L598 240" class="ard"/>
+        <text x="549" y="230" class="sm" fill="#e8590c" font-size="11">override</text>
+        <path d="M545 140 C 575 165, 600 170, 620 198" class="ar"/>
+        <text x="570" y="180" class="sm">raw</text>
+        <path d="M600 282 L300 282 L300 142" class="ar"/>
+        <path d="M240 125 L192 125" class="ar"/>
+        <text x="196" y="142" class="sm">out</text>
+        <path d="M192 390 L238 390" class="ar"/>
+        <path d="M238 405 L192 405" class="ar"/>
+        <text x="198" y="380" class="sm" font-size="11">Wi-Fi</text>
+      </svg>
+    </div>
+    <div class="why">
+      <div class="amber"><b>Priority, not hope.</b> The safety lane and the output run above everything; the AI runs below. CPU hogs placed between them show the AI degrading down the ladder while the output never misses. That's the "why QNX" chart, measured on QNX itself.</div>
+      <div class="teal"><b>Failure is boring.</b> Kill, hang or starve the AI from the phone's chaos panel: sound steps down to the small model or raw sound within a block, QPLMS restarts the AI, and it fades back in. Every event is in the trace.</div>
+      <div><b>QNX features judges can tick off:</b> resource manager, pulses, shared memory, run masks, <code>mlockall</code>, SCHED_FIFO, timers, QPLMS, secpol, <code>procmgr_ability</code>, slog2, tracelogger. Each is linked to its line of code in the README.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LATENCY -->
+<section id="latency">
+  <div class="wrap">
+    <div class="eyebrow">The delay question, answered honestly</div>
+    <h2>Delay budget: designed, then measured</h2>
+    <p class="lead">Hearing-aid studies put noticeable delay at around 10 ms for open fittings, and higher for closed ones like earbuds. The model sets a floor: a 6 ms block plus 4 ms of look-ahead. So the AI lane is about 10 ms plus compute, and we say so. The raw and safety lanes add only one block. Bluetooth adds much more, which is why we measure it separately and never mix it into QNX's numbers.</p>
+    <div class="lat">
+      <b>AI lane (design)</b>
+      <div class="stack">
+        <span style="flex:6;background:#16325c">6 ms block</span>
+        <span style="flex:4;background:#0f8b8d">4 ms look-ahead</span>
+        <span style="flex:3;background:#e8590c">compute ≤ 3 ms (target)</span>
+        <span style="flex:1;background:#5b6b85">I/O</span>
+      </div>
+      <div class="axis"><span>0</span><span>5 ms</span><span>10 ms</span><span>~14 ms</span></div>
+      <br>
+      <b>Raw + safety lane</b>
+      <div class="stack" style="width:50%">
+        <span style="flex:6;background:#16325c">6 ms block</span>
+        <span style="flex:1;background:#5b6b85">I/O</span>
+      </div>
+      <p class="small" style="margin-top:14px">What we publish: p50/p99/max inside QNX for each lane and ladder step (H5); the real-room delay measured with the phone (H6); and the earbuds' Bluetooth delay on its own (H8). A future version without look-ahead (the paper offers this trade-off) is listed as next steps, not claimed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GATE -->
+<section id="gate">
+  <div class="wrap">
+    <div class="eyebrow">Technological Implementation also breaks ties</div>
+    <h2>The proof: <code>make gate</code>, 18 checks, all logged</h2>
+    <p class="lead">One command boots its own QNX guest, runs every row and ends with <code>PASS 18/18</code>. The README tables are generated from the JSONL it writes. Failing rows are shown, not hidden.</p>
+    <div class="tablewrap"><table>
+      <tr><th>#</th><th>Check</th><th>How</th><th>Pass if</th></tr>
+      <tr><td>1</td><td>Same answers as UW's model</td><td>Fixed audio through PyTorch (Mac) and ORT (QNX), both models</td><td>max error ≤ 1e-4; output SNR ≥ 60 dB</td></tr>
+      <tr><td>2</td><td>Separation works</td><td>200 seeded scenes; SNR and SI-SNR gain per class</td><td>speech gain ≥ 6 dB; all classes published</td></tr>
+      <tr><td>3</td><td>Helps a listener with hearing loss</td><td>HASPI v2: with loss vs with loss + Earshot, 3 profiles</td><td>score improves for every profile; numbers published</td></tr>
+      <tr><td>4</td><td>Keeps up in real time</td><td>100,000 blocks; compute time for each model</td><td>big p99 ≤ 3 ms target (hard limit 4.5 ms); small p99 published</td></tr>
+      <tr><td>5</td><td>Law 1: kills</td><td><code>kill -9</code> 1,000× at random moments</td><td>0 silent blocks; max gap ≤ 1 block</td></tr>
+      <tr><td>6</td><td>Law 1: hangs</td><td>SIGSTOP 1,000×, resumed after 0.1–5 s</td><td>0 silent blocks; ladder steps logged</td></tr>
+      <tr><td>7</td><td>Restart</td><td>QPLMS restart + warm-up + fade-in after each kill</td><td>median and worst published; no artefact spike</td></tr>
+      <tr><td>8</td><td>Law 2: alarms</td><td>500 sirens, smoke and CO patterns at −10…+10 dB SNR, all sliders −∞</td><td>≥ 99% detected; output ≥ input level; p99 detection time published</td></tr>
+      <tr><td>9</td><td>Law 2: false alarms</td><td>1 hour of decoys (music, whistles, kettle, birds)</td><td>rate per hour published; goal ≤ 1</td></tr>
+      <tr><td>10</td><td>Law 3: loudness</td><td>10,000 attacks: full-scale AI noise, +40 dB spikes, sliders at max</td><td>peak never above the ceiling; gain rise never above the slew limit</td></tr>
+      <tr><td>11</td><td>Priority protects output</td><td>CPU hogs on all cores; output at FIFO 62 vs FIFO 10</td><td>FIFO 62: 0 guest-caused misses; FIFO 10: misses shown</td></tr>
+      <tr><td>12</td><td>Fallback curve</td><td>Load sweep, hogs at rising priority</td><td>quality slides down step by step; 0 silent blocks</td></tr>
+      <tr><td>13</td><td>AI is boxed in</td><td>AI tries to write output, write safety, open a socket, raise priority</td><td>all EPERM, all logged</td></tr>
+      <tr><td>14</td><td>Fitting is correct</td><td>C NAL-R and compressor vs Clarity's reference</td><td>within 0.1 dB at every band</td></tr>
+      <tr><td>15</td><td>Safety lane is bounded</td><td>Worst-case time over 1M blocks</td><td>published; well under 1 ms</td></tr>
+      <tr><td>16</td><td>Delay inside QNX</td><td>Sample stamps, each lane and ladder step</td><td>p50/p99/max published</td></tr>
+      <tr><td>17</td><td>Million-block torture</td><td>1,000,000 blocks, random faults every few seconds</td><td>0 silent blocks, 0 law violations</td></tr>
+      <tr><td>18</td><td>Boot to sound</td><td>Cold boot of the image to first output block</td><td>time published</td></tr>
+    </table></div>
+    <p class="small">Outside the gate, documented by hand: the acoustic loop with the phone (H6/H8) and the real-room clip (F4). Timing note: the guest runs on macOS, so we record that the Mac was otherwise idle, and we publish host stalls separately from QNX misses.</p>
+  </div>
+</section>
+
+<!-- FIELD -->
+<section id="field">
+  <div class="wrap">
+    <div class="eyebrow">Why the others start to look okay</div>
+    <h2>What the best rivals prove, and what Earshot adds</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Entry</th><th>Their strength</th><th>What Earshot has that they don't</th></tr>
+      <tr><td><b>Tidal</b> (ventilator)</td><td>100 kills, 0.84 ms median gap; 18/18 tests; secure secpol; codelab</td><td>As many tests, plus three laws a person can hear, a graded fallback instead of a switch, and a clinical score (HASPI)</td></tr>
+      <tr><td><b>Tether</b> (AI ventilator + checker)</td><td>Simplex-style checker; 29 checks; official codelab PR</td><td>The AI is the product, in a 6 ms loop, not an advisor next to it; a fitting prescription; loudness safety</td></tr>
+      <tr><td><b>Grabbit</b> (robot arm, team of 7)</td><td>Real Pi 5 hardware; AI on QNX; 0.49 ms vs 137 ms priority test</td><td>A real-room clip and a real acoustic delay measurement, built solo with $0; judges can hear it in the video</td></tr>
+      <tr><td><b>Robot head</b></td><td>Real Pi 5; face AI on QNX; safe home in 0.3 s</td><td>Fails gracefully through two AI levels before the safe mode</td></tr>
+      <tr><td><b>Quiet Car Voice</b> (audio, Automotive)</td><td>QNX audio engine; 1,000-stop guard test; try-it page</td><td>A live AI changing what a person hears; hearing-aid fitting; the empathy flip</td></tr>
+      <tr class="us"><td><b>Earshot</b></td><td colspan="2">The only hearing entry we found. The only entry where a research-grade AI runs inside QNX's hard audio deadline, with a fallback ladder, three tested laws and a clinical metric.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- JUDGING -->
+<section id="judging">
+  <div class="wrap">
+    <div class="eyebrow">Four equal criteria</div>
+    <h2>How each judging criterion gets a clear yes</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Criterion</th><th>What judges look for</th><th>Our evidence</th></tr>
+      <tr><td><b>Technological Implementation</b> (breaks ties)</td><td>Real QNX use, measured</td><td>9 processes; full QNX feature list (E1–E7); <code>make gate</code> 18/18; million-block torture; ORT on QNX with parity proof</td></tr>
+      <tr><td><b>Design</b></td><td>A complete product</td><td>Profile → fitting → presets → mixer → laws panel; phone app served by QNX; try-it page; clear limits</td></tr>
+      <tr><td><b>Potential Impact</b></td><td>Real people, and why real-time matters here</td><td>WHO: about 430 million people need help with disabling hearing loss. The three laws show why a phone app can't make these promises. HASPI shows the gain.</td></tr>
+      <tr><td><b>Innovation &amp; AI Creativity</b></td><td>Creative, useful AI</td><td>A 2026 research model becomes a "mix your world" hearing aid; the fallback ladder; the AI treated as untrusted yet central</td></tr>
+    </table></div>
+    <div class="two">
+      <div class="box">
+        <h3>Prize strategy</h3>
+        <ul>
+          <li><b>Main:</b> Robotics &amp; Medical.</li>
+          <li><b>Bonus:</b> Best use of QNX-specific technologies. Section E is written for it.</li>
+          <li><b>Codelab bonus</b> only if I6 ships; it's crowded (Tether, Blueprint, Witness, Valkey).</li>
+          <li>One project can win one main prize, one bonus and Community Choice.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Judging details people miss</h3>
+        <ul>
+          <li>Stage 1 is pass/fail: every required part must be there.</li>
+          <li>Judges don't have to run it, so the video and README must stand alone.</li>
+          <li>AI tools may help read entries: headings that match the criteria help both people and AI readers.</li>
+          <li>Judging runs Jan 15–29; results about Feb 4, 2027.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="wrap">
+    <div class="eyebrow">Under 3 minutes, shot alone at your desk</div>
+    <h2>Video storyboard</h2>
+    <p class="lead">Screen recording, the exact audio from the WAV (F6), the phone mirrored, and your voice or captions. Opens with "wear headphones". QNX visible on screen: shell, <code>uname -a</code>, <code>pidin</code>.</p>
+    <div class="story">
+      <div class="beat hl"><div class="tc">0:00</div><div><b>The empathy flip.</b> "This is a café, heard with moderate hearing loss." A muffled mess. "This is the same moment with Earshot." The friend's voice is clear. Title: <i>It can mute the world. It can't make you deaf to danger.</i></div></div>
+      <div class="beat"><div class="tc">0:25</div><div><b>The problem.</b> 430 million people; noisy places are the top complaint; ordinary aids just make everything louder.</div></div>
+      <div class="beat hl"><div class="tc">0:40</div><div><b>Mix the world.</b> On the phone: espresso off, music −10, voices +6. Meters show what's around. Presets flip.</div></div>
+      <div class="beat hl"><div class="tc">1:05</div><div><b>Law 2.</b> Everything muted. A siren passes behind, and comes through from the right side. Then the smoke alarm in "home alone".</div></div>
+      <div class="beat hl"><div class="tc">1:25</div><div><b>Law 1.</b> Chaos panel: kill the AI mid-sentence. Sound never stops: BIG → SAFE → BIG. Then CPU storm: BIG → SMALL, still clear.</div></div>
+      <div class="beat hl"><div class="tc">1:45</div><div><b>Law 3.</b> Loudness attack: the AI screams, the output stays at the ceiling. Laws panel: all green.</div></div>
+      <div class="beat"><div class="tc">2:00</div><div><b>Why QNX.</b> The diagram, priorities and cores; the fallback curve; the Perfetto trace zooming into the kill moment.</div></div>
+      <div class="beat"><div class="tc">2:25</div><div><b>The proof.</b> <code>make gate</code> → <code>PASS 18/18</code>. Key numbers. HASPI before/after. The real-room clip.</div></div>
+      <div class="beat"><div class="tc">2:45</div><div><b>Honest limits, credits.</b> Runs in a VM on a Mac; not a medical device; 16 kHz. Credit UW, qnx-hvf, Clarity. Repo + try-it link.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPO -->
+<section id="repo">
+  <div class="wrap">
+    <div class="eyebrow">What the repository contains</div>
+    <h2>Repo layout and submission checklist</h2>
+    <div class="two">
+      <div class="box">
+        <h3>Layout</h3>
+        <ul>
+          <li><code>qnx/</code>: io, safety, out (ladder, mixer, fit, limiter), ai (ORT runner), ctl (resource manager + web), trace, chaos; secpol policy; QPLMS config; image build file</li>
+          <li><code>models/</code>: ONNX export script, parity test, checksums (weights downloaded, not committed)</li>
+          <li><code>world/</code>: scenes, sources, synths, audio bridge, hearing-loss sim, HASPI scoring</li>
+          <li><code>phone/</code>: the single-page app</li>
+          <li><code>gate/</code>: the 18 checks, the torture run, report generator</li>
+          <li><code>site/</code>: try-it page (GitHub Pages)</li>
+          <li><code>Makefile</code>: setup, demo, gate, video-audio</li>
+          <li><code>README.md</code>, <code>BUILD.md</code>, <code>ASSETS.md</code>, <code>LIMITS.md</code>, <code>CREDITS.md</code>, <code>LICENSE</code> (MIT)</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Checklist</h3>
+        <ul class="check">
+          <li>Public GitHub repo, licence shown in About</li>
+          <li><code>BUILD.md</code>: QNX SDP 8.0 (exact version), target QNX 8.0 aarch64le QEMU virt image (mkqnximage), qcc toolchain, macOS 26 on M4 + Docker x86_64 for host tools, qnx-hvf QEMU 11.1.3</li>
+          <li>Video under 3:00, public on YouTube, no copyrighted music</li>
+          <li>Devpost text with the four criteria as headings</li>
+          <li>Category: Robotics &amp; Medical; bonus: QNX-specific technologies</li>
+          <li>Try-it page works when logged out</li>
+          <li>Credits: UW Aurchestra (MobiSys 2026), qnx-hvf, Clarity, LibriSpeech, CIPIC</li>
+          <li>Submitted well before Mon Dec 15, 2:00 PM ET</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITS -->
+<section id="limits">
+  <div class="wrap">
+    <div class="eyebrow">Said before a judge says it</div>
+    <h2>Honest limits</h2>
+    <div class="two">
+      <div class="box">
+        <ul>
+          <li class="warn">QNX runs as a guest on macOS, not on dedicated hardware. Timing is published with misses included, and host stalls are counted separately.</li>
+          <li class="warn">Virtual scenes give ground truth; the real-room clip has none and is labelled that way.</li>
+          <li class="warn">Bluetooth earbuds add delay that a real hearing aid can't have. It's measured and stated, and kept out of QNX's numbers.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <ul>
+          <li class="warn">16 kHz audio: covers speech, not hi-fi.</li>
+          <li class="bad">Not a medical device. The phone hearing check is uncalibrated and used for no claims.</li>
+          <li class="warn">The AI is UW's, used as published. Our work is everything around it, and the README says so in its first paragraph.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section id="risks">
+  <div class="wrap">
+    <div class="eyebrow">Every known way this fails</div>
+    <h2>Risk register</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Risk</th><th>Odds</th><th>Evidence</th><th>Answer</th></tr>
+      <tr><td>QNX licence or SDP setup is slow</td><td><span class="pill m">medium</span></td><td>Needs a myQNX account; host tools run in Docker on a Mac</td><td>Everything on the Mac side (models, scenes, simulator, scoring) is built in parallel.</td></tr>
+      <tr><td>qnx-hvf doesn't boot on this M4 / macOS 26.2</td><td><span class="pill m">medium</span></td><td>Tested on "an Apple Silicon Mac", model not stated; other HVF guests have had macOS 26 issues</td><td>The first measurement. Fallback: software emulation with the small model only, else AI on the Mac with QNX running the laws (stated openly).</td></tr>
+      <tr><td>ONNX export fails (streaming state, ops)</td><td><span class="pill m">medium</span></td><td>The repo has streaming support (<code>init_buffers</code>, <code>edge_mode</code>)</td><td>Export one step with state in and out; if the big model fails, ship the small one; last resort, Semantic Hearing (MIT).</td></tr>
+      <tr><td>Two models don't fit in the block together</td><td><span class="pill m">medium</span></td><td>Unmeasured on M4 under HVF</td><td>Run the small model only when the big one is late, or drop to small + raw. The ladder still works.</td></tr>
+      <tr><td>ORT for QNX</td><td><span class="pill l">low</span></td><td>QNX publishes it as a package; another entry also built it from qnx-ports</td><td>Use the package; the recipe as backup.</td></tr>
+      <tr><td>Audio bridge jitter</td><td><span class="pill m">medium</span></td><td>TCP through QEMU's user network</td><td>2-block jitter buffer; host faults counted separately; stretch: the virtio-sound path.</td></tr>
+      <tr><td>Siren detector false alarms</td><td><span class="pill m">medium</span></td><td>Music and whistles sweep in pitch</td><td>Decoy test; publish the real rate. A false alarm only lets more sound through, which is safe.</td></tr>
+      <tr><td>Scope is too big</td><td><span class="pill h">high</span></td><td>This page lists 50+ features</td><td>Tiers. Core ships first and alone is a complete entry. Edge next, stretch last.</td></tr>
+      <tr><td>"It's just UW's model"</td><td><span class="pill m">medium</span></td><td>Innovation is 25% of the score</td><td>Fallback ladder, three laws, fitting, HASPI, empathy flip: all ours, all measured.</td></tr>
+      <tr><td>Licences</td><td><span class="pill l">low</span></td><td>UW MIT; qnx-hvf Apache-2.0; Clarity MIT; LibriSpeech CC BY 4.0; CC0 clips</td><td>No training data shipped; <code>ASSETS.md</code> and <code>CREDITS.md</code> list everything.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- YOU -->
+<section id="you" class="vision">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#7fd6d7">Only you can do these</div>
+    <h2>What I need from you</h2>
+    <div class="grid">
+      <div><h3>1 · QNX access, now</h3><p>Make a myQNX account, get the free non-commercial licence, and install QNX Software Center. Everything on the QNX side waits on this.</p></div>
+      <div><h3>2 · Two answers</h3><p>iPhone or Android (for screen mirroring and the stereo recording)? Narrate the video, or captions?</p></div>
+      <div><h3>3 · On camera</h3><p>Record the real-room clip, do the phone acoustic-loop measurement, wear the earbuds for the video, and submit on Devpost from your account.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources" class="sources">
+  <div class="wrap">
+    <div class="eyebrow">Checked Dec 11, 2026</div>
+    <h2>Sources</h2>
+    <ol>
+      <li>QNX Global Hackathon on Devpost: rules, judging, prizes, dates (deadline Dec 15 2026, 2:00 PM ET; ~4,400 participants). qnx.devpost.com</li>
+      <li>qnx-hvf, Devpost (Dec 7 2026) and github.com/zzunkie/qnx-hvf (Apache-2.0; release <code>qemu-11.1.3-hvf</code> with a macOS arm64 build; patches 0001–0006; 1 kHz test: 2–138 vs 6,369–6,779 misses of 14,000).</li>
+      <li>Oh, Itani, Gauri, Gollakota. <i>Fine-grained Soundscape Control for Augmented Hearing</i> (Aurchestra). MobiSys 2026, arXiv 2603.00395 v3. 6 ms blocks; 4.47 ms on a Raspberry Pi 4B.</li>
+      <li>Aurchestra code and weights: github.com/ooshyun/fine_grained_soundscape_control; huggingface.co/ooshyun/fine_grained_soundscape_control (MIT).</li>
+      <li>Clarity Challenge toolkit: github.com/claritychallenge/clarity (MIT): HASPI, HASQI, MSBG hearing-loss simulator, NAL-R and compressor reference code.</li>
+      <li>qnx-virtio-snd: github.com/Midknight56/qnx-virtio-snd (Apache-2.0).</li>
+      <li>whisper-qnx (Devpost): ~130 ms per command on QNX on AWS Graviton vs 10.6 s under QEMU software emulation.</li>
+      <li>QNX OS 8.0 on AWS Marketplace: software $0.45/h on c7g.xlarge. AWS Free Tier (2026): up to $200 credits; Free plan excludes Marketplace offers that charge.</li>
+      <li>GitHub runner-images issue #14062: no KVM on <code>ubuntu-24.04-arm</code>.</li>
+      <li>Rival entries on Devpost: Tidal, Tether, Grabbit, "When the AI Crashes, the Robot Doesn't", Quiet Car Voice, Valiant Joy (ORT for QNX), qverify (ORT package), kevscope (QEMU virt-8.2).</li>
+      <li>QNX 8.0 docs and release notes: mkqnximage; adaptive partitioning removed; HAM deprecated.</li>
+      <li>WHO deafness and hearing loss fact sheet; NAL-R prescription (Byrne &amp; Dillon, 1986).</li>
+      <li>LibriSpeech (CC BY 4.0); CIPIC HRTF database; Freesound CC0 filter.</li>
+    </ol>
+    <p class="small">The previous version of this page (with the day-by-day plan) is saved as <code>earshot-plan-v2.html</code>.</p>
+  </div>
+</section>
+
+<footer>Earshot · full build spec v3 · Dec 11 2026 · prototype, not a medical device</footer>
+</body>
+</html>
