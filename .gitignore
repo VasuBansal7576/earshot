@@ -38,3 +38,12 @@ hearing/downloads/
 infra/vm/
 infra/bin/
 core/out/
+*.tar
+*.so
+*.apk
+*.bin
+models/ref_vectors/
+models/qnx_ort/private*/
+*.weights
+*.dylib
+**/build/

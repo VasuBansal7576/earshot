@@ -1,0 +1,20 @@
+[
+  {
+    "model": "big",
+    "route": "official QNX ORT1.24.4",
+    "threads": 2,
+    "guest_p99_ms": 2.028,
+    "p99_headroom_target_pass": true,
+    "audio_drift_test_pass": true,
+    "model_dir": "/Users/vasu/Desktop/Earshot/models/qnx_ort/production/big"
+  },
+  {
+    "model": "small",
+    "route": "official QNX ORT1.24.4",
+    "threads": 2,
+    "guest_p99_ms": 0.781125,
+    "p99_headroom_target_pass": true,
+    "audio_drift_test_pass": true,
+    "model_dir": "/Users/vasu/Desktop/Earshot/models/qnx_ort/production/small"
+  }
+]

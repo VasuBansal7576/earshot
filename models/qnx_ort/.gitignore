@@ -1,0 +1,10 @@
+license-private/
+packages/
+bundle/
+build-files/
+qverify/
+.venv-ort124/
+logs/
+downloads/
+deploy.tar
+production.tar

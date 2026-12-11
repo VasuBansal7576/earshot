@@ -1,0 +1,1890 @@
+{
+  "format": "EARC11 v1, little-endian IEEE754 f32",
+  "model": "big",
+  "checkpoint": "/Users/vasu/Desktop/Earshot/models/downloads/big/checkpoints/last.pt",
+  "checkpoint_sha256": "f31c74014305e5e862c03ba92ed46e9f9fb606b6d1acab7b6cbfb7928e9a1e87",
+  "blob_sha256": "b6eca115562fa9b1715caf51eca18e913f04ae7e71778a336607ef25b59142d8",
+  "bytes": 4470440,
+  "latent": 32,
+  "hidden": 64,
+  "layers": 6,
+  "compression": 1,
+  "label_index": 17,
+  "state_floats": 109000,
+  "state": [
+    {
+      "name": "audio_history",
+      "shape": [
+        1,
+        2,
+        160
+      ],
+      "offset": 0,
+      "count": 320
+    },
+    {
+      "name": "tfnet_bufs_conv_buf",
+      "shape": [
+        1,
+        4,
+        2,
+        129
+      ],
+      "offset": 320,
+      "count": 1032
+    },
+    {
+      "name": "tfnet_bufs_deconv_buf",
+      "shape": [
+        1,
+        32,
+        2,
+        129
+      ],
+      "offset": 1352,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf0_c0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 9608,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf0_h0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 17864,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf1_c0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 26120,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf1_h0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 34376,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf2_c0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 42632,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf2_h0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 50888,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf3_c0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 59144,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf3_h0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 67400,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf4_c0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 75656,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf4_h0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 83912,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf5_c0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 92168,
+      "count": 8256
+    },
+    {
+      "name": "tfnet_bufs_block_bufs_buf5_h0",
+      "shape": [
+        1,
+        129,
+        64
+      ],
+      "offset": 100424,
+      "count": 8256
+    },
+    {
+      "name": "istft_buf",
+      "shape": [
+        1,
+        160,
+        2
+      ],
+      "offset": 108680,
+      "count": 320
+    }
+  ],
+  "tensors": [
+    {
+      "name": "tfgridnet.conv.weight",
+      "shape": [
+        32,
+        4,
+        3,
+        3
+      ],
+      "float_offset": 0,
+      "count": 1152
+    },
+    {
+      "name": "tfgridnet.conv.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 1152,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.ln.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 1184,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.ln.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 1216,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_1.a.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 1248,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_1.a.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 1888,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_1.b.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 1920,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_1.b.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 2560,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_2.a.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 2592,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_2.a.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 3232,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_2.b.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 3264,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_2.b.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 3904,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_3.a.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 3936,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_3.a.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 4576,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_3.b.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 4608,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_3.b.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 5248,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_4.a.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 5280,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_4.a.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 5920,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_4.b.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 5952,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_4.b.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 6592,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_5.a.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 6624,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_5.a.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 7264,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_5.b.weight",
+      "shape": [
+        32,
+        20
+      ],
+      "float_offset": 7296,
+      "count": 640
+    },
+    {
+      "name": "tfgridnet.film_layers.film_layer_5.b.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 7936,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 7968,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 8000,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 8032,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 16224,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 32608,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 32864,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.weight_ih_l0_reverse",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 33120,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.weight_hh_l0_reverse",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 41312,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.bias_ih_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 57696,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.bias_hh_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 57952,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_linear.weight",
+      "shape": [
+        32,
+        128
+      ],
+      "float_offset": 58208,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 62304,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 62336,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 62368,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_rnn.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 62400,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_rnn.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 70592,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_rnn.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 86976,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_rnn.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 87232,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_linear.weight",
+      "shape": [
+        32,
+        64
+      ],
+      "float_offset": 87488,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 89536,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 89568,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 89600,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 89632,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 97824,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 114208,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 114464,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.weight_ih_l0_reverse",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 114720,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.weight_hh_l0_reverse",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 122912,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.bias_ih_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 139296,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.bias_hh_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 139552,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_linear.weight",
+      "shape": [
+        32,
+        128
+      ],
+      "float_offset": 139808,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 143904,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 143936,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 143968,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_rnn.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 144000,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_rnn.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 152192,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_rnn.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 168576,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_rnn.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 168832,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_linear.weight",
+      "shape": [
+        32,
+        64
+      ],
+      "float_offset": 169088,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 171136,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 171168,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 171200,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 171232,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 179424,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 195808,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 196064,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.weight_ih_l0_reverse",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 196320,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.weight_hh_l0_reverse",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 204512,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.bias_ih_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 220896,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.bias_hh_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 221152,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_linear.weight",
+      "shape": [
+        32,
+        128
+      ],
+      "float_offset": 221408,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 225504,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 225536,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 225568,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_rnn.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 225600,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_rnn.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 233792,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_rnn.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 250176,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_rnn.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 250432,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_linear.weight",
+      "shape": [
+        32,
+        64
+      ],
+      "float_offset": 250688,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 252736,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 252768,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 252800,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 252832,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 261024,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 277408,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 277664,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.weight_ih_l0_reverse",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 277920,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.weight_hh_l0_reverse",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 286112,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.bias_ih_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 302496,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.bias_hh_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 302752,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_linear.weight",
+      "shape": [
+        32,
+        128
+      ],
+      "float_offset": 303008,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 307104,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 307136,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 307168,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_rnn.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 307200,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_rnn.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 315392,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_rnn.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 331776,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_rnn.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 332032,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_linear.weight",
+      "shape": [
+        32,
+        64
+      ],
+      "float_offset": 332288,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 334336,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 334368,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 334400,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 334432,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 342624,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 359008,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 359264,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.weight_ih_l0_reverse",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 359520,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.weight_hh_l0_reverse",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 367712,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.bias_ih_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 384096,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.bias_hh_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 384352,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_linear.weight",
+      "shape": [
+        32,
+        128
+      ],
+      "float_offset": 384608,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 388704,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 388736,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 388768,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_rnn.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 388800,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_rnn.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 396992,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_rnn.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 413376,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_rnn.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 413632,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_linear.weight",
+      "shape": [
+        32,
+        64
+      ],
+      "float_offset": 413888,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 415936,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 415968,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 416000,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 416032,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 424224,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 440608,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 440864,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.weight_ih_l0_reverse",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 441120,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.weight_hh_l0_reverse",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 449312,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.bias_ih_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 465696,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.bias_hh_l0_reverse",
+      "shape": [
+        256
+      ],
+      "float_offset": 465952,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_linear.weight",
+      "shape": [
+        32,
+        128
+      ],
+      "float_offset": 466208,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 470304,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_norm.weight",
+      "shape": [
+        32
+      ],
+      "float_offset": 470336,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_norm.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 470368,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_rnn.weight_ih_l0",
+      "shape": [
+        256,
+        32
+      ],
+      "float_offset": 470400,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_rnn.weight_hh_l0",
+      "shape": [
+        256,
+        64
+      ],
+      "float_offset": 478592,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_rnn.bias_ih_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 494976,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_rnn.bias_hh_l0",
+      "shape": [
+        256
+      ],
+      "float_offset": 495232,
+      "count": 256
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_linear.weight",
+      "shape": [
+        32,
+        64
+      ],
+      "float_offset": 495488,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_linear.bias",
+      "shape": [
+        32
+      ],
+      "float_offset": 497536,
+      "count": 32
+    },
+    {
+      "name": "tfgridnet.deconv.weight",
+      "shape": [
+        32,
+        2,
+        3,
+        3
+      ],
+      "float_offset": 497568,
+      "count": 576
+    },
+    {
+      "name": "tfgridnet.deconv.bias",
+      "shape": [
+        2
+      ],
+      "float_offset": 498144,
+      "count": 2
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 498146,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 506338,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.weight_ih_l0_reverse.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 522722,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_seq2seq.weight_hh_l0_reverse.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 530914,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.0.intra_linear.weight.T",
+      "shape": [
+        128,
+        32
+      ],
+      "float_offset": 547298,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_rnn.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 551394,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_rnn.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 559586,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.0.inter_linear.weight.T",
+      "shape": [
+        64,
+        32
+      ],
+      "float_offset": 575970,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 578018,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 586210,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.weight_ih_l0_reverse.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 602594,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_seq2seq.weight_hh_l0_reverse.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 610786,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.1.intra_linear.weight.T",
+      "shape": [
+        128,
+        32
+      ],
+      "float_offset": 627170,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_rnn.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 631266,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_rnn.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 639458,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.1.inter_linear.weight.T",
+      "shape": [
+        64,
+        32
+      ],
+      "float_offset": 655842,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 657890,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 666082,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.weight_ih_l0_reverse.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 682466,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_seq2seq.weight_hh_l0_reverse.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 690658,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.2.intra_linear.weight.T",
+      "shape": [
+        128,
+        32
+      ],
+      "float_offset": 707042,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_rnn.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 711138,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_rnn.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 719330,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.2.inter_linear.weight.T",
+      "shape": [
+        64,
+        32
+      ],
+      "float_offset": 735714,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 737762,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 745954,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.weight_ih_l0_reverse.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 762338,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_seq2seq.weight_hh_l0_reverse.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 770530,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.3.intra_linear.weight.T",
+      "shape": [
+        128,
+        32
+      ],
+      "float_offset": 786914,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_rnn.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 791010,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_rnn.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 799202,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.3.inter_linear.weight.T",
+      "shape": [
+        64,
+        32
+      ],
+      "float_offset": 815586,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 817634,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 825826,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.weight_ih_l0_reverse.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 842210,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_seq2seq.weight_hh_l0_reverse.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 850402,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.4.intra_linear.weight.T",
+      "shape": [
+        128,
+        32
+      ],
+      "float_offset": 866786,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_rnn.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 870882,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_rnn.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 879074,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.4.inter_linear.weight.T",
+      "shape": [
+        64,
+        32
+      ],
+      "float_offset": 895458,
+      "count": 2048
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 897506,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 905698,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.weight_ih_l0_reverse.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 922082,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_seq2seq.weight_hh_l0_reverse.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 930274,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.5.intra_linear.weight.T",
+      "shape": [
+        128,
+        32
+      ],
+      "float_offset": 946658,
+      "count": 4096
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_rnn.weight_ih_l0.T",
+      "shape": [
+        32,
+        256
+      ],
+      "float_offset": 950754,
+      "count": 8192
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_rnn.weight_hh_l0.T",
+      "shape": [
+        64,
+        256
+      ],
+      "float_offset": 958946,
+      "count": 16384
+    },
+    {
+      "name": "tfgridnet.blocks.5.inter_linear.weight.T",
+      "shape": [
+        64,
+        32
+      ],
+      "float_offset": 975330,
+      "count": 2048
+    },
+    {
+      "name": "dft_r",
+      "shape": [
+        256,
+        129
+      ],
+      "float_offset": 977378,
+      "count": 33024
+    },
+    {
+      "name": "dft_i",
+      "shape": [
+        256,
+        129
+      ],
+      "float_offset": 1010402,
+      "count": 33024
+    },
+    {
+      "name": "idft_r",
+      "shape": [
+        129,
+        256
+      ],
+      "float_offset": 1043426,
+      "count": 33024
+    },
+    {
+      "name": "idft_i",
+      "shape": [
+        129,
+        256
+      ],
+      "float_offset": 1076450,
+      "count": 33024
+    },
+    {
+      "name": "window",
+      "shape": [
+        160
+      ],
+      "float_offset": 1109474,
+      "count": 160
+    }
+  ],
+  "header": "64 bytes: magic[8], u32 version,C,H,L,K,F,tensor_count,payload_floats,payload_byte_offset,state_floats; 16 reserved bytes",
+  "record": "160 bytes: name[112] NUL padded, u32 rank, u32 dims[5], u64 float_offset, u64 count, 8 reserved bytes"
+}
