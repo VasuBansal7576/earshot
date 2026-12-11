@@ -19,3 +19,16 @@ third_party/
 *.qcow2
 *.img
 *.ifs
+world/assets/
+infra/downloads/
+infra/vendor/
+infra/qnx-hvf-runtime/
+infra/state/
+infra/logs/
+models/upstream/
+models/downloads/
+models/.uv-cache/
+models/logs/
+*.npy
+*.onnx
+*.pt
