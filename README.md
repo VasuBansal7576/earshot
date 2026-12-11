@@ -1,115 +1,83 @@
 # Earshot
 
-> It can mute the world. It can't make you deaf to danger.
+Earshot is an open-source AI hearing-aid **research prototype**: turn voices up and the surrounding mix down, then watch what happens when the AI is late, crashes or produces an excessive signal. UW's Aurchestra model runs **inside QNX 8.0** in **6 ms blocks**, alongside an independent detector, a fallback mixer and a digital limiter. The input is a simulated binaural scene; this is not a medical device or a claim of clinical benefit. [Model contract](models/REPORT.md) · [Guest execution](qnx/REPORT.md)
 
-An open-source AI hearing aid on QNX 8.0, built for the **QNX Global Hackathon** (Devpost).
-A 2026 University of Washington research model (Aurchestra) splits the sound around you into
-one track per sound type every 6 ms. You choose what you hear. Three laws, enforced by QNX and plain
-code rather than by the AI, keep you safe when the AI is wrong, late or dead.
+Built as a solo QNX Global Hackathon entry in **Robotics & Medical**, with the **Best use of QNX-specific technologies** bonus in view. The headings use the exact [judging criterion names](docs/RULES_CHECK.md). [Build and run](BUILD.md) · [Limitations](LIMITS.md) · [Credits and licences](CREDITS.md) · [Devpost draft](docs/DEVPOST.md)
 
-The full build spec is [`docs/earshot-plan-v3.html`](docs/earshot-plan-v3.html). This README is the short version.
+## Technological Implementation
 
-## The hackathon
+The target is **QNX 8.0.0 aarch64le / QEMU virt**, in qnx-hvf QEMU/HVF on an **M4 MacBook Air**. The build uses **SDP 8.0**, Linux x86_64 tools in Colima/Rosetta, **qcc/GCC 12.2.0**, and official QNX **ONNX Runtime 1.24.4** packages. The pinned qnx-hvf checkout uses patched **QEMU 11.1.3**. Exact versions, baseline identities and commands: [BUILD](BUILD.md), [infra status](infra/STATUS.md), [HVF notes](infra/QNX_HVF_NOTES.md), [packages](models/qnx_ort/PACKAGES.md).
 
-- **Deadline: Tue Dec 15 2026, 2:00 PM EST (Wed Dec 16, 00:30 IST).** Internal target: submitted by **Tue Dec 15, 18:00 IST**.
-- **Category:** Robotics & Medical. **Bonus:** Best use of QNX-specific technologies.
-- **Judging:**
-  - Stage 1 is pass/fail.
-  - Stage 2 has four equally weighted criteria: Technological Implementation, Design, Potential Impact, and Innovation & AI Creativity.
-  - Technological Implementation breaks ties.
-  - Judges may not run the code, so the video and README must stand on their own.
-- **Required for submission:**
-  - A public GitHub repo with an open-source licence shown in About.
-  - Build instructions naming the QNX version, target and toolchain.
-  - A video under 3 minutes on YouTube showing it running on its target. QEMU is allowed.
-  - The Devpost write-up.
-- **Main rivals:**
-  - Tidal (ventilator, the favourite)
-  - Tether
-  - Grabbit (real Pi 5 arm)
-  - Robot head
-  - Stillhand
+### Architecture: what runs on QNX
 
-## Constraints
+All process roles and scheduling values below are observed/documented in the [runtime report](qnx/REPORT.md), not inferred from a mock UI.
 
-- One person, demoing alone in one room, with $0.
-- Hardware: an M4 MacBook Air (16 GB), a phone and boAt Bluetooth earbuds. No Raspberry Pi and no binaural mics.
-- **Unlock:** [qnx-hvf](https://github.com/zzunkie/qnx-hvf) (tool and tests Apache-2.0; its patched QEMU is GPL-2.0-or-later) runs QNX 8.0 aarch64 under Apple's hypervisor at close to native speed. That makes the AI fast enough to run inside QNX on the Mac.
-- **Audio:** the café is a simulated 3D scene, which stands in for binaural ear mics. Because no real sound reaches the ear first, Bluetooth delay doesn't cause an echo.
+| Guest process | Implemented responsibility | Scheduling in the secure development profile |
+|---|---|---|
+| `earshot-io` | Publishes source blocks and drives the application clock | FIFO 61, core 0 |
+| `earshot-safety` | Independent non-AI alarm-pattern detector | FIFO 63, core 0 |
+| `earshot-out` | BIG → SMALL → RAW ladder, speech/residual mix, danger override, NAL-R fitting, compression and limiter | FIFO 62, core 0 |
+| `earshot-ai-big` | Aurchestra big/last speech estimate through real ORT | FIFO 20, cores 1–2 |
+| `earshot-ai-small` | Separate small/last fallback estimate | FIFO 21, core 3 |
+| `earshot-supervisor` | Custom `waitpid` restart loop, one per AI worker | FIFO 15 |
+| `earshot-ctl` | Real `/dev/earshot/*` resource manager, HTTP/WebSocket control, serves phone HTML | FIFO 10 |
+| `earshot-trace` | Application JSONL/statistics and worker-result traces | FIFO 10 |
+| `earshot-chaos` | Actual kill, hang, AI-core CPU storm, candidate spike and siren-audio injection | FIFO 10 |
 
-## Rules constraints (from docs/RULES_CHECK.md)
+QNX message passing, shared-memory rings, priorities, runmasks and resource-manager control separate output ownership from neural work. In the secure profile both AI workers enter `earshot_ai_t`; probes deny output write-open, sockets, privileged priority changes, root restoration and writable control remapping. Base services remain permissive development roles. Output denial also relies on DAC and mapping ownership. Restarts use the custom supervisor: **QPLMS is not used**, and SLM's presence is not a supervision result. [Secure status](qnx/SECURE_STATUS.md)
 
-- **Measurements:** publish timing and fault results for Earshot's own code only. Never frame them as a benchmark of QNX itself or a comparison against other OSes; the QNX licence restricts that.
-- **Scope:** Earshot is a research prototype run on simulated scenes, not a medical or safety device. This matters because the non-commercial licence restricts high-risk uses.
-- **Video:** under 3:00, public on YouTube, in English. It must show the real QNX guest running live, not audio computed beforehand.
-- **Repo:** public with the MIT licence detected. Pin model and asset revisions and hashes, and credit every dependency with its real licence.
-- **Freeze:** tag the submitted commit, and keep the repo, assets and video available until Jan 29 2027, 17:00 EST.
+### What runs on the Mac
 
-## The three laws (the core of the entry)
+The Mac generates deterministic scenes with LibriSpeech speech, CIPIC spatialization, CC0 ambience and original synthesized music/alarms; bridges source/output audio over TCP; and plays or captures guest output. Offline Python tools export/check the model, illustrate hearing loss with Clarity MSBG and score outcomes with HASPI. The UI renders in the browser while commands and telemetry come from the guest. Live bridge empathy commands store mode only; they do not run MSBG. [World](world/REPORT.md) · [Runtime](qnx/REPORT.md) · [Hearing tools](hearing/REPORT.md)
 
-1. **Never silent.** If the AI crashes or hangs, passthrough takes over within one 6 ms block. QPLMS restarts the AI.
-2. **Never deaf to danger.** A non-AI siren and alarm detector at FIFO 63 forces dangerous sounds through.
-3. **Never too loud.** A loudness limiter sits after the AI. secpol stops the AI from writing to the output.
+### The three laws: goals and measured evidence
 
-## Architecture (inside QNX)
+| Design goal | Mechanism and evidence | Boundary of the claim |
+|---|---|---|
+| **Never silent** | Independent output and BIG → SMALL → RAW selection. A real-AI run survived **20 kills**, with **zero exact-zero output blocks** and all replacements initialized. [Fault report](qnx/REPORT.md) | Recorded pre-retune-detector fault run; unchanged pipeline, not universal continuity. An all-core CPU storm starved the network bridge. |
+| **Never deaf to danger** | A non-AI detector opens raw passthrough despite slider mute. Shipping host holdout detected **500/500** events, with **10 false episodes/hour**; shipping guest siren flag took **510.025 ms**. [Core](core/REPORT.md) · [Guest](qnx/REPORT.md) | The **50 ms** target fails. Held-out yelp p99 is **4.267 s**, CO p99 **6.516 s**; repeated finite backgrounds limit the hourly estimate. [Core](core/REPORT.md) |
+| **Never too loud** | Final digital limiter after fitting/mixing. An actual **+40 dB** AI-candidate spike produced peak **−6.00000049 dBFS** against a **−6 dBFS** ceiling. [Fault report](qnx/REPORT.md) | Digital sample ceiling only; no calibrated sound-pressure limit, ear protection or medical safety guarantee. |
 
-| Process | Job |
-|---|---|
-| `earshot-io` | Owns the 6 ms clock (FIFO 61) |
-| `earshot-safety` | Detects alarms, no AI (FIFO 63) |
-| `earshot-out` | Fallback ladder (big → small → raw), mixer, danger override, NAL-R fitting and compressor, limiter (FIFO 62) |
-| `earshot-ai-big` / `earshot-ai-small` | Aurchestra on ONNX Runtime. Untrusted and boxed in by secpol |
-| `earshot-ctl` | Resource manager at `/dev/earshot/*`, plus the phone web app |
-| `earshot-trace` | tracelogger, slog2 and per-block JSONL |
-| `earshot-chaos` | Fault injection: kills, hangs, CPU hogs, loudness attacks |
+These measure **Earshot's application**, not QNX or competing OSes. Shipping DSP delay is **174 samples**, about **10.9 ms**, before transport/device delay. BIG step p99 was **2.050715 ms** in a lower-load probe and **5.976563 ms** under observed host activity; the loaded café used fallback on **105/5,000 blocks (2.1%, calculated)**. [Capture/timing report](qnx/HASPI_CAPTURE_REPORT.md) · [Full limits](LIMITS.md)
 
-On the Mac, `earshot-world` provides the virtual scenes, the audio bridge, the hearing-loss simulator (Clarity MSBG) and HASPI scoring.
+## Design
 
-## Deliverables
+The flow is a scene, a voice/residual mix, a fitting profile, live meters and inspectable fault controls. The model produces a mono speech estimate, not a reliable track for every sound type; the residual retains stereo content. The phone layout includes Mix, Laws, Timing, Chaos and Fit views. [Model behavior](models/REPORT.md) · [Phone report](phone/REPORT.md)
 
-- **Code:**
-  - `qnx/`
-  - `models/` (ONNX export and parity test)
-  - `world/`
-  - `phone/`
-  - `gate/` (the 18 checks)
-  - `site/` (the try-it page)
-  - `Makefile`: `setup`, `demo` and `gate`, where gate ends with `PASS 18/18`
-- **Docs:**
-  - `README` with one heading per judging criterion
-  - `BUILD`
-  - `ASSETS`
-  - `LIMITS`
-  - `CREDITS`
-  - `LICENSE` (MIT)
-- **Video:** under 3 minutes, with the storyboard in the spec:
-  - Empathy flip
-  - Reality mixer
-  - The three laws, live
-  - Why QNX
-  - `make gate` proof
-  - Limits
-- **Tiers:**
-  - **Core** ships first and is a complete entry on its own.
-  - **Edge** is what puts us above the field.
-  - **Stretch** gets cut first.
+The real controller was observed live at `http://127.0.0.1:7001` on the Mac. The phone report's screenshots/tests use a labelled mock; actual guest UI evidence is in [qnx/REPORT](qnx/REPORT.md). Physical-phone networking and Bluetooth listening need validation. The [static try-it page](site/index.html) offers **Mac-reference** comparisons and original scenes; guest alternatives remain pending in [site/data.json](site/data.json).
 
-## Status (Dec 11, 16:32)
+The video is a draft with Kokoro narration, placeholder cards and offline office-demo audio. It does not yet show live guest execution. [Video report](video/REPORT.md) · [Audio credits](CREDITS.md)
 
-- [x] Freed disk space (74 GB free)
-- [x] Got the free non-commercial QNX SDP 8.0 licence (active on myQNX)
-- [ ] Install SDP 8.0: the Mac installer only works for SDP 7.x. Plan: install Colima, then the Linux Software Center 2.0.4 CLI inside it, putting SDP 8.0 in `~/qnx800`
-- [ ] Boot the QNX aarch64 image with qnx-hvf QEMU, then the first check: AI compute per block under 3 ms
-- [ ] Open questions: iPhone or Android? Narration or captions?
+## Potential Impact
 
-## History
+Earshot explores whether selective listening can remain inspectable when a learned separator fails. It provides a research environment for studying fallback, output ownership, alarm override and hearing-science evaluation together. Simulated scenes stand in for binaural ear microphones; the VM is not a hearing-aid chip or tested wearable. No clinical or acoustic benefit is established. [World scope](world/REPORT.md) · [LIMITS](LIMITS.md)
 
-- **Ideas dropped:**
-  - Captions that only hear your conversation.
-  - "Still Here", a sonar breathing monitor (car version, then sleep version). Dropped for having no wow moment.
-- **Corrections made along the way:**
-  - The UW conversation and Look-Once-to-Hear weights aren't public, so the project switched to Aurchestra (MIT, weights on HuggingFace).
-  - QNX 8.0 removed adaptive partitioning and deprecated HAM, so restarts use QPLMS.
-  - The audio delay figure of 18.24 ms was corrected.
+Shipping evaluation: **n=30 simulated scenes, moderate listener L0004**. HASPI v2 better-ear, CEC2 convention: dry anechoic reference, audiogram inside HASPI; an objective estimate, **not a listening test**. All values below come from the [shipping summary](hearing/out/qnx/summary.json), [per-scene scores](hearing/out/qnx/scores.csv) and [QNX scoring report](hearing/REPORT.md#qnx-outputs).
 
-Source thread: T3 "Earshot QNX Hackathon Fit and Win Odds".
+| Evaluation condition | Mean HASPI | 95% bootstrap CI of mean |
+|---|---:|---|
+| Earshot (AI on) | 0.6274 | [0.5113, 0.7388] |
+| Fitted RAW (no AI) | 0.5166 | [0.4056, 0.6275] |
+| Unaided mix | 0.5370 | [0.4416, 0.6339] |
+
+| Paired comparison | Mean difference | 95% bootstrap CI of difference |
+|---|---:|---|
+| Earshot − fitted RAW | +0.1107 | [0.0575, 0.1663] |
+| Earshot − unaided | +0.0904 | [0.0361, 0.1492] |
+| Fitted RAW − unaided | -0.0204 | [-0.0557, 0.0159] |
+
+Earshot was worse on **2/30 scenes versus fitted RAW** and **6/30 versus unaided**. Both Earshot paired-mean CIs exclude zero; **fitting alone did not beat unaided**, and its CI includes zero. [shipping summary](hearing/out/qnx/summary.json) · [per-scene scores](hearing/out/qnx/scores.csv)
+
+Demo Earshot means: **mild 0.9036**, **moderate 0.8344**, **sloping_hf 0.8767**, each **n=6**. These demos have **no RAW or unaided baseline**; they do not establish improvement and cannot be compared directly with the different eval scenes. [shipping summary](hearing/out/qnx/summary.json)
+
+Point estimates are truncated downward and CI bounds expanded outward to four decimal places. These are finite simulated-scene results, not clinical evidence. [QNX scoring report](hearing/REPORT.md#qnx-outputs)
+
+Submission operations remain **TBD**: final public YouTube link, frozen submission revision and complete gate result. The [rules check](docs/RULES_CHECK.md) records the deadline as **Tuesday December 15, 2026, 14:00 EST / Wednesday December 16, 00:30 IST**; the final English public video must be **under 3:00**. Keep submitted sources/assets/testing instructions and video accessible through **January 29, 2027, 17:00 EST**. Root `make setup/demo/gate` and its planned pass count are not completed evidence; use the component commands in [BUILD](BUILD.md).
+
+## Innovation & AI Creativity
+
+Aurchestra is UW's research, credited with pinned code/weight identities in [CREDITS](CREDITS.md) and [PROVENANCE](models/PROVENANCE.md). Earshot's work is the integration: real guest inference, neural state/gain alignment, a separately owned output path, measured fallback, the non-AI detector, control surface and retained failure evidence. A portable C inference route is numerically checked, but official ORT is the selected guest route. [Models](models/REPORT.md) · [Runtime](qnx/REPORT.md)
+
+The Mac in-distribution subset's selected causal speech result is **7.98 dB mean SI-SNRi**, with **3/24 mixtures negative**—below the paper's figure, and not independent speaker-level validation. Parity is separate from intelligibility. [Quality report](models/REPORT.md)
+
+The earlier [build plan](docs/earshot-plan-v3.html) preserves design history, including abandoned conversation-model ideas. Current reports and [LIMITS](LIMITS.md) take precedence over its promises: custom supervision replaces QPLMS, and measured DSP delay replaces earlier estimates. Original Earshot code is [MIT](LICENSE); qnx-hvf's tool/tests are Apache-licensed while its QEMU changes are GPL-licensed. Model, voice, data and package rights remain separately attributed in [CREDITS](CREDITS.md).
