@@ -3,6 +3,7 @@ The real eval backgrounds are reused when concatenated to one hour. The 500
 added events are synthetic and are not a held-out detector generalization test.
 """
 from __future__ import annotations
+from verify_freeze import verify_frozen
 import argparse
 import ctypes as C
 import hashlib
@@ -64,9 +65,7 @@ parser.add_argument('--safety-only',action='store_true')
 parser.add_argument('--verify-freeze',type=Path)
 args=parser.parse_args()
 if args.verify_freeze:
-    frozen=json.loads(args.verify_freeze.read_text())
-    for relative,expected in frozen['files'].items():
-        assert digest(ROOT/relative)==expected, f'Frozen file changed: {relative}'
+    frozen=verify_frozen(ROOT,args.verify_freeze)
 start=time.monotonic()
 seed=args.seed
 rng=np.random.default_rng(seed)
@@ -145,8 +144,7 @@ record={'seed':seed,'tag':args.tag,'scene_root':str(args.scene_root),'summary':s
 (OUT/(args.tag+'_safety_events.json')).write_text(json.dumps(record,indent=2)+'\n')
 if args.tag=='development':(OUT/'safety_events.json').write_text(json.dumps(record,indent=2)+'\n')
 if args.verify_freeze:
-    for relative,expected in frozen['files'].items():
-        assert digest(ROOT/relative)==expected, f'Frozen source changed during measurement: {relative}'
+    verify_frozen(ROOT,args.verify_freeze)
 if args.safety_only:
     print(f'safety evaluation {args.tag} complete elapsed_s={time.monotonic()-start:.3f}',flush=True)
     raise SystemExit(0)

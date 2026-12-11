@@ -2,6 +2,7 @@
 Run AFTER the detector freeze. Shared source recordings/HRTFs are declared;
 this is scene/seed holdout, not a speaker, asset, or synthesis-family holdout.
 """
+from verify_freeze import verify_frozen
 from pathlib import Path
 import hashlib, json, sys
 sys.dont_write_bytecode=True
@@ -11,9 +12,7 @@ from scenes import generate_scene, SourceLibrary, CipicHRTF
 lib=SourceLibrary(ROOT/'world')
 hrtf=[CipicHRTF.load(p,target_sr=16000) for p in sorted((ROOT/'world/assets/cipic').glob('hrir_*.mat'))]
 assert (CORE/'out/detector_freeze.json').exists(),'Freeze detector before generating held-out scenes'
-frozen=json.loads((CORE/'out/detector_freeze.json').read_text())
-for relative,expected in frozen['files'].items():
-    assert hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()==expected, f'Frozen source changed: {relative}'
+frozen=verify_frozen(ROOT,CORE/'out/detector_freeze.json')
 rows=[]
 for i in range(66):
     seed=900000+i;recipe=['kitchen','park'][i%2];name=f'heldout_{seed}_{recipe}';out=CORE/'out/heldout_scenes'/name

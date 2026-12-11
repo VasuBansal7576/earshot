@@ -1,0 +1,15 @@
+{
+  "source": "models/ref_vectors/big-last/{input,output}.f32",
+  "blocks": 10000,
+  "mixer_db": [
+    6,
+    -20
+  ],
+  "fit": "normal",
+  "scale": 0.001,
+  "expected_peak": 0.0012745865811287,
+  "block_500_output_dbfs": -157.2089546877625,
+  "block_500_expected_dbfs": -80.71688618124882,
+  "block_500_gr_db": 76.4920654296875,
+  "final_gr_db": 1107.8780517578125
+}

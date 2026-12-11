@@ -18,8 +18,6 @@ typedef struct {
     Fit fit;
     Limiter limiter;
     PipelineStats stats;
-    double total_gain_cap_db, total_gain_rise_db, last_total_db, reference_peaks[4];
-    unsigned ref_pos;
 } Pipeline;
 int pipeline_state_init(Pipeline *s, const double left[6], const double right[6]);
 /* Safety runs in its own higher-priority process; pass its current authoritative

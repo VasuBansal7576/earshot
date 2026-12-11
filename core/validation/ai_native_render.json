@@ -1,0 +1,12 @@
+{
+  "blocks": 10000,
+  "native_level": true,
+  "max_abs_sample_error": 5.954171017341636e-08,
+  "max_gr_error_db": 5.849691131487589e-07,
+  "peak": 0.5011872053146362,
+  "first_1000_rms_dbfs": -21.653386043507794,
+  "last_1000_rms_dbfs": -21.342306968560894,
+  "block_500_output_dbfs": -20.716886646253514,
+  "block_500_gr_db": 0.0,
+  "over_ceiling_blocks": 1010
+}

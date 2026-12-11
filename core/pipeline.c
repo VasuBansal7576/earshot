@@ -7,8 +7,6 @@ int pipeline_state_init(Pipeline *s, const double *left, const double *right) {
     if (fit_init(&s->fit, left, right))
         return -1;
     limiter_init(&s->limiter, es_gain(-6), 0, .1);
-    s->total_gain_cap_db = 12;
-    s->total_gain_rise_db = .1;
     return 0;
 }
 void pipeline_state_process(Pipeline *s, const float *raw, const AIResult *big,
@@ -50,38 +48,13 @@ void pipeline_state_process(Pipeline *s, const float *raw, const AIResult *big,
         normal[i] = ai_mix[i] + b.bypass[i];
     ladder_danger(&s->ladder, s->stats.safety_active, &b, ai_mix, normal, danger);
     fit_process(&s->fit, danger, fitted);
-    double raw_peak = 0, fit_peak = 0;
-    for (int i = 0; i < ES_SAMPLES; i++) {
-        raw_peak = fmax(raw_peak, fabs(b.raw[i]));
-        fit_peak = fmax(fit_peak, fabs(fitted[i]));
-    }
-    s->reference_peaks[s->ref_pos] = raw_peak;
-    s->ref_pos = (s->ref_pos + 1) % 4;
-    double reference = 0;
-    for (int i = 0; i < 4; i++)
-        reference = fmax(reference, s->reference_peaks[i]);
-    /* With no source energy anywhere in the FIR support, finite AI-only
-     * energy has no permitted aggregate gain. Suppress it without pushing the
-     * limiter into an arbitrarily long recovery from a log(0) reference. */
-    if (reference == 0) {
-        int finite = 1;
-        for (int i = 0; i < ES_SAMPLES; i++)
-            finite &= isfinite(fitted[i]);
-        if (finite) {
-            memset(fitted, 0, sizeof(fitted));
-            fit_peak = 0;
-        }
-    }
-    /* Treat intrinsic attenuation as unity for the gain envelope. Counting it
-     * as negative gain would repeatedly ratchet ordinary raw audio downward. */
-    double ratio = fit_peak > 0 ? fmax(0, es_db(fit_peak / fmax(reference, 1e-30))) : 0;
-    double cap = es_clamp(es_finite(s->total_gain_cap_db), -120, 40),
-           rise = es_clamp(es_finite(s->total_gain_rise_db), 0, 12);
-    double allowed = fmin(cap, s->last_total_db + rise), request = fmin(0, allowed - ratio);
-    limiter_process(&s->limiter, fitted, out, request);
-    s->last_total_db = fit_peak > 0 ? ratio + s->limiter.gain_db : fmin(s->last_total_db, 0);
-    s->stats.effective_gain_db = s->last_total_db;
+    /* The mixer/fitter define the intended signal. A source-relative peak
+     * ratio is not a gain control: it varies with separation, phase and FIR
+     * history. Feeding it back through limiter gain ratchets valid AI audio
+     * toward silence. Only the current fitted waveform requests attenuation. */
+    limiter_process(&s->limiter, fitted, out, 0);
+    s->stats.effective_gain_db = s->limiter.gain_db;
     s->stats.output_peak = s->limiter.output_peak;
-    s->stats.gain_reduction_db = fmax(0, -s->limiter.gain_db);
+    s->stats.gain_reduction_db = s->limiter.reduction_db;
     s->stats.faults = s->limiter.faults + s->fit.faults;
 }

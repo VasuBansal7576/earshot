@@ -1,4 +1,5 @@
 """Render actual frozen development and held-out evidence, including failed gates."""
+from verify_freeze import verify_frozen
 from datetime import datetime,timezone
 from pathlib import Path
 import hashlib,json,subprocess
@@ -6,7 +7,7 @@ CORE=Path(__file__).resolve().parents[1];ROOT=CORE.parent;OUT=CORE/'out'
 dev=json.loads((OUT/'development_safety_events.json').read_text());held=json.loads((OUT/'heldout_safety_events.json').read_text());baseline=json.loads((OUT/'baseline/safety_events.json').read_text())
 freeze=json.loads((OUT/'detector_freeze.json').read_text());timing=json.loads((OUT/'safety_timing.json').read_text());fit=json.loads((OUT/'fit_results.json').read_text());pipeline=json.loads((OUT/'pipeline_results.json').read_text())
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-for relative,expected in freeze['files'].items():assert sha(ROOT/relative)==expected,relative
+verify_frozen(ROOT,OUT/'detector_freeze.json')
 assert sha(OUT/'detector_freeze.json')==held['freeze_sha256']
 assert dev['bridge_sha256']==held['bridge_sha256']==sha(OUT/'eval_bridge.dylib')
 a={x['wav_sha256'] for x in baseline['alarm_free_scenes']};b={x['wav_sha256'] for x in held['alarm_free_scenes']};assert not a&b
@@ -131,11 +132,11 @@ The 1M-call timing probe was rerun **after freezing**. It measures Earshot's det
 
 Build flags remain `-std=c11 -O2 -Wall -Wextra -Werror -pedantic`; fast-math builds are rejected. ASan/UBSan passed the expanded clean-latency/provisional tests as well as all limiter, fit, ladder, mixer, pipeline and exact adapter-ABI tests.
 
-## Unchanged audio-chain evidence and limits
+## Audio-chain reference evidence and limits
 
-The six modules and exact QNX singleton adapter remain implemented. `adapter.c/h` have no diff from the accepted baseline, and the authoritative qnx headers were not edited. The stereo 64-sample raw alignment, one-block equal-power ladder/danger transitions, speech-plus-stereo-residual mixer, cached NAL-R runtime profiles and final limiter are unchanged. The caller still supplies deadline-eligible, warmed-up, source-timestamp inverse-AGC-restored AI output.
+The six modules and exact QNX singleton adapter remain implemented. `adapter.c/h` have no diff from the accepted baseline, and the authoritative qnx headers were not edited. The stereo 64-sample raw alignment, one-block equal-power ladder/danger transitions, speech-plus-stereo-residual mixer, cached NAL-R runtime profiles are unchanged. The integrated limiter/gain policy is corrected as described in the gain-fix report above. The caller still supplies deadline-eligible, warmed-up, source-timestamp inverse-AGC-restored AI output.
 
-Re-running the 10,000 loudness attacks produced peak **0.501187205**, below the -6 dBFS ceiling **0.501187234**, with maximum scalar gain rise **0.100000000 dB/block** and 1,445 injected NaN/Inf fault blocks. Nonfinite blocks become silence with a counter; gain cap and stereo-linked peak limiting remain after fitting. The pipeline's four-block raw-reference positive-gain envelope defaults to 12 dB total gain and 0.1 dB/block rise; zero raw energy suppresses finite AI-only energy. The below-ceiling RAW transparency regression remains exact.
+Re-running the 10,000 loudness attacks produced peak **0.501187205**, below the -6 dBFS ceiling **0.501187234**, with maximum commanded-gain rise **0.100000000 dB/block** and 1,445 injected NaN/Inf fault blocks. Nonfinite blocks become silence with a counter; gain cap and stereo-linked peak limiting remain after fitting. The former raw-relative gain envelope was removed by the integrated gain-ratchet fix documented above. Current fitted peaks alone drive attenuation; commanded gain is capped/slew-limited separately from immediate peak release. The below-ceiling RAW transparency regression remains exact.
 
 All eight profile/ear analytic NAL-R references and live 16 kHz FIR band responses passed again (worst response error {max(x['live_FIR_16k_response_error_db'] for x in fit['checks']):.3g} dB). All original 44.1 kHz NPZ arrays were read and checked; their C convolution error remains at most {max(x['original_taps_convolution_max_error'] for x in fit['checks']):.3g}. The independent 4-band demo compressor still has no PyClarity compressor parity claim. Its 20 steady-state I/O points remain in `out/fit_results.json` and [out/compression_curves.png](out/compression_curves.png). FIR group delay when enabled is 6.875 ms; profile changes preserve history without a separately validated profile crossfade.
 
@@ -163,5 +164,6 @@ The original physical limits still apply: safety entry fades for one 6 ms block;
 {accept.rstrip()}
 ```
 '''
-(CORE/'REPORT.md').write_text(report)
+gain_note=(CORE/'GAIN_FIX_REPORT.md').read_text() if (CORE/'GAIN_FIX_REPORT.md').exists() else ''
+(CORE/'REPORT.md').write_text(gain_note+'\n\n---\n\n'+report if gain_note else report)
 print(f'wrote {CORE/"REPORT.md"}; freeze verified; held-out failures retained')

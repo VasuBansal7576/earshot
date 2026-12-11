@@ -8,7 +8,7 @@ PYTHON ?= ../world/.venv/bin/python
 MODULES = safety limiter fit ladder mixer pipeline adapter
 OBJECTS = $(MODULES:%=out/%.o)
 TESTS = $(MODULES:%=out/test_%)
-.PHONY: all test unit evaluate sanitize heldout acceptance clean
+.PHONY: all test unit evaluate sanitize heldout acceptance ai-regression clean
 all: out/libearshot_core.a out/libearshot_core.dylib
 out:
 	mkdir -p out
@@ -38,6 +38,8 @@ heldout: out/eval_bridge.dylib out/heldout_scenes/index.json
 	$(PYTHON) tests/evaluate.py --scene-root out/heldout_scenes --seed 20360107 --tag heldout --safety-only --verify-freeze out/detector_freeze.json
 acceptance:
 	$(PYTHON) tests/check_targets.py
-test: unit evaluate heldout
+ai-regression: out/libearshot_core.dylib out/eval_bridge.dylib
+	$(PYTHON) tests/ai_gain_regression.py
+test: unit evaluate heldout ai-regression
 clean:
 	rm -f out/*.o out/*.a out/*.dylib out/test_* out/bench_safety

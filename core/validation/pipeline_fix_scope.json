@@ -1,0 +1,17 @@
+{
+  "revision_utc": "2026-12-11T18:15:54.944058+00:00",
+  "reason": "User-reported integrated BIG/cafe gain ratchet; output chain and limiter only, no safety threshold or data changes. Original detector freeze is retained byte-for-byte.",
+  "original_freeze_sha256": "5f3ecb051519e2dd39e64d90cbe6add42a154d619c2919957ed04c381b6ae8da",
+  "revised_frozen_files": {
+    "core/Makefile": "8747305495d4b6bacfcc9b020609d97e3b6243537988ec672f0450f084fd28a5",
+    "core/limiter.c": "445e0765adc847de486ce067fef499d4f9f966ce99d9ebee27e3d09e6e084ccb",
+    "core/limiter.h": "1b0173a81ed2fb84a3c1d9ac7aa857b861d1a1a96fe587b820fb9b00d079921b",
+    "core/pipeline.c": "f510cf5207274f33d2f2364654068c3ab3570ccdd2ba0faf41ecc551c922636d",
+    "core/pipeline.h": "fb8115ce9deff1b24fdd1c4f70d2225d76d248bb807aac27e2dffc607693e854",
+    "core/tests/evaluate.py": "09856a96d73c1fee38e2b84bb7c40d989aacc4595644c11f8e55b9130acdd60b",
+    "core/tests/make_heldout.py": "09558e8e8d42f2c0e924c5f3fb46a00d6b75d178d0d587b74c76583b73cf3209"
+  },
+  "revision_file_sha256": {
+    "core/tests/verify_freeze.py": "8c0239fbd34823b03ae68b57227fe8dbd945517e082af832296ee4ae12da27b4"
+  }
+}
