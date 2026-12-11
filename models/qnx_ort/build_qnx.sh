@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 docker --context colima-earshot run --rm --platform linux/amd64 \
- -v /Users/vasu/qnx800:/root/qnx800:ro \
+ -v "$HOME/qnx800:/root/qnx800:ro" \
  -v "$PWD/qnx_ort/license-private:/root/.qnx" \
  -v "$PWD:/work" -w /work earshot-qnx-host:22.04 bash -lc '
 set -eu

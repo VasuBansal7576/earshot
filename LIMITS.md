@@ -40,7 +40,7 @@ The selected model estimates mono speech, duplicated for playback; extracted spe
 
 Strict ORT recurrent-state tolerance failures are retained. A separate continuous audio-trajectory check passed on the tested stream; it does not prove arbitrary-length equivalence or turn numerical parity into hearing benefit ([model report](models/REPORT.md)).
 
-Shipping evaluation: **n=30 simulated scenes, moderate listener L0004**. HASPI v2 better-ear, CEC2 convention: dry anechoic reference, audiogram inside HASPI; an objective estimate, **not a listening test**. All values below come from the [shipping summary](hearing/out/qnx/summary.json), [per-scene scores](hearing/out/qnx/scores.csv) and [QNX scoring report](hearing/REPORT.md#qnx-outputs).
+Shipping evaluation: **n=30 simulated scenes, moderate listener L0004**. HASPI v2 better-ear, CEC2 convention: dry anechoic reference, audiogram inside HASPI; an objective estimate, **not a listening test**. All values below come from the [shipping summary](docs/evidence/summary.json), [per-scene scores](docs/evidence/scores.csv) and [QNX scoring report](hearing/REPORT.md#qnx-outputs).
 
 | Evaluation condition | Mean HASPI | 95% bootstrap CI of mean |
 |---|---:|---|
@@ -54,9 +54,9 @@ Shipping evaluation: **n=30 simulated scenes, moderate listener L0004**. HASPI v
 | Earshot − unaided | +0.0904 | [0.0361, 0.1492] |
 | Fitted RAW − unaided | -0.0204 | [-0.0557, 0.0159] |
 
-Earshot was worse on **2/30 scenes versus fitted RAW** and **6/30 versus unaided**. Both Earshot paired-mean CIs exclude zero; **fitting alone did not beat unaided**, and its CI includes zero. [shipping summary](hearing/out/qnx/summary.json) · [per-scene scores](hearing/out/qnx/scores.csv)
+Earshot was worse on **2/30 scenes versus fitted RAW** and **6/30 versus unaided**. Both Earshot paired-mean CIs exclude zero; **fitting alone did not beat unaided**, and its CI includes zero. [shipping summary](docs/evidence/summary.json) · [per-scene scores](docs/evidence/scores.csv)
 
-Demo Earshot means: **mild 0.9036**, **moderate 0.8344**, **sloping_hf 0.8767**, each **n=6**. These demos have **no RAW or unaided baseline**; they do not establish improvement and cannot be compared directly with the different eval scenes. [shipping summary](hearing/out/qnx/summary.json)
+Demo Earshot means: **mild 0.9036**, **moderate 0.8344**, **sloping_hf 0.8767**, each **n=6**. These demos have **no RAW or unaided baseline**; they do not establish improvement and cannot be compared directly with the different eval scenes. [shipping summary](docs/evidence/summary.json)
 
 Point estimates are truncated downward and CI bounds expanded outward to four decimal places. These are finite simulated-scene results, not clinical evidence. [QNX scoring report](hearing/REPORT.md#qnx-outputs)
 
@@ -66,14 +66,13 @@ The scenes are not an independent held-out listening population. Capture content
 
 Restarts use a custom `waitpid` supervisor. **QPLMS is not used.** SLM is included in the secure profile but is not the tested restart mechanism. Secure AI-role probes establish specific denials; base/SSH roles remain permissive development roles, and standard-image tests lacked equivalent confinement ([secure status](qnx/SECURE_STATUS.md)).
 
-The live bridge does not apply MSBG empathy audio. Physical-phone networking, Bluetooth selection, microphone permissions, acoustic latency and human listening remain unverified. The site still labels guest listening/chaos assets as pending; its Mac reference clips must not be presented as live guest recordings. The video is a draft with placeholder cards and offline audio, not a completed live-QNX submission ([runtime](qnx/REPORT.md), [site](site/REPORT.md), [video](video/REPORT.md)).
+The live bridge does not apply MSBG empathy audio. Physical-phone networking, Bluetooth selection, microphone permissions, acoustic latency and human listening remain unverified. The [listening room](site/index.html) uses recorded guest results and offline illustration. The [audio lab](site/lab.html) also includes separately labelled Mac references. The local bridge supports short file input with an existing guest. Processing is paced by the guest and the browser receives the completed recording. This does not establish live acoustic latency. [Capture details](docs/evidence/README.md)
 
 Root setup/gate automation, an end-to-end clean-machine build, the final public video and a frozen submission revision are **TBD**. See [BUILD](BUILD.md) for exact available commands and provisioning gaps, and [CREDITS](CREDITS.md) for third-party rights. A digital output ceiling is not an acoustic SPL limit or a medical safety claim.
 
 ## Report discrepancies and historical results
 
-- **Detector/video:** [video/REPORT](video/REPORT.md) and [SCRIPT](video/SCRIPT.md) still quote **19** false alerts/hour, a **50 µs** worst detector call and siren p99s **2.870–3.225 s**. The current [core report](core/REPORT.md) records **10/hour**, **28.000 µs**, and class p99s **3.074 / 4.267 / 3.517 s**. These are different detector revisions, not interchangeable estimates. The video needs updating before publication.
-- **Supervision and controller priority:** the [phone mock report](phone/REPORT.md) says QPLMS restarted AI; the [site report](site/REPORT.md) describes QPLMS and controller **FIFO 12**. Actual [guest evidence](qnx/REPORT.md) uses the custom supervisor and controller **FIFO 10**. Mock events are not runtime proof.
+- **Supervision and controller priority:** the [phone mock report](phone/REPORT.md) says QPLMS restarted AI; the [lab](site/lab.html) uses the integrated architecture. Actual [guest evidence](qnx/REPORT.md) uses the custom supervisor and controller **FIFO 10**. Mock events are not runtime proof.
 - **Filter/startup accounting:** [shipping captures](qnx/HASPI_CAPTURE_REPORT.md) explicitly correct older **129-tap** prose to **221 taps**, and the historical **128-frame** startup label to the diagnostic's actual **192 frames**. The measured delay is **174 samples**; startup exclusion and algorithmic delay are different quantities.
 - **Siren observations:** earlier **287.869 ms** and **504.220 ms** observations differ from the shipping **510.025 ms** result in [qnx/REPORT](qnx/REPORT.md). Phases/state conditions and detector revisions differ; all miss the target, and no controlled before/after improvement is established.
 - **Model timing/validation:** standalone guest ORT BIG p99 **2.028000 ms** in [models/REPORT](models/REPORT.md) differs from integrated worker p99 **2.050715 ms** and **5.976563 ms** in [capture diagnostics](qnx/HASPI_CAPTURE_REPORT.md). Their measured boundaries/workloads differ. Earlier model prose saying last-checkpoint ONNX/QNX validation is pending is superseded by the report's final QNX section, which preserves strict state failures and the separate audio acceptance.

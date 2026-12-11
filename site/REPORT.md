@@ -1,10 +1,12 @@
-# Earshot Static Try-It Site — Report
+# Earshot listening room
 
-## Summary
+[Main page](index.html) · [Playback and trace provenance](../docs/evidence/README.md) · [Run a clip on QNX](../BUILD.md)
 
-Updated `/Users/vasu/Desktop/Earshot/site/` to replace placeholder and Mac-reference QNX target data with verified QNX 8.0 guest captures, HASPI v2 (CEC2) intelligibility evaluations, Three Laws QNX audio clips, and QNX runtime charts. Total directory size is **15 MB** (**13 MB** in `site/audio/`, **2.3 MB** in `site/screens/`), keeping total site audio under 15 MB. No git commits were made, no audio was played aloud, and all edits stayed strictly within `/Users/vasu/Desktop/Earshot/site/`.
+The listening room provides all 90 original and processed evaluation tracks, nine optional listening simulations, and one recorded crash replay. It includes a silent terminal video synchronized to the recorded output. The local bridge is an opt-in loopback service. GitHub Pages has no upload endpoint.
 
----
+The earlier listening page remains available as the [audio lab](lab.html). The notes below document that lab before the listening room was added. File sizes and historical screenshots describe that revision.
+
+## Audio lab archive
 
 ## Changes Made
 
@@ -24,7 +26,7 @@ Updated `/Users/vasu/Desktop/Earshot/site/` to replace placeholder and Mac-refer
    - Kept `core/REPORT.md` held-out detector (`500/500`, `10 false alerts/hr`, `p99 5.0 µs`, `worst 28.0 µs` on M4) under `"mac-reference"`, while tagging QNX guest measurements (`20 SIGKILLs` median `122 ms` / max `129 ms` / `0` silent blocks; loudness peak `−6.0000005 dBFS`; siren injection `0.29–0.51 s` failing the 50 ms target; café `2` true episodes / `0` in siren-free control; BIG share `97.9%` host-loaded / `99.92%` low-load probe; BIG step p99 `2.05 ms` / `~6.0 ms` / isolated ORT `2.028 ms`; DSP latency `174` samples / `10.9 ms`; `secpol` `EPERM`/`EACCES` probes) as `"qnx"`.
    - Zero `"placeholder"` provenance entries remain in `site/data.json`. (Separated QNX `speech_only` stems are noted as unavailable because QNX guest captures recorded combined `out.wav` only.)
 
-3. **Charts, Claims, Architecture Diagram & Limits (`site/index.html`, `site/screens/`):**
+3. **Charts, Claims, Architecture Diagram & Limits (`site/lab.html`, `site/screens/`):**
    - Copied `output-rms.png`, `haspi-timing-diagnostics.png`, and `real-live.png` from `qnx/screens/` into `site/screens/` and embedded them in the Numbers section.
    - Updated the Listen player to default to `cafe` (`QNX 8.0`), support 4 modes (`Original`, `Earshot`, `Unaided + loss`, `Earshot + loss`) plus the `Level-matched (−23 LUFS)` / `Natural MSBG (−47 dB)` toggle, and clearly label real QNX outputs vs. simulated Clarity MSBG hearing loss.
    - Updated the inline SVG diagram: replaced `QPLMS` with `waitpid`, replaced `tracelogger · slog2 · JSONL` with `trace ring · JSONL`, and replaced `Earbuds / real mic input` with `WAV capture (no playback in tests)`.

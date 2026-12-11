@@ -1,0 +1,395 @@
+{
+  "description": "Empathy clips, demo scenes, fit=moderate, listener profile=moderate (L0004).",
+  "clip_key": {
+    "a_unaided_msbg": "unaided mix through MSBG: what they hear now",
+    "b_earshot_msbg": "Earshot QNX output through MSBG: with Earshot",
+    "c_mix_normal": "unaided mix, normal hearing (no simulation)",
+    "d_earshot_normal": "Earshot QNX output, normal hearing (no simulation)"
+  },
+  "msbg_is_simulation": true,
+  "msbg_note": "MSBG is a simulation: pyclarity 0.9.0 Clarity MSBG model, not a clinical or validated model of any person's hearing. For listening only. Never scored.",
+  "not_scored": "These clips are for listening. Scores come from score_qnx.py (CEC2 convention).",
+  "normalisation": "One shared output gain per scene; the loudest of the four clips peaks at -3.0 dBFS. Relative levels between clips are kept, so the simulated loss shows as a level drop.",
+  "level": "MSBG input calibrated to 65.0 dB SPL overall RMS, gain taken from the unaided mix.",
+  "scenes_missing_capture": [],
+  "scenes": [
+    {
+      "scene_id": "cafe",
+      "scene_dir": "world/out/cafe",
+      "fit": "moderate",
+      "listener_profile": "moderate",
+      "listener_id": "L0004",
+      "capture": "bridge/out/haspi/cafe/ai_moderate/out.wav",
+      "capture_meta": "bridge/out/haspi/cafe/ai_moderate/meta.json",
+      "alignment": {
+        "delay_samples": 174,
+        "source": "latency_samples",
+        "tail_zero_pad_samples": 174,
+        "note": "Earshot output shifted by the measured delay to the input time axis; the last tail_zero_pad_samples of each Earshot clip are zero-filled because the 30 s capture ends there."
+      },
+      "msbg_input_gain_db": -32.787,
+      "msbg_input_rms_db_spl_target": 65.0,
+      "raw_clip_rms_dbfs_16k_calibrated": {
+        "a_unaided_msbg": -45.535,
+        "b_earshot_msbg": -43.085,
+        "c_mix_normal": -22.213,
+        "d_earshot_normal": -18.649
+      },
+      "shared_output_gain_db": -2.258,
+      "clips": {
+        "a_unaided_msbg": {
+          "file": "hearing/out/qnx/empathy/cafe/a_unaided_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -26.78,
+          "rms_dbfs": -47.786,
+          "msbg_applied": true
+        },
+        "b_earshot_msbg": {
+          "file": "hearing/out/qnx/empathy/cafe/b_earshot_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -26.187,
+          "rms_dbfs": -45.336,
+          "msbg_applied": true
+        },
+        "c_mix_normal": {
+          "file": "hearing/out/qnx/empathy/cafe/c_mix_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.467,
+          "msbg_applied": false
+        },
+        "d_earshot_normal": {
+          "file": "hearing/out/qnx/empathy/cafe/d_earshot_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -5.479,
+          "rms_dbfs": -20.915,
+          "msbg_applied": false
+        }
+      },
+      "msbg_note": "MSBG is a simulation: pyclarity 0.9.0 Clarity MSBG model, not a clinical or validated model of any person's hearing. For listening only. Never scored."
+    },
+    {
+      "scene_id": "home_alone",
+      "scene_dir": "world/out/home_alone",
+      "fit": "moderate",
+      "listener_profile": "moderate",
+      "listener_id": "L0004",
+      "capture": "bridge/out/haspi/home_alone/ai_moderate/out.wav",
+      "capture_meta": "bridge/out/haspi/home_alone/ai_moderate/meta.json",
+      "alignment": {
+        "delay_samples": 174,
+        "source": "latency_samples",
+        "tail_zero_pad_samples": 174,
+        "note": "Earshot output shifted by the measured delay to the input time axis; the last tail_zero_pad_samples of each Earshot clip are zero-filled because the 30 s capture ends there."
+      },
+      "msbg_input_gain_db": -30.696,
+      "msbg_input_rms_db_spl_target": 65.0,
+      "raw_clip_rms_dbfs_16k_calibrated": {
+        "a_unaided_msbg": -61.7,
+        "b_earshot_msbg": -54.403,
+        "c_mix_normal": -24.304,
+        "d_earshot_normal": -20.306
+      },
+      "shared_output_gain_db": 1.424,
+      "clips": {
+        "a_unaided_msbg": {
+          "file": "hearing/out/qnx/empathy/home_alone/a_unaided_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -39.271,
+          "rms_dbfs": -60.275,
+          "msbg_applied": true
+        },
+        "b_earshot_msbg": {
+          "file": "hearing/out/qnx/empathy/home_alone/b_earshot_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -30.637,
+          "rms_dbfs": -52.978,
+          "msbg_applied": true
+        },
+        "c_mix_normal": {
+          "file": "hearing/out/qnx/empathy/home_alone/c_mix_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -5.518,
+          "rms_dbfs": -22.88,
+          "msbg_applied": false
+        },
+        "d_earshot_normal": {
+          "file": "hearing/out/qnx/empathy/home_alone/d_earshot_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -18.882,
+          "msbg_applied": false
+        }
+      },
+      "msbg_note": "MSBG is a simulation: pyclarity 0.9.0 Clarity MSBG model, not a clinical or validated model of any person's hearing. For listening only. Never scored."
+    },
+    {
+      "scene_id": "kitchen",
+      "scene_dir": "world/out/kitchen",
+      "fit": "moderate",
+      "listener_profile": "moderate",
+      "listener_id": "L0004",
+      "capture": "bridge/out/haspi/kitchen/ai_moderate/out.wav",
+      "capture_meta": "bridge/out/haspi/kitchen/ai_moderate/meta.json",
+      "alignment": {
+        "delay_samples": 174,
+        "source": "latency_samples",
+        "tail_zero_pad_samples": 174,
+        "note": "Earshot output shifted by the measured delay to the input time axis; the last tail_zero_pad_samples of each Earshot clip are zero-filled because the 30 s capture ends there."
+      },
+      "msbg_input_gain_db": -27.731,
+      "msbg_input_rms_db_spl_target": 65.0,
+      "raw_clip_rms_dbfs_16k_calibrated": {
+        "a_unaided_msbg": -50.709,
+        "b_earshot_msbg": -43.368,
+        "c_mix_normal": -27.269,
+        "d_earshot_normal": -21.267
+      },
+      "shared_output_gain_db": -2.127,
+      "clips": {
+        "a_unaided_msbg": {
+          "file": "hearing/out/qnx/empathy/kitchen/a_unaided_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -22.785,
+          "rms_dbfs": -52.827,
+          "msbg_applied": true
+        },
+        "b_earshot_msbg": {
+          "file": "hearing/out/qnx/empathy/kitchen/b_earshot_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -23.038,
+          "rms_dbfs": -45.484,
+          "msbg_applied": true
+        },
+        "c_mix_normal": {
+          "file": "hearing/out/qnx/empathy/kitchen/c_mix_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -29.392,
+          "msbg_applied": false
+        },
+        "d_earshot_normal": {
+          "file": "hearing/out/qnx/empathy/kitchen/d_earshot_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -5.975,
+          "rms_dbfs": -23.397,
+          "msbg_applied": false
+        }
+      },
+      "msbg_note": "MSBG is a simulation: pyclarity 0.9.0 Clarity MSBG model, not a clinical or validated model of any person's hearing. For listening only. Never scored."
+    },
+    {
+      "scene_id": "park",
+      "scene_dir": "world/out/park",
+      "fit": "moderate",
+      "listener_profile": "moderate",
+      "listener_id": "L0004",
+      "capture": "bridge/out/haspi/park/ai_moderate/out.wav",
+      "capture_meta": "bridge/out/haspi/park/ai_moderate/meta.json",
+      "alignment": {
+        "delay_samples": 174,
+        "source": "latency_samples",
+        "tail_zero_pad_samples": 174,
+        "note": "Earshot output shifted by the measured delay to the input time axis; the last tail_zero_pad_samples of each Earshot clip are zero-filled because the 30 s capture ends there."
+      },
+      "msbg_input_gain_db": -25.031,
+      "msbg_input_rms_db_spl_target": 65.0,
+      "raw_clip_rms_dbfs_16k_calibrated": {
+        "a_unaided_msbg": -53.001,
+        "b_earshot_msbg": -44.173,
+        "c_mix_normal": -29.969,
+        "d_earshot_normal": -21.369
+      },
+      "shared_output_gain_db": -2.489,
+      "clips": {
+        "a_unaided_msbg": {
+          "file": "hearing/out/qnx/empathy/park/a_unaided_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -27.222,
+          "rms_dbfs": -55.483,
+          "msbg_applied": true
+        },
+        "b_earshot_msbg": {
+          "file": "hearing/out/qnx/empathy/park/b_earshot_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -23.943,
+          "rms_dbfs": -46.656,
+          "msbg_applied": true
+        },
+        "c_mix_normal": {
+          "file": "hearing/out/qnx/empathy/park/c_mix_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -32.454,
+          "msbg_applied": false
+        },
+        "d_earshot_normal": {
+          "file": "hearing/out/qnx/empathy/park/d_earshot_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -6.44,
+          "rms_dbfs": -23.86,
+          "msbg_applied": false
+        }
+      },
+      "msbg_note": "MSBG is a simulation: pyclarity 0.9.0 Clarity MSBG model, not a clinical or validated model of any person's hearing. For listening only. Never scored."
+    },
+    {
+      "scene_id": "street",
+      "scene_dir": "world/out/street",
+      "fit": "moderate",
+      "listener_profile": "moderate",
+      "listener_id": "L0004",
+      "capture": "bridge/out/haspi/street/ai_moderate/out.wav",
+      "capture_meta": "bridge/out/haspi/street/ai_moderate/meta.json",
+      "alignment": {
+        "delay_samples": 174,
+        "source": "latency_samples",
+        "tail_zero_pad_samples": 174,
+        "note": "Earshot output shifted by the measured delay to the input time axis; the last tail_zero_pad_samples of each Earshot clip are zero-filled because the 30 s capture ends there."
+      },
+      "msbg_input_gain_db": -31.844,
+      "msbg_input_rms_db_spl_target": 65.0,
+      "raw_clip_rms_dbfs_16k_calibrated": {
+        "a_unaided_msbg": -47.374,
+        "b_earshot_msbg": -44.663,
+        "c_mix_normal": -23.156,
+        "d_earshot_normal": -19.422
+      },
+      "shared_output_gain_db": -2.067,
+      "clips": {
+        "a_unaided_msbg": {
+          "file": "hearing/out/qnx/empathy/street/a_unaided_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -25.705,
+          "rms_dbfs": -49.433,
+          "msbg_applied": true
+        },
+        "b_earshot_msbg": {
+          "file": "hearing/out/qnx/empathy/street/b_earshot_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -28.08,
+          "rms_dbfs": -46.723,
+          "msbg_applied": true
+        },
+        "c_mix_normal": {
+          "file": "hearing/out/qnx/empathy/street/c_mix_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.217,
+          "msbg_applied": false
+        },
+        "d_earshot_normal": {
+          "file": "hearing/out/qnx/empathy/street/d_earshot_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -5.583,
+          "rms_dbfs": -21.485,
+          "msbg_applied": false
+        }
+      },
+      "msbg_note": "MSBG is a simulation: pyclarity 0.9.0 Clarity MSBG model, not a clinical or validated model of any person's hearing. For listening only. Never scored."
+    },
+    {
+      "scene_id": "talk_with_friend",
+      "scene_dir": "world/out/talk_with_friend",
+      "fit": "moderate",
+      "listener_profile": "moderate",
+      "listener_id": "L0004",
+      "capture": "bridge/out/haspi/talk_with_friend/ai_moderate/out.wav",
+      "capture_meta": "bridge/out/haspi/talk_with_friend/ai_moderate/meta.json",
+      "alignment": {
+        "delay_samples": 174,
+        "source": "latency_samples",
+        "tail_zero_pad_samples": 174,
+        "note": "Earshot output shifted by the measured delay to the input time axis; the last tail_zero_pad_samples of each Earshot clip are zero-filled because the 30 s capture ends there."
+      },
+      "msbg_input_gain_db": -33.828,
+      "msbg_input_rms_db_spl_target": 65.0,
+      "raw_clip_rms_dbfs_16k_calibrated": {
+        "a_unaided_msbg": -43.871,
+        "b_earshot_msbg": -43.064,
+        "c_mix_normal": -21.172,
+        "d_earshot_normal": -17.808
+      },
+      "shared_output_gain_db": -1.772,
+      "clips": {
+        "a_unaided_msbg": {
+          "file": "hearing/out/qnx/empathy/talk_with_friend/a_unaided_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -24.646,
+          "rms_dbfs": -45.636,
+          "msbg_applied": true
+        },
+        "b_earshot_msbg": {
+          "file": "hearing/out/qnx/empathy/talk_with_friend/b_earshot_msbg.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -26.56,
+          "rms_dbfs": -44.829,
+          "msbg_applied": true
+        },
+        "c_mix_normal": {
+          "file": "hearing/out/qnx/empathy/talk_with_friend/c_mix_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -22.938,
+          "msbg_applied": false
+        },
+        "d_earshot_normal": {
+          "file": "hearing/out/qnx/empathy/talk_with_friend/d_earshot_normal.wav",
+          "sample_rate": 44100,
+          "channels": 2,
+          "seconds": 30.0,
+          "peak_dbfs": -5.279,
+          "rms_dbfs": -19.579,
+          "msbg_applied": false
+        }
+      },
+      "msbg_note": "MSBG is a simulation: pyclarity 0.9.0 Clarity MSBG model, not a clinical or validated model of any person's hearing. For listening only. Never scored."
+    }
+  ]
+}

@@ -50,7 +50,7 @@ def unpack(apk,dest):
  return dest
 
 def main():
- providers={};records={};have={};sdproot=Path('/Users/vasu/qnx800/target/qnx/aarch64le');sdp={p.name:str(p) for d in ['lib','usr/lib'] for p in (sdproot/d).glob('*.so*')};pending=[]
+ providers={};records={};have={};sdproot=Path.home()/'qnx800/target/qnx/aarch64le';sdp={p.name:str(p) for d in ['lib','usr/lib'] for p in (sdproot/d).glob('*.so*')};pending=[]
  for repo in REPOS:
   try:
    path=get(f'{BASE}/{repo}/{ARCH}/APKINDEX.tar.gz',ROOT/'packages/index'/repo.replace('/','-')/'APKINDEX.tar.gz')

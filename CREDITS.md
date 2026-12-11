@@ -5,7 +5,7 @@ Earshot builds on upstream research, tools and recorded assets. Its original cod
 ## Research model and inference
 
 - **UW Aurchestra:** Seunghyun Oh, Malek Itani, Aseem Gauri and Shyamnath Gollakota, *Fine-grained Soundscape Control for Augmented Hearing*. [Paper](https://arxiv.org/abs/2603.00395v3), [ACM DOI](https://doi.org/10.1145/3745756.3809210), [upstream code](https://github.com/ooshyun/fine_grained_soundscape_control). Tested commit `135eaeb99834f92ff3afb6e58843f0f564ef2105`; weights revision `5197565959392e3a56376908cfb4a984c0f7c768`. The pinned README explicitly declares code **MIT**; the weight card declares MIT. No standalone upstream licence/copyright text was found at those revisions, and none is invented here. Paper publication rights and mixed dataset rights are separate from code rights. Identities, hashes and declaration evidence: [models/PROVENANCE](models/PROVENANCE.md).
-- **ONNX Runtime / Microsoft:** MIT; official QNX runtime and development packages are `1.24.4-r0`, aarch64. Exact URLs, hashes and declarations: [PACKAGES](models/qnx_ort/PACKAGES.md). The retained [ORT licence](models/qnx_ort/downloads/onnxruntime-LICENSE) contains Microsoft's notice. The dependency closure has additional Apache, BSD, ICU, Zlib and GPL/LGPL declarations; it is not uniformly MIT. Preserve the full ledger and applicable notices/source obligations.
+- **ONNX Runtime / Microsoft:** MIT; official QNX runtime and development packages are `1.24.4-r0`, aarch64. Exact URLs, hashes and declarations: [PACKAGES](models/qnx_ort/PACKAGES.md). The retained ORT licence (local `models/qnx_ort/downloads/onnxruntime-LICENSE`) contains Microsoft's notice. The dependency closure has additional Apache, BSD, ICU, Zlib and GPL/LGPL declarations; it is not uniformly MIT. Preserve the full ledger and applicable notices/source obligations.
 - **QNX ports and qverify:** QNX's build recipes informed the package route; qverify's SONAME mapping informed the attributed fetcher. Exact revisions and distinct rights: [PROVENANCE](models/PROVENANCE.md). No blanket licence for the ports recipes is inferred.
 
 ## Platform and hearing-science tools
@@ -20,28 +20,28 @@ Earshot builds on upstream research, tools and recorded assets. Its original cod
 
 > Speech audio from the LibriSpeech ASR corpus (test-clean) by Vassil Panayotov et al., derived from LibriVox public-domain recordings, licensed under CC BY 4.0. Source: openslr.org/12; modified for Earshot research demonstrations.
 
-**CIPIC HRTF Database:** copyright The Regents of the University of California; **not public domain**. Its notice permits educational, research and commercial use while requiring reproduction of present copyright notices. The complete copyright, disclaimer and permission text is retained in [world/ASSETS](world/ASSETS.md), [world notice](world/assets/cipic/read_me.txt) and [model demo notice](models/out/demo/CIPIC-NOTICE.txt). Preserve that full notice with the relevant material. Source mirror and exact world HRIR files: [ASSETS](world/ASSETS.md).
+**CIPIC HRTF Database:** copyright The Regents of the University of California; **not public domain**. Its notice permits educational, research and commercial use while requiring reproduction of present copyright notices. The complete copyright, disclaimer and permission text is retained in [world/ASSETS](world/ASSETS.md), world notice (local `world/assets/cipic/read_me.txt`) and model demo notice (local `models/out/demo/CIPIC-NOTICE.txt`). Preserve that full notice with the relevant material. Source mirror and exact world HRIR files: [ASSETS](world/ASSETS.md).
 
 **World environmental sounds:** selected Freesound clips are **CC0**, with per-file title, creator, URL and verification in [world/ASSETS](world/ASSETS.md). Scene metadata embeds selected credits. Original music, sirens and home sounds are synthesized by [world/synth.py](world/synth.py); the removed external music/café assets listed in ASSETS are excluded.
 
 ## FSD50K assets used by model listening demos
 
-FSD50K curation: Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font and Xavier Serra, **CC BY 4.0** dataset attribution. This does not replace each recording's licence. The [demo ledger](models/out/demo/README.md) and per-scene metadata establish actual reuse:
+FSD50K curation: Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font and Xavier Serra, **CC BY 4.0** dataset attribution. This does not replace each recording's licence. The demo ledger (local `models/out/demo/README.md`) and per-scene metadata establish actual reuse:
 
 | File and creator | Original recording and licence | Used in demos; local evidence |
 |---|---|---|
-| `Air_Mover.wav`, Krisboruff | [Freesound](https://freesound.org/s/17769/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | office, street, applause; [office](models/out/demo/01_office/metadata.json), [street](models/out/demo/02_street/metadata.json), [applause](models/out/demo/03_applause/metadata.json) |
-| `Car drive by 06.WAV`, luminadii | [Freesound](https://freesound.org/s/336757/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | street; [metadata](models/out/demo/02_street/metadata.json) |
-| `polite_applause_03.wav`, joedeshon | [Freesound](https://freesound.org/s/119023/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | applause; [metadata](models/out/demo/03_applause/metadata.json) |
-| `siren`, SamsterBirdies | [Freesound](https://freesound.org/s/371179/), [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | office, street, applause; [demo ledger](models/out/demo/README.md) |
+| `Air_Mover.wav`, Krisboruff | [Freesound](https://freesound.org/s/17769/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | office, street, applause; office (local `models/out/demo/01_office/metadata.json`), street (local `models/out/demo/02_street/metadata.json`), applause (local `models/out/demo/03_applause/metadata.json`) |
+| `Car drive by 06.WAV`, luminadii | [Freesound](https://freesound.org/s/336757/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | street; metadata (local `models/out/demo/02_street/metadata.json`) |
+| `polite_applause_03.wav`, joedeshon | [Freesound](https://freesound.org/s/119023/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | applause; metadata (local `models/out/demo/03_applause/metadata.json`) |
+| `siren`, SamsterBirdies | [Freesound](https://freesound.org/s/371179/), [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | office, street, applause; demo ledger (local `models/out/demo/README.md`) |
 
-Modifications include resampling, cropping/padding, level adjustment, CIPIC filtering, mixing and model processing. The upstream mini pool also contains restricted TAU/MUSDB/ESC material used for local evaluation; the recommended listening demos exclude it. Check [PROVENANCE](models/PROVENANCE.md) and the [per-file evaluation ledger](models/downloads/quality/used-mini-asset-licenses.json) before redistributing additional evaluation assets.
+Modifications include resampling, cropping/padding, level adjustment, CIPIC filtering, mixing and model processing. The upstream mini pool also contains restricted TAU/MUSDB/ESC material used for local evaluation; the recommended listening demos exclude it. Check [PROVENANCE](models/PROVENANCE.md) and the per-file evaluation ledger (local `models/downloads/quality/used-mini-asset-licenses.json`) before redistributing additional evaluation assets.
 
-## Actual site and draft-video audio
+## Listening room, audio lab and film
 
 The current [site manifest](site/data.json) and [site report](site/REPORT.md) identify Mac-reference office/street/applause clips derived from `models/out/demo`, carrying the FSD50K/Freesound, LibriSpeech and CIPIC credits above. Original world-scene mixes carry LibriSpeech, CIPIC and selected CC0 credits from [world/ASSETS](world/ASSETS.md). MSBG reference clips from `hearing/out` carry the LibriSpeech attribution and Clarity toolkit credit; they are illustrations, not guest hearing measurements.
 
-Integrated guest scene alternatives and chaos clips are still placeholders in the manifest. The [draft video report](video/REPORT.md) and [timeline](video/timeline.json) identify the actual beds as office `input_mix.wav` and `speech_only.wav`, plus synthesized narration. The office demo's Air_Mover/siren, LibriSpeech and CIPIC credits therefore apply to the draft. Storyboard sounds do not establish file usage; the draft lacks live QNX footage/audio.
+The [listening room](site/index.html) uses 30 original stereo mixes and the corresponding real QNX outputs, with alignment, constant-gain loudness matching, optional offline Clarity simulation and MP3 encoding. The kitchen WAV is a copy of the unprocessed scene input. The kitchen dialogue in the film comes from LibriSpeech test-clean utterance `2094-142345-0053`. The café clip uses the guest recording made during the third forced stop. The film and replay pair it with an edited view of the actual guest terminal. No FSD50K reference stems are in that film. See the [audio notes](docs/evidence/README.md) and the [LibriSpeech and CIPIC notices](world/ASSETS.md).
 
 ## Narration
 

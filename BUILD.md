@@ -2,6 +2,30 @@
 
 Earshot is a research prototype using simulated scenes. These are the recorded build/run commands, collected from the linked scripts and reports; this document is not a claim that a fresh machine has been tested. Application measurements concern Earshot, not QNX benchmarks or OS comparisons. Read [LIMITS](LIMITS.md), [CREDITS](CREDITS.md), and the [rules check](docs/RULES_CHECK.md).
 
+## Try the result first
+
+Open the [listening room](https://vasubansal7576.github.io/earshot/site/) or open `site/index.html` directly in a browser. The comparison clips, score chart and crash replay work from a checkout without packages, a cloud account or QNX. The separate audio lab needs HTTP. [Map from clips to measurements](docs/evidence/README.md)
+
+### With an already running real QNX guest
+
+From the repository root on the Mac, use Python 3.12 or 3.13. The controller must be available on loopback port 7001 and its audio service on 7000. Leave the audio bridge idle before starting another run.
+
+```sh
+python3 -m venv bridge/.venv
+bridge/.venv/bin/python -m pip install -r bridge/requirements.txt
+./Listen.command
+```
+
+Choose **Use kitchen sample** or **Choose audio**. The browser decodes up to 12 seconds for playback through the guest. Use a short file under 20 MB. Original and returned levels can differ. Start with low playback volume. Close the local service with Control-C. No microphone or remote upload is needed. The bridge removes temporary WAVs when each request finishes. The guest can retain application telemetry.
+
+For a repeatable silent check without the UI, run this from the repository root after installing the bridge dependencies.
+
+```sh
+bridge/.venv/bin/python bridge/earshot_world.py --wav site/listen/kitchen.wav --seconds 6 --no-play --capture bridge/out/kitchen-check
+```
+
+Inspect `bridge/out/kitchen-check/summary.json` for 1,000 received blocks, zero sequence errors, the real pipeline and the ONNX Runtime engine. Compare with the [recorded result](docs/evidence/kitchen-run.json). This path skips the world generator and its asset downloads. It does require the guest application and model bundle described below.
+
 ## Declared environment
 
 | Component | Recorded identity and source |
@@ -18,7 +42,7 @@ Earshot is a research prototype using simulated scenes. These are the recorded b
 
 Use your own authorized myQNX account and SDP licence. Do not publish credentials, licence caches, SDK contents or generated QNX system images. The installer authenticates, accepts installer terms and activates deployed licences; account-specific requirements are in [QNX_INSTALL](infra/QNX_INSTALL.md).
 
-The current scripts embed `/Users/vasu/Desktop/Earshot` and `/Users/vasu/qnx800`. They work in that recorded layout. For another account/location, inspect and adapt the literal paths in [start_colima.sh](infra/start_colima.sh), [env.sh](infra/env.sh), [ORT build](models/qnx_ort/build_qnx.sh) and [ORT deploy](models/qnx_ort/DEPLOY.sh) before running. Relocatable clean-checkout setup is **TBD**.
+The build scripts use the checkout location and `$HOME/qnx800`. Use a checkout path without spaces because guest Makefile recipes expand the project path directly. The recorded setup used macOS on Apple silicon.
 
 Install the host prerequisites listed in [infra status](infra/STATUS.md), including Homebrew, Colima, Docker CLI and the QEMU-linked libraries. The recorded setup sequence, from the repo root, is in [QNX_INSTALL](infra/QNX_INSTALL.md):
 
@@ -34,6 +58,10 @@ Create the private options file outside Git following [QNX_INSTALL](infra/QNX_IN
 The qnx-hvf checkout must be present at the pinned revision above; its source and release URLs are in [QNX_HVF_NOTES](infra/QNX_HVF_NOTES.md). Download/verify its prebuilt using the recorded invocation, then build the standard image while that profile is stopped ([notes](infra/QNX_HVF_NOTES.md)):
 
 ```sh
+mkdir -p infra/vendor infra/state/ssh
+git clone https://github.com/zzunkie/qnx-hvf.git infra/vendor/qnx-hvf
+git -C infra/vendor/qnx-hvf checkout --detach afdd0109847ec7af018ff1d711a466ab19f16110
+test -f infra/state/ssh/guest || ssh-keygen -t ed25519 -f infra/state/ssh/guest -N ''
 QNX_HVF_HOME=$PWD/infra/qnx-hvf-runtime infra/vendor/qnx-hvf/bin/qnx-hvf qemu --download
 source infra/env.sh
 qnx-hvf doctor
@@ -84,20 +112,35 @@ The ORT build expects `models/qnx_ort/license-private` to contain a private writ
 
 ## Image choice and boot
 
-Normal boot, from the repo root ([boot script](infra/boot_qnx.sh)):
+From the repository root, pick one guest profile. Use the secure development profile to reproduce the confinement tests. The standard image must already be built for its options and host keys. Never rebuild a mounted guest disk or run two guests against one disk.
+
+The following command runs the secure image in the foreground using the original launcher configuration. Run it in a dedicated terminal from a stopped state. It uses the same loopback ports as the standard profile. The `--secure` shortcut mentioned in development notes is only available in checkouts with a profile-aware launcher.
 
 ```sh
-infra/boot_qnx.sh
-```
-
-For the tested AI confinement and multi-core cluster, build the separate secure development profile **only while that profile is stopped**, then boot it ([QNX build instructions](qnx/BUILD.md), [secure status](qnx/SECURE_STATUS.md)):
-
-```sh
+source infra/env.sh
 qnx/secure/build.sh
-infra/boot_qnx.sh --secure
+image="$PWD/infra/vm/a64-secure/output"
+netdev='user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22'
+for port in {7000..7010}; do netdev="$netdev,hostfwd=tcp:127.0.0.1:$port-:$port"; done
+export QEMU_HVF_LATENCY_QOS=1 QEMU_HVF_WFI_SPIN_US=200
+"$QNX_HVF_HOME/install/bin/qemu-system-aarch64" \
+  -M virt,gic-version=3 -accel hvf,kernel-irqchip=off \
+  -cpu host -smp 4 -m 2G -display none -no-reboot -serial mon:stdio \
+  -kernel "$image/ifs.bin" \
+  -drive "file=$image/disk-qemu,format=raw,if=none,id=drv0" \
+  -device virtio-blk-device,drive=drv0 \
+  -netdev "$netdev" -device virtio-net-device,netdev=net0 \
+  -object rng-random,filename=/dev/urandom,id=rng0 \
+  -device virtio-rng-device,rng=rng0
 ```
 
-These are alternative profiles. Never rebuild a running profile's disk or start concurrent guests against it. The boot script adopts a running guest and refuses a standard-to-secure switch while it is running. It detaches QEMU and records logs and PID under `infra/`; it does not deploy Earshot. The secure image keeps base services permissive and confines AI workers only. Standard-image runs do not establish the secure-profile denials.
+Alternatively, use `infra/boot_qnx.sh` for the standard profile only. The standard profile does not establish policy denials. The secure development image confines AI workers and leaves base services permissive. [Secure profile scope](qnx/SECURE_STATUS.md)
+
+Before deploying, verify your own guest host key against the image or its console. The scripts use a dedicated known-hosts file. On the first connection, compare the fingerprint before accepting.
+
+```sh
+ssh -p 2222 -i infra/state/ssh/guest -o UserKnownHostsFile=infra/state/ssh/known_hosts root@127.0.0.1 uname -a
+```
 
 ## Build the model bundle and application
 
@@ -146,6 +189,6 @@ make demo SCENE=talk_with_friend
 
 The second command plays through the Mac's selected CoreAudio device. The phone HTML is served by the real guest controller at `http://127.0.0.1:7001` on the Mac ([runtime report](qnx/REPORT.md)). This loopback address is not a phone network route; remote physical-phone access is **TBD**. The [phone report](phone/REPORT.md) documents a separate mock server; mock events are not QNX evidence. Empathy controls currently store mode only; live bridge MSBG processing is absent ([runtime report](qnx/REPORT.md)).
 
-From `qnx/`, `make trace-pull` retrieves application traces and `make stop` stops Earshot services ([makefile](qnx/Makefile)). Shipping hearing outcomes are now recorded in [summary.json](hearing/out/qnx/summary.json), [scores.csv](hearing/out/qnx/scores.csv) and the [QNX outputs report](hearing/REPORT.md#qnx-outputs), using the eligible capture index described in [HASPI_CAPTURE_REPORT](qnx/HASPI_CAPTURE_REPORT.md). See [README](README.md) for results and limitations; the earlier hearing smoke test is not a final result.
+From `qnx/`, `make trace-pull` retrieves application traces and `make stop` stops Earshot services ([makefile](qnx/Makefile)). Shipping hearing outcomes are now recorded in [summary.json](docs/evidence/summary.json), [scores.csv](docs/evidence/scores.csv) and the [QNX outputs report](hearing/REPORT.md#qnx-outputs), using the eligible capture index described in [HASPI_CAPTURE_REPORT](qnx/HASPI_CAPTURE_REPORT.md). See [README](README.md) for results and limitations; the earlier hearing smoke test is not a final result.
 
-There is no demonstrated root `make setup/demo/gate` or complete gate pass count; see [LIMITS](LIMITS.md). Fresh-machine end-to-end reproduction remains **TBD**. No guest command, build, scorer or media render was executed to write this document.
+There is no demonstrated root `make setup/demo/gate` or complete gate pass count; see [LIMITS](LIMITS.md). Fresh-machine end-to-end reproduction remains **TBD**. The short kitchen check was exercised on the existing guest. A fresh SDK-to-guest installation was not repeated.

@@ -1,28 +1,28 @@
 {
   "meta": {
     "title": "Earshot",
-    "headline": "Earshot: it can mute the world. It can't make you deaf to danger.",
+    "headline": "Earshot audio lab",
     "subtitle": "A research prototype running on QNX 8.0, demonstrated on simulated scenes; not a medical device.",
-    "repoBaseUrl": null,
+    "repoBaseUrl": "https://github.com/VasuBansal7576/earshot/blob/main",
     "generatedAt": "2026-12-12"
   },
   "haspiSummary": {
     "explanation": "HASPI v2 (0–1, CEC2 better-ear convention) is an objective speech-intelligibility estimate comparing hearing-aid output against the anechoic dry target speech stem.",
-    "source": "hearing/out/qnx/summary.json#meta",
+    "source": "docs/evidence/summary.json#meta",
     "provenance": "mac-reference",
     "evalSet": {
       "n": 30,
       "durationS": 6,
       "profile": "moderate",
       "provenance": "mac-reference",
-      "source": "hearing/out/qnx/summary.json#groups[set=eval]",
+      "source": "docs/evidence/summary.json#groups[set=eval]",
       "earshot": {
         "mean": 0.627,
         "median": 0.707,
         "ci95Mean": [0.511, 0.739],
         "bigShare": 0.996,
         "provenance": "mac-reference",
-        "source": "hearing/out/qnx/summary.json#groups[set=eval,condition=earshot,profile=moderate]"
+        "source": "docs/evidence/summary.json#groups[set=eval,condition=earshot,profile=moderate]"
       },
       "fittedRaw": {
         "mean": 0.517,
@@ -30,14 +30,14 @@
         "ci95Mean": [0.406, 0.627],
         "bigShare": 0.0,
         "provenance": "mac-reference",
-        "source": "hearing/out/qnx/summary.json#groups[set=eval,condition=fitted_raw,profile=moderate]"
+        "source": "docs/evidence/summary.json#groups[set=eval,condition=fitted_raw,profile=moderate]"
       },
       "unaided": {
         "mean": 0.537,
         "median": 0.532,
         "ci95Mean": [0.442, 0.634],
         "provenance": "mac-reference",
-        "source": "hearing/out/qnx/summary.json#groups[set=eval,condition=unaided,profile=moderate]"
+        "source": "docs/evidence/summary.json#groups[set=eval,condition=unaided,profile=moderate]"
       },
       "paired": [
         {
@@ -48,7 +48,7 @@
           "nWorse": 2,
           "nBetter": 28,
           "worseScenes": ["scene_0006_cafe", "scene_0026_kitchen"],
-          "source": "hearing/out/qnx/summary.json#paired[comparison=earshot - fitted_raw]"
+          "source": "docs/evidence/summary.json#paired[comparison=earshot - fitted_raw]"
         },
         {
           "label": "Earshot − unaided",
@@ -65,7 +65,7 @@
             "scene_0024_cafe",
             "scene_0026_kitchen"
           ],
-          "source": "hearing/out/qnx/summary.json#paired[comparison=earshot - unaided]"
+          "source": "docs/evidence/summary.json#paired[comparison=earshot - unaided]"
         },
         {
           "label": "fitted RAW − unaided",
@@ -74,7 +74,7 @@
           "ci95MeanDiff": [-0.056, 0.016],
           "nWorse": 18,
           "nBetter": 12,
-          "source": "hearing/out/qnx/summary.json#paired[comparison=fitted_raw - unaided]"
+          "source": "docs/evidence/summary.json#paired[comparison=fitted_raw - unaided]"
         }
       ]
     },
@@ -91,7 +91,7 @@
           "median": 0.923,
           "ci95Mean": [0.826, 0.971],
           "bigShare": 0.998,
-          "source": "hearing/out/qnx/summary.json#groups[set=demo,condition=earshot,profile=mild]"
+          "source": "docs/evidence/summary.json#groups[set=demo,condition=earshot,profile=mild]"
         },
         {
           "profile": "moderate",
@@ -99,7 +99,7 @@
           "median": 0.865,
           "ci95Mean": [0.714, 0.940],
           "bigShare": 0.996,
-          "source": "hearing/out/qnx/summary.json#groups[set=demo,condition=earshot,profile=moderate]"
+          "source": "docs/evidence/summary.json#groups[set=demo,condition=earshot,profile=moderate]"
         },
         {
           "profile": "sloping_hf",
@@ -107,7 +107,7 @@
           "median": 0.888,
           "ci95Mean": [0.792, 0.956],
           "bigShare": 0.998,
-          "source": "hearing/out/qnx/summary.json#groups[set=demo,condition=earshot,profile=sloping_hf]"
+          "source": "docs/evidence/summary.json#groups[set=demo,condition=earshot,profile=sloping_hf]"
         }
       ]
     }
@@ -129,20 +129,20 @@
         "haspiCeiling": null,
         "ladderBigShare": 0.979,
         "profile": "moderate",
-        "source": "hearing/out/qnx/scores.csv#row(cafe,demo,earshot,moderate)"
+        "source": "docs/evidence/scores.csv#row(cafe,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
           "url": "audio/qnx/cafe/c_mix_normal.mp3",
           "provenance": "mac-reference",
           "label": "Unaided simulated 3D mix (normal hearing)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.c_mix_normal"
+          "source": "docs/evidence/empathy.json#scenes[cafe].clips.c_mix_normal"
         },
         "earshot": {
           "url": "audio/qnx/cafe/d_earshot_normal.mp3",
           "provenance": "qnx",
           "label": "Real QNX Earshot output (normal hearing, moderate fit)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.d_earshot_normal"
+          "source": "docs/evidence/empathy.json#scenes[cafe].clips.d_earshot_normal"
         },
         "speech": null,
         "empathy": {
@@ -150,28 +150,28 @@
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[cafe].clips.b_earshot_msbg"
         },
         "empathyNatural": {
           "url": "audio/qnx/cafe/b_earshot_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · natural MSBG level (−45.3 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[cafe].clips.b_earshot_msbg"
         },
         "empathyUnaided": {
           "url": "audio/qnx/cafe/a_unaided_msbg_matched.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[cafe].clips.a_unaided_msbg"
         },
         "empathyUnaidedNatural": {
           "url": "audio/qnx/cafe/a_unaided_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · natural MSBG level (−47.8 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[cafe].clips.a_unaided_msbg"
         }
       }
     },
@@ -191,20 +191,20 @@
         "haspiCeiling": null,
         "ladderBigShare": 0.9988,
         "profile": "moderate",
-        "source": "hearing/out/qnx/scores.csv#row(talk_with_friend,demo,earshot,moderate)"
+        "source": "docs/evidence/scores.csv#row(talk_with_friend,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
           "url": "audio/qnx/talk_with_friend/c_mix_normal.mp3",
           "provenance": "mac-reference",
           "label": "Unaided simulated 3D mix (normal hearing)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.c_mix_normal"
+          "source": "docs/evidence/empathy.json#scenes[talk_with_friend].clips.c_mix_normal"
         },
         "earshot": {
           "url": "audio/qnx/talk_with_friend/d_earshot_normal.mp3",
           "provenance": "qnx",
           "label": "Real QNX Earshot output (normal hearing, moderate fit)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.d_earshot_normal"
+          "source": "docs/evidence/empathy.json#scenes[talk_with_friend].clips.d_earshot_normal"
         },
         "speech": null,
         "empathy": {
@@ -212,28 +212,28 @@
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[talk_with_friend].clips.b_earshot_msbg"
         },
         "empathyNatural": {
           "url": "audio/qnx/talk_with_friend/b_earshot_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · natural MSBG level (−44.8 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[talk_with_friend].clips.b_earshot_msbg"
         },
         "empathyUnaided": {
           "url": "audio/qnx/talk_with_friend/a_unaided_msbg_matched.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[talk_with_friend].clips.a_unaided_msbg"
         },
         "empathyUnaidedNatural": {
           "url": "audio/qnx/talk_with_friend/a_unaided_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · natural MSBG level (−45.6 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[talk_with_friend].clips.a_unaided_msbg"
         }
       }
     },
@@ -253,20 +253,20 @@
         "haspiCeiling": null,
         "ladderBigShare": 0.9998,
         "profile": "moderate",
-        "source": "hearing/out/qnx/scores.csv#row(street,demo,earshot,moderate)"
+        "source": "docs/evidence/scores.csv#row(street,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
           "url": "audio/qnx/street/c_mix_normal.mp3",
           "provenance": "mac-reference",
           "label": "Unaided simulated 3D mix (normal hearing)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.c_mix_normal"
+          "source": "docs/evidence/empathy.json#scenes[street].clips.c_mix_normal"
         },
         "earshot": {
           "url": "audio/qnx/street/d_earshot_normal.mp3",
           "provenance": "qnx",
           "label": "Real QNX Earshot output (normal hearing, moderate fit)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.d_earshot_normal"
+          "source": "docs/evidence/empathy.json#scenes[street].clips.d_earshot_normal"
         },
         "speech": null,
         "empathy": {
@@ -274,28 +274,28 @@
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[street].clips.b_earshot_msbg"
         },
         "empathyNatural": {
           "url": "audio/qnx/street/b_earshot_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · natural MSBG level (−46.7 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[street].clips.b_earshot_msbg"
         },
         "empathyUnaided": {
           "url": "audio/qnx/street/a_unaided_msbg_matched.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[street].clips.a_unaided_msbg"
         },
         "empathyUnaidedNatural": {
           "url": "audio/qnx/street/a_unaided_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · natural MSBG level (−49.4 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[street].clips.a_unaided_msbg"
         }
       }
     },
@@ -315,20 +315,20 @@
         "haspiCeiling": null,
         "ladderBigShare": 0.9996,
         "profile": "moderate",
-        "source": "hearing/out/qnx/scores.csv#row(kitchen,demo,earshot,moderate)"
+        "source": "docs/evidence/scores.csv#row(kitchen,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
           "url": "audio/qnx/kitchen/c_mix_normal.mp3",
           "provenance": "mac-reference",
           "label": "Unaided simulated 3D mix (normal hearing)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.c_mix_normal"
+          "source": "docs/evidence/empathy.json#scenes[kitchen].clips.c_mix_normal"
         },
         "earshot": {
           "url": "audio/qnx/kitchen/d_earshot_normal.mp3",
           "provenance": "qnx",
           "label": "Real QNX Earshot output (normal hearing, moderate fit)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.d_earshot_normal"
+          "source": "docs/evidence/empathy.json#scenes[kitchen].clips.d_earshot_normal"
         },
         "speech": null,
         "empathy": {
@@ -336,28 +336,28 @@
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[kitchen].clips.b_earshot_msbg"
         },
         "empathyNatural": {
           "url": "audio/qnx/kitchen/b_earshot_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · natural MSBG level (−45.5 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[kitchen].clips.b_earshot_msbg"
         },
         "empathyUnaided": {
           "url": "audio/qnx/kitchen/a_unaided_msbg_matched.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[kitchen].clips.a_unaided_msbg"
         },
         "empathyUnaidedNatural": {
           "url": "audio/qnx/kitchen/a_unaided_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · natural MSBG level (−52.8 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[kitchen].clips.a_unaided_msbg"
         }
       }
     },
@@ -377,20 +377,20 @@
         "haspiCeiling": null,
         "ladderBigShare": 0.9988,
         "profile": "moderate",
-        "source": "hearing/out/qnx/scores.csv#row(park,demo,earshot,moderate)"
+        "source": "docs/evidence/scores.csv#row(park,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
           "url": "audio/qnx/park/c_mix_normal.mp3",
           "provenance": "mac-reference",
           "label": "Unaided simulated 3D mix (normal hearing)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.c_mix_normal"
+          "source": "docs/evidence/empathy.json#scenes[park].clips.c_mix_normal"
         },
         "earshot": {
           "url": "audio/qnx/park/d_earshot_normal.mp3",
           "provenance": "qnx",
           "label": "Real QNX Earshot output (normal hearing, moderate fit)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.d_earshot_normal"
+          "source": "docs/evidence/empathy.json#scenes[park].clips.d_earshot_normal"
         },
         "speech": null,
         "empathy": {
@@ -398,28 +398,28 @@
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[park].clips.b_earshot_msbg"
         },
         "empathyNatural": {
           "url": "audio/qnx/park/b_earshot_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · natural MSBG level (−46.7 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[park].clips.b_earshot_msbg"
         },
         "empathyUnaided": {
           "url": "audio/qnx/park/a_unaided_msbg_matched.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[park].clips.a_unaided_msbg"
         },
         "empathyUnaidedNatural": {
           "url": "audio/qnx/park/a_unaided_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · natural MSBG level (−55.5 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[park].clips.a_unaided_msbg"
         }
       }
     },
@@ -439,20 +439,20 @@
         "haspiCeiling": null,
         "ladderBigShare": 0.9998,
         "profile": "moderate",
-        "source": "hearing/out/qnx/scores.csv#row(home_alone,demo,earshot,moderate)"
+        "source": "docs/evidence/scores.csv#row(home_alone,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
           "url": "audio/qnx/home_alone/c_mix_normal.mp3",
           "provenance": "mac-reference",
           "label": "Unaided simulated 3D mix (normal hearing)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.c_mix_normal"
+          "source": "docs/evidence/empathy.json#scenes[home_alone].clips.c_mix_normal"
         },
         "earshot": {
           "url": "audio/qnx/home_alone/d_earshot_normal.mp3",
           "provenance": "qnx",
           "label": "Real QNX Earshot output (normal hearing, moderate fit)",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.d_earshot_normal"
+          "source": "docs/evidence/empathy.json#scenes[home_alone].clips.d_earshot_normal"
         },
         "speech": null,
         "empathy": {
@@ -460,28 +460,28 @@
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[home_alone].clips.b_earshot_msbg"
         },
         "empathyNatural": {
           "url": "audio/qnx/home_alone/b_earshot_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Real QNX Earshot output · natural MSBG level (−53.0 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.b_earshot_msbg"
+          "source": "docs/evidence/empathy.json#scenes[home_alone].clips.b_earshot_msbg"
         },
         "empathyUnaided": {
           "url": "audio/qnx/home_alone/a_unaided_msbg_matched.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[home_alone].clips.a_unaided_msbg"
         },
         "empathyUnaidedNatural": {
           "url": "audio/qnx/home_alone/a_unaided_msbg_natural.mp3",
           "provenance": "mac-reference",
           "label": "Unaided mix · natural MSBG level (−60.3 dBFS); simulated hearing loss",
           "profile": "moderate",
-          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.a_unaided_msbg"
+          "source": "docs/evidence/empathy.json#scenes[home_alone].clips.a_unaided_msbg"
         }
       }
     },
@@ -644,7 +644,7 @@
       "id": "law1_kill_ai",
       "lawNumber": 1,
       "kicker": "Law 1 · Continuity",
-      "title": "Never silent",
+      "title": "Keep audio moving",
       "action": "Kill the AI (SIGKILL)",
       "description": "If the AI process crashes or misses the 6 ms deadline, earshot-out crossfades within one block down the ladder (big → small → raw passthrough) while the waitpid supervisor restarts the AI.",
       "audioUrl": "audio/laws/law1_kill_ai.mp3",
@@ -686,7 +686,7 @@
       "id": "law2_siren_override",
       "lawNumber": 2,
       "kicker": "Law 2 · Danger override",
-      "title": "Never deaf to danger",
+      "title": "Bring alarms back into the mix",
       "action": "Siren override (FIFO 63)",
       "description": "Plain-C detector earshot-safety runs at FIFO 63 without AI. On sirens or UL 217 T3 / UL 2034 T4 alarms, raw stereo passes through. In QNX injection runs, sirens flagged 0.29–0.51 s after onset — missing the original 50 ms target.",
       "audioUrl": "audio/laws/law2_siren_override.mp3",
@@ -728,7 +728,7 @@
       "id": "law3_loudness_attack",
       "lawNumber": 3,
       "kicker": "Law 3 · Peak ceiling",
-      "title": "Never too loud",
+      "title": "Limit digital peaks",
       "action": "Loudness attack (+40 dB)",
       "description": "secpol confines AI workers (EPERM on sockets/prio/uid0; EACCES on output shm & control mprotect). Every output block passes earshot-out's stereo-linked peak limiter at the −6 dBFS ceiling.",
       "audioUrl": "audio/laws/law3_loudness_attack.mp3",
@@ -862,7 +862,7 @@
       "value": "Earshot 0.627 (CI 0.511–0.739) · RAW 0.517 · unaided 0.537",
       "context": "Paired diff vs unaided: +0.090 (CI +0.036..+0.149); Earshot worse on 6/30 scenes",
       "provenance": "mac-reference",
-      "source": "hearing/out/qnx/summary.json#groups[set=eval]"
+      "source": "docs/evidence/summary.json#groups[set=eval]"
     },
     {
       "category": "HASPI v2 (Demo)",
@@ -870,7 +870,7 @@
       "value": "mild 0.904 · moderate 0.834 · sloping_hf 0.877",
       "context": "BIG shares: 99.8% / 99.6% / 99.8%; no unaided or RAW baseline scored on demo set",
       "provenance": "mac-reference",
-      "source": "hearing/out/qnx/summary.json#groups[set=demo]"
+      "source": "docs/evidence/summary.json#groups[set=demo]"
     },
     {
       "category": "Safety (Held-out M4)",

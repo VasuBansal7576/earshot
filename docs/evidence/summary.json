@@ -1,0 +1,355 @@
+{
+  "groups": [
+    {
+      "set": "demo",
+      "condition": "earshot",
+      "profile": "mild",
+      "n": 6,
+      "mean_ladder_big_share": 0.9983333333333332,
+      "mean_ladder_raw_fraction": 0.0008333333333333334,
+      "mean": 0.9036991730072907,
+      "median": 0.9229446112421649,
+      "min": 0.7579820095244015,
+      "max": 0.9962220422537564,
+      "ci95_mean": [
+        0.8258687817854403,
+        0.9712466648531487
+      ],
+      "ci95_median": [
+        0.7927552161210666,
+        0.9953976916586406
+      ],
+      "scenes": [
+        "cafe",
+        "home_alone",
+        "kitchen",
+        "park",
+        "street",
+        "talk_with_friend"
+      ]
+    },
+    {
+      "set": "demo",
+      "condition": "earshot",
+      "profile": "moderate",
+      "n": 6,
+      "mean_ladder_big_share": 0.9959666666666668,
+      "mean_ladder_raw_fraction": 0.0014666666666666665,
+      "mean": 0.8344223569027617,
+      "median": 0.8651826074687219,
+      "min": 0.6153835113478846,
+      "max": 0.9800009998106817,
+      "ci95_mean": [
+        0.714139559475586,
+        0.9399345115896218
+      ],
+      "ci95_median": [
+        0.6611335195963783,
+        0.9769509436431852
+      ],
+      "scenes": [
+        "cafe",
+        "home_alone",
+        "kitchen",
+        "park",
+        "street",
+        "talk_with_friend"
+      ]
+    },
+    {
+      "set": "demo",
+      "condition": "earshot",
+      "profile": "sloping_hf",
+      "n": 6,
+      "mean_ladder_big_share": 0.9983,
+      "mean_ladder_raw_fraction": 0.0002666666666666667,
+      "mean": 0.8767074036133579,
+      "median": 0.8881636163940316,
+      "min": 0.744068353940605,
+      "max": 0.994945756878104,
+      "ci95_mean": [
+        0.7921001080917472,
+        0.9562669131515106
+      ],
+      "ci95_median": [
+        0.7516400329157917,
+        0.9903185615302499
+      ],
+      "scenes": [
+        "cafe",
+        "home_alone",
+        "kitchen",
+        "park",
+        "street",
+        "talk_with_friend"
+      ]
+    },
+    {
+      "set": "eval",
+      "condition": "earshot",
+      "profile": "moderate",
+      "n": 30,
+      "mean_ladder_big_share": 0.9964666666666666,
+      "mean_ladder_raw_fraction": 0.0014666666666666667,
+      "mean": 0.6274474506658739,
+      "median": 0.7067901953158227,
+      "min": 0.035966621908525946,
+      "max": 0.995232331844053,
+      "ci95_mean": [
+        0.511344980215788,
+        0.7387909679306697
+      ],
+      "ci95_median": [
+        0.5873996210890993,
+        0.8043148554110124
+      ],
+      "scenes": [
+        "scene_0000_cafe",
+        "scene_0001_street",
+        "scene_0002_kitchen",
+        "scene_0003_park",
+        "scene_0004_home_alone",
+        "scene_0005_talk_with_friend",
+        "scene_0006_cafe",
+        "scene_0007_street",
+        "scene_0008_kitchen",
+        "scene_0009_park",
+        "scene_0010_home_alone",
+        "scene_0011_talk_with_friend",
+        "scene_0012_cafe",
+        "scene_0013_street",
+        "scene_0014_kitchen",
+        "scene_0015_park",
+        "scene_0016_home_alone",
+        "scene_0017_talk_with_friend",
+        "scene_0018_cafe",
+        "scene_0019_street",
+        "scene_0020_kitchen",
+        "scene_0021_park",
+        "scene_0022_home_alone",
+        "scene_0023_talk_with_friend",
+        "scene_0024_cafe",
+        "scene_0025_street",
+        "scene_0026_kitchen",
+        "scene_0027_park",
+        "scene_0028_home_alone",
+        "scene_0029_talk_with_friend"
+      ]
+    },
+    {
+      "set": "eval",
+      "condition": "fitted_raw",
+      "profile": "moderate",
+      "n": 30,
+      "mean_ladder_big_share": 0.0,
+      "mean_ladder_raw_fraction": 1.0,
+      "mean": 0.5166529873752557,
+      "median": 0.536248274644316,
+      "min": 0.022783660529524994,
+      "max": 0.9761592272195653,
+      "ci95_mean": [
+        0.40566527499481475,
+        0.6274650546708782
+      ],
+      "ci95_median": [
+        0.3449704126669695,
+        0.6885618957505029
+      ],
+      "scenes": [
+        "scene_0000_cafe",
+        "scene_0001_street",
+        "scene_0002_kitchen",
+        "scene_0003_park",
+        "scene_0004_home_alone",
+        "scene_0005_talk_with_friend",
+        "scene_0006_cafe",
+        "scene_0007_street",
+        "scene_0008_kitchen",
+        "scene_0009_park",
+        "scene_0010_home_alone",
+        "scene_0011_talk_with_friend",
+        "scene_0012_cafe",
+        "scene_0013_street",
+        "scene_0014_kitchen",
+        "scene_0015_park",
+        "scene_0016_home_alone",
+        "scene_0017_talk_with_friend",
+        "scene_0018_cafe",
+        "scene_0019_street",
+        "scene_0020_kitchen",
+        "scene_0021_park",
+        "scene_0022_home_alone",
+        "scene_0023_talk_with_friend",
+        "scene_0024_cafe",
+        "scene_0025_street",
+        "scene_0026_kitchen",
+        "scene_0027_park",
+        "scene_0028_home_alone",
+        "scene_0029_talk_with_friend"
+      ]
+    },
+    {
+      "set": "eval",
+      "condition": "unaided",
+      "profile": "moderate",
+      "n": 30,
+      "mean_ladder_big_share": null,
+      "mean_ladder_raw_fraction": null,
+      "mean": 0.5370229403521983,
+      "median": 0.5320713845562736,
+      "min": 0.0719143458953319,
+      "max": 0.9868954430896859,
+      "ci95_mean": [
+        0.4416996929802054,
+        0.6338380169544036
+      ],
+      "ci95_median": [
+        0.3842407511834826,
+        0.6168061316533735
+      ],
+      "scenes": [
+        "scene_0000_cafe",
+        "scene_0001_street",
+        "scene_0002_kitchen",
+        "scene_0003_park",
+        "scene_0004_home_alone",
+        "scene_0005_talk_with_friend",
+        "scene_0006_cafe",
+        "scene_0007_street",
+        "scene_0008_kitchen",
+        "scene_0009_park",
+        "scene_0010_home_alone",
+        "scene_0011_talk_with_friend",
+        "scene_0012_cafe",
+        "scene_0013_street",
+        "scene_0014_kitchen",
+        "scene_0015_park",
+        "scene_0016_home_alone",
+        "scene_0017_talk_with_friend",
+        "scene_0018_cafe",
+        "scene_0019_street",
+        "scene_0020_kitchen",
+        "scene_0021_park",
+        "scene_0022_home_alone",
+        "scene_0023_talk_with_friend",
+        "scene_0024_cafe",
+        "scene_0025_street",
+        "scene_0026_kitchen",
+        "scene_0027_park",
+        "scene_0028_home_alone",
+        "scene_0029_talk_with_friend"
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "set": "eval",
+      "comparison": "earshot - fitted_raw",
+      "profile": "moderate",
+      "n": 30,
+      "mean_diff": 0.11079446329061823,
+      "median_diff": 0.07598581650794994,
+      "ci95_mean_diff": [
+        0.05756901448952444,
+        0.1662745724184603
+      ],
+      "n_earshot_worse": 2,
+      "n_earshot_better": 28,
+      "n_tie": 0,
+      "worse_scenes": [
+        "scene_0006_cafe",
+        "scene_0026_kitchen"
+      ]
+    },
+    {
+      "set": "eval",
+      "comparison": "earshot - unaided",
+      "profile": "moderate",
+      "n": 30,
+      "mean_diff": 0.09042451031367552,
+      "median_diff": 0.06558854255098773,
+      "ci95_mean_diff": [
+        0.03617134907632349,
+        0.14912514394619786
+      ],
+      "n_earshot_worse": 6,
+      "n_earshot_better": 24,
+      "n_tie": 0,
+      "worse_scenes": [
+        "scene_0005_talk_with_friend",
+        "scene_0006_cafe",
+        "scene_0013_street",
+        "scene_0018_cafe",
+        "scene_0024_cafe",
+        "scene_0026_kitchen"
+      ]
+    },
+    {
+      "set": "eval",
+      "comparison": "fitted_raw - unaided",
+      "profile": "moderate",
+      "n": 30,
+      "mean_diff": -0.020369952976942707,
+      "median_diff": -0.016824019830656844,
+      "ci95_mean_diff": [
+        -0.05561914113318758,
+        0.015822448476195572
+      ],
+      "n_earshot_worse": 18,
+      "n_earshot_better": 12,
+      "n_tie": 0,
+      "worse_scenes": [
+        "scene_0000_cafe",
+        "scene_0001_street",
+        "scene_0002_kitchen",
+        "scene_0003_park",
+        "scene_0005_talk_with_friend",
+        "scene_0006_cafe",
+        "scene_0007_street",
+        "scene_0008_kitchen",
+        "scene_0012_cafe",
+        "scene_0013_street",
+        "scene_0017_talk_with_friend",
+        "scene_0018_cafe",
+        "scene_0022_home_alone",
+        "scene_0023_talk_with_friend",
+        "scene_0024_cafe",
+        "scene_0025_street",
+        "scene_0027_park",
+        "scene_0029_talk_with_friend"
+      ]
+    }
+  ],
+  "alignment_check": {
+    "n": 78,
+    "n_differ_gt_tol": 1,
+    "tol": 0.001,
+    "mean_meta_minus_own": 2.2201688904745664e-05,
+    "max_abs_meta_minus_own": 0.0018004263602429682
+  },
+  "skipped": [],
+  "meta": {
+    "convention": "cec2",
+    "metric": "HASPI v2 better-ear (haspi_v2_be), CEC2 convention; reference = anechoic dry target stem",
+    "listener": "audiogram inside HASPI; fit profile for captures, moderate for unaided",
+    "bootstrap": {
+      "n_resamples": 10000,
+      "seed": 0,
+      "ci": 0.95,
+      "method": "percentile"
+    },
+    "captures_scored": 78,
+    "captures_skipped": 0,
+    "host_contention_suspected_by_condition": {
+      "ai_mild": 3,
+      "ai_moderate": 6,
+      "ai_sloping_hf": 3,
+      "raw_moderate": 0
+    },
+    "notes": [
+      "index: 78 canonical metas from bridge/out/haspi/score_index.json"
+    ],
+    "calls_run": 0,
+    "elapsed_s": 0.0
+  }
+}

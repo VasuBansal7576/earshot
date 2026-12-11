@@ -50,3 +50,6 @@ models/qnx_ort/private*/
 
 # site audio is published with GitHub Pages
 !site/audio/**/*.mp3
+
+# Six-second reference input for the QNX quick check
+!site/listen/kitchen.wav

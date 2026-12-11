@@ -3,8 +3,9 @@
 import argparse,json,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
-SSH=['ssh','-p','2222','-i','/Users/vasu/Desktop/Earshot/infra/state/ssh/guest','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=/Users/vasu/Desktop/Earshot/infra/state/ssh/known_hosts','root@127.0.0.1']
-SCP=['scp','-O','-P','2222','-i','/Users/vasu/Desktop/Earshot/infra/state/ssh/guest','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=/Users/vasu/Desktop/Earshot/infra/state/ssh/known_hosts']
+KEYDIR=ROOT.parent/'infra/state/ssh'
+SSH=['ssh','-p','2222','-i',str(KEYDIR/'guest'),'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o',f'UserKnownHostsFile={KEYDIR}/known_hosts','root@127.0.0.1']
+SCP=['scp','-O','-P','2222','-i',str(KEYDIR/'guest'),'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o',f'UserKnownHostsFile={KEYDIR}/known_hosts']
 p=argparse.ArgumentParser();p.add_argument('--phase',choices=['bench','stream','adapter'],required=True);a=p.parse_args()
 logs=ROOT/'qnx_ort/logs';logs.mkdir(exist_ok=True)
 if a.phase=='bench':
