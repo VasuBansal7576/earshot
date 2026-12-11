@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earshot · Anatomy of a crash</title><link rel="icon" href="data:,"><link rel="stylesheet" href="listen/room.css">
+<style>
+h1{font-size:clamp(42px,6.2vw,84px);margin:5px 0 18px;line-height:1.03}
+main{margin:52px 0}main>p{max-width:67ch}
+.instrument{background:var(--ink);color:var(--paper);padding:clamp(12px,2.6vw,32px);border-radius:20px;margin:28px 0 18px}
+#scope{display:block;width:100%;height:294px;touch-action:pan-y;cursor:crosshair}
+.legend,.bar,.knobs{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:.75em;height:.75em;border-radius:3px;margin-right:6px;background:var(--color)}
+.knobs{gap:12px;margin:16px 0 6px}.knobs label{flex:1;min-width:120px;display:flex;flex-direction:column}
+.knobs input{accent-color:var(--mint);margin:4px 0;height:25px}
+.bar{justify-content:space-between}.bar button{color:var(--ink);background:var(--mint);font-weight:600;padding:8px 13px;border-radius:30px}
+#probe{font:14px/1.6 ui-monospace,monospace;min-height:26px;color:var(--mint)}
+#caption{min-height:2.7em}main a{text-decoration:underline;text-underline-offset:4px}
+</style></head><body>
+<header><a class="brand" href="index.html">Earshot</a><nav><a href="index.html#fault">Hear a crash</a><a href="studio.html">Mix the room</a></nav></header>
+<main><span class="eyebrow">Kernel trace / QNX 8.0 · 4 virtual CPUs</span>
+<h1>Who kept <em>listening?</em></h1>
+<p>At zero, QNX received a request to kill the main speech worker. Follow the top row to see which signal the output process chose. The four rows below show when each Earshot thread actually ran.</p>
+<div class="instrument">
+<div class="bar"><span id="range">Loading guest trace…</span><button id="reset">Find the crash</button></div>
+<canvas id="scope" role="img" aria-label="Output choices and QNX CPU activity. Use the time controls for a text reading."></canvas>
+<div class="legend" id="key"></div>
+<div class="knobs"><label>Inspect time<input type="range" id="center" min="-240" max="820" step="1" value="0"></label><label>Zoom in<input type="range" id="zoom" min="0" max="6" step="1" value="2"></label></div>
+<div id="probe" aria-live="polite"></div></div>
+<p id="caption"></p>
+<details><summary>Read the measurement</summary>
+<p>This is a separate run from the café replay. A vertical orange line marks the SIGKILL request. Each dot on the top row is a finished output block. Gray marks raw sound. Empty CPU space can include non-Earshot work. At wide zoom, short spans are widened to one pixel for visibility.</p>
+<p id="clock"></p>
+<p>The trace records completed CPU dispatch spans from the QNX kernel. We align the application’s monotonic clock with the hardware cycle counter before and after recording. Select any part of the plot to inspect the nearest block.</p>
+<p><a href="listen/dispatch.json" download>Download plotted values</a> · <a href="../docs/evidence/full/crash_kernel.json">Chrome trace JSON</a></p></details>
+</main><footer><a href="index.html">Listening room</a><a href="../docs/CODELAB.md">Build the experiment</a></footer>
+<script src="listen/trace.js"></script></body></html>

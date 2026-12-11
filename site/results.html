@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earshot · The measurements</title><link rel="icon" href="data:,"><link rel="stylesheet" href="listen/room.css">
+<style>
+main{max-width:890px;margin:auto}h1{font-size:clamp(50px,8vw,90px);line-height:1.01;margin:14px 0 36px}
+h2{font-size:clamp(36px,5vw,59px)}section{padding:52px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+.track{display:flex;height:24px;gap:1px;border-radius:5px;overflow:hidden}.track span{height:100%;min-width:0}
+.big{background:var(--blue)}.small{background:#287c71}.raw{background:#bba883}
+.load{display:grid;grid-template-columns:145px 1fr;align-items:center;gap:6px 18px;font-size:16px;margin-top:22px}
+.load small{font-size:13px;grid-column:2/-1;color:var(--muted)}
+.legend{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.legend span{width:12px;height:12px;border-radius:50%}.tally{font-size:24px;letter-spacing:-.03em}
+#checks details{border-top:1px solid var(--line);padding:13px 0}
+#checks summary{display:flex;gap:12px;align-items:center;cursor:pointer;font-size:16px}
+#checks summary:after{content:'+';margin-left:auto}#checks details[open] summary:after{content:'−'}
+#checks b{font:600 13px ui-monospace,monospace}b.PASS,.pos{color:#17675b}b.FAIL,.neg{color:#9a3617}
+#checks p{font-size:15px;color:var(--muted);margin:8px 0 4px 48px}
+#types td{font-size:15px}.metric{padding:18px;background:#e6ede6;border-radius:15px;line-height:1.45}
+@media(max-width:570px){.load{grid-template-columns:95px 1fr;font-size:14px;gap:3px 10px}.load small{grid-column:1/-1}.legend{gap:6px}th,td,#types td{font-size:13px;padding:9px 3px}section{padding:34px 0}}
+</style></head><body>
+<header><a class="brand" href="index.html">Earshot</a><nav><a href="index.html">Listening room</a><a href="trace.html">Trace</a></nav></header>
+<main>
+<section><span class="eyebrow">Measurements / QNX 8.0 + QEMU</span>
+<h1>What reached<br>the <em>listener?</em></h1>
+<p>Start with the sound. Then look at the model, the deadlines and the audio that came back. These experiments used a virtual machine on an M4 MacBook Air and simulated rooms.</p>
+<div class="metric" id="soak" hidden></div>
+<a class="more" href="faults.html">Inspect the longest delay and every fault ↗</a>
+</section>
+<section>
+<span class="eyebrow">01 / A fixed kitchen recording</span>
+<h2>When the CPU fills up</h2>
+<p>Each bar shows the share of output blocks handled by each audio path. We raised the priority of four competing tasks while keeping the output process at FIFO 62.</p>
+<div class="legend"><span class="big"></span>Main model <span class="small"></span>Backup <span class="raw"></span>Raw room</div>
+<div id="load"></div>
+<p class="note" id="inversion"></p><a class="more" href="../docs/evidence/full/load.json">Inspect load runs ↓</a>
+</section>
+<section>
+<span class="eyebrow">02 / 200 simulated scenes</span>
+<h2>Speech or sound controls?</h2>
+<p>Speech-only mode gives the strongest average speech separation. More controls let you bring back individual sounds. They can also let in more noise.</p>
+<table><thead><tr><th>Mode</th><th>SNR gain</th><th>SI-SNR gain</th></tr></thead><tbody id="modescore"></tbody></table>
+<p class="note">Mean gain in dB over the original mix. These are model outputs measured on the Mac before fallback, fitting or limiting.</p>
+<details><summary>See all 20 sound types</summary>
+<p class="note">A separate 200-scene test reused source clips from a small dataset. Positive SI-SNR gain means the estimate better matched the target after adjusting for level. Negative values expose leakage and missed sounds. These tests use fixed groups of five.</p>
+<table><thead><tr><th>Sound</th><th>Scenes</th><th>Studio</th><th>Live</th></tr></thead><tbody id="types"></tbody></table>
+<p><a class="more" href="../docs/evidence/full/balanced.csv">Studio scores ↓</a> · <a class="more" href="../docs/evidence/full/balanced_live.csv">Live scores ↓</a></p></details>
+</section>
+<section id="voices" hidden><span class="eyebrow">03 / Speaker selection</span>
+<h2>When the other person talks</h2><p id="talkers"></p><p class="note">The exchange used scripted alternating turns. The test mix used the simulated rooms. Choosing the right voice and producing clearer audio are different problems. Scores cover the accepted clips before QNX mixing.</p>
+<a class="more" href="../docs/evidence/full/voice_rooms.csv">Inspect every attempt ↓</a></section>
+<section><span class="eyebrow">04 / The original targets</span>
+<h2>What still fails?</h2>
+<p>All 500 synthetic alarm events triggered the frozen detector. A separate muted test showed that late detection can lose the start of the event, even the entire audible beep. Do not rely on Earshot for warnings.</p>
+<p id="score" class="tally"></p><div id="checks"></div>
+<p><a class="more" href="../docs/evidence/full/gate.jsonl">Download the audit and hashes ↓</a></p>
+</section>
+</main><footer><a href="compare.html">Blind comparison</a><a href="studio.html">Mixer</a><a href="../CREDITS.md">Credits</a></footer>
+<script src="listen/measurements.js"></script><script src="listen/results.js"></script></body></html>

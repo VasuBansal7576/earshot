@@ -22,6 +22,7 @@ CPPFLAGS += -DSTUB_AI
 AI_OBJ =
 else ifeq ($(AI),ort)
 AI_OBJ = $(BUILD)/ai_ort.o
+PROGRAMS += earshot-studio earshot-clock
 else
 $(error AI=$(AI) unsupported; use stub or ort)
 endif
@@ -42,6 +43,8 @@ endif
 ifeq ($(SAFETY),stub)
 CORE_RENAMES += -Dsafety_init=unused_safety_init -Dsafety_process=unused_safety_process
 endif
+$(BUILD)/core-adapter.o: src/extended_adapter.c ../core/adapter.c $(wildcard ../core/*.h) $(wildcard include/*.h) | $(BUILD)
+	$(CC) $(CFLAGS) -fno-tree-vectorize $(CORE_RENAMES) -I../core -c $< -o $@
 $(BUILD)/core-%.o: ../core/%.c $(wildcard ../core/*.h) | $(BUILD)
 	$(CC) $(CFLAGS) -fno-tree-vectorize $(CORE_RENAMES) -I../core -c $< -o $@
 $(BUILD)/core.a: $(CORE_OBJ)
@@ -62,3 +65,9 @@ $(BUILD)/earshot-supervisor: $(BUILD)/supervisor.o $(COMMON)
 	$(CC) $^ $(LDLIBS) -o $@
 $(BUILD)/earshot-trace: $(BUILD)/trace.o $(COMMON)
 	$(CC) $^ $(LDLIBS) -o $@
+
+$(BUILD)/earshot-studio: $(BUILD)/studio.o $(BUILD)/ai_ort.o
+	$(CC) $^ $(LDLIBS) -o $@
+
+$(BUILD)/earshot-clock: $(BUILD)/clock.o
+	$(CC) $^ -o $@

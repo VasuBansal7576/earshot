@@ -2,19 +2,29 @@
   {
     "model": "big",
     "route": "official QNX ORT1.24.4",
-    "threads": 2,
-    "guest_p99_ms": 2.028,
-    "p99_headroom_target_pass": true,
-    "audio_drift_test_pass": true,
-    "model_dir": "/Users/vasu/Desktop/Earshot/models/qnx_ort/production/big"
+    "threads": 1,
+    "model_dir": "models/big",
+    "sha256": "7b055800f02f1d8e3d98f13b95abb53431427150cbed7fdef96bd7909ae7b164"
   },
   {
     "model": "small",
     "route": "official QNX ORT1.24.4",
-    "threads": 2,
-    "guest_p99_ms": 0.781125,
-    "p99_headroom_target_pass": true,
-    "audio_drift_test_pass": true,
-    "model_dir": "/Users/vasu/Desktop/Earshot/models/qnx_ort/production/small"
+    "threads": 1,
+    "model_dir": "models/small",
+    "sha256": "4f52d64f7a6b3ca71d204239f51cd4c0f1290ca9a86947179c4a7d992a8a0311"
+  },
+  {
+    "model": "mlp5",
+    "route": "live",
+    "threads_per_bank": 1,
+    "model_dir": "models/big",
+    "sha256": "d5349166b4d2ae908524136b8a148c666e878826b1e285a6e2536f0f0f1e8762"
+  },
+  {
+    "model": "big5",
+    "route": "studio",
+    "threads_per_bank": 1,
+    "model_dir": "models/big",
+    "sha256": "5ca18c6622e212445e7e483d530f02c821df197ee5c23cc0ea22be5ac3d8acf4"
   }
 ]

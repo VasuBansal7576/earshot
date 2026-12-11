@@ -1,0 +1,28 @@
+.intro{display:grid;grid-template-columns:1.45fr 1fr;align-items:end;gap:34px;margin:54px 0 38px}
+.intro h1{font-size:clamp(58px,7.6vw,98px);margin:10px 0 0;line-height:1.01}
+.intro p{margin:0;max-width:38ch}
+.desk{background:var(--ink);color:var(--paper);padding:18px 23px 0;position:sticky;top:8px;border-radius:16px;display:flex;align-items:center;gap:15px;z-index:2;flex-wrap:wrap}
+.desk label,.desk select{font-size:15px;color:var(--mint);font-weight:600}
+.desk select{border:0;color:var(--paper);background:var(--ink);padding:5px}
+.desk button,.channel button{padding:10px 15px;border-radius:22px;font-size:15px;border:1px solid #709099}
+.picks{display:flex;gap:8px}
+#play{background:var(--mint);color:var(--ink);min-width:108px}
+.picks button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#elapsed{font:16px ui-monospace,monospace;margin-left:auto}
+.ruler{width:100%;height:3px;background:#49616b}.ruler div{height:100%;width:0;background:var(--orange)}
+#message,#upload-panel{font-size:15px;color:var(--muted);margin:20px 0}
+#bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.channel{border:1px solid var(--line);border-radius:15px;padding:18px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.channel:nth-child(-n+3){background:#e6ede6}
+.channel label{font-weight:650;grid-column:1/3}
+.channel input{grid-column:1/-1;width:100%;accent-color:var(--blue);height:30px;margin:0}
+.channel output{font:14px ui-monospace,monospace;color:var(--blue);text-align:right}
+.channel button{font-size:13px;padding:7px 14px;border-color:#8d9d9f}
+.channel button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.energy{grid-column:2/-1;height:6px;background:#c4cfcc;border-radius:5px;overflow:hidden}
+.energy div{height:100%;transform-origin:left;transform:scaleX(0);background:var(--blue)}
+.method{margin:36px 0;max-width:740px}.method summary{font-weight:700;cursor:pointer}
+@media(max-width:920px){#bank{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:1fr;gap:14px}.intro p{max-width:54ch}.desk{gap:10px}.picks{order:3}.ruler{order:4}}
+@media(max-width:600px){#bank{grid-template-columns:1fr}.intro{margin:28px 0}.intro h1{font-size:52px}.desk{padding:12px 12px 0;gap:9px;top:0}.desk button{font-size:13px;padding:9px 10px}.desk label{font-size:0}#play{min-width:84px}.picks{gap:6px}.picks button{white-space:nowrap}.channel{padding:15px}.channel button{min-height:40px}}
+@media(max-width:360px){.picks button{padding:8px 6px;font-size:12px}#elapsed{font-size:12px}}
+#studio-file{display:block;max-width:100%;font-size:15px;margin:8px 0}

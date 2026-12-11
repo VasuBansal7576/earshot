@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090e17">
@@ -231,7 +232,7 @@
   /* MIX SCREEN */
   .presets-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
   }
 
@@ -874,6 +875,16 @@
     background: var(--amber-hi);
     box-shadow: 0 0 8px var(--amber);
   }
+  .extra{padding:16px;margin-top:14px;font-size:14px;line-height:1.45}
+  .extra p{color:var(--muted);font-size:13px;margin:8px 0 12px}
+  .extra label,.extra summary{cursor:pointer;font-weight:600}
+  .extra input[type=checkbox]{accent-color:#2dd4bf;width:18px;height:18px;vertical-align:middle}
+  .stem{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin-top:18px;font-size:13px}
+  .stem input{grid-column:1/-1;width:100%;accent-color:#2dd4bf;min-height:22px;margin:0}
+  .stem meter{width:100%;height:9px;grid-column:1/-1}
+  .extra output{font-variant-numeric:tabular-nums;color:#2dd4bf}
+  .extra button{min-height:42px;padding:7px 10px;margin:3px 0}
+  .extra [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -913,6 +924,7 @@
         <button class="chip-btn" data-preset="street">Street</button>
         <button class="chip-btn" data-preset="focus">Focus</button>
         <button class="chip-btn" data-preset="home">Home</button>
+        <button class="chip-btn" data-preset="nature">Nature</button>
         <button class="chip-btn" data-preset="raw">Raw</button>
       </div>
 
@@ -978,6 +990,15 @@
           <div id="m-gr" class="meter-num">0.0 <span style="font-size:11px;color:var(--muted)">dB</span></div>
           <div class="meter-track"><div id="bar-gr" class="meter-fill gr" style="width:0%"></div></div>
         </div>
+      </div>
+      <div class="card extra">
+        <label><input type="checkbox" id="multitrack"> Mix by sound type · live</label>
+        <p id="multi-status" role="status">Waiting for guest</p>
+        <div id="stems" hidden></div>
+      </div>
+      <div class="card extra">
+        <label><input type="checkbox" id="horn"> Experimental car horn override</label>
+        <p>Can mistake music for a horn. Keep awareness of your surroundings. No alarm is guaranteed.</p>
       </div>
     </section>
 
@@ -1197,6 +1218,10 @@
         <button class="chip-btn active" data-profile="moderate">Moderate</button>
         <button class="chip-btn" data-profile="sloping">Sloping</button>
       </div>
+      <div class="card" style="padding:11px 12px">
+        <label><input id="reference-fit" type="checkbox"> Clarity reference mode</label>
+        <p style="color:var(--muted);font-size:13px">For Mild, Moderate or Sloping only. Compares a different four-band compressor at 16 kHz. Start at low volume.</p>
+      </div>
 
       <div class="card" style="padding:11px 12px;">
         <div class="chart-head">
@@ -1220,10 +1245,23 @@
         <svg id="nalr-svg" class="chart-svg" viewBox="0 0 340 118" aria-label="NAL-R gain curve"></svg>
       </div>
 
+      <details class="card extra">
+        <summary>Personal listening check</summary>
+        <p>Start at low volume with stereo headphones. Twelve quiet tones, one tap at a time. Choose a small lift where you prefer it. Skip any tone. These are uncalibrated preferences, not hearing thresholds or a diagnosis.</p>
+        <strong id="tone-label"></strong>
+        <p><button class="chip-btn" id="softer" aria-label="Tone down 3 dB">−</button>
+        <button class="chip-btn" id="tone">Play tone</button>
+        <button class="chip-btn" id="louder" aria-label="Tone up 3 dB">+</button> <button class="chip-btn" id="skip">Skip</button></p>
+        <div id="answers"><button class="chip-btn" data-pref="0">No lift</button> <button class="chip-btn" data-pref="20">A little</button> <button class="chip-btn" data-pref="35">More</button></div>
+        <p id="choices"></p>
+        <button class="chip-btn active" id="save-fit" disabled>Apply on QNX</button>
+        <button class="chip-btn" id="reset-fit">Start over</button>
+      </details>
       <div class="section-head">
         <span class="section-label">Empathy comparison</span>
         <span class="section-meta">Clarity MSBG</span>
       </div>
+      <p style="font-size:13px;color:var(--muted)">Controls the matching recorded scene in the Mac comparison player. Simulation only.</p>
       <div class="empathy-grid" role="group" aria-label="Empathy mode">
         <button class="empathy-btn" data-mode="normal">
           <span>Normal hearing</span>
@@ -1309,6 +1347,7 @@
     street: { voice: 3,  rest: -24 },
     focus:  { voice: 8,  rest: -60 },
     home:   { voice: 4,  rest: -6 },
+    nature: { voice: -6, rest: -10 },
     raw:    { voice: 0,  rest: 0 }
   };
 
@@ -1395,7 +1434,7 @@
   function connectWS() {
     if (!location.host) return;
     const proto = location.protocol === "https:" ? "wss:" : "ws:";
-    const url = proto + "//" + location.host + "/ws";
+    const url = proto + "//" + location.host + location.pathname.replace(/[^/]*$/, "") + "ws";
     try {
       ws = new WebSocket(url);
     } catch (_) {
@@ -1435,6 +1474,64 @@
     }, 1200);
   }
 
+  const stemLabels = ["Alarm clock","Baby cry","Birds","Car horn","Cat","Rooster","Typing","Crickets","Dog","Door knock","Breaking glass","Gunshot","Hammer","Music","Ocean","Singing","Siren","Speech","Thunderstorm","Toilet flush"];
+  const stemRows = stemLabels.map((name,index) => {
+    const box=document.createElement("div");
+    box.className="stem";
+    box.innerHTML='<label for="g'+index+'">'+name+'</label><output></output><meter min="-80" max="0" aria-label="'+name+' estimated dBFS"></meter><input type="range" min="-60" max="12" step="1" id="g'+index+'">';
+    $("stems").append(box);
+    const [output,meter,input]=box.querySelectorAll("output,meter,input");
+    let touched=0;
+    input.oninput=()=>{touched=Date.now(); output.textContent=fmtDb(+input.value)};
+    input.onchange=()=>sendMsg({t:"tracks",value:index+" "+input.value});
+    return (gain,level)=>{
+      if(Date.now()-touched>450&&!input.matches(":active")){
+        input.value=gain;
+        output.textContent=fmtDb(gain);
+      }
+      meter.value=level;
+    };
+  });
+  for(const [id,t] of [["multitrack","tracks"],["horn","horn"]]){
+    $(id).onchange=()=>sendMsg({t,value:$(id).checked?"on":"off"});
+  }
+  let choices=[],toneCtx,source,toneLevel=-46;
+  function drawCheck(){
+    const n=choices.length;
+    $("tone-label").textContent=n===12?"Ready to apply":(n<6?"Left":"Right")+" ear · "+NALR_FREQS[n%6]+" Hz · "+(n+1)+"/12";
+    $("tone").disabled=$("skip").disabled=n===12;
+    $("tone").textContent="Play · "+toneLevel+" dBFS";
+    $("louder").disabled=n===12||toneLevel>=-34;
+    $("softer").disabled=n===12||toneLevel<=-70;
+    $("save-fit").disabled=n!==12;
+    $("answers").hidden=n===12;
+    $("choices").textContent=choices.map(x=>x===0?"–":x===20?"+":"++").join("  ");
+  }
+  function choose(x){ if(source)source.stop(); if(choices.length<12)choices.push(x); drawCheck(); }
+  $("softer").onclick=()=>{toneLevel=Math.max(-70,toneLevel-3);drawCheck()};
+  $("louder").onclick=()=>{toneLevel=Math.min(-34,toneLevel+3);drawCheck()};
+  $("tone").onclick=async()=>{
+    if(source)source.stop();
+    toneCtx??=new AudioContext();
+    await toneCtx.resume();
+    const t=toneCtx.currentTime,osc=toneCtx.createOscillator(),g=toneCtx.createGain(),pan=toneCtx.createStereoPanner();
+    osc.frequency.value=NALR_FREQS[choices.length%6];pan.pan.value=choices.length<6?-1:1;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(10**(toneLevel/20),t+.035);
+    g.gain.setValueAtTime(10**(toneLevel/20),t+.39);g.gain.linearRampToValueAtTime(0,t+.44);
+    osc.connect(g).connect(pan).connect(toneCtx.destination);osc.start(t);osc.stop(t+.45);source=osc;
+  };
+  document.querySelectorAll("[data-pref]").forEach(b=>b.onclick=()=>choose(+b.dataset.pref));
+  $("skip").onclick=()=>choose(0);
+  $("reset-fit").onclick=()=>{if(source)source.stop();choices=[];drawCheck()};
+  $("save-fit").onclick=()=>{if(choices.length===12)sendMsg({t:"fit",profile:"personal "+choices.join(" ")})};
+  drawCheck();
+  function displayPersonal(bands){
+    const left=bands.slice(0,6),right=bands.slice(6);
+    const expand=a=>[...a.slice(0,4),(a[3]+a[4])/2,a[4],a[5],a[5]];
+    const curve=a=>a.map((v,i)=>Math.max(0,.05*(a[1]+a[2]+a[3])+.31*v+[-17,-8,1,-1,-2,-2][i]));
+    PROFILES.personal={label:"Personal",left_hl:expand(left),right_hl:expand(right),nalr_l:curve(left),nalr_r:curve(right)};
+  }
+
   // Apply stats (~10 Hz)
   function applyStats(s) {
     const src = s.src || "BIG";
@@ -1442,6 +1539,17 @@
     hdrSrc.textContent = src;
     hdrSrc.className = "pill src-" + src;
 
+    if(s.gains?.length===20&&s.levels?.length===20){
+      $("multitrack").checked=!!s.tracks;
+      $("horn").checked=!!s.horn;
+      $("stems").hidden=!s.tracks;
+      $("multi-status").textContent=s.focused?"Voice lock · original room feeds the alarm detector":!s.tracks?"Speech and background · turn on for individual controls.":s.tracks_active?"Fast model · more leakage than speech mode. Only active groups show meters. Late results fall back to speech or the room. Background resets other gains.":"Waiting for guided estimates. Backup audio uses the two main sliders.";
+      stemRows.forEach((render,i)=>render(s.gains[i],s.levels[i]));
+    }
+    if(s.profile==="personal"&&s.bands?.length===12){
+      const key=s.bands.join(",");
+      if(state.customKey!==key){displayPersonal(s.bands);state.customKey=key;if(state.profile==="personal")updateFitUI()}
+    }
     // Mix presets & sliders
     if (typeof s.preset === "string") {
       state.preset = s.preset;
@@ -1554,6 +1662,8 @@
     // Optional Fit & Empathy sync from server
     if (typeof s.profile === "string" && PROFILES[normalizeProfile(s.profile)]) {
       const p = normalizeProfile(s.profile);
+      $("reference-fit").checked=s.profile.startsWith("ref_");
+      $("reference-fit").disabled=!["mild","moderate","sloping"].includes(p);
       if (p !== state.profile) {
         state.profile = p;
         updateFitUI();
@@ -1568,6 +1678,7 @@
   }
 
   function normalizeProfile(p) {
+    if(p.startsWith("ref_"))p=p.slice(4);
     if (p === "normal_hearing") return "normal";
     if (p === "sloping_hf") return "sloping";
     return PROFILES[p] ? p : "moderate";
@@ -1772,6 +1883,7 @@
       btn.classList.toggle("active", btn.dataset.profile === state.profile);
     });
     $("fit-profile-meta").textContent = state.profile;
+    $("audiogram-svg").previousElementSibling.firstElementChild.textContent=state.profile==="personal"?"Preference inputs · uncalibrated":"Audiogram (dB HL)";
     renderFitCharts();
   }
 
@@ -1786,9 +1898,15 @@
       const p = btn.dataset.profile;
       state.profile = p;
       updateFitUI();
-      sendMsg({ t: "fit", profile: p });
+      const useReference=$("reference-fit").checked&&["mild","moderate","sloping"].includes(p);
+      sendMsg({ t: "fit", profile: useReference?"ref_"+p:p });
     });
   });
+
+  $("reference-fit").onchange=()=>{
+    if(["mild","moderate","sloping"].includes(state.profile))
+      sendMsg({t:"fit",profile:($("reference-fit").checked?"ref_":"")+state.profile});
+  };
 
   document.querySelectorAll("[data-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {

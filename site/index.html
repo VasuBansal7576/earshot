@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="listen/room.css">
 </head><body>
 <header><a class="brand" href="#"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
-<nav><a href="#fault">Crash replay</a><a href="#study">Results</a><a class="lab" href="lab.html">Audio lab ↗</a></nav></header>
+<nav><a href="#voices">Voice focus</a><a href="#fault">Crash replay</a><a href="#study">Results</a><a href="studio.html">Mix the room ↗</a></nav></header>
 <main id="top">
 <section class="hero">
 <div><span class="eyebrow">01 / Listening room</span>
@@ -25,13 +25,35 @@
 <details id="reveal"><summary>Reveal the words</summary><p id="answer"></p></details>
 </div>
 </section>
-<div class="under"><span>Start with low volume. Headphones help.</span><span>Switch tracks mid-sentence or let the comparison run.</span></div>
+<div class="under"><span>Start with low volume. Headphones help.</span><span><a href="compare.html">Try three blind comparisons ↗</a></span></div>
+<section class="split voices" id="voices">
+<div>
+<span class="eyebrow">Listening experiment / Two readers</span>
+<h2>Who were you <em>listening to?</em></h2>
+<p>Who says “tent”? Play Both, then restart and try Focus A. Switch to B mid-sentence to follow the other reader.</p>
+<p class="note">The Mac matches a four-second sample and separates two voices offline. QNX mixes the selected voice, checks the original room for alarms and limits the result. These replays use different sentences for the sample and the test.</p>
+<a class="more" href="results.html#voices">See 200 voice trials, including missed matches ↗</a><br>
+<a class="more" href="studio.html">Mix 20 types of sound ↗</a><br><a class="more" href="../docs/evidence/full/voice_qnx.json">Inspect the guest captures ↓</a>
+</div>
+<div class="duet">
+<span class="eyebrow">01 / Meet the readers</span>
+<div class="duet-row"><button data-hear="a">▷ Reader A</button><button data-hear="b">▷ Reader B</button></div>
+<span class="eyebrow">02 / Switch while listening</span>
+<div class="duet-row"><button data-hear="mix" aria-pressed="true">Both</button><button data-hear="focus-a">Focus A</button><button data-hear="focus-b">Focus B</button></div>
+<audio id="duet-player" preload="none" controls src="audio/voices/mix.mp3"></audio>
+<p id="duet-state" role="status">Both readers · 6 seconds</p>
+<details><summary>Can it choose a conversation partner?</summary>
+<p>A staged exchange includes a bystander, the wearer and a partner. Listening for back-and-forth turns selects reader A. The same two voices then overlap.</p>
+<div class="duet-row"><button data-hear="exchange">▷ Exchange</button><button data-hear="focus-auto">Hear its pick</button></div>
+<p>One staged success. Background chatter and short replies can confuse it.</p>
+</details></div></section>
 <section id="fault" class="split">
 <div><span class="eyebrow">02 / Recorded fault · Café</span>
 <h2>The main AI stopped.<br><em>Did you hear it?</em></h2>
 <p>In this QNX recording, we stopped the main model mid-stream. Every six milliseconds a higher-priority QNX process chooses an available signal. Here, the smaller model covered 15 blocks before the main model returned.</p>
 <p class="note">If both models are late, the mixer can use the original sound. In a separate minute with 20 forced stops, all 10,000 blocks returned and none were all zero.</p>
-<a class="more" href="../docs/evidence/handoff.csv">Inspect the 1,000 blocks ↓</a></div>
+<a class="more" href="../docs/evidence/handoff.csv">Inspect the 1,000 blocks ↓</a><br>
+<a class="more" href="trace.html">Follow a second crash across four CPUs ↗</a></div>
 <div class="faultbox">
 <video id="footage" playsinline muted preload="metadata" src="listen/cafe.mp4" aria-label="QNX terminal recording of the third forced restart. The backup covered blocks 4735 through 4749."></video>
 <div class="row micro"><span>QNX output / 6 s</span><span id="elapsed">00.000 s</span></div>
@@ -52,20 +74,34 @@
 <div class="chart" id="chart"></div>
 <div class="row micro"><span>−0.235</span><span>Change in HASPI</span><span>+0.520</span></div>
 <p id="selection" aria-live="polite"></p>
+<a class="more" id="remix" href="studio.html">Remix this scene ↗</a>
 <details><summary>How we made the comparison</summary>
 <p>Each six-second scene has a dry target voice. The original is the stereo mixture. Fit only uses the QNX fitting and dynamics path with AI off. Earshot adds speech separation. We aligned the two outputs by 174 samples, trimmed the common interval and matched playback loudness with a constant gain per recording. Three kitchen examples also offer an offline Clarity MSBG illustration of moderate hearing loss.</p>
 <p>We scored the original captures before playback adjustments or simulation using HASPI v2, better ear, dry reference and the L0004 audiogram. Mean paired gain over the original was 0.090 (95% bootstrap interval 0.036 to 0.149). The gain over fit only was 0.111 (0.058 to 0.166). These intervals describe this scene set.</p><a href="../docs/evidence/scores.csv">Scene scores ↓</a> · <a href="../docs/evidence/summary.json">Study summary ↗</a></details>
+</section>
+<section id="profiles">
+<span class="eyebrow">Follow-up / Six longer recordings</span>
+<h2>Whose hearing <em>changes the result?</em></h2>
+<div class="two"><p>Each dot pair compares the same 30-second recording with and without Earshot. Choose a profile to see what changes.</p>
+<p>All three profiles improved on average. In the café the moderate profile scored worse. Select the café row to see that tradeoff across profiles.</p></div>
+<div class="profile-switch" role="group" aria-label="Simulated hearing profile">
+<button data-aid="mild">Mild</button><button data-aid="moderate" aria-pressed="true">Moderate</button><button data-aid="sloping_hf">High-frequency loss</button></div>
+<div id="paired"></div>
+<p id="paired-result" aria-live="polite"></p>
+<p class="note">HASPI v2 on a 0–1 scale. Hollow markers show the unaided mix. Filled markers show Earshot. Scores are estimates, not listener tests.</p>
+<a class="more" href="../docs/evidence/full/profiles.csv">Download the 18 comparisons ↓</a>
 </section>
 <section class="split" id="try">
 <div><span class="eyebrow">04 / From replay to research</span><h2>Try your <em>own room.</em></h2><p>Test a voice against a fan, a running tap or a second conversation. Use the local bridge to send a recording through your own QNX guest. The public demo only plays saved clips.</p><a class="more" href="https://github.com/VasuBansal7576/earshot/blob/main/BUILD.md">Set up the QNX guest ↗</a></div>
 <div id="local"><p>On a Mac with Earshot running in QNX, launch <strong>Listen.command</strong> from the project folder. Choose a short recording or use the included kitchen sample. You’ll get the returned audio and block counts.</p><a href="listen/kitchen.wav" download>Download the kitchen input ↓</a></div>
 </section>
 <section id="limits"><span class="eyebrow">Boundaries</span><h2>What still goes wrong</h2>
-<div class="two"><p>A separate detector reopens the mix for alarm patterns. One test siren took 510 ms to flag against a 50 ms goal. The detector also raised false alerts. You cannot rely on it for warnings.</p><p>A digital limiter held a test spike to −6 dBFS. Earphone volume depends on hardware. This prototype is for research only. It provides no medical or hearing protection.</p></div>
-<a class="more lab" href="lab.html#laws">Explore the mixer, alarms and limiter ↗</a>
+<div class="two"><p>A separate detector reopens the mix for alarm patterns. One test siren took 510 ms to flag against a 50 ms goal. In a separate 500-event test, some short beeps ended before the detector reacted. The held-out decoy test produced ten false alerts in one hour. You cannot rely on it for warnings.</p><p>A digital limiter held a test spike to −6 dBFS. Earphone volume depends on hardware. This prototype is for research only. It provides no medical or hearing protection.</p></div>
+<a class="more" href="faults.html">Explore 1,000,000 blocks and the longest delay ↗</a><br>
+<a class="more" href="results.html">See the measurements and all 18 targets ↗</a><br><a class="more lab" href="lab.html#laws">Explore the mixer, alarms and limiter ↗</a>
 </section>
 </main>
 <footer><b>Earshot</b><a href="https://github.com/VasuBansal7576/earshot">Source ↗</a><a href="../CREDITS.md">Credits ↗</a><a href="../LIMITS.md">Limits ↗</a>
 <p>Separation by UW Aurchestra. Modified LibriSpeech test-clean recordings by Vassil Panayotov et al. <a href="https://www.openslr.org/12/">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CIPIC HRTFs © 2001 The Regents of the University of California. All Rights Reserved. <a href="../world/ASSETS.md">Notices and ambience credits</a>.</p></footer>
 <script src="listen/data.js"></script><script src="listen/waves.js"></script><script src="listen/room.js"></script>
-</body></html>
+<script src="listen/profile-data.js"></script><script src="listen/profiles.js"></script><script src="listen/voices.js"></script></body></html>

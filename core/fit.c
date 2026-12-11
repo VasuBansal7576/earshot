@@ -92,6 +92,65 @@ double fit_response_db(const Fit *s, int e, double hz) {
     }
     return es_db(hypot(re, im));
 }
+/* Optional 16 kHz reference path. Algorithms adapted from PyClarity 0.9.0
+ * fir2, Crossover and QMUL Compressor under MIT (LICENSE-clarity.txt).
+ * Precompute the FIR off the audio thread. Only the IIR and envelope states
+ * are added to the normal streaming convolution during playback. */
+#include "reference_filters.h"
+void fit_reference_design(const double *hl, double *taps) {
+    double g[6], gain[FIT_TAPS], spec[513];
+    fit_nalr_gains(hl,g);
+    for (int i=0;i<FIT_TAPS;i++) {
+        double f=8000.0*i/(FIT_TAPS-1), db=g[5];
+        if (f<=bands[0]) db=g[0];
+        else for (int j=1;j<6;j++) if (f<=bands[j]) {
+            double t=(f-bands[j-1])/(bands[j]-bands[j-1]);
+            db=(1-t)*g[j-1]+t*g[j];
+            break;
+        }
+        gain[i]=es_gain(db);
+    }
+    int first=0;
+    for (int j=1;j<FIT_TAPS;j++) {
+        int last=(int)((double)j/(FIT_TAPS-1)*513)-1;
+        for (int k=first;k<=last;k++) {
+            double u=last==first?0:(double)(k-first)/(last-first);
+            spec[k]=(1-u)*gain[j-1]+u*gain[j];
+        }
+        first=last+1;
+    }
+    for (int i=0;i<FIT_TAPS;i++) {
+        double sum=0;
+        for (int k=0;k<=512;k++)
+            sum+=spec[k]*cos(ES_PI*k*(i-110)/512)*(k==0||k==512?.5:1);
+        taps[i]=sum/512*(.54-.46*cos(2*ES_PI*i/220));
+    }
+}
+static double filter_stage(double *z,int id,double x) {
+    const double *a=sections[id].a,*b=sections[id].b;
+    int n=sections[id].order;
+    double y=b[0]*x+z[0];
+    for (int i=1;i<n;i++) z[i-1]=b[i]*x-a[i]*y+z[i];
+    z[n-1]=b[n]*x-a[n]*y;
+    return y;
+}
+static double reference_compress(Fit *s,int ear,double x) {
+    /* LP followed by preceding high passes and phase compensation. */
+    const int path[4][3]={{0,6,7},{1,3,7},{2,3,4},{3,4,5}};
+    double total=0;
+    for (int band=0;band<4;band++) {
+        double v=x;
+        for (int j=0;j<3;j++)
+            v=filter_stage(s->ref_state[ear][band][j],path[band][j],v);
+        double db=20*log10(fmax(1e-6,fabs(v)));
+        double request=.5*fmax(0,db+30);
+        double *reduction=&s->ref_db[ear][band];
+        double alpha=request>*reduction?exp(-1.0/160):exp(-1.0/1600);
+        *reduction=alpha*(*reduction)+(1-alpha)*request;
+        total+=v*es_gain(-*reduction);
+    }
+    return total;
+}
 void fit_process(Fit *s, const float *in, float *out) {
     int bad = 0;
     for (int i = 0; i < ES_SAMPLES; i++)
@@ -101,6 +160,8 @@ void fit_process(Fit *s, const float *in, float *out) {
         memset(out, 0, ES_SAMPLES * sizeof(float));
         memset(s->history, 0, sizeof(s->history));
         memset(s->low, 0, sizeof(s->low));
+        memset(s->ref_state,0,sizeof(s->ref_state));
+        memset(s->ref_db,0,sizeof(s->ref_db));
         return;
     }
     double split[2][4][ES_FRAMES], energy[2][4] = {{0}};
@@ -114,6 +175,10 @@ void fit_process(Fit *s, const float *in, float *out) {
             double x = 0;
             for (int k = 0; k < FIT_TAPS; k++)
                 x += s->taps[e][k] * s->history[e][(s->pos + FIT_TAPS - k) % FIT_TAPS];
+            if (s->reference && !s->bypass) {
+                out[2*i+e]=(float)reference_compress(s,e,x);
+                continue;
+            }
             for (int k = 0; k < 3; k++)
                 s->low[e][k] += coeff[k] * (x - s->low[e][k]);
             double v[4] = {s->low[e][0], s->low[e][1] - s->low[e][0], s->low[e][2] - s->low[e][1],
@@ -125,6 +190,7 @@ void fit_process(Fit *s, const float *in, float *out) {
         }
         s->pos = (s->pos + 1) % FIT_TAPS;
     }
+    if (s->reference && !s->bypass) return;
     double gains[2][4];
     for (int e = 0; e < 2; e++)
         for (int k = 0; k < 4; k++) {

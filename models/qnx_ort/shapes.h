@@ -43,3 +43,45 @@ static const TensorSpec small_spec[18] = {
 {"istft_buf",3,{1,160,2},320},
 };
 static const char *small_outputs[17] = {"output","next_audio_history","next_tfnet_bufs_conv_buf","next_tfnet_bufs_deconv_buf","next_tfnet_bufs_block_bufs_buf0_c0","next_tfnet_bufs_block_bufs_buf0_h0","next_tfnet_bufs_block_bufs_buf1_c0","next_tfnet_bufs_block_bufs_buf1_h0","next_tfnet_bufs_block_bufs_buf2_c0","next_tfnet_bufs_block_bufs_buf2_h0","next_tfnet_bufs_block_bufs_buf3_c0","next_tfnet_bufs_block_bufs_buf3_h0","next_tfnet_bufs_block_bufs_buf4_c0","next_tfnet_bufs_block_bufs_buf4_h0","next_tfnet_bufs_block_bufs_buf5_c0","next_tfnet_bufs_block_bufs_buf5_h0","next_istft_buf"};
+static const TensorSpec big5_spec[18] = {
+{"audio",3,{1,2,96},192},
+{"embedding",2,{1,20},20},
+{"audio_history",3,{1,2,160},320},
+{"tfnet_bufs_conv_buf",4,{1,4,2,129},1032},
+{"tfnet_bufs_deconv_buf",4,{1,32,2,129},8256},
+{"tfnet_bufs_block_bufs_buf0_c0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf0_h0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf1_c0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf1_h0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf2_c0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf2_h0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf3_c0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf3_h0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf4_c0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf4_h0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf5_c0",3,{1,129,64},8256},
+{"tfnet_bufs_block_bufs_buf5_h0",3,{1,129,64},8256},
+{"istft_buf",3,{5,160,2},1600},
+};
+static const char *big5_outputs[17] = {"output","next_audio_history","next_tfnet_bufs_conv_buf","next_tfnet_bufs_deconv_buf","next_tfnet_bufs_block_bufs_buf0_c0","next_tfnet_bufs_block_bufs_buf0_h0","next_tfnet_bufs_block_bufs_buf1_c0","next_tfnet_bufs_block_bufs_buf1_h0","next_tfnet_bufs_block_bufs_buf2_c0","next_tfnet_bufs_block_bufs_buf2_h0","next_tfnet_bufs_block_bufs_buf3_c0","next_tfnet_bufs_block_bufs_buf3_h0","next_tfnet_bufs_block_bufs_buf4_c0","next_tfnet_bufs_block_bufs_buf4_h0","next_tfnet_bufs_block_bufs_buf5_c0","next_tfnet_bufs_block_bufs_buf5_h0","next_istft_buf"};
+static const TensorSpec mlp5_spec[18] = {
+{"audio",3,{1,2,96},192},
+{"embedding",2,{1,20},20},
+{"audio_history",3,{1,2,160},320},
+{"tfnet_bufs_conv_buf",4,{1,4,2,129},1032},
+{"tfnet_bufs_deconv_buf",4,{1,32,2,129},8256},
+{"tfnet_bufs_block_bufs_buf0_c0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf0_h0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf1_c0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf1_h0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf2_c0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf2_h0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf3_c0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf3_h0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf4_c0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf4_h0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf5_c0",3,{1,129,32},4128},
+{"tfnet_bufs_block_bufs_buf5_h0",3,{1,129,32},4128},
+{"istft_buf",3,{5,160,2},1600},
+};
+static const char *mlp5_outputs[17] = {"output","next_audio_history","next_tfnet_bufs_conv_buf","next_tfnet_bufs_deconv_buf","next_tfnet_bufs_block_bufs_buf0_c0","next_tfnet_bufs_block_bufs_buf0_h0","next_tfnet_bufs_block_bufs_buf1_c0","next_tfnet_bufs_block_bufs_buf1_h0","next_tfnet_bufs_block_bufs_buf2_c0","next_tfnet_bufs_block_bufs_buf2_h0","next_tfnet_bufs_block_bufs_buf3_c0","next_tfnet_bufs_block_bufs_buf3_h0","next_tfnet_bufs_block_bufs_buf4_c0","next_tfnet_bufs_block_bufs_buf4_h0","next_tfnet_bufs_block_bufs_buf5_c0","next_tfnet_bufs_block_bufs_buf5_h0","next_istft_buf"};

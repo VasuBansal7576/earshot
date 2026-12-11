@@ -1,0 +1,10 @@
+safety PASS clean_siren_T3_T4_horn=detected fixed_tone_decoy=rejected hold_expiry=pass
+limiter release PASS overload_release=next_quiet_block quiet_blocks=500 silence_to_speech=immediate
+limiter PASS attacks=10000 peak=0.501187205 ceiling=0.501187234 max_command_gain_rise_db=0.100000000 faults=1445
+fit PASS analytic_and_FIR_max_error_db=0.000000000 bypass=exact FIR_impulse=pass
+ladder PASS random_blocks=10000 switches=6222 max_adjacent_jump=0.023233715 threshold=0.040 stale_late_nonfinite=pass
+mixer PASS stereo_residual=preserved max_gain_rise_db=1.000000000 mute=exact
+pipeline raw-only transparency PASS blocks=1000 max_error=0.000000000
+pipeline PASS blocks=1000 danger_with_muted_sliders=exercised peak=0.085337810 current_peak_limiter=pass fault_silence=pass
+adapter PASS exact_QNX_ABI config_mute_danger_fit_ceiling=pass
+cached single held-out score: detected=500/500 false_alerts_per_hour=10; no rescore

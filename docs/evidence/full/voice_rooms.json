@@ -1,0 +1,20 @@
+{
+  "manual": {
+    "attempts": 200,
+    "accepted": 157,
+    "improved": 130,
+    "mean_accepted_si_snri_db": 6.3379830033014155
+  },
+  "absent": {
+    "attempts": 200,
+    "accepted": 1,
+    "improved": null,
+    "mean_accepted_si_snri_db": null
+  },
+  "partner": {
+    "attempts": 200,
+    "accepted": 136,
+    "improved": 106,
+    "mean_accepted_si_snri_db": 5.67993411840871
+  }
+}

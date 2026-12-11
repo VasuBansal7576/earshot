@@ -1,0 +1,43 @@
+{
+  "background": {
+    "seconds": 396.0,
+    "episodes": 311,
+    "open_seconds": 100.27199999999999
+  },
+  "wail": {
+    "trials": 100,
+    "within_50ms": 27,
+    "triggered": 73,
+    "median_trigger_ms": 98.0
+  },
+  "yelp": {
+    "trials": 100,
+    "within_50ms": 13,
+    "triggered": 60,
+    "median_trigger_ms": 188.0
+  },
+  "hilo": {
+    "trials": 100,
+    "within_50ms": 2,
+    "triggered": 4,
+    "median_trigger_ms": 239.0
+  },
+  "smoke": {
+    "trials": 100,
+    "within_50ms": 70,
+    "triggered": 100,
+    "median_trigger_ms": 32.0
+  },
+  "co": {
+    "trials": 100,
+    "within_50ms": 77,
+    "triggered": 100,
+    "median_trigger_ms": 32.0
+  },
+  "low_smoke": {
+    "trials": 100,
+    "within_50ms": 34,
+    "triggered": 69,
+    "median_trigger_ms": 56.0
+  }
+}

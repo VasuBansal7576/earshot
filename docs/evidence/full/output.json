@@ -1,0 +1,22 @@
+{
+  "mild": {
+    "max_band_delta_db": 0.0,
+    "peak": 0.5011872053,
+    "attacks": 10000
+  },
+  "moderate": {
+    "max_band_delta_db": 0.0,
+    "peak": 0.5011872053,
+    "attacks": 10000
+  },
+  "sloping_hf": {
+    "max_band_delta_db": 0.0,
+    "peak": 0.5011872053,
+    "attacks": 10000
+  },
+  "normal_hearing": {
+    "max_band_delta_db": 0.0,
+    "peak": 0.5011872053,
+    "attacks": 10000
+  }
+}

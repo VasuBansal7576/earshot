@@ -18,6 +18,8 @@ typedef struct {
     Fit fit;
     Limiter limiter;
     PipelineStats stats;
+    const float *correction;
+    float previous_correction;
 } Pipeline;
 int pipeline_state_init(Pipeline *s, const double left[6], const double right[6]);
 /* Safety runs in its own higher-priority process; pass its current authoritative

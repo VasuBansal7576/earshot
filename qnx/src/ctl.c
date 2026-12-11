@@ -20,16 +20,16 @@
 #define TX_CAP 262144
 #define RX_CAP 16384
 static dispatch_t *dpp;static shared_ctl *ctl;
-static iofunc_attr_t attrs[7];
-static const char *names[]={"","mix","preset","fit","stats","laws","chaos"};
+static iofunc_attr_t attrs[9];
+static const char *names[]={"","mix","preset","fit","stats","laws","chaos","tracks","horn"};
 static char readbuf[4096];
 typedef struct {int fd,ws,closing;size_t rn,tn,to;uint64_t touched;unsigned char rx[RX_CAP],tx[TX_CAP];} client;
 static client clients[CLIENTS];static char *html;static size_t html_len;
 static int io_read_fn(resmgr_context_t *ctp,io_read_t *msg,iofunc_ocb_t *ocb){
  int status=iofunc_read_verify(ctp,msg,ocb,NULL);if(status)return status;int idx=(int)(ocb->attr-attrs);int xtype=msg->i.xtype&_IO_XTYPE_MASK;if(xtype!=_IO_XTYPE_NONE&&!(idx==0&&xtype==_IO_XTYPE_READDIR))return ENOSYS;
  size_t len=0,want=_IO_READ_GET_NBYTES(msg);
- if(idx==0){for(int i=(int)ocb->offset+1;i<7;i++){size_t rec=(offsetof(struct dirent,d_name)+strlen(names[i])+1+7)&~7U;if(len+rec>want||len+rec>sizeof(readbuf))break;struct dirent *de=(void *)(readbuf+len);memset(de,0,rec);de->d_ino=i;de->d_offset=i;de->d_reclen=rec;de->d_namelen=strlen(names[i]);strcpy(de->d_name,names[i]);len+=rec;ocb->offset=i;}}
- else {if(idx==4||idx==5){es_stats(ctl,readbuf,sizeof(readbuf));len=strlen(readbuf);readbuf[len++]='\n';}else if(idx==1)len=snprintf(readbuf,sizeof(readbuf),"speech=%g rest=%g\n",ctl->cfg.speech_db,ctl->cfg.rest_db);else if(idx==2)len=snprintf(readbuf,sizeof(readbuf),"%s\n",ctl->preset);else if(idx==3)len=snprintf(readbuf,sizeof(readbuf),"%s\n",ctl->cfg.fit_profile);if((uint64_t)ocb->offset>=len)len=0;else{len-=ocb->offset;if(len>want)len=want;memmove(readbuf,readbuf+ocb->offset,len);ocb->offset+=len;}}
+ if(idx==0){for(int i=(int)ocb->offset+1;i<9;i++){size_t rec=(offsetof(struct dirent,d_name)+strlen(names[i])+1+7)&~7U;if(len+rec>want||len+rec>sizeof(readbuf))break;struct dirent *de=(void *)(readbuf+len);memset(de,0,rec);de->d_ino=i;de->d_offset=i;de->d_reclen=rec;de->d_namelen=strlen(names[i]);strcpy(de->d_name,names[i]);len+=rec;ocb->offset=i;}}
+ else {if(idx==4||idx==5||idx>=7){es_stats(ctl,readbuf,sizeof(readbuf));len=strlen(readbuf);readbuf[len++]='\n';}else if(idx==1)len=snprintf(readbuf,sizeof(readbuf),"speech=%g rest=%g\n",ctl->cfg.speech_db,ctl->cfg.rest_db);else if(idx==2)len=snprintf(readbuf,sizeof(readbuf),"%s\n",ctl->preset);else if(idx==3)len=snprintf(readbuf,sizeof(readbuf),"%s\n",ctl->cfg.fit_profile);if((uint64_t)ocb->offset>=len)len=0;else{len-=ocb->offset;if(len>want)len=want;memmove(readbuf,readbuf+ocb->offset,len);ocb->offset+=len;}}
  _IO_SET_READ_NBYTES(ctp,len);if(!len)return _RESMGR_NPARTS(0);SETIOV(ctp->iov,readbuf,len);return _RESMGR_NPARTS(1);
 }
 static int io_write_fn(resmgr_context_t *ctp,io_write_t *msg,iofunc_ocb_t *ocb){
@@ -46,7 +46,7 @@ static const char *value(const char *j,const char *key){char pat[64];snprintf(pa
 static int stringval(const char *j,const char *k,char *out,size_t cap){const char *p=value(j,k);if(!p||*p++!='"')return 0;size_t n=0;while(*p&&*p!='"'){if((unsigned char)*p<32||*p=='\\'||n+1>=cap)return 0;out[n++]=*p++;}if(*p!='"')return 0;out[n]=0;return 1;}
 static void command(client *c,char *j){char t[32],v[128];int err=EINVAL;if(!stringval(j,"t",t,sizeof(t)))goto done;
  if(!strcmp(t,"set")){float s=ctl->cfg.speech_db,r=ctl->cfg.rest_db;const char *p=value(j,"g_voice_db"),*q=value(j,"g_rest_db");if(!p&&!q)goto done;char *e;if(p){s=strtof(p,&e);if(e==p||(*e!=','&&*e!='}'&&*e!=' '))goto done;}if(q){r=strtof(q,&e);if(e==q||(*e!=','&&*e!='}'&&*e!=' '))goto done;}snprintf(v,sizeof(v),"speech=%g rest=%g",s,r);err=es_command(ctl,"mix",v);}
- else{const char *key=!strcmp(t,"preset")?"name":!strcmp(t,"fit")?"profile":!strcmp(t,"empathy")?"mode":!strcmp(t,"chaos")?"action":NULL;if(key&&stringval(j,key,v,sizeof(v)))err=es_command(ctl,t,v);}
+ else{const char *key=!strcmp(t,"preset")?"name":!strcmp(t,"fit")?"profile":!strcmp(t,"empathy")?"mode":!strcmp(t,"chaos")?"action":(!strcmp(t,"tracks")||!strcmp(t,"horn"))?"value":NULL;if(key&&stringval(j,key,v,sizeof(v)))err=es_command(ctl,t,v);}
  done:if(err)textframe(c,"{\"t\":\"event\",\"kind\":\"chaos\",\"msg\":\"Rejected invalid or unavailable command\",\"ts\":0}");char stats[4096];es_stats(ctl,stats,sizeof(stats));textframe(c,stats);
 }
 static void consume(client *c,size_t n){memmove(c->rx,c->rx+n,c->rn-n);c->rn-=n;}
@@ -89,7 +89,7 @@ int main(int argc,char **argv){
  int bn=snprintf(banner,sizeof(banner),"<div style=\"padding:6px 10px;font:11px system-ui;background:#142b36;color:#fff;text-align:center\">QNX live | AI: %s | %s | safety: %s<br>Research prototype; simulated scenes</div>",ainame,pipename,safename);
  char *body=strstr(html,"<body>");if(body){size_t at=body-html+6;memmove(html+at+bn,html+at,html_len-at+1);memcpy(html+at,banner,bn);html_len+=bn;}
  dpp=dispatch_create();if(!dpp)es_die("dispatch_create");resmgr_connect_funcs_t cf;resmgr_io_funcs_t io;iofunc_func_init(_RESMGR_CONNECT_NFUNCS,&cf,_RESMGR_IO_NFUNCS,&io);io.read=io_read_fn;io.read64=io_read_fn;io.write=io_write_fn;io.write64=io_write_fn;resmgr_attr_t ra={.nparts_max=1,.msg_max_size=4096};
- for(int i=0;i<7;i++){char path[64];snprintf(path,sizeof(path),"/dev/earshot%s%s",i?"/":"",names[i]);iofunc_attr_init(&attrs[i],i?(S_IFCHR|((i==4||i==5)?0444:0644)):(S_IFDIR|0755),0,0);if(resmgr_attach(dpp,&ra,path,_FTYPE_ANY,i?0:_RESMGR_FLAG_DIR,&cf,&io,&attrs[i])<0)es_die(path);}
+ for(int i=0;i<9;i++){char path[64];snprintf(path,sizeof(path),"/dev/earshot%s%s",i?"/":"",names[i]);iofunc_attr_init(&attrs[i],i?(S_IFCHR|((i==4||i==5)?0444:0644)):(S_IFDIR|0755),0,0);if(resmgr_attach(dpp,&ra,path,_FTYPE_ANY,i?0:_RESMGR_FLAG_DIR,&cf,&io,&attrs[i])<0)es_die(path);}
  int l=es_listener(7001);if(select_attach(dpp,0,l,SELECT_FLAG_READ,accept_ready,0)<0)es_die("select_attach");int pc=pulse_attach(dpp,MSG_FLAG_ALLOC_PULSE,0,tick,0);if(pc<0)es_die("pulse_attach");
  int co=message_connect(dpp,MSG_FLAG_SIDE_CHANNEL);if(co<0)es_die("message_connect");struct sigevent ev;SIGEV_PULSE_INIT(&ev,co,12,pc,0);timer_t t;if(timer_create(CLOCK_MONOTONIC,&ev,&t)<0)es_die("ctl timer");struct itimerspec its={{0,100000000},{0,100000000}};timer_settime(t,0,&its,0);
  dispatch_context_t *ctx=dispatch_context_alloc(dpp);if(!ctx)es_die("dispatch_context");fprintf(stderr,"/dev/earshot and HTTP/WebSocket :7001 ready (single dispatch/select thread)\n");for(;;){ctx=dispatch_block(ctx);if(ctx)dispatch_handler(ctx);}

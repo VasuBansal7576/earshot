@@ -1,0 +1,23 @@
+[
+  {
+    "profile": "ref_mild",
+    "received": 1000,
+    "zero": 0,
+    "peak": 0.5011872053146362,
+    "sha256": "ea1921d620f1da6e05f3e91922b71316e6294a09e713cfa3fa0bc0de294daa9e"
+  },
+  {
+    "profile": "ref_moderate",
+    "received": 1000,
+    "zero": 0,
+    "peak": 0.5011872053146362,
+    "sha256": "21c9633ae04a81eb558c696d19421072f2f7c6a2a17005252999ce01175e35d0"
+  },
+  {
+    "profile": "ref_sloping",
+    "received": 1000,
+    "zero": 0,
+    "peak": 0.5011872053146362,
+    "sha256": "d0c0fc29c8cd1c02b09cb9c9369b0c18b2412144d4969912638a2c77392cf911"
+  }
+]

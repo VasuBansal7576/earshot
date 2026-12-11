@@ -4,7 +4,20 @@ Earshot is a research prototype using simulated scenes. These are the recorded b
 
 ## Try the result first
 
-Open the [listening room](https://vasubansal7576.github.io/earshot/site/) or open `site/index.html` directly in a browser. The comparison clips, score chart and crash replay work from a checkout without packages, a cloud account or QNX. The separate audio lab needs HTTP. [Map from clips to measurements](docs/evidence/README.md)
+Run `make demo` or double-click [Listen.command](Listen.command) from a prepared checkout. Offline comparisons work without a running guest. The studio, kernel graph and lab require HTTP. For a fresh checkout without Python dependencies, `python3 -m http.server 8080 --bind 127.0.0.1` at the project root serves recorded examples under `/site/`. Keep personal files outside that directory. The [public site](https://vasubansal7576.github.io/earshot/site/) may be an earlier revision.
+
+### Prepared-host quick start
+
+Complete the licensed host and SSH setup below once. Install `uv` and `ffmpeg`. From the repository root run
+
+```sh
+make setup
+make demo
+```
+
+[Setup](qnx/prepare.sh) checks the authorized SDK and host, creates missing Python environments, fetches model assets, verifies scene sources, prepares the secure profile if missing, opens a loopback-only guest, and builds the app. It leaves a running guest with active services in place. To replace an earlier version on your own idle development guest, run `make deploy`. The scripts use local ports 2222, 7000–7010. A pre-existing guest or process on those ports can prevent startup. A second machine has not been tested.
+
+`make test` exercises the original unit checks, four maximum-drive cases, the cached alarm result, synthetic acoustic markers and the optional Clarity path. `make gate` reruns these small tests and audits saved measurements. Its nonzero exit with unresolved targets is intentional. See the [evidence guide](docs/evidence/full/README.md).
 
 ### With an already running real QNX guest
 
@@ -92,7 +105,7 @@ UV_CACHE_DIR="$PWD/.uv-cache" ~/.local/bin/uv pip install --python .venv/bin/pyt
 mkdir -p logs out/quality out/demo downloads/quality
 .venv/bin/python fetch.py
 .venv/bin/python make_audio.py --prepare-only
-.venv/bin/python export_onnx.py --models big small --checkpoint last
+.venv/bin/python export_onnx.py --models big small big5 mlp5 --checkpoint last
 .venv/bin/python parity.py --models big small --checkpoint last --blocks 500
 ```
 
@@ -108,7 +121,7 @@ python3 qnx_ort/generate_shapes.py
 ./qnx_ort/build_qnx.sh
 ```
 
-The ORT build expects `models/qnx_ort/license-private` to contain a private writable copy of your own provisioned QNX licence cache, as documented in the [ORT README](models/qnx_ort/README.md). Its SDK mount is read-only. Never publish this cache. The downloader records hashes but does not claim package-signature validation. It fetches official binaries; a full ORT source build was not performed ([packages](models/qnx_ort/PACKAGES.md)).
+The ORT build uses `models/qnx_ort/license-private` if available and otherwise the authorized installation cache at `infra/state/license`. Keep both private. The SDK is mounted read-only. See [model build details](models/qnx_ort/README.md).
 
 ## Image choice and boot
 
@@ -172,7 +185,7 @@ The QNX makefile recompiles the core for the guest; the host archive is not link
 
 ## Scenes, bridge and phone UI
 
-The scene generator needs LibriSpeech, CIPIC HRIR files and the Freesound manifest/assets at the paths in [world/ASSETS](world/ASSETS.md) and [sources.py](world/sources.py). These source URLs/notices are recorded, but there is no complete world asset/environment bootstrap script: clean-checkout provisioning is **TBD**. The recorded world environment is described in [world/REPORT](world/REPORT.md); bridge package pins are [bridge/requirements.txt](bridge/requirements.txt). Do not treat the existing private virtual environment as a distributable dependency bundle.
+Run `world/.venv/bin/python world/bootstrap.py` at the repository root to populate LibriSpeech, CIPIC and the 12 attributed Freesound clips. It verifies the original archive, HRIR files and compressed previews by SHA-256. See the [source manifest](world/source_manifest.json), [asset licences](world/ASSETS.md) and [world dependencies](world/requirements.txt). Rebuilding compressed or decoded audio can depend on the local FFmpeg version.
 
 With that environment/assets present, generate scenes from `world/` using the report's command ([world report](world/REPORT.md)):
 
@@ -187,8 +200,18 @@ From `qnx/`, capture without playback or use the recorded live demo command ([QN
 make demo SCENE=talk_with_friend
 ```
 
-The second command plays through the Mac's selected CoreAudio device. The phone HTML is served by the real guest controller at `http://127.0.0.1:7001` on the Mac ([runtime report](qnx/REPORT.md)). This loopback address is not a phone network route; remote physical-phone access is **TBD**. The [phone report](phone/REPORT.md) documents a separate mock server; mock events are not QNX evidence. Empathy controls currently store mode only; live bridge MSBG processing is absent ([runtime report](qnx/REPORT.md)).
+The second command plays through the Mac's selected CoreAudio device. The phone HTML is served by the real guest controller at `http://127.0.0.1:7001` on the Mac ([runtime report](qnx/REPORT.md)). This loopback address is not a phone network route; use the trusted LAN bridge below for a separate device. Tests used a local browser. The [phone report](phone/REPORT.md) documents a separate mock server; mock events are not QNX evidence. Empathy controls currently store mode only; live bridge MSBG processing is absent ([runtime report](qnx/REPORT.md)).
 
 From `qnx/`, `make trace-pull` retrieves application traces and `make stop` stops Earshot services ([makefile](qnx/Makefile)). Shipping hearing outcomes are now recorded in [summary.json](docs/evidence/summary.json), [scores.csv](docs/evidence/scores.csv) and the [QNX outputs report](hearing/REPORT.md#qnx-outputs), using the eligible capture index described in [HASPI_CAPTURE_REPORT](qnx/HASPI_CAPTURE_REPORT.md). See [README](README.md) for results and limitations; the earlier hearing smoke test is not a final result.
 
-There is no demonstrated root `make setup/demo/gate` or complete gate pass count; see [LIMITS](LIMITS.md). Fresh-machine end-to-end reproduction remains **TBD**. The short kitchen check was exercised on the existing guest. A fresh SDK-to-guest installation was not repeated.
+## Try your own recordings
+
+- `make demo` opens the loopback listener. Use **Choose audio** for the regular guest path, **Focus on a voice** for a sample plus two overlapping readers, or **Try my own clip** on the mixer page. The guest must be idle for uploads. Only use recordings you have permission to process. The bridge uses short-lived local files. The guest logs timings and signal levels.
+- `make phone` shows an expiring-at-exit QR link to the controller on the current private IPv4 network. Use a trusted LAN. Anyone holding the link can control the app, including its fault buttons. HTTP is unencrypted. Stop it with Ctrl+C. It proxies only the HTML and WebSocket. It does not stream phone microphone audio.
+- `make compare` plays the recorded Clarity conditions corresponding to the phone display. Prepare the empathy WAVs using [the hearing tools](hearing/REPORT.md). The hearing simulation is a recording. For live guest output, use the bridge command above instead.
+- [Room.command](Room.command) asks before recording 12 seconds through the Mac microphone and never plays through speakers while recording. It leaves local files in `bridge/out/room-*`. A mono microphone provides no binaural direction cues. Set the Mac audio destination before starting optional playback.
+- To test acoustic latency, create `bridge/out/markers.wav` with `world/.venv/bin/python bridge/loop_delay.py --markers bridge/out/markers.wav`. A separate recorder needs to capture both the original chirps and their returned copies. Keep the playback level low, keep headphones off ears for this measurement and avoid feedback. Compare two synchronized captures with `--speaker recording.wav --earbud second.wav`. Reject ambiguous echoes. This requires physical equipment. No physical measurement is implied by the synthetic self-test.
+
+## Longer experiments
+
+Use the root targets `make trace`, `make load`, `make timing`, `make benchmark`, `make mixer`, `make studio`, `make alarm` and `make voices` separately. They write new measurements. `make classes` also requires the compact UW quality data described in [the quality guide](models/QUALITY_REPRODUCE.sh). `make benchmark` needs the reference vectors generated above. Run `make endurance` only on an idle system with the prepared image inputs and a successful real deployment. It builds a disposable, separate guest and reserves ports 2233, 7100 and 7101 for roughly 100 minutes. Preserve the previous `bridge/out/endurance` folder before another run. It never signals the primary guest.

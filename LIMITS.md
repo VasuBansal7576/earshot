@@ -26,9 +26,11 @@ Every table value comes from the shipping-detector table in [core/REPORT](core/R
 
 ## Host contention and fault handling
 
+The [long run](docs/evidence/full/README.md#one-million-source-blocks) returned every source block while missing deadlines. The 137.826 ms worst interval cannot be heard directly in a WAV that stores consecutive source blocks. There were 3,766 completions reusing prior input. A later logger fix and new optional controls were outside the tested appliance image. The shorter runs below establish separate historical baselines.
+
 BIG worker `ai_step` wall-time p99 was **2.050715 ms** in a separate lower-load café probe and **5.976563 ms** under the canonical run's observed host activity. Even the lower-load probe was flagged for suspected contention; neither establishes a quiet-machine guarantee. Under load the ladder selected **39 RAW + 66 SMALL + 4,895 BIG** blocks: **105/5,000 = 2.1%** fallbacks, calculated from those counts. Wall time includes preemption and ORT waits; source-to-ready p99 was **7.013854 ms** in that run. These traces do not isolate a causal host/guest scheduling explanation ([capture diagnostics](qnx/HASPI_CAPTURE_REPORT.md)).
 
-The earlier all-core CPU storm starved the guest network bridge: a nominal **15 s** capture took **18.38 s**, with **554 held blocks**, despite continued guest output processing. The phone storm was narrowed to AI cores. No all-core transport-continuity guarantee or complete million-block integration gate is claimed ([QNX report](qnx/REPORT.md)).
+The earlier all-core CPU storm starved the guest network bridge: a nominal **15 s** capture took **18.38 s**, with **554 held blocks**, despite continued guest output processing. The phone storm was narrowed to AI cores. All-core transport continuity remains unproven ([QNX report](qnx/REPORT.md)).
 
 The real-AI kill run returned **zero exact-zero output blocks** across **20 kills**, with all replacements initialized. This bounds that recorded run; it does not establish universal continuity. Those fault runs used the pre-retune detector; the pipeline was unchanged, and they are not shipping-detector fault retests ([QNX report](qnx/REPORT.md)).
 
@@ -56,7 +58,7 @@ Shipping evaluation: **n=30 simulated scenes, moderate listener L0004**. HASPI v
 
 Earshot was worse on **2/30 scenes versus fitted RAW** and **6/30 versus unaided**. Both Earshot paired-mean CIs exclude zero; **fitting alone did not beat unaided**, and its CI includes zero. [shipping summary](docs/evidence/summary.json) · [per-scene scores](docs/evidence/scores.csv)
 
-Demo Earshot means: **mild 0.9036**, **moderate 0.8344**, **sloping_hf 0.8767**, each **n=6**. These demos have **no RAW or unaided baseline**; they do not establish improvement and cannot be compared directly with the different eval scenes. [shipping summary](docs/evidence/summary.json)
+In a [second test](docs/evidence/full/profiles.csv) each of six 30-second recordings was scored with three hearing profiles. Mean HASPI changes were **+0.066 mild**, **+0.112 moderate** and **+0.141 sloping high-frequency**. Seventeen of 18 pairs improved. The moderate café result fell by 0.118. These recordings come from a different experiment and are excluded from the 30-scene averages.
 
 Point estimates are truncated downward and CI bounds expanded outward to four decimal places. These are finite simulated-scene results, not clinical evidence. [QNX scoring report](hearing/REPORT.md#qnx-outputs)
 
@@ -68,7 +70,17 @@ Restarts use a custom `waitpid` supervisor. **QPLMS is not used.** SLM is includ
 
 The live bridge does not apply MSBG empathy audio. Physical-phone networking, Bluetooth selection, microphone permissions, acoustic latency and human listening remain unverified. The [listening room](site/index.html) uses recorded guest results and offline illustration. The [audio lab](site/lab.html) also includes separately labelled Mac references. The local bridge supports short file input with an existing guest. Processing is paced by the guest and the browser receives the completed recording. This does not establish live acoustic latency. [Capture details](docs/evidence/README.md)
 
-Root setup/gate automation, an end-to-end clean-machine build, the final public video and a frozen submission revision are **TBD**. See [BUILD](BUILD.md) for exact available commands and provisioning gaps, and [CREDITS](CREDITS.md) for third-party rights. A digital output ceiling is not an acoustic SPL limit or a medical safety claim.
+Root setup, demo and evidence checks run on the prepared development Mac. A clean second machine, a physical sound device inside QNX, earbud delay, a completed user study and public submission are outside the evidence. The phone remote uses a temporary secret link on a trusted LAN with no transport encryption. Close it after use.
+
+## Additional experiments
+
+The [muted output test](docs/evidence/full/alarm_route.json) measured RMS over active alarm samples in 500 new synthetic scenes. All 500 triggered, yet none kept full input level over the entire event. A detector can react after the last beep. Monitored room audio still passes through a digital ceiling. The optional horn mode has no validated sensitivity or specificity. Never rely on this prototype for warnings or hearing protection.
+
+The live guided mode trades quality for compute time. The browser studio uses saved QNX estimates with a local browser mixer outside the live safety path. Individual estimates can leak, miss a class or contain a different sound. SNR alone can reward returning very little energy, so the [measurements](docs/evidence/full/README.md) include scale-invariant scores.
+
+Voice identification is offline. It compares speaker embeddings and can reject uncertain matches. The automatic version needs separated turns and pauses. It can be wrong in noisy or crowded rooms. The application does not infer a listener's gaze or follow a moving person. Microphone and enrollment data require permission from those recorded.
+
+The optional reference fitting mode compares a 16 kHz Clarity configuration at six frequencies for three built-in profiles. Earlier listening results use the original compressor. A gain prescription or a phone preference setting cannot establish an individual hearing threshold or a safe physical sound level.
 
 ## Report discrepancies and historical results
 

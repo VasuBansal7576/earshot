@@ -28,9 +28,13 @@ void pipeline_state_process(Pipeline *s, const float *raw, const AIResult *big,
     s->stats.safety_class = s->stats.safety_active ? safety->class_id : SAFETY_NONE;
     if (bad) {
         /* Clear contaminated state and force limiter's documented block fault path. */
+        s->correction = NULL;
+        s->previous_correction = 0;
         ladder_init(&s->ladder);
         memset(s->fit.history, 0, sizeof(s->fit.history));
         memset(s->fit.low, 0, sizeof(s->fit.low));
+        memset(s->fit.ref_state,0,sizeof(s->fit.ref_state));
+        memset(s->fit.ref_db,0,sizeof(s->fit.ref_db));
         limiter_process(&s->limiter, raw, out, 0);
         s->stats.faults++;
         s->stats.output_peak = 0;
@@ -38,12 +42,34 @@ void pipeline_state_process(Pipeline *s, const float *raw, const AIResult *big,
         s->stats.ladder_step = RAW;
         return;
     }
+    /* Reject the entire candidate on an invalid auxiliary track. The output
+     * owner must retain independent fallback even if a worker is corrupt. */
+    if (s->correction) {
+        for (int i = 0; i < ES_FRAMES; ++i)
+            if (!isfinite(s->correction[i]) || fabsf(s->correction[i]) > 1e4f) {
+                big = NULL;
+                s->correction = NULL;
+                break;
+            }
+    }
     ladder_process(&s->ladder, raw, big, small, seq, deadline, &b);
     s->stats.ladder_step = b.step;
     for (int i = 0; i < ES_FRAMES; i++)
         for (int e = 0; e < 2; e++)
             scaled_raw[2 * i + e] = b.raw[2 * i + e] * b.ai_weight[i];
     mixer_process(&s->mixer, scaled_raw, b.ai, ai_mix);
+    /* Gain differences for the 19 non-speech stems share the same alignment
+     * as speech. Fade them with BIG, ahead of the independent override. */
+    for (int i = 0; i < ES_FRAMES; i++) {
+        double phase = .5 * ES_PI * i / (ES_FRAMES - 1);
+        float x = b.step == AI_BIG && s->correction ? s->correction[i] : 0;
+        if (b.switched)
+            x = (float)(x * sin(phase) + s->previous_correction * cos(phase));
+        for (int ear = 0; ear < 2; ear++)
+            ai_mix[2*i + ear] += x;
+        if (i == ES_FRAMES - 1) s->previous_correction = x;
+    }
+    s->correction = NULL;
     for (int i = 0; i < ES_SAMPLES; i++)
         normal[i] = ai_mix[i] + b.bypass[i];
     ladder_danger(&s->ladder, s->stats.safety_active, &b, ai_mix, normal, danger);

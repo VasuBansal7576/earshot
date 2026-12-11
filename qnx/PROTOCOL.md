@@ -68,3 +68,15 @@ delay at 16 kHz: 64 source alignment plus 110 group delay from the 221-tap FIR.
 Transport RTT is separate. Any midstream `host_repeat` advances output DSP state
 outside source-indexed captured samples; such a capture is excluded from HASPI
 after at most two retries, as recorded in `bridge/out/haspi/*/*/meta.json`.
+
+## Optional voice candidate and guided tracks
+
+The 7000 protocol remains available. A separate loopback forward on **7002** accepts the same 784-byte input followed by 96 little-endian float32 mono samples. A request is 1168 bytes. Replies retain the original 784-byte layout. The two sockets share one input stream. Use only one at a time. The host inserts 64 samples of alignment delay for the candidate. The independent detector sees only the original stereo input. QNX accepts the candidate when the main worker is eligible and every supplied sample is finite and within ±1. Late main results fall back to the ordinary smaller speech model or raw input. The host performs separation and matching offline.
+
+`/dev/earshot/tracks` accepts `on`, `off` or an index and dB value such as `2 4`. Indices follow [the 20-class order](../models/common.py). Index 17 controls speech. The range is −60 to +12, with −60 interpreted as mute. A background change resets the other gains. Recordings are estimates. A neutral channel can have an inactive meter. `/dev/earshot/horn` accepts `on` or `off`. The experimental detector defaults to off.
+
+`/dev/earshot/fit` accepts `normal`, `mild`, `moderate`, `sloping`, `ref_mild`, `ref_moderate` and `ref_sloping`. The reference variants use the additional 16 kHz Clarity path. A personal setting is the word `personal` followed by twelve integers from 0 through 45, first the left ear and then the right ear at 250, 500, 1000, 2000, 4000 and 6000 Hz. Values are uncalibrated preferences. Coefficients are prepared outside the output deadline path.
+
+The controller reports requested and active track modes separately. A request alone does not establish that the bank met the last deadline. The optional [LAN proxy](../bridge/phone.py) forwards the controller and its WebSocket to a tokenized private link. It never forwards the PCM or SSH ports.
+
+The independent [studio renderer](src/studio.c) reads full 96-frame float32 stereo blocks over an SSH pipe, including a trailing zero block, and writes 20 mono blocks per step. The host compensates for the 64-sample delay. The browser computes a stereo remainder from the original and all estimates. The studio has no connection to live speaker output.

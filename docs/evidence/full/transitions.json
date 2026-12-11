@@ -1,0 +1,172 @@
+{
+  "unchanged": {
+    "joins": 685486,
+    "absolute_p50_p99_max": [
+      0.023636821657419205,
+      0.2752790302038206,
+      0.9797086715698242
+    ],
+    "relative_p50_p99_max": [
+      0.23873383551836014,
+      0.9680668115615847,
+      9.784286499023438
+    ],
+    "above_both_neighbors": 5365,
+    "above_double": 99,
+    "worst_absolute_seq": 739443,
+    "worst_relative_seq": 369161
+  },
+  "switch": {
+    "joins": 313214,
+    "absolute_p50_p99_max": [
+      0.014766116626560688,
+      0.24532388240098937,
+      0.4879641830921173
+    ],
+    "relative_p50_p99_max": [
+      0.14298683404922485,
+      0.9047550559043884,
+      13.013455390930176
+    ],
+    "above_both_neighbors": 1820,
+    "above_double": 374,
+    "worst_absolute_seq": 580310,
+    "worst_relative_seq": 166804
+  },
+  "alarm_change": {
+    "joins": 454,
+    "absolute_p50_p99_max": [
+      0.011762842535972595,
+      0.15209669485688207,
+      0.2275189906358719
+    ],
+    "relative_p50_p99_max": [
+      0.1312849223613739,
+      0.859802340865135,
+      1.1324981451034546
+    ],
+    "above_both_neighbors": 4,
+    "above_double": 0,
+    "worst_absolute_seq": 965248,
+    "worst_relative_seq": 848881
+  },
+  "across_hold": {
+    "joins": 993,
+    "absolute_p50_p99_max": [
+      0.03009033203125,
+      0.23729003906250073,
+      0.3201373219490051
+    ],
+    "relative_p50_p99_max": [
+      0.25932836532592773,
+      1.1941443490982093,
+      3.286945343017578
+    ],
+    "above_both_neighbors": 20,
+    "above_double": 3,
+    "worst_absolute_seq": 587642,
+    "worst_relative_seq": 678890
+  },
+  "RAW_to_SMALL": {
+    "joins": 108466,
+    "absolute_p50_p99_max": [
+      0.02703857421875,
+      0.23468017578125,
+      0.43440982699394226
+    ],
+    "relative_p50_p99_max": [
+      0.24206840991973877,
+      0.9115150600671782,
+      2.777714490890503
+    ],
+    "above_both_neighbors": 515,
+    "above_double": 4,
+    "worst_absolute_seq": 277703,
+    "worst_relative_seq": 89525
+  },
+  "RAW_to_BIG": {
+    "joins": 13638,
+    "absolute_p50_p99_max": [
+      0.027069091796875,
+      0.232391357421875,
+      0.4343477189540863
+    ],
+    "relative_p50_p99_max": [
+      0.25083479285240173,
+      0.9351328355073928,
+      1.6393859386444092
+    ],
+    "above_both_neighbors": 82,
+    "above_double": 0,
+    "worst_absolute_seq": 107703,
+    "worst_relative_seq": 338120
+  },
+  "SMALL_to_RAW": {
+    "joins": 108360,
+    "absolute_p50_p99_max": [
+      0.005931321531534195,
+      0.27217206358909607,
+      0.4879641830921173
+    ],
+    "relative_p50_p99_max": [
+      0.05523264966905117,
+      0.8843351870775238,
+      13.013455390930176
+    ],
+    "above_both_neighbors": 642,
+    "above_double": 217,
+    "worst_absolute_seq": 580310,
+    "worst_relative_seq": 166804
+  },
+  "SMALL_to_BIG": {
+    "joins": 34556,
+    "absolute_p50_p99_max": [
+      0.006015014834702015,
+      0.24771983548998455,
+      0.48080477118492126
+    ],
+    "relative_p50_p99_max": [
+      0.0759413056075573,
+      0.8847738862037652,
+      6.762341499328613
+    ],
+    "above_both_neighbors": 222,
+    "above_double": 51,
+    "worst_absolute_seq": 974348,
+    "worst_relative_seq": 59352
+  },
+  "BIG_to_RAW": {
+    "joins": 13886,
+    "absolute_p50_p99_max": [
+      0.0063193971291184425,
+      0.3123411357402793,
+      0.4869484007358551
+    ],
+    "relative_p50_p99_max": [
+      0.061634188517928123,
+      1.4000794351100887,
+      12.864654541015625
+    ],
+    "above_both_neighbors": 215,
+    "above_double": 87,
+    "worst_absolute_seq": 926960,
+    "worst_relative_seq": 848963
+  },
+  "BIG_to_SMALL": {
+    "joins": 34308,
+    "absolute_p50_p99_max": [
+      0.0057620524894446135,
+      0.22703378140926372,
+      0.4615211486816406
+    ],
+    "relative_p50_p99_max": [
+      0.07658060267567635,
+      0.8350519925355915,
+      6.242483139038086
+    ],
+    "above_both_neighbors": 144,
+    "above_double": 15,
+    "worst_absolute_seq": 927703,
+    "worst_relative_seq": 129946
+  }
+}

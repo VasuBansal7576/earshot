@@ -13,7 +13,7 @@ def load_model(name, checkpoint='best'):
     cfg=json.loads((ROOT/'downloads'/name/'config.json').read_text())
     p=cfg['pl_module_args']['model_params'].copy()
     p['model_name']='src.tse.multiflim_guided_tfnet.MultiFiLMGuidedTFNet'
-    p['block_model_name']='src.tse.gridnet_block.GridNetBlock'
+    p['block_model_name']='src.tse.mlpnet_block.MLPBlock' if name=='mlp5' else 'src.tse.gridnet_block.GridNetBlock'
     m=Net(**p)
     ck=torch.load(ROOT/'downloads'/name/'checkpoints'/f'{checkpoint}.pt',map_location='cpu',weights_only=True)
     m.load_state_dict(ck.get('model',ck),strict=True)
@@ -32,7 +32,7 @@ def rebuild(template, iterator):
 def embedding(name):
     e=torch.zeros(1,20)
     # 5-out channels follow sorted active classes; 20-out uses global class indices.
-    for label in (['alarm_clock','birds_chirping','dog','siren','speech'] if name=='big5' else CLASSES if name=='big20' else ['speech']):
+    for label in (['alarm_clock','birds_chirping','dog','siren','speech'] if name in ('big5','mlp5') else CLASSES if name=='big20' else ['speech']):
         e[0,CLASSES.index(label)]=1
     return e
 

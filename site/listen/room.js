@@ -15,7 +15,7 @@ let current,mode=0,pair=true,pausedAt=0;
 const main=new Audio(),fault=new Audio();
 const src=k=>'audio/room/'+k+'.mp3';
 const key=()=>current.id+($('sim').checked?'s':'')+'-'+mode;
-if(location.protocol==='file:')for(const link of document.querySelectorAll('.lab'))link.href='https://vasubansal7576.github.io/earshot/site/lab.html'+link.hash;
+if(location.protocol==='file:')for(const link of document.querySelectorAll('a[href^="lab.html"]'))link.href='https://vasubansal7576.github.io/earshot/site/lab.html'+link.hash;
 const film=$('footage');
 film.muted=true;
 function syncVideo(){
@@ -70,6 +70,7 @@ function switchTo(i,play=false,offset=0){
  if(play)start(main);showMain()
 }
 function choose(i){
+ $('remix').href='studio.html?scene='+i;
  current=scenes[i];$('scene').value=i;pair=true;
  $('sim').checked=!!questions[i];$('simlabel').hidden=!questions[i];
  $('reveal').open=false;$('reveal').hidden=!questions[i];
@@ -125,4 +126,5 @@ for(const s of [...scenes].sort((a,b)=>diff(a)-diff(b))){
  b.append(bar);b.onclick=()=>jump(s.id);$('chart').append(b)
 }
 $('best').onclick=()=>jump(8);$('worst').onclick=()=>jump(26);
-choose(14);showFault();
+const wanted=new URLSearchParams(location.search).get('scene');
+choose(scenes.find(s=>String(s.id)===wanted)?.id??14);showFault();

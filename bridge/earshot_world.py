@@ -97,6 +97,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--scene', default='talk_with_friend')
     p.add_argument('--wav', type=Path)
+    p.add_argument('--focus', type=Path, help='Aligned mono speaker estimate for the same recording')
     p.add_argument('--mic', action='store_true')
     p.add_argument('--seconds', type=float, default=60)
     p.add_argument('--host', default='127.0.0.1')
@@ -112,6 +113,13 @@ def main():
         wav = sf.SoundFile(source)
         if wav.samplerate != RATE or wav.channels != 2 or len(wav) == 0:
             p.error('source must be nonempty 16000 Hz stereo WAV; render it before streaming')
+    voice = None
+    if args.focus:
+        voice, sr = sf.read(args.focus, dtype='float32')
+        if args.mic or sr!=RATE or len(wav)%FRAMES or voice.shape!=(len(wav),) or not np.isfinite(voice).all() or np.max(abs(voice))>1:
+            p.error('focus requires a finite mono waveform matching the room recording')
+        voice = np.roll(voice,64)
+        voice[:64]=0
     audio = Audio(mic=args.mic, playback=not args.no_play)
     args.capture.mkdir(parents=True, exist_ok=True)
     blocks = int(np.ceil(args.seconds*RATE/FRAMES))
@@ -122,7 +130,7 @@ def main():
     def read_stats():
         while not done.is_set():
             try:
-                with urllib.request.urlopen(f'http://{args.host}:7001/stats', timeout=1) as r:
+                with urllib.request.urlopen(f'http://{args.host}:{args.port+1}/stats', timeout=1) as r:
                     stats.update(json.load(r))
             except Exception as e:
                 stats['http_error'] = str(e)
@@ -142,7 +150,7 @@ def main():
     started = time.monotonic()
     error = None
     try:
-        with socket.create_connection((args.host,args.port),timeout=10) as sock, \
+        with socket.create_connection((args.host,args.port+(2 if args.focus else 0)),timeout=10) as sock, \
                 sf.SoundFile(args.capture/'in.wav', 'w', RATE, CHANNELS, subtype='FLOAT') as fi, \
                 sf.SoundFile(args.capture/'out.wav','w', RATE, CHANNELS, subtype='FLOAT') as fo, \
                 (args.capture/'timing.csv').open('w') as ft:
@@ -154,7 +162,12 @@ def main():
                 a = next_block()
                 payload = a.astype('<f4',copy=False).tobytes()
                 host_ns = time.monotonic_ns()
-                sock.sendall(HEADER.pack(seq,host_ns)+payload)
+                extra=b''
+                if voice is not None:
+                    start=seq*FRAMES%len(voice)
+                    extra=voice[start:start+FRAMES].astype('<f4').tobytes()
+                    if len(extra)!=FRAMES*4:raise ValueError('Use complete 96-frame focus blocks')
+                sock.sendall(HEADER.pack(seq,host_ns)+payload+extra)
                 fi.write(a)
                 sent_samples[seq] = payload
                 counters['sent'] += 1

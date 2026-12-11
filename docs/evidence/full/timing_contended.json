@@ -1,0 +1,65 @@
+{
+  "model_compute": {
+    "BIG": {
+      "n": 76262,
+      "median_ms": 5.70575,
+      "p99_ms": 10.493354989999997,
+      "max_ms": 89.772291
+    },
+    "SMALL": {
+      "n": 81879,
+      "median_ms": 2.543291,
+      "p99_ms": 6.3901702600000005,
+      "max_ms": 60.062958
+    }
+  },
+  "arrival_to_worker_ready": {
+    "BIG": {
+      "n": 76262,
+      "median_ms": 6.2901045,
+      "p99_ms": 14.563470749999999,
+      "max_ms": 99.84375
+    },
+    "SMALL": {
+      "n": 81879,
+      "median_ms": 5.2285,
+      "p99_ms": 10.348457960000005,
+      "max_ms": 61.924166
+    }
+  },
+  "arrival_to_output_finish": {
+    "RAW": {
+      "n": 47398,
+      "median_ms": 6.1613955,
+      "p99_ms": 10.757594479999993,
+      "max_ms": 66.12875
+    },
+    "SMALL": {
+      "n": 31289,
+      "median_ms": 6.159,
+      "p99_ms": 8.99963692,
+      "max_ms": 45.218958
+    },
+    "BIG": {
+      "n": 26466,
+      "median_ms": 6.189041,
+      "p99_ms": 6.944273149999996,
+      "max_ms": 46.791459
+    }
+  },
+  "stream": {
+    "received": 105000,
+    "silent_blocks": 0,
+    "seq_errors": 0,
+    "host_round_trip_ms": {
+      "median": 23.813625,
+      "p99": 31.26329392,
+      "max": 134.496083,
+      "min": 8.915
+    },
+    "host_return_interval_ms": {
+      "median": 6.002417,
+      "max": 68.099333
+    }
+  }
+}

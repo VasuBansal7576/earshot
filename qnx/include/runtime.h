@@ -13,7 +13,7 @@
 #define ES_PULSE_INPUT 2
 #define ES_PULSE_READY 3
 #define ES_PULSE_CHAOS 4
-#define ES_VERSION 0x45530302
+#define ES_VERSION 0x45530404
 /* Wire is little endian u64 sequence, u64 host monotonic ns, 192 f32. */
 typedef struct {uint64_t seq,host_ns;float audio[ES_SAMPLES];} wire_block;
 _Static_assert(sizeof(wire_block)==784,"wire layout");
@@ -21,13 +21,16 @@ typedef struct {
  uint64_t id,seq,host_ns,arrival_ns,ready_ns;
  uint64_t step_begin_ns,step_end_ns; /* Monotonic wall time around ai_step only. */
  float audio[ES_SAMPLES];
+ float levels[20];
+ int multitrack,has_focus;
+ float focus[96];
 } audio_block;
 typedef struct { _Atomic uint64_t guard; audio_block value;} audio_slot;
 typedef struct { _Atomic uint64_t head; _Atomic int owner_pid,owner_chid,ready_pid; _Atomic uint64_t heartbeat,errors; audio_slot slot[ES_RING];} audio_ring;
 typedef struct {
  uint64_t id,seq,arrival_ns,ai_ready_ns,finish_ns;int ladder,safety,host_repeat,ai_candidate;
- int big_status,small_status; /* 0 absent at decision,1 present/on-time,2 present/late */
- uint64_t big_ready_ns,small_ready_ns;
+ int big_status,small_status; /* 0 absent at decision,1 present/on-time,2 present/late,3 invalid */
+ uint64_t big_ready_ns,small_ready_ns,safety_ready_ns;
  float peak,gr_db;double slack_ms;
 } trace_block;
 typedef struct {_Atomic uint64_t guard;trace_block value;} trace_slot;
@@ -41,10 +44,15 @@ typedef struct {
  _Atomic uint64_t tx_drops,trace_lost,restarts,ai_errors,late_ticks,alarms,clamped;
  _Atomic uint64_t active_id,last_input_ns,last_output_ns,ai_last_ns;
  _Atomic uint64_t safety_until_ns,inject_until_ns,loud_until_ns,event_serial;
+ _Atomic uint64_t safety_stamp[ES_RING],safety_id[ES_RING];
  _Atomic int safety_class,ladder,chaos_action,last_alarm_class;
  _Atomic double last_alarm_unix,slack_history[20];
  _Atomic unsigned slack_pos;
  _Atomic unsigned cfg_version;
+ _Atomic int multitrack, multi_active, focused, horn;
+ _Atomic float gains[20], levels[20], track_rest;
+ double custom_taps[2][221];
+ int bands[12];
  pipeline_cfg cfg;
  char preset[16],empathy[16];
  _Atomic float input_rms,output_rms,peak,gr_db;

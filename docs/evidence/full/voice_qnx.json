@@ -1,0 +1,23 @@
+{
+  "a": {
+    "blocks": 1000,
+    "silent": 0,
+    "profile": "normal",
+    "si_snri_db": 7.536064390093088,
+    "wav_sha256": "af3827a627e37c13e0ae73cda8cf114586713c7f7e6d110c857557645686630b"
+  },
+  "b": {
+    "blocks": 1000,
+    "silent": 0,
+    "profile": "normal",
+    "si_snri_db": 7.2907297275960445,
+    "wav_sha256": "a28753fe4e6caf0628c1d43a1308d604d1555823f96be97781eb3b97d7e26122"
+  },
+  "auto": {
+    "blocks": 1000,
+    "silent": 0,
+    "profile": "normal",
+    "si_snri_db": 11.7588927783072,
+    "wav_sha256": "95c8bd5a1a70752af73b363ecd009affcae9fe9da1a0ea463d37656374025f46"
+  }
+}

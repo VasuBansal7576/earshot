@@ -1,4 +1,7 @@
 #include "runtime.h"
+#ifndef STUB_PIPELINE
+#include "../../core/fit.h"
+#endif
 #include <sys/mman.h>
 #include <sys/neutrino.h>
 #include <sys/socket.h>
@@ -82,11 +85,50 @@ void es_stats(shared_ctl *c,char *d,size_t n){
  size_t used=0;unsigned pos=atomic_load(&c->slack_pos),count=pos<20?pos:20;for(unsigned i=0;i<count;i++){used+=snprintf(slacks+used,sizeof(slacks)-used,"%s%.4f",i?",":"",atomic_load(&c->slack_history[(pos-count+i)%20]));}slacks[used]=0;
  snprintf(d,n,"{\"t\":\"stats\",\"src\":\"%s\",\"engine\":\"%s\",\"pipeline\":\"%s\",\"safety_engine\":\"%s\",\"in_dbfs\":%.3f,\"out_dbfs\":%.3f,\"gr_db\":%.3f,\"peak_dbfs\":%.3f,\"ceiling_dbfs\":%.1f,\"silent_blocks\":%llu,\"alarms\":%llu,\"last_alarm\":%s,\"safety\":%s,\"slack_ms\":[%s],\"miss_ai\":%llu,\"miss_host\":%llu,\"clamped\":%llu,\"preset\":\"%s\",\"g_voice_db\":%.1f,\"g_rest_db\":%.1f,\"profile\":\"%s\",\"empathy\":\"%s\",\"blocks\":%llu,\"restarts\":%llu,\"ai_pid\":%d,\"ai_ready_pid\":%d,\"small_pid\":%d,\"small_ready_pid\":%d,\"small_restarts\":%llu,\"tx_drops\":%llu,\"trace_lost\":%llu,\"late_ticks\":%llu}",
  atomic_load(&c->ladder)==2?"BIG":atomic_load(&c->ladder)==1?"SMALL":"RAW",AI_NAME,PIPELINE_NAME,SAFETY_NAME,db(atomic_load(&c->input_rms)),db(atomic_load(&c->output_rms)),atomic_load(&c->gr_db),db(atomic_load(&c->peak)),c->cfg.ceiling_dbfs,(unsigned long long)atomic_load(&c->silent_blocks),(unsigned long long)atomic_load(&c->alarms),alarm,atomic_load(&c->safety_class)?"true":"false",slacks,(unsigned long long)atomic_load(&c->ai_misses),(unsigned long long)atomic_load(&c->host_underruns),(unsigned long long)atomic_load(&c->clamped),c->preset,c->cfg.speech_db,c->cfg.rest_db,c->cfg.fit_profile,c->empathy,(unsigned long long)atomic_load(&c->output_blocks),(unsigned long long)atomic_load(&c->restarts),atomic_load(&c->ai_pid),atomic_load(&c->ai_ready_pid),atomic_load(&c->small_pid),atomic_load(&c->small_ready_pid),(unsigned long long)atomic_load(&c->small_restarts),(unsigned long long)atomic_load(&c->tx_drops),(unsigned long long)atomic_load(&c->trace_lost),(unsigned long long)atomic_load(&c->late_ticks));
+ size_t offset=strlen(d);
+ if(offset==0||offset>=n-1)return;
+ --offset;
+ #define APPEND(...) do { int k=snprintf(d+offset,n-offset,__VA_ARGS__);if(k<0||(size_t)k>=n-offset)return;offset+=k; }while(0)
+ APPEND(",\"tracks\":%d,\"tracks_active\":%d,\"horn\":%d,\"gains\":[",atomic_load(&c->multitrack),atomic_load(&c->multi_active),atomic_load(&c->horn));
+ for(int i=0;i<20;i++)APPEND("%s%.1f",i?",":"",i==17?c->cfg.speech_db:atomic_load(&c->gains[i]));
+ APPEND("],\"levels\":[");
+ for(int i=0;i<20;i++)APPEND("%s%.1f",i?",":"",db(atomic_load(&c->levels[i])));
+ APPEND("],\"bands\":[");
+ for(int i=0;i<12;i++)APPEND("%s%d",i?",":"",c->bands[i]);
+ APPEND("],\"focused\":%d}",atomic_load(&c->focused));
+ #undef APPEND
 }
 int es_command(shared_ctl *c,const char *kind,const char *v){
  if(!strcmp(kind,"chaos")){const char *a[]={"kill_ai","hang_ai","cpu_storm","loud_attack","inject_siren"};for(int i=0;i<5;i++)if(!strcmp(a[i],v)){int co=es_connect(atomic_load(&c->chaos_pid),atomic_load(&c->chaos_chid));if(co<0)return EAGAIN;int r=MsgSendPulse(co,10,ES_PULSE_CHAOS,i+1);ConnectDetach(co);return r<0?errno:0;}return EINVAL;}
- if(!strcmp(kind,"mix")){float s=c->cfg.speech_db,r=c->cfg.rest_db;int found=sscanf(v,"speech=%f rest=%f",&s,&r);if(found<1)return EINVAL;if(!isfinite(s)||!isfinite(r)||s< -60||s>12||r< -60||r>12)return EINVAL;atomic_fetch_add(&c->cfg_version,1);c->cfg.speech_db=s;c->cfg.rest_db=r;strcpy(c->preset,"custom");atomic_fetch_add(&c->cfg_version,1);return 0;}
- if(!strcmp(kind,"preset")){const char *names[]={"cafe","street","focus","home","raw"};float s[]={6,3,8,4,0},r[]={-20,-24,-60,-6,0};for(int i=0;i<5;i++)if(!strcmp(v,names[i])){atomic_fetch_add(&c->cfg_version,1);c->cfg.speech_db=s[i];c->cfg.rest_db=r[i];strcpy(c->preset,names[i]);atomic_fetch_add(&c->cfg_version,1);return 0;}return EINVAL;}
- if(!strcmp(kind,"fit")){if(strcmp(v,"normal")&&strcmp(v,"mild")&&strcmp(v,"moderate")&&strcmp(v,"sloping"))return EINVAL;atomic_fetch_add(&c->cfg_version,1);snprintf(c->cfg.fit_profile,16,"%s",v);atomic_fetch_add(&c->cfg_version,1);return 0;}
+ if(!strcmp(kind,"horn")){if(strcmp(v,"on")&&strcmp(v,"off"))return EINVAL;atomic_store(&c->horn,!strcmp(v,"on"));return 0;}
+ if(!strcmp(kind,"tracks")){
+  if(!strcmp(v,"on")||!strcmp(v,"off")){atomic_store(&c->multitrack,!strcmp(v,"on"));return 0;}
+  int i;float gain;char tail;
+  if(sscanf(v,"%d %f %c",&i,&gain,&tail)!=2||i<0||i>=20||!isfinite(gain)||gain< -60||gain>12)return EINVAL;
+  atomic_fetch_add(&c->cfg_version,1);
+  if(i==17)c->cfg.speech_db=gain;
+  atomic_store(&c->gains[i],gain);strcpy(c->preset,"custom");atomic_fetch_add(&c->cfg_version,1);return 0;
+ }
+#ifndef STUB_PIPELINE
+ if(!strcmp(kind,"fit")&&!strncmp(v,"personal ",9)){
+  double hl[12];char *end;const char *cur=v+9;
+  for(int i=0;i<12;i++){
+   long x=strtol(cur,&end,10);if(cur==end||x<0||x>45)return EINVAL;
+   hl[i]=x;cur=end;
+  }
+  if(*cur)return EINVAL;
+  Fit design;if(fit_init(&design,hl,hl+6))return EINVAL;
+  atomic_fetch_add(&c->cfg_version,1);
+  for(int i=0;i<12;i++)c->bands[i]=(int)hl[i];
+  memcpy(c->custom_taps,design.taps,sizeof(design.taps));strcpy(c->cfg.fit_profile,"personal");
+  atomic_fetch_add(&c->cfg_version,1);return 0;
+ }
+#endif
+ if(!strcmp(kind,"mix")){float s=c->cfg.speech_db,r=c->cfg.rest_db;int found=sscanf(v,"speech=%f rest=%f",&s,&r);if(found<1)return EINVAL;if(!isfinite(s)||!isfinite(r)||s< -60||s>12||r< -60||r>12)return EINVAL;atomic_fetch_add(&c->cfg_version,1);c->cfg.speech_db=s;if(c->cfg.rest_db!=r)for(int j=0;j<20;j++)atomic_store(&c->gains[j],r);atomic_store(&c->track_rest,r);c->cfg.rest_db=r;strcpy(c->preset,"custom");atomic_fetch_add(&c->cfg_version,1);return 0;}
+ if(!strcmp(kind,"preset")){const char *names[]={"cafe","street","focus","home","raw","nature"};float s[]={6,3,8,4,0,-6},r[]={-20,-24,-60,-6,0,-10};for(int i=0;i<6;i++)if(!strcmp(v,names[i])){atomic_fetch_add(&c->cfg_version,1);c->cfg.speech_db=s[i];c->cfg.rest_db=r[i];atomic_store(&c->track_rest,r[i]);
+ for(int j=0;j<20;j++)atomic_store(&c->gains[j],r[i]);
+ if(i==5){atomic_store(&c->multitrack,1);int nature[]={2,7,14,18};for(int k=0;k<4;k++)atomic_store(&c->gains[nature[k]],4);}
+ strcpy(c->preset,names[i]);atomic_fetch_add(&c->cfg_version,1);return 0;}return EINVAL;}
+ if(!strcmp(kind,"fit")){if(strcmp(v,"normal")&&strcmp(v,"mild")&&strcmp(v,"moderate")&&strcmp(v,"sloping")&&strcmp(v,"ref_mild")&&strcmp(v,"ref_moderate")&&strcmp(v,"ref_sloping"))return EINVAL;atomic_fetch_add(&c->cfg_version,1);snprintf(c->cfg.fit_profile,16,"%s",v);atomic_fetch_add(&c->cfg_version,1);return 0;}
  if(!strcmp(kind,"empathy")){if(strcmp(v,"normal")&&strcmp(v,"loss")&&strcmp(v,"loss_earshot"))return EINVAL;snprintf(c->empathy,16,"%s",v);return 0;}return EINVAL;
 }
