@@ -26,3 +26,4 @@ stop:
 trace-pull:
 	mkdir -p logs
 	$(SCP) root@127.0.0.1:/data/earshot/trace.jsonl logs/trace.jsonl
+	$(SCP) root@127.0.0.1:/data/earshot/trace.jsonl.workers.jsonl logs/workers.jsonl

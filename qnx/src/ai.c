@@ -63,11 +63,11 @@ int main(int argc,char **argv){
   audio_block raw,b;if(!es_get(m.input,id,&raw))continue;
   if(last&&(id!=last+1||raw.seq!=last_seq+1)){ai_reset();earshot_agc_init(&agc,.00517173);for(int i=0;i<64;i++)gain_hist[i]=1;}
   last=id;last_seq=raw.seq;float scaled[192],mono[96];double gain=earshot_agc_process(&agc,raw.audio,scaled);
-  int ok=ai_step(scaled,mono);uint64_t target=es_now()+(uint64_t)us*1000;
+  uint64_t step_begin=es_now();int ok=ai_step(scaled,mono);uint64_t step_end=es_now();uint64_t target=es_now()+(uint64_t)us*1000;
   /* Configurable compute occupation, never a wait in output. */
   while(es_now()<target){};
   if(ok){atomic_fetch_add(&m.ai->errors,1);continue;}
-  b=raw;for(int i=0;i<96;i++)b.audio[i]=mono[i]/(float)(i<64?gain_hist[i]:gain);
+  b=raw;b.step_begin_ns=step_begin;b.step_end_ns=step_end;for(int i=0;i<96;i++)b.audio[i]=mono[i]/(float)(i<64?gain_hist[i]:gain);
   for(int i=0;i<64;i++)gain_hist[i]=gain;
   if(es_now()<atomic_load(&c->loud_until_ns))for(int i=0;i<96;i++)b.audio[i]*=100.0f;
   b.ready_ns=es_now();es_put(m.ai,&b);atomic_store(&m.ai->heartbeat,b.ready_ns);

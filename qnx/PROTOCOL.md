@@ -49,3 +49,22 @@ sent/received float32 audio, with no artificial silence prepended. For a stub
 passthrough their waveform lag is 0 samples; the actual wall-clock delay is in
 timing.csv/summary.json. The real core additionally aligns raw to AI's 64-sample
 source delay; its limiter/FIR/ladder can alter waveform samples.
+
+Diagnostic runtime version `0x45530302` adds internal AI step begin/end times
+and per-worker candidate status at the output decision: 0 absent, 1 present and
+on time, 2 present but after the source's fixed 6 ms deadline. These fields do
+not change the TCP wire format or source selection. Restart all runtime
+processes together when deploying this shared-memory layout.
+
+`trace.jsonl.workers.jsonl` observes each completed BIG/SMALL result, including
+late results rejected by output. Its `step_begin_ns`/`step_end_ns` enclose only
+`ai_step`; elapsed wall time includes preemption and ORT waits and excludes
+AGC, state reset and output gain restoration. The priority-10 trace process
+drains result rings every 50 ms without signalling or waiting on workers.
+Observer overruns are explicitly recorded. `make trace-pull` copies both files.
+
+Shipping fitted captures have a separately measured 174-sample impulse-peak
+delay at 16 kHz: 64 source alignment plus 110 group delay from the 221-tap FIR.
+Transport RTT is separate. Any midstream `host_repeat` advances output DSP state
+outside source-indexed captured samples; such a capture is excluded from HASPI
+after at most two retries, as recorded in `bridge/out/haspi/*/*/meta.json`.

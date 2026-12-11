@@ -108,7 +108,7 @@ Original-scene episodes (`safety_class !=0`, contiguous nonzero trace records):
 
 These two class1 episodes align with the known siren passages and detector hold; no additional episodes were observed. The alarm-free control has **0 episodes**, so its expected-zero check **PASSES**.
 
-The single near-silent block in each moderate-fitting capture is the initial block during64-sample alignment plus the fitting FIR startup. All samples remain in WAV/RMS measurements; the diagnostic's128-frame startup boundary is explicit. There are **0 near-silent blocks afterward**, **0 exact-zero blocks**, and **0 negative output-processing slack records**. Minimum processing slack was 5.850ms for the original and 5.756ms for the control.
+The single near-silent block in each moderate-fitting capture is the initial block during64-sample alignment plus the fitting FIR startup. All samples remain in WAV/RMS measurements. The diagnostic actually skips two96-frame blocks (192 frames); its historical metadata field saying128 was inaccurate. There are **0 near-silent blocks afterward**, **0 exact-zero blocks**, and **0 negative output-processing slack records**. Minimum processing slack was 5.850ms for the original and 5.756ms for the control.
 
 ![Shipping detector output RMS and safety episodes](screens/output-rms-shipping.png)
 
@@ -303,9 +303,9 @@ siren runs are15s each. Every requested frame returned, finite, in sequence.
 All final six runs have **zero negative output-processing slack records**.
 Slack is output's own6ms processing budget, not a kernel/DAC deadline metric.
 The moderate capture has one initial6ms block at approximately −100.52dBFS
-because of64-sample alignment plus the fitting FIR's64-sample group delay.
+because of64-sample alignment plus the shipping221-tap fitting FIR's110-sample group delay (174 samples total, subsequently measured by stereo impulse).
 It is not exact-zero; the diagnostic explicitly retains that initial block and
-uses a documented128-frame startup boundary for the post-startup count. No
+skips two96-frame blocks (192 frames) for the post-startup count; its historical metadata incorrectly labelled that boundary128 frames. No
 samples/warmup were removed from any WAV or RMS plot.
 
 Actual final runner output (no playback):

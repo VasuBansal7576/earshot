@@ -1,0 +1,704 @@
+{
+  "cafe": {
+    "scene": "cafe",
+    "scene_path": "/Users/vasu/Desktop/Earshot/world/out/cafe/mix_binaural.wav",
+    "condition": "ai_moderate",
+    "fit": "moderate",
+    "effective_fit": "moderate",
+    "preset": "cafe",
+    "mixer_gains_db": {
+      "speech": 6.0,
+      "rest": -20.0
+    },
+    "ai_enabled": true,
+    "sample_rate": 16000,
+    "input_frames": 480000,
+    "output_frames": 480000,
+    "input_sample_exact_to_scene": true,
+    "near_silent_count": 1,
+    "post_startup_near_silent_count": 0,
+    "startup_guard_frames": 192,
+    "near_silent_definition": "96-frame input RMS > -60 dBFS and output RMS < -100 dBFS",
+    "exact_zero_output_blocks": 0,
+    "output_rms_dbfs": -18.6494165245811,
+    "output_peak_dbfs": -6.0,
+    "wall_start_unix": 1797016042.4123158,
+    "wall_duration_s": 30.193273067474365,
+    "playback_enabled": false,
+    "guest_before": {
+      "t": "stats",
+      "src": "RAW",
+      "engine": "onnxruntime",
+      "pipeline": "core_real",
+      "safety_engine": "core_real",
+      "in_dbfs": -120.0,
+      "out_dbfs": -120.0,
+      "gr_db": 0.0,
+      "peak_dbfs": -120.0,
+      "ceiling_dbfs": -6.0,
+      "silent_blocks": 0,
+      "alarms": 0,
+      "last_alarm": null,
+      "safety": false,
+      "slack_ms": [],
+      "miss_ai": 0,
+      "miss_host": 0,
+      "clamped": 0,
+      "preset": "cafe",
+      "g_voice_db": 6.0,
+      "g_rest_db": -20.0,
+      "profile": "moderate",
+      "empathy": "normal",
+      "blocks": 0,
+      "restarts": 0,
+      "ai_pid": 14385181,
+      "ai_ready_pid": 14385181,
+      "small_pid": 14401566,
+      "small_ready_pid": 14401566,
+      "small_restarts": 0,
+      "tx_drops": 0,
+      "trace_lost": 0,
+      "late_ticks": 0
+    },
+    "guest_after": {
+      "t": "stats",
+      "src": "RAW",
+      "engine": "onnxruntime",
+      "pipeline": "core_real",
+      "safety_engine": "core_real",
+      "in_dbfs": -43.817,
+      "out_dbfs": -53.036,
+      "gr_db": 0.0,
+      "peak_dbfs": -40.905,
+      "ceiling_dbfs": -6.0,
+      "silent_blocks": 0,
+      "alarms": 1,
+      "last_alarm": {
+        "type": "siren",
+        "t": 1797016054.557608
+      },
+      "safety": false,
+      "slack_ms": [
+        5.951,
+        5.9518,
+        5.9654,
+        5.9642,
+        5.9576,
+        5.958,
+        5.9699,
+        5.9632,
+        5.9645,
+        5.9703,
+        5.97,
+        5.9687,
+        5.9698,
+        5.9684,
+        5.97,
+        5.968,
+        5.9684,
+        5.9185,
+        5.9279,
+        5.9268
+      ],
+      "miss_ai": 39,
+      "miss_host": 2,
+      "clamped": 1421,
+      "preset": "cafe",
+      "g_voice_db": 6.0,
+      "g_rest_db": -20.0,
+      "profile": "moderate",
+      "empathy": "normal",
+      "blocks": 5001,
+      "restarts": 0,
+      "ai_pid": 14385181,
+      "ai_ready_pid": 14385181,
+      "small_pid": 14401566,
+      "small_ready_pid": 14401566,
+      "small_restarts": 0,
+      "tx_drops": 0,
+      "trace_lost": 0,
+      "late_ticks": 0
+    },
+    "bridge": {
+      "sent": 5000,
+      "received": 5000,
+      "silent_blocks": 0,
+      "bit_exact_blocks": 0,
+      "seq_errors": 0,
+      "source_loops": 0,
+      "seconds_captured": 30.0,
+      "elapsed_s": 30.066932500107214,
+      "playback_enabled": false,
+      "mic": false,
+      "playback_drops": 0,
+      "playback_underruns": 0,
+      "mic_drops": 0,
+      "audio_statuses": 0,
+      "error": null,
+      "guest": {
+        "t": "stats",
+        "src": "BIG",
+        "engine": "onnxruntime",
+        "pipeline": "core_real",
+        "safety_engine": "core_real",
+        "in_dbfs": -26.904,
+        "out_dbfs": -22.957,
+        "gr_db": 0.0,
+        "peak_dbfs": -13.731,
+        "ceiling_dbfs": -6.0,
+        "silent_blocks": 0,
+        "alarms": 1,
+        "last_alarm": {
+          "type": "siren",
+          "t": 1797016054.557608
+        },
+        "safety": false,
+        "slack_ms": [
+          5.9694,
+          5.9523,
+          5.9626,
+          5.9528,
+          5.9697,
+          5.9627,
+          5.9635,
+          5.9678,
+          5.9702,
+          5.9685,
+          5.9701,
+          5.9627,
+          5.9648,
+          5.9697,
+          5.9673,
+          5.9681,
+          5.9678,
+          5.968,
+          5.9687,
+          5.9684
+        ],
+        "miss_ai": 39,
+        "miss_host": 0,
+        "clamped": 1397,
+        "preset": "cafe",
+        "g_voice_db": 6.0,
+        "g_rest_db": -20.0,
+        "profile": "moderate",
+        "empathy": "normal",
+        "blocks": 4842,
+        "restarts": 0,
+        "ai_pid": 14385181,
+        "ai_ready_pid": 14385181,
+        "small_pid": 14401566,
+        "small_ready_pid": 14401566,
+        "small_restarts": 0,
+        "tx_drops": 0,
+        "trace_lost": 0,
+        "late_ticks": 0
+      },
+      "host_round_trip_ms": {
+        "median": 23.9324995,
+        "p99": 24.477116340000002,
+        "max": 74.462958,
+        "min": 13.849792
+      },
+      "host_return_interval_ms": {
+        "median": 5.996375,
+        "max": 18.794917
+      }
+    },
+    "calibration": false,
+    "trace_complete": true,
+    "sha256": {
+      "in.wav": "5ddc8f20d47c8b0f075802a9376304eb574ffba64b958428ec958b4e01bc349f",
+      "out.wav": "5a7f4e47228eff775fe199a60f54d131ec3c5473022869fa1aed258b5a0bb0d4",
+      "trace.jsonl": "13f335ab390f34ba2cce51a41277b5f1769e2bb2c40081e71bc256c37e875b7d"
+    },
+    "ladder_step_histogram": {
+      "RAW": 39,
+      "SMALL": 66,
+      "BIG": 4895
+    },
+    "safety_episodes": [
+      {
+        "start_seq": 2050,
+        "end_seq": 3888,
+        "classes": [
+          1
+        ],
+        "start_sample": 196800,
+        "end_sample_exclusive": 373344
+      }
+    ],
+    "safety_episode_count": 1,
+    "host_repeat_ticks": 1,
+    "trace_records": 5001,
+    "trace_lost_delta": 0,
+    "latency_samples": 174,
+    "latency_measurement": {
+      "method": "Separate source-indexed stereo impulse calibration, transferred to the same-fit AI path using the independently verified 64-sample engine contract; not fresh impulse measurement or cross-correlation on each separated speech scene.",
+      "calibration_meta": "/Users/vasu/Desktop/Earshot/bridge/out/haspi/_calibration/raw_moderate/meta.json",
+      "ai_source_timestamp_delay_samples": 64,
+      "fit_group_delay_samples": 110,
+      "transport_rtt_is_separate": true,
+      "limitation": "Shared fixed DSP alignment; not a fresh impulse measurement embedded in each scene. Host-repeat ticks or ladder transition crossfades can cause local waveform deviations; inspect trace."
+    },
+    "supersedes_meta": "/Users/vasu/Desktop/Earshot/bridge/out/haspi/_superseded/cafe/ai_moderate/meta.json",
+    "build_manifest": "/Users/vasu/Desktop/Earshot/bridge/out/haspi/instrumented-build-manifest.json",
+    "host_non_qemu_cpu_percent": {
+      "median": 104.19999999999997,
+      "max": 150.49999999999994,
+      "definition": "Sum of macOS ps recent per-process CPU percentages excluding QEMU; 100% is one host core. Not a scheduling-interference measurement."
+    },
+    "host_contention_suspected": true,
+    "host_contention_suspected_reason": "Scorer paused; bounded host-process observations stored in host-monitor.jsonl. Flag true if median non-QEMU CPU >=40%; this heuristic does not prove causality.",
+    "worker_timing": {
+      "BIG": {
+        "records": 4997,
+        "step_wall_ms": {
+          "p50": 2.309083,
+          "p99": 5.976563039999999,
+          "max": 12.7285
+        },
+        "input_to_step_begin_ms": {
+          "p50": 0.119917,
+          "p99": 1.1961419599999996,
+          "max": 6.039834
+        },
+        "input_to_ready_ms": {
+          "p50": 2.432083,
+          "p99": 7.013853639999999,
+          "max": 15.230542
+        }
+      },
+      "SMALL": {
+        "records": 4995,
+        "step_wall_ms": {
+          "p50": 1.138875,
+          "p99": 3.164530560000002,
+          "max": 8.964208
+        },
+        "input_to_step_begin_ms": {
+          "p50": 0.125167,
+          "p99": 3.0536705000000044,
+          "max": 7.62325
+        },
+        "input_to_ready_ms": {
+          "p50": 1.28075,
+          "p99": 5.553590480000003,
+          "max": 12.918167
+        }
+      }
+    },
+    "step_down_reasons": {
+      "BIG absent at decision; later completed after deadline": 86,
+      "BIG present but completed after deadline": 9,
+      "BIG absent at decision; eventual timestamp timely but unavailable at read": 7,
+      "BIG absent at decision; no completed result observed (skip/failure)": 3
+    },
+    "timing_definition": "ai_step CLOCK_MONOTONIC wall elapsed includes preemption/ORT waits; excludes reset, AGC and restoration. Separate worker-result trace includes completed late results. Absent at decision is an observed state, not a proof of absent eventual computation.",
+    "host_repeat_sequences": [
+      4999
+    ],
+    "host_repeat_before_end_count": 0,
+    "output_timing": {
+      "slack_ms_p99": 5.970084,
+      "slack_ms_p01": 5.88949792,
+      "output_work_ms_p99": 0.11050208000000009,
+      "minimum_slack_ms": 5.409208
+    },
+    "raw_step_down_small_reasons": {
+      "SMALL absent at decision; later completed after deadline": 27,
+      "SMALL absent at decision; eventual timestamp timely but unavailable at read": 3,
+      "SMALL absent at decision; no completed result observed (skip/failure)": 5,
+      "SMALL present but completed after deadline": 4
+    },
+    "candidate_status_histogram": {
+      "BIG": {
+        "absent": 96,
+        "on_time": 4895,
+        "present_late": 9
+      },
+      "SMALL": {
+        "absent": 42,
+        "on_time": 4953,
+        "present_late": 5
+      }
+    },
+    "step_down_events_path": "/Users/vasu/Desktop/Earshot/bridge/out/haspi/cafe/ai_moderate/step_down_events.jsonl",
+    "safety_ladder_relationship": "Safety overrides mixer/danger path but does not choose ladder source; deadline/availability independently choose BIG, SMALL or RAW.",
+    "capture_retry_count": 1,
+    "exclude_from_haspi": false,
+    "exclude_from_haspi_reason": null,
+    "source_sha256": "800233ac05b7aba4c029188a304949564b7297a8eccbf8ea90ce0e4d22a5ddf4",
+    "minimum_output_processing_slack_ms": 5.409208,
+    "negative_output_processing_slack_records": 0,
+    "state_reset_policy": "New source sequence resets AI neural/AGC and safety states. Output flushes three zero blocks through FIR/delay into scratch. Compressor envelopes and gain slew state persist across captures; full stack is not restarted between scenes.",
+    "alignment_note": "WAV sample zero is source packet sample zero. No leading transport silence is inserted; no startup or tail samples are removed or appended. For fitted references, align by 174 samples (10.875ms): raw/model64 +221-tap linear-phase FIR110. FIR support and compressor mean this is a group delay, not a pure shifted copy.",
+    "raw_reference_note": null
+  },
+  "quiet_probe": {
+    "scene": "_quiet_probe",
+    "scene_path": "/Users/vasu/Desktop/Earshot/world/out/cafe/mix_binaural.wav",
+    "condition": "ai_moderate",
+    "fit": "moderate",
+    "effective_fit": "moderate",
+    "preset": "cafe",
+    "mixer_gains_db": {
+      "speech": 6.0,
+      "rest": -20.0
+    },
+    "ai_enabled": true,
+    "sample_rate": 16000,
+    "input_frames": 480000,
+    "output_frames": 480000,
+    "input_sample_exact_to_scene": true,
+    "near_silent_count": 1,
+    "post_startup_near_silent_count": 0,
+    "startup_guard_frames": 192,
+    "near_silent_definition": "96-frame input RMS > -60 dBFS and output RMS < -100 dBFS",
+    "exact_zero_output_blocks": 0,
+    "output_rms_dbfs": -18.614684556218354,
+    "output_peak_dbfs": -6.0,
+    "wall_start_unix": 1797016714.51558,
+    "wall_duration_s": 30.133387088775635,
+    "playback_enabled": false,
+    "guest_before": {
+      "t": "stats",
+      "src": "RAW",
+      "engine": "onnxruntime",
+      "pipeline": "core_real",
+      "safety_engine": "core_real",
+      "in_dbfs": -42.91,
+      "out_dbfs": -26.468,
+      "gr_db": 0.0,
+      "peak_dbfs": -17.267,
+      "ceiling_dbfs": -6.0,
+      "silent_blocks": 0,
+      "alarms": 13,
+      "last_alarm": {
+        "type": "siren",
+        "t": 1797016476.390419
+      },
+      "safety": false,
+      "slack_ms": [
+        5.9674,
+        5.9674,
+        5.9668,
+        5.9668,
+        5.9662,
+        5.9606,
+        5.9665,
+        5.9666,
+        5.9669,
+        5.9675,
+        5.9657,
+        5.9669,
+        5.967,
+        5.9664,
+        5.9664,
+        5.9668,
+        5.9665,
+        5.9378,
+        5.9325,
+        5.9082
+      ],
+      "miss_ai": 141,
+      "miss_host": 42,
+      "clamped": 15053,
+      "preset": "cafe",
+      "g_voice_db": 6.0,
+      "g_rest_db": -20.0,
+      "profile": "moderate",
+      "empathy": "normal",
+      "blocks": 69025,
+      "restarts": 0,
+      "ai_pid": 14385181,
+      "ai_ready_pid": 14385181,
+      "small_pid": 14401566,
+      "small_ready_pid": 14401566,
+      "small_restarts": 0,
+      "tx_drops": 0,
+      "trace_lost": 0,
+      "late_ticks": 16
+    },
+    "guest_after": {
+      "t": "stats",
+      "src": "RAW",
+      "engine": "onnxruntime",
+      "pipeline": "core_real",
+      "safety_engine": "core_real",
+      "in_dbfs": -43.817,
+      "out_dbfs": -52.894,
+      "gr_db": 0.0,
+      "peak_dbfs": -40.774,
+      "ceiling_dbfs": -6.0,
+      "silent_blocks": 0,
+      "alarms": 14,
+      "last_alarm": {
+        "type": "siren",
+        "t": 1797016726.618437
+      },
+      "safety": false,
+      "slack_ms": [
+        5.9698,
+        5.97,
+        5.9702,
+        5.964,
+        5.9644,
+        5.952,
+        5.9619,
+        5.9662,
+        5.9633,
+        5.9647,
+        5.9698,
+        5.9702,
+        5.9671,
+        5.9701,
+        5.9701,
+        5.9696,
+        5.97,
+        5.9372,
+        5.9446,
+        5.9256
+      ],
+      "miss_ai": 141,
+      "miss_host": 44,
+      "clamped": 16508,
+      "preset": "cafe",
+      "g_voice_db": 6.0,
+      "g_rest_db": -20.0,
+      "profile": "moderate",
+      "empathy": "normal",
+      "blocks": 74026,
+      "restarts": 0,
+      "ai_pid": 14385181,
+      "ai_ready_pid": 14385181,
+      "small_pid": 14401566,
+      "small_ready_pid": 14401566,
+      "small_restarts": 0,
+      "tx_drops": 0,
+      "trace_lost": 0,
+      "late_ticks": 16
+    },
+    "bridge": {
+      "sent": 5000,
+      "received": 5000,
+      "silent_blocks": 0,
+      "bit_exact_blocks": 0,
+      "seq_errors": 0,
+      "source_loops": 0,
+      "seconds_captured": 30.0,
+      "elapsed_s": 30.055494624888524,
+      "playback_enabled": false,
+      "mic": false,
+      "playback_drops": 0,
+      "playback_underruns": 0,
+      "mic_drops": 0,
+      "audio_statuses": 0,
+      "error": null,
+      "guest": {
+        "t": "stats",
+        "src": "BIG",
+        "engine": "onnxruntime",
+        "pipeline": "core_real",
+        "safety_engine": "core_real",
+        "in_dbfs": -26.904,
+        "out_dbfs": -25.05,
+        "gr_db": 0.0,
+        "peak_dbfs": -14.633,
+        "ceiling_dbfs": -6.0,
+        "silent_blocks": 0,
+        "alarms": 14,
+        "last_alarm": {
+          "type": "siren",
+          "t": 1797016726.618437
+        },
+        "safety": false,
+        "slack_ms": [
+          5.9638,
+          5.967,
+          5.966,
+          5.9648,
+          5.9626,
+          5.9644,
+          5.9646,
+          5.9643,
+          5.9634,
+          5.9642,
+          5.9655,
+          5.9662,
+          5.9629,
+          5.9568,
+          5.9569,
+          5.9635,
+          5.9646,
+          5.9675,
+          5.9624,
+          5.9697
+        ],
+        "miss_ai": 141,
+        "miss_host": 42,
+        "clamped": 16482,
+        "preset": "cafe",
+        "g_voice_db": 6.0,
+        "g_rest_db": -20.0,
+        "profile": "moderate",
+        "empathy": "normal",
+        "blocks": 73867,
+        "restarts": 0,
+        "ai_pid": 14385181,
+        "ai_ready_pid": 14385181,
+        "small_pid": 14401566,
+        "small_ready_pid": 14401566,
+        "small_restarts": 0,
+        "tx_drops": 0,
+        "trace_lost": 0,
+        "late_ticks": 16
+      },
+      "host_round_trip_ms": {
+        "median": 23.974708,
+        "p99": 24.4673355,
+        "max": 76.727291,
+        "min": 15.503084
+      },
+      "host_return_interval_ms": {
+        "median": 6.001333,
+        "max": 14.008542
+      }
+    },
+    "calibration": false,
+    "trace_complete": true,
+    "sha256": {
+      "in.wav": "bfae155f14e45b83c0a849a062e0898fd58d9d4ba5a91c7112e45a8ad067829f",
+      "out.wav": "a54ae63ede8d23d79afac509a3c83a83d32746fde9dd48ffec0a20b03bc6c1c1"
+    },
+    "ladder_step_histogram": {
+      "RAW": 0,
+      "SMALL": 4,
+      "BIG": 4996
+    },
+    "safety_episodes": [
+      {
+        "start_seq": 2050,
+        "end_seq": 3888,
+        "classes": [
+          1
+        ],
+        "start_sample": 196800,
+        "end_sample_exclusive": 373344
+      }
+    ],
+    "safety_episode_count": 1,
+    "host_repeat_ticks": 1,
+    "trace_records": 5001,
+    "trace_lost_delta": 0,
+    "latency_samples": 174,
+    "latency_measurement": {
+      "method": "Source-indexed stereo impulse peak, measured separately through this running fitted RAW path; transferred to same-fit AI path using verified 64-sample engine contract. Not a cross-correlation estimate on separated speech.",
+      "calibration_meta": "/Users/vasu/Desktop/Earshot/bridge/out/haspi/_calibration/raw_moderate/meta.json",
+      "ai_source_timestamp_delay_samples": 64,
+      "fit_group_delay_samples": 110,
+      "transport_rtt_is_separate": true,
+      "limitation": "Shared fixed DSP alignment; not a fresh impulse measurement embedded in each scene. Host-repeat ticks or ladder transition crossfades can cause local waveform deviations; inspect trace."
+    },
+    "host_repeat_sequences": [
+      4999
+    ],
+    "host_repeat_before_end_count": 0,
+    "output_timing": {
+      "slack_ms_p99": 5.970291,
+      "slack_ms_p01": 5.95008217,
+      "output_work_ms_p99": 0.04991782999999979,
+      "minimum_slack_ms": 5.8505
+    },
+    "worker_timing": {
+      "BIG": {
+        "records": 5000,
+        "step_wall_ms": {
+          "p50": 1.965375,
+          "p99": 2.05071509,
+          "max": 11.033458
+        },
+        "input_to_step_begin_ms": {
+          "p50": 0.0969165,
+          "p99": 0.15383384000000003,
+          "max": 5.115875
+        },
+        "input_to_ready_ms": {
+          "p50": 2.068375,
+          "p99": 2.1817508400000003,
+          "max": 11.146875
+        }
+      },
+      "SMALL": {
+        "records": 5000,
+        "step_wall_ms": {
+          "p50": 0.948792,
+          "p99": 1.0202554100000003,
+          "max": 2.640917
+        },
+        "input_to_step_begin_ms": {
+          "p50": 0.1056455,
+          "p99": 0.16066866000000005,
+          "max": 3.192042
+        },
+        "input_to_ready_ms": {
+          "p50": 1.057521,
+          "p99": 1.1474045800000008,
+          "max": 4.358833
+        }
+      }
+    },
+    "step_down_reasons": {
+      "BIG absent at decision; later completed after deadline": 3,
+      "BIG absent at decision; eventual timestamp timely but unavailable at read": 1
+    },
+    "raw_step_down_small_reasons": {},
+    "candidate_status_histogram": {
+      "BIG": {
+        "absent": 4,
+        "on_time": 4996,
+        "present_late": 0
+      },
+      "SMALL": {
+        "absent": 0,
+        "on_time": 5000,
+        "present_late": 0
+      }
+    },
+    "timing_definition": "ai_step CLOCK_MONOTONIC wall elapsed includes preemption/ORT waits; excludes reset, AGC and restoration. Separate worker-result trace includes completed late results. Absent at decision is an observed state, not a proof of absent eventual computation.",
+    "step_down_events_path": "/Users/vasu/Desktop/Earshot/bridge/out/haspi/_quiet_probe/ai_moderate/step_down_events.jsonl",
+    "safety_ladder_relationship": "Safety overrides mixer/danger path but does not choose ladder source; deadline/availability independently choose BIG, SMALL or RAW.",
+    "host_non_qemu_cpu_percent": {
+      "median": 60.95,
+      "max": 107.39999999999999
+    },
+    "host_contention_suspected": true,
+    "build_manifest": "/Users/vasu/Desktop/Earshot/bridge/out/haspi/instrumented-build-manifest.json",
+    "exclude_from_haspi": true,
+    "exclude_from_haspi_reason": "Auxiliary calibration, timing probe, or superseded capture. Score only paths in score_index.json.",
+    "pre_capture_low_load_wait": {
+      "criterion": "Three consecutive two-second samples with non-QEMU CPU below40%",
+      "maximum_seconds": 180,
+      "achieved": false,
+      "final_non_qemu_cpu_percent": 85.49999999999996
+    }
+  },
+  "overhead": {
+    "before": {
+      "slack_ms_p99": 5.970208,
+      "slack_ms_p01": 5.88120691,
+      "output_work_ms_p99": 0.1187930899999999,
+      "median_output_work_ms": 0.03491650000000002
+    },
+    "after": {
+      "slack_ms_p99": 5.970084,
+      "slack_ms_p01": 5.88949792,
+      "output_work_ms_p99": 0.11050208000000009,
+      "median_output_work_ms": 0.03770850000000037
+    },
+    "matched_scene": "cafe",
+    "fit": "moderate",
+    "preset": "cafe",
+    "interpretation": "Sequential application-level wall-time observations; host state can vary, so this is not isolated causal cost or a QNX benchmark."
+  }
+}
