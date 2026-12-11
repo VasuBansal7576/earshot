@@ -47,3 +47,6 @@ models/qnx_ort/private*/
 *.weights
 *.dylib
 **/build/
+
+# site audio is published with GitHub Pages
+!site/audio/**/*.mp3
