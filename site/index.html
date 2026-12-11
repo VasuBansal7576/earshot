@@ -421,17 +421,53 @@
     color: var(--muted);
   }
 
-  /* A/B/C mode switcher */
+  /* A/B/C/D mode switcher */
   .abc-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
   @media (max-width: 560px) {
     .abc-grid {
       grid-template-columns: 1fr;
     }
+  }
+  .msbg-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .msbg-toggle-btns {
+    display: inline-flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .msbg-pill-btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .msbg-pill-btn.active {
+    background: var(--amber-dim);
+    border-color: rgba(245, 158, 11, 0.55);
+    color: var(--amber-hi);
   }
   .abc-btn {
     appearance: none;
@@ -476,7 +512,8 @@
     border-color: var(--teal);
     background: var(--teal-dim);
   }
-  .abc-btn.active[data-mode="empathy"] {
+  .abc-btn.active[data-mode="empathy"],
+  .abc-btn.active[data-mode="empathyUnaided"] {
     border-color: var(--amber);
     background: var(--amber-dim);
   }
@@ -1015,6 +1052,88 @@
     color: var(--teal);
   }
 
+  /* HASPI & QNX Charts */
+  .haspi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 820px) {
+    .haspi-grid {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+  .stat-row-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 560px) {
+    .stat-row-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .stat-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .stat-k {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .stat-v {
+    font-family: var(--mono);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .stat-sub {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  @media (min-width: 860px) {
+    .charts-grid {
+      grid-template-columns: 1.35fr 1.35fr 0.72fr;
+      align-items: stretch;
+    }
+  }
+  .chart-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+  .chart-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #0a101b;
+    display: block;
+  }
+  .chart-card.phone-shot img {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .chart-cap {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+
   /* Limits & credits */
   .two-col {
     display: grid;
@@ -1064,7 +1183,7 @@
       <a href="#laws">Three Laws</a>
       <a href="#numbers">Numbers</a>
       <a href="#how-it-works">How it works</a>
-      <a href="#limits">Limits &amp; Credits</a>
+      <a href="#limits">Limits</a>
     </nav>
   </div>
 </header>
@@ -1088,18 +1207,18 @@
 
   <!-- 2. LISTEN -->
   <section id="listen">
-    <div class="sec-eyebrow">Interactive A/B/C &amp; Stem Mixer</div>
+    <div class="sec-eyebrow">Interactive A/B/C/D &amp; Stem Mixer</div>
     <h2 class="sec-title">Listen to Earshot</h2>
-    <p class="sec-lead">Switch seamlessly on one shared timeline between <strong>Original</strong>, <strong>Earshot</strong>, and <strong>Earshot + hearing loss</strong>, or remix the AI <em>Voices</em> stem and residual <em>Everything else</em> stem live in your browser.</p>
+    <p class="sec-lead">Switch seamlessly on one shared timeline between <strong>Original</strong>, real <strong>QNX 8.0 Earshot</strong> output, and <strong>simulated MSBG hearing loss</strong> (unaided vs. Earshot). Select a Mac-reference demo below to remix separated <em>Voices</em> and <em>Everything else</em> stems live.</p>
 
     <div class="picker-group-label">
-      <span>6 Target QNX Scenes (simulated 3D audio from <code>world/</code>)</span>
-      <span class="prov-badge prov-placeholder">Earshot QNX outputs pending run</span>
+      <span>6 Target QNX Scenes (simulated 3D audio · real QNX 8.0 output + Clarity MSBG simulation)</span>
+      <span class="prov-badge prov-qnx">QNX 8.0 outputs</span>
     </div>
     <div id="scene-grid-target" class="scene-grid six" role="group" aria-label="Target QNX scenes"></div>
 
     <div class="picker-group-label">
-      <span>Mac-reference Aurchestra &amp; MSBG demos (real AI stems &amp; hearing-loss simulation ready now)</span>
+      <span>Mac-reference Aurchestra &amp; MSBG demos (live 2-stem mixer ready)</span>
       <span class="prov-badge prov-mac">Mac ref</span>
     </div>
     <div id="scene-grid-mac" class="scene-grid four" role="group" aria-label="Mac reference scenes"></div>
@@ -1109,7 +1228,7 @@
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <h3 id="sc-title">Loading scene…</h3>
-            <span id="sc-prov-badge" class="prov-badge prov-mac">Mac ref</span>
+            <span id="sc-prov-badge" class="prov-badge prov-qnx">QNX 8.0</span>
             <span id="sc-score-pill" class="pill" style="display:none;"></span>
           </div>
           <p id="sc-subtitle" class="scene-desc"></p>
@@ -1129,17 +1248,32 @@
             <button id="mode-btn-earshot" class="abc-btn" data-mode="earshot">
               <span class="abc-top">
                 <span class="abc-title">B · Earshot</span>
-                <span id="badge-earshot" class="prov-badge prov-mac">Mac ref</span>
+                <span id="badge-earshot" class="prov-badge prov-qnx">QNX 8.0</span>
               </span>
-              <span id="sub-earshot" class="abc-sub">Voices + residual remix</span>
+              <span id="sub-earshot" class="abc-sub">Real QNX Earshot output</span>
+            </button>
+            <button id="mode-btn-empathyUnaided" class="abc-btn" data-mode="empathyUnaided">
+              <span class="abc-top">
+                <span class="abc-title">C · Unaided + loss</span>
+                <span id="badge-empathyUnaided" class="prov-badge prov-mac">Mac ref</span>
+              </span>
+              <span id="sub-empathyUnaided" class="abc-sub">Simulated hearing loss</span>
             </button>
             <button id="mode-btn-empathy" class="abc-btn" data-mode="empathy">
               <span class="abc-top">
-                <span class="abc-title">C · Empathy view</span>
-                <span id="badge-empathy" class="prov-badge prov-placeholder">pending QNX run</span>
+                <span class="abc-title">D · Earshot + loss</span>
+                <span id="badge-empathy" class="prov-badge prov-mac">Mac ref</span>
               </span>
-              <span id="sub-empathy" class="abc-sub">With simulated hearing loss</span>
+              <span id="sub-empathy" class="abc-sub">Real QNX + simulated loss</span>
             </button>
+          </div>
+
+          <div id="msbg-toggle-row" class="msbg-toggle-row" style="display:none;">
+            <span id="msbg-toggle-label"><strong>MSBG level:</strong> level-matched for listening (~−23 LUFS); MSBG hearing-loss simulation (moderate L0004)</span>
+            <div class="msbg-toggle-btns" role="group" aria-label="MSBG loudness level">
+              <button id="msbg-matched-btn" class="msbg-pill-btn active" data-msbg-level="matched">Level-matched (−23 LUFS)</button>
+              <button id="msbg-natural-btn" class="msbg-pill-btn" data-msbg-level="natural">Natural MSBG (−47 dB)</button>
+            </div>
           </div>
 
           <div class="transport">
@@ -1161,8 +1295,9 @@
           <div id="player-notice" class="notice-banner" style="display:none;"></div>
         </div>
 
-        <div class="mixer-panel">
-          <div class="slider-box">
+          <div class="mixer-panel">
+            <div id="stem-note" style="font-size:11.5px;color:var(--muted);display:none;"></div>
+            <div class="slider-box">
             <div class="slider-head">
               <div>
                 <div class="slider-title">Voices</div>
@@ -1213,16 +1348,18 @@
     <div id="laws-grid" class="laws-grid"></div>
   </section>
 
-  <!-- 4. NUMBERS -->
+  <!-- 4. NUMBERS & HASPI -->
   <section id="numbers">
-    <div class="sec-eyebrow">Measured Evidence &amp; Placeholders</div>
-    <h2 class="sec-title">Numbers</h2>
-    <p class="sec-lead">Every number below comes from <code>site/data.json</code> with a source link to the repo artifact that produced it. Timing figures measure Earshot's own code only, never QNX as an OS benchmark.</p>
+    <div class="sec-eyebrow">Measured Evidence</div>
+    <h2 class="sec-title">Numbers &amp; HASPI v2</h2>
+    <p class="sec-lead">Every number below comes from <code>site/data.json</code> with a source link to the repo artifact that produced it. Timing figures measure Earshot's own application code only, never QNX as an OS benchmark.</p>
+
+    <div id="haspi-summary-wrap" class="haspi-grid"></div>
+
     <div class="filter-row" role="group" aria-label="Filter measurements by provenance">
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="qnx">QNX 8.0</button>
       <button class="filter-btn" data-filter="mac-reference">Mac ref</button>
-      <button class="filter-btn" data-filter="placeholder">Pending QNX run</button>
     </div>
     <div class="numbers-table-wrap">
       <table class="num-table">
@@ -1237,6 +1374,30 @@
         </thead>
         <tbody id="numbers-tbody"></tbody>
       </table>
+    </div>
+
+    <div class="charts-grid" aria-label="QNX runtime charts and live controller UI">
+      <figure class="card chart-card" style="margin:0;">
+        <img src="screens/output-rms.png" alt="Shipping detector 60 s café output RMS vs siren-stem-subtracted control">
+        <figcaption class="chart-cap">
+          <strong>Café 60 s shipping detector vs. siren-free control.</strong> Top: 2 safety episodes aligned to real sirens; bottom: 0 episodes when the siren stem is subtracted.
+          <a class="src-link" href="../qnx/evidence/shipping/summary.json">qnx/evidence/shipping/summary.json</a>
+        </figcaption>
+      </figure>
+      <figure class="card chart-card" style="margin:0;">
+        <img src="screens/haspi-timing-diagnostics.png" alt="BIG and SMALL ai_step wall-time CDF and output handler work">
+        <figcaption class="chart-cap">
+          <strong>QNX <code>ai_step</code> timing CDF &amp; output work.</strong> Canonical café BIG p99 5.98 ms (97.9% BIG share under host load) vs. 2.05 ms (99.92% BIG) in low-load probe.
+          <a class="src-link" href="../qnx/HASPI_CAPTURE_REPORT.md">qnx/HASPI_CAPTURE_REPORT.md</a>
+        </figcaption>
+      </figure>
+      <figure class="card chart-card phone-shot" style="margin:0;">
+        <img src="screens/real-live.png" alt="Phone controller connected live to QNX 8.0 earshot-ctl">
+        <figcaption class="chart-cap">
+          <strong>Phone UI live on QNX 8.0.</strong> 10 Hz WebSocket telemetry from <code>earshot-ctl</code> with active <code>BIG</code> ladder.
+          <a class="src-link" href="../qnx/REPORT.md">qnx/REPORT.md</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1272,8 +1433,8 @@
         <text x="112" y="214" text-anchor="middle" fill="#f1f5f9" font-family="-apple-system,sans-serif" font-size="12" font-weight="600">Clarity MSBG + HASPI</text>
         <text x="112" y="232" text-anchor="middle" fill="#7c8da6" font-family="-apple-system,sans-serif" font-size="11">Hearing-loss empathy sim</text>
         <text x="112" y="247" text-anchor="middle" fill="#7c8da6" font-family="-apple-system,sans-serif" font-size="11">&amp; CEC2 HASPI v2 scoring</text>
-        <text x="112" y="302" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system,sans-serif" font-size="12">→ Earbuds / WAV</text>
-        <text x="112" y="322" text-anchor="middle" fill="#7c8da6" font-family="-apple-system,sans-serif" font-size="11">(or real mic input)</text>
+        <text x="112" y="302" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system,sans-serif" font-size="12">→ WAV capture</text>
+        <text x="112" y="322" text-anchor="middle" fill="#7c8da6" font-family="-apple-system,sans-serif" font-size="11">(no playback in tests)</text>
 
         <!-- Phone Control -->
         <rect x="14" y="370" width="196" height="145" rx="14" fill="#151b28" stroke="#f59e0b" stroke-width="1.3"/>
@@ -1337,13 +1498,13 @@
 
         <rect x="434" y="370" width="166" height="86" rx="12" fill="#131d2e" stroke="rgba(148,163,184,0.3)"/>
         <text x="517" y="396" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace,SF Mono,Menlo,monospace" font-size="12.5" font-weight="700">earshot-supervisor</text>
-        <text x="517" y="416" text-anchor="middle" fill="#7c8da6" font-family="ui-monospace,SF Mono,Menlo,monospace" font-size="11">FIFO 15 · QPLMS</text>
+        <text x="517" y="416" text-anchor="middle" fill="#7c8da6" font-family="ui-monospace,SF Mono,Menlo,monospace" font-size="11">FIFO 15 · waitpid</text>
         <text x="517" y="436" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system,sans-serif" font-size="11">restarts dead/hung AI</text>
 
         <rect x="614" y="370" width="166" height="86" rx="12" fill="#131d2e" stroke="rgba(148,163,184,0.3)"/>
         <text x="697" y="396" text-anchor="middle" fill="#f1f5f9" font-family="ui-monospace,SF Mono,Menlo,monospace" font-size="13" font-weight="700">earshot-trace</text>
         <text x="697" y="416" text-anchor="middle" fill="#7c8da6" font-family="ui-monospace,SF Mono,Menlo,monospace" font-size="11">FIFO 10</text>
-        <text x="697" y="436" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system,sans-serif" font-size="11">tracelogger · slog2 · JSONL</text>
+        <text x="697" y="436" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system,sans-serif" font-size="11">trace ring · JSONL</text>
 
         <rect x="794" y="370" width="154" height="86" rx="12" fill="#211419" stroke="rgba(248,113,113,0.45)"/>
         <text x="871" y="396" text-anchor="middle" fill="#f87171" font-family="ui-monospace,SF Mono,Menlo,monospace" font-size="13" font-weight="700">earshot-chaos</text>
@@ -1389,17 +1550,18 @@
   <!-- 6. LIMITS & CREDITS -->
   <section id="limits">
     <div class="sec-eyebrow">Scope, Caveats &amp; Attribution</div>
-    <h2 class="sec-title">Limits and credits</h2>
+    <h2 class="sec-title">Limits</h2>
+    <p class="sec-lead">Full caveats, failure modes, and open gaps are documented in <a href="../LIMITS.md"><code>LIMITS.md</code></a>.</p>
     <div class="two-col">
       <div class="card">
         <h3 style="margin:0 0 6px;font-size:17px;">Honest limits</h3>
         <ul class="clean-list">
-          <li><strong>Not a medical or safety device:</strong> Earshot is an open-source research prototype built on simulated scenes under QNX's non-commercial licence.</li>
-          <li><strong>Simulated scenes, not clinical trials:</strong> Audio uses 16 kHz CIPIC HRTFs, synthetic room reverb (RT60 0.35 s), and LibriSpeech/FSD50K/Freesound sources; no physical ear-level microphones or patient testing ran.</li>
-          <li><strong>Dual-mono extracted speech:</strong> Aurchestra targets the mean of both ears, so spatial direction is preserved on the residual and Law 2 raw override, not on separated speech.</li>
-          <li><strong>Safety detector limits:</strong> 498/500 (99.6%) on a seeded 500-event dev set with 2 T4 CO misses and 9 false alert episodes/hour; 520 Hz alarms are not implemented.</li>
-          <li><strong>Compressor calibration caveat:</strong> The published Clarity CEC2 compressor threshold (0.35 linear ≈ 110.9 dB SPL) is inert at 65 dB SPL speech under the 120 dB SPL = 1.0 RMS calibration.</li>
-          <li><strong>Measurement scope:</strong> Published timing and fault results describe Earshot's own code only, never QNX OS benchmarks or comparisons against other operating systems.</li>
+          <li><strong>Not a medical device or clinical trial:</strong> Earshot is a research prototype on simulated 16 kHz CIPIC HRTF scenes under QNX's non-commercial licence; no physical ear-level hardware validation or patient testing ran, and automated tests used <code>--no-play</code>.</li>
+          <li><strong>HASPI v2 outcomes vary by scene:</strong> On the 30-scene moderate eval set, Earshot beats unaided on mean (+0.090) and fitted RAW (+0.111), but scores <strong>worse than unaided on 6 of 30 scenes</strong> (and worse than fitted RAW on 2 of 30).</li>
+          <li><strong>Siren override misses 50 ms target:</strong> QNX injection runs flagged sirens 0.29–0.51 s after onset (287.9 ms pre-retune, 510.0 ms shipping), failing the 50 ms goal. Held-out M4 detection is 500/500 with 10 false alerts/h (396 unique seconds looped to 3,600 s; T4 CO p99 6.52 s).</li>
+          <li><strong>Simulated hearing loss (MSBG):</strong> MSBG clips use pyclarity 0.9.0 (moderate L0004), never scored by HASPI; the default listening pair is level-matched (~−23 LUFS) so the ~20+ dB simulated loudness drop does not hide intelligibility differences.</li>
+          <li><strong>Dual-mono speech &amp; supervisor:</strong> Aurchestra targets the mean of both ears (spatial cues stay on the residual and Law 2 override); <code>earshot-supervisor</code> uses a <code>waitpid</code> restart loop (no QPLMS).</li>
+          <li><strong>Confinement &amp; measurement scope:</strong> <code>secpol</code> confines <code>earshot_ai_t</code> (EPERM/EACCES verified), while unprivileged priority ≤ 30 and dev SSH roles stay permissive. Timing/fault figures measure Earshot's own code on QEMU/HVF, never QNX OS benchmarks.</li>
         </ul>
       </div>
 
@@ -1458,20 +1620,22 @@
   function resolveSourceHref(repoBaseUrl, sourcePath) {
     if (!sourcePath) return null;
     if (/^https?:\/\//.test(sourcePath)) return sourcePath;
-    return (repoBaseUrl ? repoBaseUrl.replace(/\/$/, "") + "/" : "../") + sourcePath;
+    const filePart = sourcePath.split("#")[0];
+    return (repoBaseUrl ? repoBaseUrl.replace(/\/$/, "") + "/" : "../") + filePart;
   }
 
   const state = {
     data: null,
     sceneId: null,
-    mode: "original", // original | earshot | empathy
+    mode: "original", // original | earshot | empathyUnaided | empathy
+    msbgLevel: "matched", // matched | natural
     voiceDb: 0,
     restDb: -20,
     loop: true,
     isPlaying: false,
     offset: 0,
     startedAt: 0,
-    duration: 10,
+    duration: 25,
     filter: "all",
     ctx: null,
     masterGain: null,
@@ -1480,7 +1644,10 @@
     gainEarshotPreset: null,
     gainSpeech: null,
     gainResidual: null,
+    gainEmpathyUnaided: null,
     gainEmpathy: null,
+    gainEmpathyUnaidedNatural: null,
+    gainEmpathyNatural: null,
     activeSources: [],
     bufferCache: new Map(), // url -> AudioBuffer
     sceneResidualCache: new Map(), // sceneId -> AudioBuffer
@@ -1494,6 +1661,7 @@
       return {
         sceneId: state.sceneId,
         mode: state.mode,
+        msbgLevel: state.msbgLevel,
         isPlaying: state.isPlaying,
         offset: getPlaybackOffset(),
         duration: state.duration,
@@ -1518,13 +1686,19 @@
       state.gainEarshotPreset = state.ctx.createGain();
       state.gainSpeech = state.ctx.createGain();
       state.gainResidual = state.ctx.createGain();
+      state.gainEmpathyUnaided = state.ctx.createGain();
       state.gainEmpathy = state.ctx.createGain();
+      state.gainEmpathyUnaidedNatural = state.ctx.createGain();
+      state.gainEmpathyNatural = state.ctx.createGain();
 
       state.gainOriginal.connect(state.masterGain);
       state.gainEarshotPreset.connect(state.masterGain);
       state.gainSpeech.connect(state.masterGain);
       state.gainResidual.connect(state.masterGain);
+      state.gainEmpathyUnaided.connect(state.masterGain);
       state.gainEmpathy.connect(state.masterGain);
+      state.gainEmpathyUnaidedNatural.connect(state.masterGain);
+      state.gainEmpathyNatural.connect(state.masterGain);
 
       state.masterGain.connect(state.analyser);
       state.analyser.connect(state.ctx.destination);
@@ -1595,9 +1769,11 @@
 
     const hasSpeech = Boolean(scene.tracks.speech && scene.tracks.speech.url);
     const hasEarshot = Boolean(scene.tracks.earshot && scene.tracks.earshot.url);
-    const hasEmpathy = Boolean(scene.tracks.empathy && scene.tracks.empathy.url);
+    const useNat = state.msbgLevel === "natural";
+    const empTr = useNat && scene.tracks.empathyNatural ? scene.tracks.empathyNatural : scene.tracks.empathy;
+    const empUnTr = useNat && scene.tracks.empathyUnaidedNatural ? scene.tracks.empathyUnaidedNatural : scene.tracks.empathyUnaided;
 
-    let gOrig = 0, gPre = 0, gSp = 0, gRes = 0, gEmp = 0;
+    let gOrig = 0, gPre = 0, gSp = 0, gRes = 0, gEmpUn = 0, gEmp = 0, gEmpUnNat = 0, gEmpNat = 0;
 
     if (state.mode === "original") {
       gOrig = 1;
@@ -1608,34 +1784,40 @@
       } else if (hasEarshot) {
         gPre = 1;
       } else {
-        gOrig = 1; // Honest fallback when Earshot QNX audio is pending
+        gOrig = 1;
+      }
+    } else if (state.mode === "empathyUnaided") {
+      if (useNat && scene.tracks.empathyUnaidedNatural && scene.tracks.empathyUnaidedNatural.url) {
+        gEmpUnNat = 1;
+      } else if (empUnTr && empUnTr.url) {
+        gEmpUn = 1;
+      } else {
+        gOrig = 1;
       }
     } else if (state.mode === "empathy") {
-      if (hasEmpathy) {
+      if (useNat && scene.tracks.empathyNatural && scene.tracks.empathyNatural.url) {
+        gEmpNat = 1;
+      } else if (empTr && empTr.url) {
         gEmp = 1;
-      } else if (hasSpeech) {
-        gSp = dbToLin(state.voiceDb);
-        gRes = dbToLin(state.restDb);
       } else if (hasEarshot) {
         gPre = 1;
       } else {
-        gOrig = 1; // Honest fallback when Empathy QNX/MSBG audio is pending
+        gOrig = 1;
       }
     }
 
-    if (immediate) {
-      state.gainOriginal.gain.setValueAtTime(gOrig, now);
-      state.gainEarshotPreset.gain.setValueAtTime(gPre, now);
-      state.gainSpeech.gain.setValueAtTime(gSp, now);
-      state.gainResidual.gain.setValueAtTime(gRes, now);
-      state.gainEmpathy.gain.setValueAtTime(gEmp, now);
-    } else {
-      state.gainOriginal.gain.setTargetAtTime(gOrig, now, tau);
-      state.gainEarshotPreset.gain.setTargetAtTime(gPre, now, tau);
-      state.gainSpeech.gain.setTargetAtTime(gSp, now, tau);
-      state.gainResidual.gain.setTargetAtTime(gRes, now, tau);
-      state.gainEmpathy.gain.setTargetAtTime(gEmp, now, tau);
-    }
+    const setG = (node, val) => {
+      if (immediate) node.gain.setValueAtTime(val, now);
+      else node.gain.setTargetAtTime(val, now, tau);
+    };
+    setG(state.gainOriginal, gOrig);
+    setG(state.gainEarshotPreset, gPre);
+    setG(state.gainSpeech, gSp);
+    setG(state.gainResidual, gRes);
+    setG(state.gainEmpathyUnaided, gEmpUn);
+    setG(state.gainEmpathy, gEmp);
+    setG(state.gainEmpathyUnaidedNatural, gEmpUnNat);
+    setG(state.gainEmpathyNatural, gEmpNat);
   }
 
   async function ensureSceneDecoded(scene) {
@@ -1648,7 +1830,10 @@
         scene.tracks.original && scene.tracks.original.url,
         scene.tracks.earshot && scene.tracks.earshot.url,
         scene.tracks.speech && scene.tracks.speech.url,
-        scene.tracks.empathy && scene.tracks.empathy.url
+        scene.tracks.empathyUnaided && scene.tracks.empathyUnaided.url,
+        scene.tracks.empathy && scene.tracks.empathy.url,
+        scene.tracks.empathyUnaidedNatural && scene.tracks.empathyUnaidedNatural.url,
+        scene.tracks.empathyNatural && scene.tracks.empathyNatural.url
       ].filter(Boolean);
 
       await Promise.all(urls.map((u) => fetchDecode(u)));
@@ -1715,17 +1900,24 @@
       state.activeSources.push(src);
     };
 
-    const origBuf = scene.tracks.original && scene.tracks.original.url ? state.bufferCache.get(scene.tracks.original.url) : null;
-    const earBuf = scene.tracks.earshot && scene.tracks.earshot.url ? state.bufferCache.get(scene.tracks.earshot.url) : null;
-    const spBuf = scene.tracks.speech && scene.tracks.speech.url ? state.bufferCache.get(scene.tracks.speech.url) : null;
+    const getBuf = (t) => (t && t.url ? state.bufferCache.get(t.url) : null);
+    const origBuf = getBuf(scene.tracks.original);
+    const earBuf = getBuf(scene.tracks.earshot);
+    const spBuf = getBuf(scene.tracks.speech);
     const resBuf = state.sceneResidualCache.get(scene.id) || null;
-    const empBuf = scene.tracks.empathy && scene.tracks.empathy.url ? state.bufferCache.get(scene.tracks.empathy.url) : null;
+    const empUnBuf = getBuf(scene.tracks.empathyUnaided);
+    const empBuf = getBuf(scene.tracks.empathy);
+    const empUnNatBuf = getBuf(scene.tracks.empathyUnaidedNatural);
+    const empNatBuf = getBuf(scene.tracks.empathyNatural);
 
     attach(origBuf, state.gainOriginal, true);
     attach(earBuf, state.gainEarshotPreset, !origBuf);
     attach(spBuf, state.gainSpeech, false);
     attach(resBuf, state.gainResidual, false);
+    attach(empUnBuf, state.gainEmpathyUnaided, false);
     attach(empBuf, state.gainEmpathy, false);
+    attach(empUnNatBuf, state.gainEmpathyUnaidedNatural, false);
+    attach(empNatBuf, state.gainEmpathyNatural, false);
 
     state.offset = clampedOffset;
     state.startedAt = startAt - clampedOffset;
@@ -1781,26 +1973,36 @@
     const scene = currentScene();
     if (!scene) return;
     const notice = $("player-notice");
-    const tr = scene.tracks[state.mode];
     const hasSpeech = Boolean(scene.tracks.speech && scene.tracks.speech.url);
 
-    if (tr && tr.provenance === "placeholder" && !tr.url) {
-      notice.style.display = "flex";
-      notice.className = "notice-banner warn";
-      const fallbackText = hasSpeech
-        ? "Playing Mac-reference Earshot remix while QNX/MSBG output is pending."
-        : "Playing Original simulated scene audio while QNX output is pending.";
-      notice.innerHTML =
-        "<span><strong>Pending QNX run:</strong> " + fallbackText + "</span>" +
-        provBadgeHtml("placeholder");
-    } else if (state.mode === "earshot" && hasSpeech) {
+    if (state.mode === "earshot" && hasSpeech) {
       notice.style.display = "flex";
       notice.className = "notice-banner";
       notice.innerHTML =
         "<span>Live Web Audio stem mixer active: <code>" +
         fmtDb(state.voiceDb) + "</code> Voices + <code>" +
         fmtDb(state.restDb) + "</code> Everything else.</span>" +
-        provBadgeHtml(tr ? tr.provenance : scene.provenance);
+        provBadgeHtml(scene.tracks.earshot ? scene.tracks.earshot.provenance : scene.provenance);
+    } else if (state.mode === "earshot" && scene.tracks.earshot && scene.tracks.earshot.provenance === "qnx") {
+      notice.style.display = "flex";
+      notice.className = "notice-banner";
+      notice.innerHTML =
+        "<span><strong>Real QNX 8.0 Earshot output</strong> (moderate NAL-R fit, café/street/home preset as captured on guest).</span>" +
+        provBadgeHtml("qnx");
+    } else if (state.mode === "empathy" || state.mode === "empathyUnaided") {
+      const isNatural = state.msbgLevel === "natural";
+      const isEarshot = state.mode === "empathy";
+      notice.style.display = "flex";
+      notice.className = "notice-banner";
+      const levelNote = isNatural
+        ? "Natural MSBG level (~−45 to −60 dBFS) showing the simulated loudness drop."
+        : "Level-matched for listening (~−23 LUFS); MSBG hearing-loss simulation.";
+      const srcNote = isEarshot
+        ? "Audio source is the <strong>real QNX 8.0 Earshot output</strong> passed through simulated Clarity MSBG moderate loss."
+        : "Audio source is the unaided mix passed through simulated Clarity MSBG moderate loss.";
+      notice.innerHTML =
+        "<span>" + levelNote + " " + srcNote + "</span>" +
+        provBadgeHtml(isEarshot ? "qnx" : "mac-reference");
     } else {
       notice.style.display = "none";
     }
@@ -1822,16 +2024,41 @@
     document.querySelectorAll("[data-preset-mix]").forEach((b) => {
       b.disabled = !hasSpeech;
     });
+    const note = $("stem-note");
+    if (note) {
+      note.style.display = hasSpeech ? "none" : "block";
+      note.textContent = hasSpeech
+        ? ""
+        : "Live Voices / Everything else sliders require a separated AI speech stem (available on the 3 Mac-reference demos below; QNX guest captures save combined out.wav).";
+    }
   }
 
   function setMode(mode) {
-    if (!["original", "earshot", "empathy"].includes(mode)) return;
+    if (!["original", "earshot", "empathyUnaided", "empathy"].includes(mode)) return;
     state.mode = mode;
     document.querySelectorAll(".abc-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.mode === mode);
     });
     updateMixGains(false);
     updateNoticeBanner();
+  }
+
+  function updateMsbgToggleUI(scene) {
+    const hasNatural = Boolean(scene && scene.tracks.empathyNatural && scene.tracks.empathyUnaidedNatural);
+    $("msbg-toggle-row").style.display = hasNatural ? "flex" : "none";
+    $("msbg-matched-btn").classList.toggle("active", state.msbgLevel === "matched");
+    $("msbg-natural-btn").classList.toggle("active", state.msbgLevel === "natural");
+    $("msbg-toggle-label").innerHTML = state.msbgLevel === "natural"
+      ? "<strong>MSBG level:</strong> natural MSBG output level (~−47 dB mean); simulated hearing loss reduces loudness"
+      : "<strong>MSBG level:</strong> level-matched for listening (~−23 LUFS); MSBG hearing-loss simulation (moderate L0004)";
+
+    if (scene) {
+      const useNat = state.msbgLevel === "natural" && hasNatural;
+      const empUn = useNat ? scene.tracks.empathyUnaidedNatural : scene.tracks.empathyUnaided;
+      const emp = useNat ? scene.tracks.empathyNatural : scene.tracks.empathy;
+      if (empUn) $("sub-empathyUnaided").textContent = empUn.label;
+      if (emp) $("sub-empathy").textContent = emp.label;
+    }
   }
 
   async function selectScene(sceneId) {
@@ -1845,7 +2072,7 @@
 
     state.voiceDb = scene.defaultMix ? scene.defaultMix.voiceDb : 0;
     state.restDb = scene.defaultMix ? scene.defaultMix.restDb : -20;
-    state.duration = scene.durationS || 10;
+    state.duration = scene.durationS || 25;
 
     document.querySelectorAll(".scene-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.scene === sceneId);
@@ -1856,7 +2083,11 @@
     applyProvBadge($("sc-prov-badge"), scene.provenance);
 
     const scorePill = $("sc-score-pill");
-    if (scene.metrics && scene.metrics.speechSiSnriDb != null) {
+    if (scene.metrics && scene.metrics.haspiProcessed != null) {
+      scorePill.style.display = "inline-flex";
+      const bigPct = scene.metrics.ladderBigShare != null ? " · BIG " + (scene.metrics.ladderBigShare * 100).toFixed(1) + "%" : "";
+      scorePill.textContent = "HASPI " + scene.metrics.haspiProcessed.toFixed(3) + " (mod)" + bigPct;
+    } else if (scene.metrics && scene.metrics.speechSiSnriDb != null) {
       scorePill.style.display = "inline-flex";
       scorePill.textContent = "+" + scene.metrics.speechSiSnriDb.toFixed(2) + " dB SI-SNRi";
     } else if (scene.metrics && scene.metrics.haspiUnprocessed != null) {
@@ -1866,20 +2097,26 @@
       scorePill.style.display = "none";
     }
 
+    const hasEar = Boolean(scene.tracks.earshot && scene.tracks.earshot.url);
+    const hasEmpUn = Boolean(scene.tracks.empathyUnaided && scene.tracks.empathyUnaided.url);
+    const hasEmp = Boolean(scene.tracks.empathy && scene.tracks.empathy.url);
+
+    $("mode-btn-earshot").style.display = hasEar || (scene.tracks.speech && scene.tracks.speech.url) ? "flex" : "none";
+    $("mode-btn-empathyUnaided").style.display = hasEmpUn ? "flex" : "none";
+    $("mode-btn-empathy").style.display = hasEmp ? "flex" : "none";
+
     applyProvBadge($("badge-original"), scene.tracks.original.provenance);
-    applyProvBadge($("badge-earshot"), scene.tracks.earshot.provenance);
-    applyProvBadge($("badge-empathy"), scene.tracks.empathy.provenance);
+    if (scene.tracks.earshot) applyProvBadge($("badge-earshot"), scene.tracks.earshot.provenance);
+    if (scene.tracks.empathyUnaided) applyProvBadge($("badge-empathyUnaided"), scene.tracks.empathyUnaided.provenance);
+    if (scene.tracks.empathy) applyProvBadge($("badge-empathy"), scene.tracks.empathy.provenance);
 
     $("sub-original").textContent = scene.tracks.original.label || "Unprocessed mixture";
     $("sub-earshot").textContent = scene.tracks.speech && scene.tracks.speech.url
       ? "Live 2-stem Web Audio remix"
-      : (scene.tracks.earshot.url ? scene.tracks.earshot.label : "Pending QNX run");
-    $("sub-empathy").textContent = scene.tracks.empathy.url
-      ? scene.tracks.empathy.label
-      : "Clarity MSBG · pending QNX run";
+      : (scene.tracks.earshot ? scene.tracks.earshot.label : "Unavailable");
+    updateMsbgToggleUI(scene);
 
-    // Default to Earshot mode if stems/output exist, else Original
-    const defaultMode = (scene.tracks.speech && scene.tracks.speech.url) || (scene.tracks.earshot && scene.tracks.earshot.url)
+    const defaultMode = (scene.tracks.speech && scene.tracks.speech.url) || hasEar
       ? "earshot"
       : "original";
     state.mode = defaultMode;
@@ -1891,7 +2128,6 @@
     updateNoticeBanner();
     updateTimeUI(0);
 
-    // Preload if AudioContext already initialized or user was playing
     if (state.ctx) {
       await ensureSceneDecoded(scene);
       if (wasPlaying) startPlayback(0);
@@ -1947,6 +2183,7 @@
         );
       }).join("");
 
+      const audioHref = resolveSourceHref(repoBase, law.audioSource);
       const clipHtml = law.audioUrl
         ? '<div class="law-clip-box">' +
             '<div class="law-clip-meta" style="width:100%;">' +
@@ -1955,6 +2192,7 @@
                 provBadgeHtml(law.audioProvenance) +
               "</div>" +
               '<audio class="law-audio-el" controls preload="metadata" src="' + law.audioUrl + '"></audio>' +
+              (audioHref ? '<a class="src-link" href="' + audioHref + '" style="margin-top:4px;">' + law.audioSource + "</a>" : "") +
             "</div>" +
           "</div>"
         : '<div class="law-clip-box">' +
@@ -1981,6 +2219,63 @@
 
       grid.appendChild(card);
     }
+  }
+
+  function renderHaspiSummary() {
+    const wrap = $("haspi-summary-wrap");
+    const h = state.data.haspiSummary;
+    if (!wrap || !h) return;
+    const repoBase = state.data.meta.repoBaseUrl;
+    const ev = h.evalSet;
+    const dm = h.demoSet;
+    const evSrc = resolveSourceHref(repoBase, ev.source);
+    const dmSrc = resolveSourceHref(repoBase, dm.source);
+
+    const diffVsUnaided = ev.paired.find((p) => p.label === "Earshot − unaided");
+    const diffVsRaw = ev.paired.find((p) => p.label === "Earshot − fitted RAW");
+    const worseList = diffVsUnaided && diffVsUnaided.worseScenes
+      ? diffVsUnaided.worseScenes.join(", ")
+      : "";
+
+    const demoRows = dm.profiles.map((p) =>
+      '<div class="stat-box">' +
+        '<div class="stat-k">' + p.profile + ' (n=' + dm.n + ')</div>' +
+        '<div class="stat-v">' + p.mean.toFixed(3) + '</div>' +
+        '<div class="stat-sub">95% CI ' + p.ci95Mean[0].toFixed(3) + '–' + p.ci95Mean[1].toFixed(3) + ' · BIG ' + (p.bigShare * 100).toFixed(1) + '%</div>' +
+      '</div>'
+    ).join("");
+
+    wrap.innerHTML =
+      '<div class="card">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+          '<h3 style="margin:0;font-size:17px;">Eval set (30 scenes × 6 s, moderate)</h3>' +
+          provBadgeHtml(ev.provenance) +
+        '</div>' +
+        '<p style="margin:6px 0 0;font-size:12.5px;color:var(--ink-2);">' + h.explanation + '</p>' +
+        '<div class="stat-row-grid">' +
+          '<div class="stat-box"><div class="stat-k">Earshot (AI on)</div><div class="stat-v" style="color:var(--teal);">' + ev.earshot.mean.toFixed(3) + '</div><div class="stat-sub">95% CI ' + ev.earshot.ci95Mean[0].toFixed(3) + '–' + ev.earshot.ci95Mean[1].toFixed(3) + '</div></div>' +
+          '<div class="stat-box"><div class="stat-k">Fitted RAW (no AI)</div><div class="stat-v">' + ev.fittedRaw.mean.toFixed(3) + '</div><div class="stat-sub">95% CI ' + ev.fittedRaw.ci95Mean[0].toFixed(3) + '–' + ev.fittedRaw.ci95Mean[1].toFixed(3) + '</div></div>' +
+          '<div class="stat-box"><div class="stat-k">Unaided mix</div><div class="stat-v">' + ev.unaided.mean.toFixed(3) + '</div><div class="stat-sub">95% CI ' + ev.unaided.ci95Mean[0].toFixed(3) + '–' + ev.unaided.ci95Mean[1].toFixed(3) + '</div></div>' +
+        '</div>' +
+        '<p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-2);">' +
+          '<strong>Paired diffs:</strong> vs. fitted RAW <code>+' + diffVsRaw.meanDiff.toFixed(3) + '</code> (CI +' + diffVsRaw.ci95MeanDiff[0].toFixed(3) + ' to +' + diffVsRaw.ci95MeanDiff[1].toFixed(3) + '; ' + diffVsRaw.nWorse + '/30 worse); ' +
+          'vs. unaided <code>+' + diffVsUnaided.meanDiff.toFixed(3) + '</code> (CI +' + diffVsUnaided.ci95MeanDiff[0].toFixed(3) + ' to +' + diffVsUnaided.ci95MeanDiff[1].toFixed(3) + '). ' +
+          '<strong>Honest caveat:</strong> Earshot scored <strong>worse than unaided on ' + diffVsUnaided.nWorse + ' of 30</strong> scenes (' + worseList + '). ' +
+          '<a class="src-link" href="' + evSrc + '">' + ev.source + '</a>' +
+        '</p>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+          '<h3 style="margin:0;font-size:17px;">Demo set by profile (6 scenes × 30 s)</h3>' +
+          provBadgeHtml(dm.provenance) +
+        '</div>' +
+        '<p style="margin:6px 0 0;font-size:12.5px;color:var(--ink-2);">' + dm.note + '</p>' +
+        '<div class="stat-row-grid">' + demoRows + '</div>' +
+        '<p style="margin:10px 0 0;font-size:12px;color:var(--muted);">' +
+          'CEC2 better-ear HASPI v2 computed on Mac over QNX guest captures. ' +
+          '<a class="src-link" href="' + dmSrc + '">' + dm.source + '</a>' +
+        '</p>' +
+      '</div>';
   }
 
   function renderNumbers() {
@@ -2071,6 +2366,16 @@
     });
   });
 
+  document.querySelectorAll("[data-msbg-level]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.msbgLevel = btn.dataset.msbgLevel;
+      const scene = currentScene();
+      updateMsbgToggleUI(scene);
+      updateMixGains(false);
+      updateNoticeBanner();
+    });
+  });
+
   document.querySelectorAll(".filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.filter = btn.dataset.filter;
@@ -2093,9 +2398,10 @@
       $("hero-subtitle").textContent = data.meta.subtitle;
       renderScenes();
       renderLaws();
+      renderHaspiSummary();
       renderNumbers();
-      // Start on Office (Mac ref) so real Aurchestra A/B & live Voices/Everything else sliders work immediately
-      const initial = data.scenes.find((s) => s.id === "01_office") || data.scenes[0];
+      // Start on Café (real QNX 8.0 output + level-matched MSBG listening pair)
+      const initial = data.scenes.find((s) => s.id === "cafe") || data.scenes[0];
       selectScene(initial.id);
     })
     .catch((err) => {

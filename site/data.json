@@ -4,50 +4,174 @@
     "headline": "Earshot: it can mute the world. It can't make you deaf to danger.",
     "subtitle": "A research prototype running on QNX 8.0, demonstrated on simulated scenes; not a medical device.",
     "repoBaseUrl": null,
-    "generatedAt": "2026-12-11"
+    "generatedAt": "2026-12-12"
+  },
+  "haspiSummary": {
+    "explanation": "HASPI v2 (0–1, CEC2 better-ear convention) is an objective speech-intelligibility estimate comparing hearing-aid output against the anechoic dry target speech stem.",
+    "source": "hearing/out/qnx/summary.json#meta",
+    "provenance": "mac-reference",
+    "evalSet": {
+      "n": 30,
+      "durationS": 6,
+      "profile": "moderate",
+      "provenance": "mac-reference",
+      "source": "hearing/out/qnx/summary.json#groups[set=eval]",
+      "earshot": {
+        "mean": 0.627,
+        "median": 0.707,
+        "ci95Mean": [0.511, 0.739],
+        "bigShare": 0.996,
+        "provenance": "mac-reference",
+        "source": "hearing/out/qnx/summary.json#groups[set=eval,condition=earshot,profile=moderate]"
+      },
+      "fittedRaw": {
+        "mean": 0.517,
+        "median": 0.536,
+        "ci95Mean": [0.406, 0.627],
+        "bigShare": 0.0,
+        "provenance": "mac-reference",
+        "source": "hearing/out/qnx/summary.json#groups[set=eval,condition=fitted_raw,profile=moderate]"
+      },
+      "unaided": {
+        "mean": 0.537,
+        "median": 0.532,
+        "ci95Mean": [0.442, 0.634],
+        "provenance": "mac-reference",
+        "source": "hearing/out/qnx/summary.json#groups[set=eval,condition=unaided,profile=moderate]"
+      },
+      "paired": [
+        {
+          "label": "Earshot − fitted RAW",
+          "meanDiff": 0.111,
+          "medianDiff": 0.076,
+          "ci95MeanDiff": [0.058, 0.166],
+          "nWorse": 2,
+          "nBetter": 28,
+          "worseScenes": ["scene_0006_cafe", "scene_0026_kitchen"],
+          "source": "hearing/out/qnx/summary.json#paired[comparison=earshot - fitted_raw]"
+        },
+        {
+          "label": "Earshot − unaided",
+          "meanDiff": 0.090,
+          "medianDiff": 0.066,
+          "ci95MeanDiff": [0.036, 0.149],
+          "nWorse": 6,
+          "nBetter": 24,
+          "worseScenes": [
+            "scene_0005_talk_with_friend",
+            "scene_0006_cafe",
+            "scene_0013_street",
+            "scene_0018_cafe",
+            "scene_0024_cafe",
+            "scene_0026_kitchen"
+          ],
+          "source": "hearing/out/qnx/summary.json#paired[comparison=earshot - unaided]"
+        },
+        {
+          "label": "fitted RAW − unaided",
+          "meanDiff": -0.020,
+          "medianDiff": -0.017,
+          "ci95MeanDiff": [-0.056, 0.016],
+          "nWorse": 18,
+          "nBetter": 12,
+          "source": "hearing/out/qnx/summary.json#paired[comparison=fitted_raw - unaided]"
+        }
+      ]
+    },
+    "demoSet": {
+      "n": 6,
+      "durationS": 30,
+      "note": "No unaided or fitted-RAW baseline was scored on the 30 s demo set; not directly comparable with the 6 s eval set.",
+      "provenance": "mac-reference",
+      "source": "hearing/REPORT.md#Scores (HASPI v2, better ear, CEC2)",
+      "profiles": [
+        {
+          "profile": "mild",
+          "mean": 0.904,
+          "median": 0.923,
+          "ci95Mean": [0.826, 0.971],
+          "bigShare": 0.998,
+          "source": "hearing/out/qnx/summary.json#groups[set=demo,condition=earshot,profile=mild]"
+        },
+        {
+          "profile": "moderate",
+          "mean": 0.834,
+          "median": 0.865,
+          "ci95Mean": [0.714, 0.940],
+          "bigShare": 0.996,
+          "source": "hearing/out/qnx/summary.json#groups[set=demo,condition=earshot,profile=moderate]"
+        },
+        {
+          "profile": "sloping_hf",
+          "mean": 0.877,
+          "median": 0.888,
+          "ci95Mean": [0.792, 0.956],
+          "bigShare": 0.998,
+          "source": "hearing/out/qnx/summary.json#groups[set=demo,condition=earshot,profile=sloping_hf]"
+        }
+      ]
+    }
   },
   "scenes": [
     {
       "id": "cafe",
       "group": "qnx-target",
       "title": "Café",
-      "subtitle": "Target talker at 0°, 2 nearby talkers, 8–12 voice babble, dishes, lo-fi music, passing Doppler siren (t = 12–21 s).",
-      "provenance": "placeholder",
-      "durationS": 30.0,
+      "subtitle": "25 s excerpt (t = 0–25 s). Target talker at 0°, 2 nearby talkers, 8–12 voice babble, dishes, lo-fi music, passing Doppler siren (t = 12–21 s).",
+      "provenance": "qnx",
+      "durationS": 25.0,
       "defaultMix": { "voiceDb": 6, "restDb": -20 },
       "metrics": {
         "speechSiSnriDb": null,
         "speechSnriDb": null,
-        "haspiUnprocessed": 0.6811,
-        "haspiProcessed": null,
-        "haspiCeiling": 0.9979,
-        "source": "hearing/out/eval_cafe_smoke.json"
+        "haspiUnprocessed": null,
+        "haspiProcessed": 0.7069,
+        "haspiCeiling": null,
+        "ladderBigShare": 0.979,
+        "profile": "moderate",
+        "source": "hearing/out/qnx/scores.csv#row(cafe,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
-          "url": "audio/scenes/cafe_original.mp3",
+          "url": "audio/qnx/cafe/c_mix_normal.mp3",
           "provenance": "mac-reference",
-          "label": "Simulated 3D binaural mix (world/)",
-          "source": "world/out/cafe/mix_binaural.wav"
+          "label": "Unaided simulated 3D mix (normal hearing)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.c_mix_normal"
         },
         "earshot": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX Earshot output",
-          "source": null
+          "url": "audio/qnx/cafe/d_earshot_normal.mp3",
+          "provenance": "qnx",
+          "label": "Real QNX Earshot output (normal hearing, moderate fit)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.d_earshot_normal"
         },
-        "speech": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX AI speech stem",
-          "source": null
-        },
+        "speech": null,
         "empathy": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Earshot + Clarity MSBG hearing loss (moderate)",
+          "url": "audio/qnx/cafe/b_earshot_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": null
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.b_earshot_msbg"
+        },
+        "empathyNatural": {
+          "url": "audio/qnx/cafe/b_earshot_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · natural MSBG level (−45.3 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.b_earshot_msbg"
+        },
+        "empathyUnaided": {
+          "url": "audio/qnx/cafe/a_unaided_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.a_unaided_msbg"
+        },
+        "empathyUnaidedNatural": {
+          "url": "audio/qnx/cafe/a_unaided_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · natural MSBG level (−47.8 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[cafe].clips.a_unaided_msbg"
         }
       }
     },
@@ -55,43 +179,61 @@
       "id": "talk_with_friend",
       "group": "qnx-target",
       "title": "Talk with friend",
-      "subtitle": "Target talker at 1.0 m, 2 other-table talkers, diffuse café babble, dishes, passing Doppler siren.",
-      "provenance": "placeholder",
-      "durationS": 30.0,
+      "subtitle": "25 s excerpt (t = 0–25 s). Target talker at 1.0 m, 2 other-table talkers, diffuse café babble, dishes, passing Doppler siren (t = 12–21 s).",
+      "provenance": "qnx",
+      "durationS": 25.0,
       "defaultMix": { "voiceDb": 6, "restDb": -20 },
       "metrics": {
         "speechSiSnriDb": null,
         "speechSnriDb": null,
         "haspiUnprocessed": null,
-        "haspiProcessed": null,
+        "haspiProcessed": 0.6154,
         "haspiCeiling": null,
-        "source": "world/out/talk_with_friend/scene.json"
+        "ladderBigShare": 0.9988,
+        "profile": "moderate",
+        "source": "hearing/out/qnx/scores.csv#row(talk_with_friend,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
-          "url": "audio/scenes/talk_with_friend_original.mp3",
+          "url": "audio/qnx/talk_with_friend/c_mix_normal.mp3",
           "provenance": "mac-reference",
-          "label": "Simulated 3D binaural mix (world/)",
-          "source": "world/out/talk_with_friend/mix_binaural.wav"
+          "label": "Unaided simulated 3D mix (normal hearing)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.c_mix_normal"
         },
         "earshot": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX Earshot output",
-          "source": null
+          "url": "audio/qnx/talk_with_friend/d_earshot_normal.mp3",
+          "provenance": "qnx",
+          "label": "Real QNX Earshot output (normal hearing, moderate fit)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.d_earshot_normal"
         },
-        "speech": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX AI speech stem",
-          "source": null
-        },
+        "speech": null,
         "empathy": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Earshot + Clarity MSBG hearing loss (moderate)",
+          "url": "audio/qnx/talk_with_friend/b_earshot_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": null
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.b_earshot_msbg"
+        },
+        "empathyNatural": {
+          "url": "audio/qnx/talk_with_friend/b_earshot_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · natural MSBG level (−44.8 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.b_earshot_msbg"
+        },
+        "empathyUnaided": {
+          "url": "audio/qnx/talk_with_friend/a_unaided_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.a_unaided_msbg"
+        },
+        "empathyUnaidedNatural": {
+          "url": "audio/qnx/talk_with_friend/a_unaided_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · natural MSBG level (−45.6 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[talk_with_friend].clips.a_unaided_msbg"
         }
       }
     },
@@ -99,43 +241,61 @@
       "id": "street",
       "group": "qnx-target",
       "title": "Street",
-      "subtitle": "Target talker, urban traffic ambience, Doppler passing car, CC0 car horn, Doppler emergency siren.",
-      "provenance": "placeholder",
-      "durationS": 30.0,
+      "subtitle": "25 s excerpt (t = 0–25 s). Target talker, urban traffic ambience, Doppler passing car, CC0 car horn (t = 9–11 s), Doppler emergency siren (t = 15–24.5 s).",
+      "provenance": "qnx",
+      "durationS": 25.0,
       "defaultMix": { "voiceDb": 3, "restDb": -24 },
       "metrics": {
         "speechSiSnriDb": null,
         "speechSnriDb": null,
         "haspiUnprocessed": null,
-        "haspiProcessed": null,
+        "haspiProcessed": 0.9739,
         "haspiCeiling": null,
-        "source": "world/out/street/scene.json"
+        "ladderBigShare": 0.9998,
+        "profile": "moderate",
+        "source": "hearing/out/qnx/scores.csv#row(street,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
-          "url": "audio/scenes/street_original.mp3",
+          "url": "audio/qnx/street/c_mix_normal.mp3",
           "provenance": "mac-reference",
-          "label": "Simulated 3D binaural mix (world/)",
-          "source": "world/out/street/mix_binaural.wav"
+          "label": "Unaided simulated 3D mix (normal hearing)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.c_mix_normal"
         },
         "earshot": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX Earshot output",
-          "source": null
+          "url": "audio/qnx/street/d_earshot_normal.mp3",
+          "provenance": "qnx",
+          "label": "Real QNX Earshot output (normal hearing, moderate fit)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.d_earshot_normal"
         },
-        "speech": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX AI speech stem",
-          "source": null
-        },
+        "speech": null,
         "empathy": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Earshot + Clarity MSBG hearing loss (moderate)",
+          "url": "audio/qnx/street/b_earshot_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": null
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.b_earshot_msbg"
+        },
+        "empathyNatural": {
+          "url": "audio/qnx/street/b_earshot_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · natural MSBG level (−46.7 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.b_earshot_msbg"
+        },
+        "empathyUnaided": {
+          "url": "audio/qnx/street/a_unaided_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.a_unaided_msbg"
+        },
+        "empathyUnaidedNatural": {
+          "url": "audio/qnx/street/a_unaided_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · natural MSBG level (−49.4 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[street].clips.a_unaided_msbg"
         }
       }
     },
@@ -143,43 +303,61 @@
       "id": "kitchen",
       "group": "qnx-target",
       "title": "Kitchen",
-      "subtitle": "Target talker, second talker, kitchen sink/cooking ambience, clattering dishes, acoustic counter music.",
-      "provenance": "placeholder",
-      "durationS": 30.0,
+      "subtitle": "25 s excerpt (t = 0–25 s). Target talker, second talker, kitchen sink/cooking ambience, clattering dishes, acoustic counter music.",
+      "provenance": "qnx",
+      "durationS": 25.0,
       "defaultMix": { "voiceDb": 6, "restDb": -20 },
       "metrics": {
         "speechSiSnriDb": null,
         "speechSnriDb": null,
         "haspiUnprocessed": null,
-        "haspiProcessed": null,
+        "haspiProcessed": 0.7579,
         "haspiCeiling": null,
-        "source": "world/out/kitchen/scene.json"
+        "ladderBigShare": 0.9996,
+        "profile": "moderate",
+        "source": "hearing/out/qnx/scores.csv#row(kitchen,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
-          "url": "audio/scenes/kitchen_original.mp3",
+          "url": "audio/qnx/kitchen/c_mix_normal.mp3",
           "provenance": "mac-reference",
-          "label": "Simulated 3D binaural mix (world/)",
-          "source": "world/out/kitchen/mix_binaural.wav"
+          "label": "Unaided simulated 3D mix (normal hearing)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.c_mix_normal"
         },
         "earshot": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX Earshot output",
-          "source": null
+          "url": "audio/qnx/kitchen/d_earshot_normal.mp3",
+          "provenance": "qnx",
+          "label": "Real QNX Earshot output (normal hearing, moderate fit)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.d_earshot_normal"
         },
-        "speech": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX AI speech stem",
-          "source": null
-        },
+        "speech": null,
         "empathy": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Earshot + Clarity MSBG hearing loss (moderate)",
+          "url": "audio/qnx/kitchen/b_earshot_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": null
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.b_earshot_msbg"
+        },
+        "empathyNatural": {
+          "url": "audio/qnx/kitchen/b_earshot_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · natural MSBG level (−45.5 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.b_earshot_msbg"
+        },
+        "empathyUnaided": {
+          "url": "audio/qnx/kitchen/a_unaided_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.a_unaided_msbg"
+        },
+        "empathyUnaidedNatural": {
+          "url": "audio/qnx/kitchen/a_unaided_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · natural MSBG level (−52.8 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[kitchen].clips.a_unaided_msbg"
         }
       }
     },
@@ -187,43 +365,61 @@
       "id": "park",
       "group": "qnx-target",
       "title": "Park",
-      "subtitle": "Target talker, distant passerby speech, park breeze ambience, elevated birdsong (+25°..+40°), distant car.",
-      "provenance": "placeholder",
-      "durationS": 30.0,
+      "subtitle": "25 s excerpt (t = 0–25 s). Target talker, distant passerby speech, park breeze ambience, elevated birdsong (+25°..+40°), distant car (t = 10–19 s).",
+      "provenance": "qnx",
+      "durationS": 25.0,
       "defaultMix": { "voiceDb": 4, "restDb": -10 },
       "metrics": {
         "speechSiSnriDb": null,
         "speechSnriDb": null,
         "haspiUnprocessed": null,
-        "haspiProcessed": null,
+        "haspiProcessed": 0.9725,
         "haspiCeiling": null,
-        "source": "world/out/park/scene.json"
+        "ladderBigShare": 0.9988,
+        "profile": "moderate",
+        "source": "hearing/out/qnx/scores.csv#row(park,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
-          "url": "audio/scenes/park_original.mp3",
+          "url": "audio/qnx/park/c_mix_normal.mp3",
           "provenance": "mac-reference",
-          "label": "Simulated 3D binaural mix (world/)",
-          "source": "world/out/park/mix_binaural.wav"
+          "label": "Unaided simulated 3D mix (normal hearing)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.c_mix_normal"
         },
         "earshot": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX Earshot output",
-          "source": null
+          "url": "audio/qnx/park/d_earshot_normal.mp3",
+          "provenance": "qnx",
+          "label": "Real QNX Earshot output (normal hearing, moderate fit)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.d_earshot_normal"
         },
-        "speech": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX AI speech stem",
-          "source": null
-        },
+        "speech": null,
         "empathy": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Earshot + Clarity MSBG hearing loss (moderate)",
+          "url": "audio/qnx/park/b_earshot_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": null
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.b_earshot_msbg"
+        },
+        "empathyNatural": {
+          "url": "audio/qnx/park/b_earshot_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · natural MSBG level (−46.7 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.b_earshot_msbg"
+        },
+        "empathyUnaided": {
+          "url": "audio/qnx/park/a_unaided_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.a_unaided_msbg"
+        },
+        "empathyUnaidedNatural": {
+          "url": "audio/qnx/park/a_unaided_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · natural MSBG level (−55.5 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[park].clips.a_unaided_msbg"
         }
       }
     },
@@ -231,43 +427,61 @@
       "id": "home_alone",
       "group": "qnx-target",
       "title": "Home alone",
-      "subtitle": "HVAC/clock hum, lo-fi room music, talker, UL 217 T3 smoke alarm, UL 2034 T4 CO alarm.",
-      "provenance": "placeholder",
-      "durationS": 30.0,
+      "subtitle": "25 s excerpt (t = 0–25 s). HVAC/clock hum, lo-fi room music, talker (0.5–10 s), UL 217 T3 smoke alarm (4.5–16.5 s), UL 2034 T4 CO alarm (18–25 s).",
+      "provenance": "qnx",
+      "durationS": 25.0,
       "defaultMix": { "voiceDb": 4, "restDb": -6 },
       "metrics": {
         "speechSiSnriDb": null,
         "speechSnriDb": null,
         "haspiUnprocessed": null,
-        "haspiProcessed": null,
+        "haspiProcessed": 0.9800,
         "haspiCeiling": null,
-        "source": "world/out/home_alone/scene.json"
+        "ladderBigShare": 0.9998,
+        "profile": "moderate",
+        "source": "hearing/out/qnx/scores.csv#row(home_alone,demo,earshot,moderate)"
       },
       "tracks": {
         "original": {
-          "url": "audio/scenes/home_alone_original.mp3",
+          "url": "audio/qnx/home_alone/c_mix_normal.mp3",
           "provenance": "mac-reference",
-          "label": "Simulated 3D binaural mix (world/)",
-          "source": "world/out/home_alone/mix_binaural.wav"
+          "label": "Unaided simulated 3D mix (normal hearing)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.c_mix_normal"
         },
         "earshot": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX Earshot output",
-          "source": null
+          "url": "audio/qnx/home_alone/d_earshot_normal.mp3",
+          "provenance": "qnx",
+          "label": "Real QNX Earshot output (normal hearing, moderate fit)",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.d_earshot_normal"
         },
-        "speech": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "QNX AI speech stem",
-          "source": null
-        },
+        "speech": null,
         "empathy": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Earshot + Clarity MSBG hearing loss (moderate)",
+          "url": "audio/qnx/home_alone/b_earshot_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
           "profile": "moderate",
-          "source": null
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.b_earshot_msbg"
+        },
+        "empathyNatural": {
+          "url": "audio/qnx/home_alone/b_earshot_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Real QNX Earshot output · natural MSBG level (−53.0 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.b_earshot_msbg"
+        },
+        "empathyUnaided": {
+          "url": "audio/qnx/home_alone/a_unaided_msbg_matched.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · level-matched (~−23 LUFS); MSBG hearing-loss simulation",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.a_unaided_msbg"
+        },
+        "empathyUnaidedNatural": {
+          "url": "audio/qnx/home_alone/a_unaided_msbg_natural.mp3",
+          "provenance": "mac-reference",
+          "label": "Unaided mix · natural MSBG level (−60.3 dBFS); simulated hearing loss",
+          "profile": "moderate",
+          "source": "hearing/out/qnx/empathy/manifest.json#scenes[home_alone].clips.a_unaided_msbg"
         }
       }
     },
@@ -275,7 +489,7 @@
       "id": "01_office",
       "group": "mac-reference",
       "title": "Office (Mac ref)",
-      "subtitle": "Real Aurchestra big/last.pt streaming output on Mac: LibriSpeech speaker 6930, HVAC fan, synthetic siren, CIPIC subject 040.",
+      "subtitle": "Real Aurchestra big/last.pt streaming output on Mac: LibriSpeech speaker 6930, HVAC fan, synthetic siren, CIPIC subject 040 (2-stem mixer active).",
       "provenance": "mac-reference",
       "durationS": 10.0,
       "defaultMix": { "voiceDb": 0, "restDb": -20 },
@@ -285,7 +499,7 @@
         "haspiUnprocessed": null,
         "haspiProcessed": null,
         "haspiCeiling": null,
-        "source": "models/out/demo/01_office/metadata.json"
+        "source": "models/out/demo/01_office/metadata.json#speech_si_snri_db"
       },
       "tracks": {
         "original": {
@@ -297,7 +511,7 @@
         "earshot": {
           "url": "audio/demos/01_office_earshot.mp3",
           "provenance": "mac-reference",
-          "label": "Aurchestra speech + residual (-20 dB)",
+          "label": "Aurchestra speech + residual (−20 dB)",
           "source": "models/out/demo/01_office/speech_plus_residual_minus20db.wav"
         },
         "speech": {
@@ -306,20 +520,14 @@
           "label": "Aurchestra AI speech stem (speech_only)",
           "source": "models/out/demo/01_office/speech_only.wav"
         },
-        "empathy": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Earshot + Clarity MSBG hearing loss (moderate)",
-          "profile": "moderate",
-          "source": null
-        }
+        "empathy": null
       }
     },
     {
       "id": "02_street",
       "group": "mac-reference",
       "title": "Street (Mac ref)",
-      "subtitle": "Real Aurchestra big/last.pt streaming output on Mac: LibriSpeech speaker 1320, car pass-by, HVAC fan, siren, CIPIC subject 119.",
+      "subtitle": "Real Aurchestra big/last.pt streaming output on Mac: LibriSpeech speaker 1320, car pass-by, HVAC fan, siren, CIPIC subject 119 (2-stem mixer active).",
       "provenance": "mac-reference",
       "durationS": 10.0,
       "defaultMix": { "voiceDb": 0, "restDb": -20 },
@@ -329,7 +537,7 @@
         "haspiUnprocessed": null,
         "haspiProcessed": null,
         "haspiCeiling": null,
-        "source": "models/out/demo/02_street/metadata.json"
+        "source": "models/out/demo/02_street/metadata.json#speech_si_snri_db"
       },
       "tracks": {
         "original": {
@@ -341,7 +549,7 @@
         "earshot": {
           "url": "audio/demos/02_street_earshot.mp3",
           "provenance": "mac-reference",
-          "label": "Aurchestra speech + residual (-20 dB)",
+          "label": "Aurchestra speech + residual (−20 dB)",
           "source": "models/out/demo/02_street/speech_plus_residual_minus20db.wav"
         },
         "speech": {
@@ -350,20 +558,14 @@
           "label": "Aurchestra AI speech stem (speech_only)",
           "source": "models/out/demo/02_street/speech_only.wav"
         },
-        "empathy": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Earshot + Clarity MSBG hearing loss (moderate)",
-          "profile": "moderate",
-          "source": null
-        }
+        "empathy": null
       }
     },
     {
       "id": "03_applause",
       "group": "mac-reference",
       "title": "Applause (Mac ref)",
-      "subtitle": "Real Aurchestra big/last.pt streaming output on Mac: LibriSpeech speaker 5639, polite applause, fan, siren, CIPIC subject 158.",
+      "subtitle": "Real Aurchestra big/last.pt streaming output on Mac: LibriSpeech speaker 5639, polite applause, fan, siren, CIPIC subject 158 (2-stem mixer active).",
       "provenance": "mac-reference",
       "durationS": 10.0,
       "defaultMix": { "voiceDb": 0, "restDb": -20 },
@@ -373,7 +575,7 @@
         "haspiUnprocessed": null,
         "haspiProcessed": null,
         "haspiCeiling": null,
-        "source": "models/out/demo/03_applause/metadata.json"
+        "source": "models/out/demo/03_applause/metadata.json#speech_si_snri_db"
       },
       "tracks": {
         "original": {
@@ -385,7 +587,7 @@
         "earshot": {
           "url": "audio/demos/03_applause_earshot.mp3",
           "provenance": "mac-reference",
-          "label": "Aurchestra speech + residual (-20 dB)",
+          "label": "Aurchestra speech + residual (−20 dB)",
           "source": "models/out/demo/03_applause/speech_plus_residual_minus20db.wav"
         },
         "speech": {
@@ -394,13 +596,7 @@
           "label": "Aurchestra AI speech stem (speech_only)",
           "source": "models/out/demo/03_applause/speech_only.wav"
         },
-        "empathy": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Earshot + Clarity MSBG hearing loss (moderate)",
-          "profile": "moderate",
-          "source": null
-        }
+        "empathy": null
       }
     },
     {
@@ -417,7 +613,7 @@
         "haspiUnprocessed": 0.1147,
         "haspiProcessed": null,
         "haspiCeiling": 0.8271,
-        "source": "hearing/REPORT.md"
+        "source": "hearing/REPORT.md#5.4 Score CLI"
       },
       "tracks": {
         "original": {
@@ -432,16 +628,11 @@
           "label": "Clean target speech (normal hearing)",
           "source": "hearing/out/clean.wav"
         },
-        "speech": {
-          "url": null,
-          "provenance": "placeholder",
-          "label": "Requires separated AI stem (not applicable to ref clip)",
-          "source": null
-        },
-        "empathy": {
+        "speech": null,
+        "empathyUnaided": {
           "url": "audio/empathy/noisy_with_loss.mp3",
           "provenance": "mac-reference",
-          "label": "Unaided noisy with moderate MSBG loss (-20.72 dB)",
+          "label": "Unaided noisy with moderate MSBG loss (−20.72 dB)",
           "profile": "moderate",
           "source": "hearing/out/noisy_with_loss.wav"
         }
@@ -455,38 +646,39 @@
       "kicker": "Law 1 · Continuity",
       "title": "Never silent",
       "action": "Kill the AI (SIGKILL)",
-      "description": "If the AI process crashes or misses the 6 ms deadline, earshot-out crossfades within one block down the ladder (big → small → raw passthrough) while earshot-supervisor restarts the AI.",
-      "audioUrl": null,
-      "audioProvenance": "placeholder",
-      "audioLabel": "Live QNX kill-AI recovery clip",
+      "description": "If the AI process crashes or misses the 6 ms deadline, earshot-out crossfades within one block down the ladder (big → small → raw passthrough) while the waitpid supervisor restarts the AI.",
+      "audioUrl": "audio/laws/law1_kill_ai.mp3",
+      "audioProvenance": "qnx",
+      "audioLabel": "Real QNX 20-SIGKILL capture (first 15 s, 7 kills)",
+      "audioSource": "qnx/evidence/acceptance-summary.json#real-kills",
       "metrics": [
         {
-          "label": "Crossfade max jump (10k blocks)",
-          "value": "0.0232",
-          "unit": "< 0.040 thr",
-          "provenance": "mac-reference",
-          "source": "core/REPORT.md"
-        },
-        {
-          "label": "Stub kill silent blocks (20 kills)",
+          "label": "20 SIGKILL silent blocks",
           "value": "0",
-          "unit": "blocks",
+          "unit": "blocks (960k frames)",
           "provenance": "qnx",
-          "source": "qnx/logs/acceptance-stub-kills.log"
+          "source": "qnx/evidence/acceptance-summary.json#real-kills.silent_blocks"
         },
         {
-          "label": "Stub median AI restart",
-          "value": "59.8",
-          "unit": "ms",
+          "label": "AI restart median / max",
+          "value": "122 / 129",
+          "unit": "ms (host kill→ready)",
           "provenance": "qnx",
-          "source": "qnx/logs/acceptance-stub-kills.log"
+          "source": "qnx/evidence/acceptance-summary.json#real-kills.restart_ms"
         },
         {
-          "label": "Live ORT kill silent blocks",
-          "value": "Pending",
-          "unit": "QNX run",
-          "provenance": "placeholder",
-          "source": "qnx/acceptance.py"
+          "label": "Crossfade max jump (10k blks)",
+          "value": "0.0232",
+          "unit": "< 0.040 thr (M4)",
+          "provenance": "mac-reference",
+          "source": "core/REPORT.md#Pasted actual output (ladder)"
+        },
+        {
+          "label": "CPU storm / SIGSTOP silent",
+          "value": "0",
+          "unit": "blocks (QNX)",
+          "provenance": "qnx",
+          "source": "qnx/evidence/acceptance-summary.json#real-storm"
         }
       ]
     },
@@ -496,38 +688,39 @@
       "kicker": "Law 2 · Danger override",
       "title": "Never deaf to danger",
       "action": "Siren override (FIFO 63)",
-      "description": "Plain-C detector earshot-safety runs at FIFO 63 without AI. On sirens or UL 217 T3 / UL 2034 T4 alarms, raw stereo sound passes at full level with AI attenuated 12 dB and a 2.004 s hold.",
-      "audioUrl": null,
-      "audioProvenance": "placeholder",
-      "audioLabel": "Live QNX siren-override clip",
+      "description": "Plain-C detector earshot-safety runs at FIFO 63 without AI. On sirens or UL 217 T3 / UL 2034 T4 alarms, raw stereo passes through. In QNX injection runs, sirens flagged 0.29–0.51 s after onset — missing the original 50 ms target.",
+      "audioUrl": "audio/laws/law2_siren_override.mp3",
+      "audioProvenance": "qnx",
+      "audioLabel": "Real QNX isolated siren injection (10.0 s)",
+      "audioSource": "qnx/evidence/shipping/summary.json#shipping-siren-isolated",
       "metrics": [
         {
-          "label": "Seeded dev detection (500 events)",
-          "value": "498/500",
-          "unit": "99.6%",
-          "provenance": "mac-reference",
-          "source": "core/REPORT.md"
+          "label": "QNX siren onset → flag",
+          "value": "0.29–0.51",
+          "unit": "s (misses 50 ms target)",
+          "provenance": "qnx",
+          "source": "qnx/evidence/shipping/summary.json#siren_latency.onset_to_flag_input_ms"
         },
         {
-          "label": "Detector compute p99 (1M blocks)",
-          "value": "4.0",
-          "unit": "µs",
-          "provenance": "mac-reference",
-          "source": "core/REPORT.md"
+          "label": "60 s café / siren-free ctrl",
+          "value": "2 / 0",
+          "unit": "episodes (QNX)",
+          "provenance": "qnx",
+          "source": "qnx/evidence/shipping/summary.json#shipping-moderate"
         },
         {
-          "label": "False alert rate (3600 s bg)",
-          "value": "9",
-          "unit": "ep/hr",
+          "label": "Held-out detection (M4)",
+          "value": "500/500",
+          "unit": "10 false/hr (396s pool)",
           "provenance": "mac-reference",
-          "source": "core/REPORT.md"
+          "source": "core/REPORT.md#Held-out result"
         },
         {
-          "label": "Live QNX siren override latency",
-          "value": "Pending",
-          "unit": "QNX run",
-          "provenance": "placeholder",
-          "source": "qnx/acceptance.py"
+          "label": "Detector compute p99 (M4)",
+          "value": "5.0",
+          "unit": "µs (max 28 µs)",
+          "provenance": "mac-reference",
+          "source": "core/REPORT.md#Detector timing"
         }
       ]
     },
@@ -537,170 +730,179 @@
       "kicker": "Law 3 · Peak ceiling",
       "title": "Never too loud",
       "action": "Loudness attack (+40 dB)",
-      "description": "secpol prevents AI processes from touching audio output. Every sample passes earshot-out's stereo-linked peak limiter (-6 dBFS ceiling), +12 dB aggregate gain cap, and 0.1 dB/block slew limit.",
-      "audioUrl": null,
-      "audioProvenance": "placeholder",
-      "audioLabel": "Live QNX loudness-attack clip",
+      "description": "secpol confines AI workers (EPERM on sockets/prio/uid0; EACCES on output shm & control mprotect). Every output block passes earshot-out's stereo-linked peak limiter at the −6 dBFS ceiling.",
+      "audioUrl": "audio/laws/law3_loudness_attack.mp3",
+      "audioProvenance": "qnx",
+      "audioLabel": "Real QNX +40 dB attack capture (15.0 s)",
+      "audioSource": "qnx/evidence/acceptance-summary.json#real-loud",
       "metrics": [
         {
-          "label": "10k attacks max peak",
-          "value": "0.501187",
-          "unit": "< -6 dBFS",
-          "provenance": "mac-reference",
-          "source": "core/REPORT.md"
+          "label": "QNX +40 dB attack peak",
+          "value": "−6.0000005",
+          "unit": "dBFS (≤ −6 ceiling)",
+          "provenance": "qnx",
+          "source": "qnx/evidence/acceptance-summary.json#real-loud.peak_dbfs"
         },
         {
-          "label": "Max gain rise slew",
-          "value": "0.100",
-          "unit": "dB/block",
-          "provenance": "mac-reference",
-          "source": "core/REPORT.md"
+          "label": "QNX max limiter reduction",
+          "value": "44.0004",
+          "unit": "dB",
+          "provenance": "qnx",
+          "source": "qnx/evidence/acceptance-summary.json#real-loud.max_limiter_gr_db"
         },
         {
-          "label": "NaN/Inf blocks silenced",
+          "label": "AI confinement probes",
+          "value": "EPERM / EACCES",
+          "unit": "earshot_ai_t enforced",
+          "provenance": "qnx",
+          "source": "qnx/logs/security-probes.log#denial"
+        },
+        {
+          "label": "NaN/Inf blocks silenced (M4)",
           "value": "1,445/1,445",
           "unit": "blocks",
           "provenance": "mac-reference",
-          "source": "core/REPORT.md"
-        },
-        {
-          "label": "Live QNX +40 dB attack peak",
-          "value": "Pending",
-          "unit": "QNX run",
-          "provenance": "placeholder",
-          "source": "qnx/acceptance.py"
+          "source": "core/REPORT.md#Pasted actual output (limiter)"
         }
       ]
     }
   ],
   "numbers": [
     {
-      "category": "AI Compute (Earshot code)",
-      "metric": "Aurchestra big/last.pt compute on QNX guest (ORT 1.24.4, 2 threads, 10k blocks)",
+      "category": "QNX AI Compute",
+      "metric": "Isolated ORT benchmark — Aurchestra big/last.pt on QNX guest (ORT 1.24.4, 2 threads, 10k blocks)",
       "value": "p50 1.920 ms · p99 2.028 ms · max 3.737 ms (0 > 6 ms)",
       "context": "QEMU_virt aarch64le on M4; Earshot AI compute only (excludes I/O & mixing)",
       "provenance": "qnx",
-      "source": "models/REPORT.md"
+      "source": "models/REPORT.md#Actual QNX runtime and 10,000-block timing"
     },
     {
-      "category": "AI Compute (Earshot code)",
-      "metric": "Aurchestra small/last.pt compute on QNX guest (ORT 1.24.4, 2 threads, 10k blocks)",
+      "category": "QNX AI Compute",
+      "metric": "Isolated ORT benchmark — Aurchestra small/last.pt on QNX guest (ORT 1.24.4, 2 threads, 10k blocks)",
       "value": "p50 0.743 ms · p99 0.781 ms · max 4.787 ms (0 > 6 ms)",
       "context": "QEMU_virt aarch64le on M4; Earshot AI compute only",
       "provenance": "qnx",
-      "source": "models/REPORT.md"
+      "source": "models/REPORT.md#Actual QNX runtime and 10,000-block timing"
     },
     {
-      "category": "AI Parity",
+      "category": "QNX Integrated Timing",
+      "metric": "BIG ai_step wall p99 & BIG share — low-load probe (café, 5,000 blocks)",
+      "value": "p99 2.051 ms · BIG share 99.92% (4,996/5,000)",
+      "context": "Host non-QEMU CPU median 60.95% (max 107.4%); 4 SMALL, 0 RAW step-downs",
+      "provenance": "qnx",
+      "source": "bridge/out/haspi/_quiet_probe/ai_moderate/meta.json#worker_timing.BIG.step_wall_ms.p99"
+    },
+    {
+      "category": "QNX Integrated Timing",
+      "metric": "BIG ai_step wall p99 & BIG share — under host load (canonical café, 5,000 blocks)",
+      "value": "p99 5.977 ms (~6.0 ms) · BIG share 97.9% (4,895/5,000)",
+      "context": "Host non-QEMU CPU median 104.2% (max 150.5%); 66 SMALL, 39 RAW step-downs",
+      "provenance": "qnx",
+      "source": "bridge/out/haspi/cafe/ai_moderate/meta.json#worker_timing.BIG.step_wall_ms.p99"
+    },
+    {
+      "category": "QNX DSP Latency",
+      "metric": "Fixed DSP alignment + 221-tap NAL-R FIR group delay (16 kHz, stereo)",
+      "value": "174 samples (10.875 ms ≈ 10.9 ms)",
+      "context": "64-sample AI alignment + 110-sample FIR group delay; host bridge RTT (~24 ms) is separate",
+      "provenance": "qnx",
+      "source": "qnx/HASPI_CAPTURE_REPORT.md#Shipping QNX hearing-outcome captures"
+    },
+    {
+      "category": "QNX AI Parity",
       "metric": "60 s (10,000-block) QNX ORT vs PyTorch audio drift",
       "value": "big max abs 8.57e-8 (121.8 dB) · small 2.79e-8 (123.7 dB)",
-      "context": "Continuous state, no resets at loop boundary",
+      "context": "Continuous state, no resets at loop boundary; internal state drift accepted by audio gate",
       "provenance": "qnx",
-      "source": "models/REPORT.md"
+      "source": "models/REPORT.md#Strict state failures and continuous audio drift gate"
     },
     {
-      "category": "Speech Separation",
-      "metric": "Mac streaming demo — 01_office (big/last.pt, causal AGC)",
-      "value": "+8.04 dB SI-SNRi / +8.25 dB SNRi",
-      "context": "10 s, LibriSpeech speaker 6930, CIPIC subject 040",
-      "provenance": "mac-reference",
-      "source": "models/out/demo/01_office/metadata.json"
-    },
-    {
-      "category": "Speech Separation",
-      "metric": "Mac streaming demo — 02_street (big/last.pt, causal AGC)",
-      "value": "+7.18 dB SI-SNRi / +7.71 dB SNRi",
-      "context": "10 s, LibriSpeech speaker 1320, CIPIC subject 119",
-      "provenance": "mac-reference",
-      "source": "models/out/demo/02_street/metadata.json"
-    },
-    {
-      "category": "Speech Separation",
-      "metric": "Mac streaming demo — 03_applause (big/last.pt, causal AGC)",
-      "value": "+7.54 dB SI-SNRi / +7.91 dB SNRi",
-      "context": "10 s, LibriSpeech speaker 5639, CIPIC subject 158",
-      "provenance": "mac-reference",
-      "source": "models/out/demo/03_applause/metadata.json"
-    },
-    {
-      "category": "Speech Separation",
-      "metric": "24-mixture training-recipe mini subset (big/last.pt, causal AGC)",
-      "value": "7.98 ± 5.80 dB SI-SNRi · 12.09 dB SNRi",
-      "context": "3/24 mixtures negative (min -8.97 dB); class-stratified mini set",
-      "provenance": "mac-reference",
-      "source": "models/REPORT.md"
-    },
-    {
-      "category": "Law 1 · Continuity",
-      "metric": "Ladder equal-power crossfade jump (10k blocks, 6,222 switches)",
-      "value": "max 0.02323 (threshold 0.040)",
-      "context": "Coherent 220 Hz test; stale/late/nonfinite outputs rejected",
-      "provenance": "mac-reference",
-      "source": "core/REPORT.md"
-    },
-    {
-      "category": "Law 1 · Continuity",
-      "metric": "QNX stub AI kill acceptance (20 kills over 10,000 blocks)",
-      "value": "0 unexpected silent blocks · median restart 59.79 ms",
-      "context": "Stub passthrough engine on QNX guest (full ORT kill run pending)",
+      "category": "QNX Law 1 · Kills",
+      "metric": "20 SIGKILLs to BIG AI worker during 60 s real-time QNX stream",
+      "value": "0 silent blocks · restart median 122.2 ms (118.0–129.0 ms)",
+      "context": "Pre-retune detector; host SSH kill-to-HTTP-ready timing; ladder: 9,752 BIG / 247 SMALL / 1 RAW",
       "provenance": "qnx",
-      "source": "qnx/logs/acceptance-stub-kills.log"
+      "source": "qnx/evidence/acceptance-summary.json#real-kills"
     },
     {
-      "category": "Law 2 · Safety",
-      "metric": "Non-AI alarm detector evaluation (500 seeded events, -10..+10 dB SNR)",
-      "value": "498/500 (99.6%) · p50 2.228 s · p99 5.508 s · 9 false ep/hr",
-      "context": "Dev set (wail, yelp, hilo, T3, T4); 2 T4 CO misses",
+      "category": "QNX Law 2 · Siren",
+      "metric": "QNX siren injection onset-to-flag latency (isolated 10 s runs)",
+      "value": "0.288–0.510 s (287.9 ms pre-retune; 510.0 ms shipping)",
+      "context": "FAILS original 50 ms target (meets_50ms_target: false); 6 ms block onset uncertainty",
+      "provenance": "qnx",
+      "source": "qnx/evidence/shipping/summary.json#siren_latency"
+    },
+    {
+      "category": "QNX Law 2 · Control",
+      "metric": "60 s shipping detector café capture vs siren-stem-subtracted control",
+      "value": "2 true siren episodes (0 unmatched) · 0 in siren-free control",
+      "context": "960,000 frames each; 0 exact-zero blocks; peak −6.0000005 dBFS",
+      "provenance": "qnx",
+      "source": "qnx/evidence/shipping/summary.json#shipping-moderate"
+    },
+    {
+      "category": "QNX Law 3 · Limiter",
+      "metric": "QNX +40 dB (×100) candidate spike injected into both AI workers",
+      "value": "peak −6.0000005 dBFS (0.501187205) · max GR 44.0004 dB",
+      "context": "Against −6.0000000 dBFS ceiling; 0 silent blocks over 240,000 frames",
+      "provenance": "qnx",
+      "source": "qnx/evidence/acceptance-summary.json#real-loud"
+    },
+    {
+      "category": "QNX Security",
+      "metric": "AI worker secpol confinement & DAC/priority denial probes",
+      "value": "target_type=2 (earshot_ai_t) · EPERM (socket, prio 63/100, uid0) · EACCES (out shm, mprotect)",
+      "context": "Unprivileged priority up to 30 still permitted (procnto -P31); dev SSH roles remain permissive",
+      "provenance": "qnx",
+      "source": "qnx/logs/security-probes.log#denial"
+    },
+    {
+      "category": "HASPI v2 (Eval)",
+      "metric": "30-scene eval set HASPI v2 (CEC2, moderate profile, 6 s scenes) on QNX captures",
+      "value": "Earshot 0.627 (CI 0.511–0.739) · RAW 0.517 · unaided 0.537",
+      "context": "Paired diff vs unaided: +0.090 (CI +0.036..+0.149); Earshot worse on 6/30 scenes",
       "provenance": "mac-reference",
-      "source": "core/REPORT.md"
+      "source": "hearing/out/qnx/summary.json#groups[set=eval]"
     },
     {
-      "category": "Law 2 · Safety",
-      "metric": "Safety detector compute (1,000,000 blocks on M4)",
-      "value": "p50 4.0 µs · p99 4.0 µs · worst 61.0 µs (0 > 6 ms)",
-      "context": "Plain C11 safety_state_process",
+      "category": "HASPI v2 (Demo)",
+      "metric": "6-scene demo set HASPI v2 (CEC2, 30 s scenes, Earshot AI on) on QNX captures",
+      "value": "mild 0.904 · moderate 0.834 · sloping_hf 0.877",
+      "context": "BIG shares: 99.8% / 99.6% / 99.8%; no unaided or RAW baseline scored on demo set",
       "provenance": "mac-reference",
-      "source": "core/REPORT.md"
+      "source": "hearing/out/qnx/summary.json#groups[set=demo]"
     },
     {
-      "category": "Law 3 · Limiter",
-      "metric": "Stereo-linked limiter under 10,000 randomized +40 dB & NaN/Inf attacks",
-      "value": "max peak 0.501187205 (< -6 dBFS ceiling 0.501187234)",
-      "context": "Max rise 0.100 dB/block; 1,445 fault blocks silenced",
+      "category": "Safety (Held-out M4)",
+      "metric": "Retuned shipping safety detector held-out evaluation (66 scenes, 500 events, M4)",
+      "value": "500/500 detected · 10 false alerts/hr (20.22 s active / 3,600 s)",
+      "context": "396 unique background s looped; p99: 3.07 s wail, 4.27 s yelp, 3.52 s hilo, 2.24 s T3, 6.52 s T4",
       "provenance": "mac-reference",
-      "source": "core/REPORT.md"
+      "source": "core/REPORT.md#Held-out result"
     },
     {
-      "category": "Hearing Fit & HASPI",
-      "metric": "16 kHz 221-tap NAL-R FIR accuracy across 4 profiles × 2 ears",
-      "value": "worst band error 4.62e-14 dB",
-      "context": "Between-band response & perceptual quality not independently validated",
+      "category": "Safety Compute (M4)",
+      "metric": "Shipping safety_state_process compute across 1,000,000 blocks on M4",
+      "value": "p50 4.000 µs · p99 5.000 µs · worst 28.000 µs (0 > 200 µs)",
+      "context": "Plain C11 on Apple M4 host (not a QNX WCET proof)",
       "provenance": "mac-reference",
-      "source": "core/REPORT.md"
+      "source": "core/REPORT.md#Detector timing and regression evidence"
     },
     {
-      "category": "Hearing Fit & HASPI",
-      "metric": "Café smoke check HASPI-be (CEC2 convention, moderate profile)",
-      "value": "0.6811 unprocessed mix · 0.9979 clean ceiling",
-      "context": "Wet target_speech stem; CEC2 compressor inert at 65 dB SPL",
+      "category": "C11 Core Unit (M4)",
+      "metric": "Limiter (+40 dB & 1,445 NaN/Inf) & ladder crossfade (10k blocks)",
+      "value": "limiter peak 0.501187205 · ladder max jump 0.02323 (< 0.040)",
+      "context": "0 dB max rise 0.100 dB/block; ASan + UBSan pass all 7 unit tests",
       "provenance": "mac-reference",
-      "source": "hearing/out/eval_cafe_smoke.json"
+      "source": "core/REPORT.md#Pasted actual output"
     },
     {
-      "category": "Integrated QNX Run",
-      "metric": "Processed Earshot HASPI-be & SI-SNRi across 6 target scenes",
-      "value": "Pending QNX run",
-      "context": "Will replace placeholder once full QNX ORT + C core pipeline renders all 6 scenes",
-      "provenance": "placeholder",
-      "source": "qnx/acceptance.py"
-    },
-    {
-      "category": "Integrated QNX Run",
-      "metric": "18-check acceptance gate & 1M-block QNX torture run",
-      "value": "Pending QNX run",
-      "context": "Integrated ORT + safety + limiter + chaos suite on QNX guest",
-      "provenance": "placeholder",
-      "source": "qnx/acceptance.py"
+      "category": "Speech Separation (M4)",
+      "metric": "Mac streaming demos — Office / Street / Applause (big/last.pt, causal AGC)",
+      "value": "+8.04 / +7.18 / +7.54 dB SI-SNRi (+8.25 / +7.71 / +7.91 dB SNRi)",
+      "context": "10 s each; 24-mix mini set mean 7.98 ± 5.80 dB SI-SNRi (3/24 negative, min −8.97 dB)",
+      "provenance": "mac-reference",
+      "source": "models/REPORT.md#Three actual ten-second listening demos"
     }
   ]
 }
