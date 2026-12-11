@@ -1,6 +1,20 @@
 #include "safety.h"
 #include <assert.h>
 #include <stdio.h>
+/* Direct historical-window oracle for the new rolling-count optimization. */
+static void check_note_windows(const Safety *s) {
+    for (int k = 0; k < 24; k++) {
+        unsigned before = 0, middle = 0, now = 0;
+        for (unsigned j = 102; j <= 122; j++)
+            before += s->ridges[(s->track_pos + 127 - j) % 128][k];
+        for (unsigned j = 50; j <= 70; j++)
+            middle += s->ridges[(s->track_pos + 127 - j) % 128][k];
+        for (unsigned j = 1; j <= 13; j++)
+            now += s->ridges[(s->track_pos + 127 - j) % 128][k];
+        assert(before == s->ridge_before[k] && middle == s->ridge_middle[k] &&
+               now == s->ridge_now[k]);
+    }
+}
 int main(void) {
     Safety s;
     safety_state_init(&s, 0);
@@ -15,6 +29,7 @@ int main(void) {
             in[2 * i] = in[2 * i + 1] = (float)(.2 * sin(phase));
         }
         SafetyResult r = safety_state_process(&s, in);
+        check_note_windows(&s);
         if (!hit && r.active && r.class_id == SAFETY_SIREN) {
             first_siren = (b + 1) * .006;
             assert(s.provisional);
@@ -36,6 +51,7 @@ int main(void) {
             in[2 * i] = in[2 * i + 1] = (float)(on * .2 * sin(2 * ES_PI * 3100 * t));
         }
         SafetyResult r = safety_state_process(&s, in);
+        check_note_windows(&s);
         if (!hit && r.active && r.class_id == SAFETY_SMOKE_T3) {
             first_smoke = (b + 1) * .006;
             assert(s.provisional);
@@ -52,6 +68,7 @@ int main(void) {
             in[2 * i] = in[2 * i + 1] = (float)(on * .2 * sin(2 * ES_PI * 3100 * t));
         }
         SafetyResult r = safety_state_process(&s, in);
+        check_note_windows(&s);
         if (!hit && r.active && r.class_id == SAFETY_CO_T4)
             first_co = (b + 1) * .006;
         hit |= r.active && r.class_id == SAFETY_CO_T4;
@@ -67,6 +84,7 @@ int main(void) {
                 (float)(.2 * sin(2 * ES_PI * 440 * t) + .12 * sin(2 * ES_PI * 880 * t));
         }
         SafetyResult r = safety_state_process(&s, in);
+        check_note_windows(&s);
         hit |= r.class_id == SAFETY_HORN;
     }
     assert(hit);

@@ -1,0 +1,15 @@
+{
+  "written_utc": "2026-12-11T18:40:58.537585+00:00",
+  "total_wall_seconds_at_report": 1265.537585,
+  "freeze_sha256": "f2940ac664115af23713ad7a8977ea906b213fa1b78a6fd5e157cdf1a514a9e8",
+  "outcome_sha256": "bcb3155344f48c860e6a67d6567ec6341f2bd93fd5fdc693331cb0a0448d06f3",
+  "heldout_record_sha256": "dfe3edee7e7ee1b8aeb0fb76930d043b8b22ea5285bdbf7de77e9c30f97e2442",
+  "source_sha256": {
+    "core/safety.c": "0cc3d1cc71e3503c21abc8a92d3853c8b826eda9396aaa2d4ea5610075cf752a",
+    "core/safety.h": "de2c51c71d58a582cbf48426681797f2bde8921943f0a24a184c95c2fc787ae7",
+    "core/tests/test_safety.c": "3b3224d0a73c4bc29254e063df61b0efad617ec2b7f597c9b968dc779b99af11",
+    "core/Makefile": "7a5774be0484aaf37a7239ff7dcc93fbade832b4c6cbd6b0ec8b2e9e785dd31f",
+    "core/tests/safety90_eval.py": "4bba7817992dba82044ea646505c76ecdc1354f36e034eed52e44e95a3a3465e",
+    "core/tests/heldout_evidence.py": "daf307066bd47fe35a64c32da11958f16f2b81195c5a95c12949d26ce7b0bc34"
+  }
+}

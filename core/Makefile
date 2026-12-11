@@ -34,8 +34,8 @@ sanitize:
 	$(PYTHON) tests/sanitize.py
 out/heldout_scenes/index.json: tests/make_heldout.py out/detector_freeze.json
 	$(PYTHON) tests/make_heldout.py
-heldout: out/eval_bridge.dylib out/heldout_scenes/index.json
-	$(PYTHON) tests/evaluate.py --scene-root out/heldout_scenes --seed 20360107 --tag heldout --safety-only --verify-freeze out/detector_freeze.json
+heldout: out/eval_bridge.dylib
+	$(PYTHON) tests/heldout_evidence.py
 acceptance:
 	$(PYTHON) tests/check_targets.py
 ai-regression: out/libearshot_core.dylib out/eval_bridge.dylib

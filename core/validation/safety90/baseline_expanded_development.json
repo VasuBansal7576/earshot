@@ -1,0 +1,8 @@
+{
+  "original_baseline_source_sha256": "05df133ca2d5119b3b74407eaf3354be1278462e386752a41a005076a1d89df5",
+  "scenes": 206,
+  "duration_s": 3600,
+  "false_alarms_per_hour": 36,
+  "false_active_s": 75.696,
+  "purpose": "Saved baseline on same expanded development background audio; no held-out used"
+}

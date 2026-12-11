@@ -114,10 +114,11 @@ static int track_window(const SirenTrack *track, unsigned pos, int window) {
         } else
             previous_valid = 0;
     }
-    return count > window * .75 && transitions > window * .62 && smooth > transitions * .92 &&
+    return count > window * (window == 64 ? 0.86 : .80) &&
+           transitions > window * (window == 64 ? .72 : .70) && smooth > transitions * .92 &&
            hi - lo > (window == 64 ? 160 : 100) && hi - lo < 1050 &&
-           turns < (window == 64 ? 4 : 6) && jumps < 3 && variation < 4 * (hi - lo) &&
-           quality > count * 2.0;
+           turns < (window == 64 ? 4 : 6) && (window == 64 ? jumps == 0 : jumps < 3) &&
+           variation < 4 * (hi - lo) && quality > count * (window == 64 ? 2.5 : 2.3);
 }
 static int slow_glide(const SirenTrack *track, unsigned pos) {
     const int window = 64;
@@ -244,28 +245,32 @@ static int siren_fast(Safety *s, const double *power, double total) {
     s->track_pos = (s->track_pos + 1) % 128;
     /* Admit an A-B-A two-note alternation even when the notes belong to
      * separate ridges: an unavailable old note must not erase its history. */
-    double before[24] = {0}, middle[24] = {0}, now[24] = {0};
+    /* Exact rolling counts for the three fixed note windows. Updating their
+     * entering/leaving frames avoids rescanning 1,320 history entries/block. */
+    unsigned current = (s->track_pos + 127) % 128;
     for (int k = 0; k < 24; k++) {
-        for (unsigned j = 102; j <= 122; j++)
-            before[k] += s->ridges[(s->track_pos + 127 - j) % 128][k] / 21.0;
-        for (unsigned j = 50; j <= 70; j++)
-            middle[k] += s->ridges[(s->track_pos + 127 - j) % 128][k] / 21.0;
-        for (unsigned j = 1; j <= 13; j++)
-            now[k] += s->ridges[(s->track_pos + 127 - j) % 128][k] / 13.0;
+        s->ridge_before[k] +=
+            s->ridges[(current + 128 - 102) % 128][k] - s->ridges[(current + 128 - 123) % 128][k];
+        s->ridge_middle[k] +=
+            s->ridges[(current + 128 - 50) % 128][k] - s->ridges[(current + 128 - 71) % 128][k];
+        s->ridge_now[k] +=
+            s->ridges[(current + 128 - 1) % 128][k] - s->ridges[(current + 128 - 14) % 128][k];
     }
     for (int a = 0; a <= 10; a++)
         for (int b = a + 3; b <= a + 5 && b <= 11; b++) {
-            if ((before[a] > .80 && middle[b] > .80 && now[a] > .80 && before[b] < .20 &&
-                 middle[a] < .20 && now[b] < .20) ||
-                (before[b] > .80 && middle[a] > .80 && now[b] > .80 && before[a] < .20 &&
-                 middle[b] < .20 && now[a] < .20))
+            if ((s->ridge_before[a] > .80 * 21 && s->ridge_middle[b] > .80 * 21 &&
+                 s->ridge_now[a] > .80 * 13 && s->ridge_before[b] < .20 * 21 &&
+                 s->ridge_middle[a] < .20 * 21 && s->ridge_now[b] < .20 * 13) ||
+                (s->ridge_before[b] > .80 * 21 && s->ridge_middle[a] > .80 * 21 &&
+                 s->ridge_now[b] > .80 * 13 && s->ridge_before[a] < .20 * 21 &&
+                 s->ridge_middle[b] < .20 * 21 && s->ridge_now[a] < .20 * 13))
                 return 1;
         }
     for (int t = 0; t < 12; t++)
         if (s->tracks[t].missing < 3)
-            if (slow_glide(&s->tracks[t], s->track_pos) ||
-                track_window(&s->tracks[t], s->track_pos, 64) ||
-                track_window(&s->tracks[t], s->track_pos, 128))
+            if ((s->tracks[t].age >= 58 && slow_glide(&s->tracks[t], s->track_pos)) ||
+                (s->tracks[t].age > 64 * .86 && track_window(&s->tracks[t], s->track_pos, 64)) ||
+                (s->tracks[t].age > 128 * .80 && track_window(&s->tracks[t], s->track_pos, 128)))
                 return 1;
     return 0;
 }

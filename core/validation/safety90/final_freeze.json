@@ -1,0 +1,137 @@
+{
+  "frozen_utc": "2026-12-11T18:33:45.894828+00:00",
+  "selection": "trial e: stronger short/long ridge continuity; no abrupt jumps in short sweep; exact rolling-window count cache",
+  "files": {
+    "core/safety.c": "0cc3d1cc71e3503c21abc8a92d3853c8b826eda9396aaa2d4ea5610075cf752a",
+    "core/safety.h": "de2c51c71d58a582cbf48426681797f2bde8921943f0a24a184c95c2fc787ae7",
+    "core/common.h": "e65b3165c20dfed40e98129c0dcfe020024c7d6e11bdebc98a851715d8586151",
+    "core/adapter.c": "9b7a3b8ba9e4e14021aadbdc6d57d1edaf7690ed2eaac0c025360c96f4e8946a",
+    "core/adapter.h": "0695ffe276230b0116c77cfbaace8007f44c06253a6d2154c6e2a88e80415ccc",
+    "core/Makefile": "7a5774be0484aaf37a7239ff7dcc93fbade832b4c6cbd6b0ec8b2e9e785dd31f",
+    "core/tests/safety90_eval.py": "4bba7817992dba82044ea646505c76ecdc1354f36e034eed52e44e95a3a3465e",
+    "core/tests/eval_bridge.c": "73471d09c0de7765b370fa1afaeab803ef5e49087846a568b15c6cf62efd0e8a",
+    "core/tests/bench_safety.c": "868b57fd48bcb0d497eef27555890b85d35abafb6898fa5e73ed43d67f6618d2",
+    "core/tests/test_safety.c": "3b3224d0a73c4bc29254e063df61b0efad617ec2b7f597c9b968dc779b99af11",
+    "core/tests/heldout_evidence.py": "daf307066bd47fe35a64c32da11958f16f2b81195c5a95c12949d26ce7b0bc34",
+    "qnx/include/safety_engine.h": "889ae2e7d05db52c05f2b80ac0966cb7859d3865428bc46d691e2f672fb859f6",
+    "world/synth.py": "74b8831aa58007376cc35751ea90bbf2cc412c3700e55e7c01e6013f0f0a5784"
+  },
+  "bridge_sha256": "9765bc9fbbfd25b4569a9046ce5407592d8df5e7265673fb730385b6c9dfaeeb",
+  "compiler_flags": "-std=c11 -O2 -Wall -Wextra -Werror -pedantic",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.3.2)\nTarget: arm64-apple-darwin25.2.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "dev_seed": 20261211,
+  "additional_dev_seed": 20261212,
+  "final_heldout_seed": 20360107,
+  "timing": {
+    "blocks": 1000000,
+    "p50_us": 4.0,
+    "p99_us": 5.0,
+    "worst_observed_us": 28.0,
+    "over_6ms": 0,
+    "elapsed_s": 3.846
+  },
+  "development_before_freeze": {
+    "main": {
+      "events": 500,
+      "detected_correct_class": 498,
+      "detection_rate": 0.996,
+      "any_danger_detected": 498,
+      "p50_latency_s_detected_only": 0.9364457781663544,
+      "p99_latency_s_detected_only": 4.0375928226790165,
+      "false_alarms_per_hour": 0,
+      "false_active_s": 0.0,
+      "background_unique_duration_s": 396.0,
+      "alarm_free_scene_count": 66,
+      "excluded_danger_scene_count": 134,
+      "classes": {
+        "wail": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.6581581439929852,
+          "p99_latency_s": 2.7636880679042464
+        },
+        "yelp": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.8735893053845327,
+          "p99_latency_s": 4.159312878595077
+        },
+        "hilo": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 1.1010714995086905,
+          "p99_latency_s": 4.186076028039475
+        },
+        "T3": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 1.1720682147029404,
+          "p99_latency_s": 2.181375072022765
+        },
+        "T4": {
+          "events": 100,
+          "detected": 98,
+          "rate": 0.98,
+          "p50_latency_s": 0.7193914198270925,
+          "p99_latency_s": 0.9231195590913774
+        }
+      }
+    },
+    "extra": {
+      "events": 500,
+      "detected_correct_class": 498,
+      "detection_rate": 0.996,
+      "any_danger_detected": 498,
+      "p50_latency_s_detected_only": 0.9484023846584759,
+      "p99_latency_s_detected_only": 3.841263069610003,
+      "false_alarms_per_hour": 0,
+      "false_active_s": 0.0,
+      "background_unique_duration_s": 396.0,
+      "alarm_free_scene_count": 66,
+      "excluded_danger_scene_count": 134,
+      "classes": {
+        "wail": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.6102746011339566,
+          "p99_latency_s": 2.265906504940149
+        },
+        "yelp": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.987941883360949,
+          "p99_latency_s": 3.9964694095796376
+        },
+        "hilo": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 1.1825652361953367,
+          "p99_latency_s": 3.841237194769698
+        },
+        "T3": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 1.1611364164153317,
+          "p99_latency_s": 3.589437957832007
+        },
+        "T4": {
+          "events": 100,
+          "detected": 98,
+          "rate": 0.98,
+          "p50_latency_s": 0.719380401681531,
+          "p99_latency_s": 0.9334265068485841
+        }
+      }
+    },
+    "expanded_background_false_per_hour": 3
+  },
+  "heldout_seen_this_task_before_freeze": false
+}

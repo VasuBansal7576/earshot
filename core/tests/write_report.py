@@ -1,4 +1,9 @@
 """Render actual frozen development and held-out evidence, including failed gates."""
+from pathlib import Path
+if (Path(__file__).resolve().parents[1]/'validation/safety90/outcome.json').exists():
+    from write_safety90_report import main
+    main()
+    raise SystemExit(0)
 from verify_freeze import verify_frozen
 from datetime import datetime,timezone
 from pathlib import Path

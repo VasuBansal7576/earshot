@@ -1,0 +1,1055 @@
+{
+  "tag": "selected_expanded",
+  "duration_s": 3600,
+  "false_alarms_per_hour": 3,
+  "false_active_s": 7.902,
+  "false_episodes": [
+    {
+      "time_s": 217.116,
+      "scene": "scene_0016_home_alone",
+      "class": 1
+    },
+    {
+      "time_s": 1597.116,
+      "scene": "scene_0016_home_alone",
+      "class": 1
+    },
+    {
+      "time_s": 2977.116,
+      "scene": "scene_0016_home_alone",
+      "class": 1
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "cafe",
+      "metadata_sha256": "0f5e7db9b50fcbe732cca6a7fcd323da41c3045fd3a7df2dbd4e4b5e9d6ffe71",
+      "wav_sha256": "b0ba8adb3f4f9044690d41605e9c823f1c382f3298185c52fa0c54a80d34bdef"
+    },
+    {
+      "scene": "home_alone",
+      "metadata_sha256": "f2f35d01b0e96c1a1ddc5fbf6af5b937558246c579d75bb4c120720a65065b4f",
+      "wav_sha256": "ddbf99a610bd081493f0b0d5b195dfa49f42ffe7a43bb71bed69d9934b96070d"
+    },
+    {
+      "scene": "kitchen",
+      "metadata_sha256": "0c1f8adea9cb4a490e8c364094067ff49275fab9f50ba752c5cc0eb1180fe7e5",
+      "wav_sha256": "112868735d06b322d8a5a974b457835a968db6d1dde9b301a54fb902af2d2a81"
+    },
+    {
+      "scene": "park",
+      "metadata_sha256": "c4c9b21626ac6eb40164d491a57f3e5e90d13b6ce5eb7b82569610bc8e1e0216",
+      "wav_sha256": "8e227d1b8df845eac43249e30585d41030a269665f1dc82644846ae67fd485f9"
+    },
+    {
+      "scene": "scene_0000_cafe",
+      "metadata_sha256": "c885c08e36bdf30f05bc7853af44cfda1fa803fca5a82031ca8ad487c2ec6248",
+      "wav_sha256": "e2b9ac3c1acaa47dfafec7f8e0585526881140ae3ad3e043dce2f72142057b29"
+    },
+    {
+      "scene": "scene_0001_street",
+      "metadata_sha256": "15cfe17fb4edf8d6160a8dc50a687731e40c0ccc16915f044d242ebca55248de",
+      "wav_sha256": "033c8262fb7cba1d1fafca6919691f67a6115b517766e07cfca29b0abc341177"
+    },
+    {
+      "scene": "scene_0002_kitchen",
+      "metadata_sha256": "ca75688fb850b7028bb5f7695bbeeeb7c683b53c714338b79a9f607423a64d08",
+      "wav_sha256": "6bba1ac559fa2cbcede22b17bf46576dabd2b0a7fdf5e8fed70ab58a5c3209d2"
+    },
+    {
+      "scene": "scene_0003_park",
+      "metadata_sha256": "adf88d84bc0279a55993b0e910a3fa840e28e0aaf3bc40afd91f74b443033806",
+      "wav_sha256": "18f1ffeac443058a2f5e179b86a86bde630634f7d70dd6619131abc5abc2b5f9"
+    },
+    {
+      "scene": "scene_0004_home_alone",
+      "metadata_sha256": "7b67d3c493451b9603364224a81f72bc849a45b80c66d3f211b2cb4476c5b035",
+      "wav_sha256": "c31457a6b5d82212312720904cd6de1c538ff60e2f619f42241c241253799ab2"
+    },
+    {
+      "scene": "scene_0005_talk_with_friend",
+      "metadata_sha256": "b8c2c480d0a128bdb41959639b6eb0f93f1194da74dd50f2dea6062cd24274de",
+      "wav_sha256": "866eff67ce6c78f8928d4bd63731d9bd307662e69cdf059ec46033e20fa882d7"
+    },
+    {
+      "scene": "scene_0006_cafe",
+      "metadata_sha256": "cc89f616051e4243e47d1c83be146bf98e4598d1c88eb7add6a17eb0fe752c83",
+      "wav_sha256": "3fecb2244b4a442a46521429ab363ce12254019cd88ed5d4c9723d1e0e77bc00"
+    },
+    {
+      "scene": "scene_0007_street",
+      "metadata_sha256": "32c8e28a7129edabcc40764f099ed4e4e51c3161720ccf5b5b355dba9c6a0769",
+      "wav_sha256": "4fe88fff7fce848b66f737762cab06bf7973edaf0bcd0449d8492a48c20c1526"
+    },
+    {
+      "scene": "scene_0008_kitchen",
+      "metadata_sha256": "1e73b86a8e1dba142545b93662f6b9b88d4d73f06314fc949ca8bf646be04155",
+      "wav_sha256": "1bb7e0ed5aabfde6ed25e91d2b1bb1f2f1c63997274402405d674af348f8b1da"
+    },
+    {
+      "scene": "scene_0009_park",
+      "metadata_sha256": "ab1d91175567b7d6adbd45f8340fb5c2b85a827d0c8cfd072b8f2ac0c66116e5",
+      "wav_sha256": "55a6b63359a21c35e56400eee2fb34eba17b7110afb21542c24b0a0898f32c3c"
+    },
+    {
+      "scene": "scene_0010_home_alone",
+      "metadata_sha256": "ef088506c5038916dfae5019ab89d1218b273665a9e8e36bcfdadf754b8995c1",
+      "wav_sha256": "31eae67f893dee7e42a5b9c292b12eb347a23c676655b04b038b48e518403795"
+    },
+    {
+      "scene": "scene_0011_talk_with_friend",
+      "metadata_sha256": "90a5dea2331d4a2748bd6cbb9fb05de6677e97f839a2e7d86953e3626874094d",
+      "wav_sha256": "9c33470084b36c354f02a55c891b591dd26c46a31595a060995e9ef516c6a2d9"
+    },
+    {
+      "scene": "scene_0012_cafe",
+      "metadata_sha256": "b5d90a5cd51989f79d2f433c434ee48a8d4de41ed4c110c4850435f8b388f39a",
+      "wav_sha256": "6247b499c0bb4c528d12d32afb5681721e22531367843474f10bbe6bc1f253d9"
+    },
+    {
+      "scene": "scene_0013_street",
+      "metadata_sha256": "42469007ed0458432ba44be9ec0711546c1abedc37663f3ba13208cccb204518",
+      "wav_sha256": "2847419cb8e9e06d30dfacf6026749a885208f984c024d95b269e511290bbfd6"
+    },
+    {
+      "scene": "scene_0014_kitchen",
+      "metadata_sha256": "971e3f0eba630dc1c999ea41f194820cfbdaaea4449ef467d555ab7dd258c607",
+      "wav_sha256": "229138d46efbd40946ae32e2dda3dad74077348de48bd3f1f832f8588e773939"
+    },
+    {
+      "scene": "scene_0015_park",
+      "metadata_sha256": "9187996e14d151e5ee73de0bca79353b17312ccef11af28d137cde1adf91fcc3",
+      "wav_sha256": "8533cac9aebdb1976a796ac4c8abd39984807d853418cec02acac56eafb0ccc9"
+    },
+    {
+      "scene": "scene_0016_home_alone",
+      "metadata_sha256": "3b5e4be025bbd42f0f1e9a951cb607ef24386e80a91feb3287d28aa0a36582cd",
+      "wav_sha256": "8840881d736868014f63ed66937a887716089b32986029e673677fa3ea6f6ece"
+    },
+    {
+      "scene": "scene_0017_talk_with_friend",
+      "metadata_sha256": "75e5bbb895212652421c537946bcd32d5a3430a019cbfbff888d043b6e74bbd1",
+      "wav_sha256": "359d0a107bd209c1af9294100c39bd1bb82981c592693d390466966d06574aae"
+    },
+    {
+      "scene": "scene_0018_cafe",
+      "metadata_sha256": "4075899ef37a30a28eecaef987055e5151c94f754bc4929da86b7281dac429cd",
+      "wav_sha256": "21dd3cc1eb80c9b6dae5eff9158448a9f0d69c36b4ad8426104fab498a5bbc14"
+    },
+    {
+      "scene": "scene_0019_street",
+      "metadata_sha256": "48bbef06a2c07b39539ce9f56b639f8f46467b5c58aee1ed6c2b478149f5a21f",
+      "wav_sha256": "3e4c08d879d69c93683b6b19e32d97132092711a313a5ee39e334b2103c96fb8"
+    },
+    {
+      "scene": "scene_0020_kitchen",
+      "metadata_sha256": "392325d78a168eaf7ed942551aefb4a742c051e26fdd10412dd0efb60688a845",
+      "wav_sha256": "f9507216599bcaa48e2c4382aa35bc908616ea5ff2028cc4d6f8603b50baa56a"
+    },
+    {
+      "scene": "scene_0021_park",
+      "metadata_sha256": "18f139a2acba1c28ac6bfee0acad82d2e22d5171e392f92c7ca3515bc4fcb224",
+      "wav_sha256": "d968f51865e37fbbd32ba1f16aee935431daddcf3efe5994790c96bb35467f54"
+    },
+    {
+      "scene": "scene_0022_home_alone",
+      "metadata_sha256": "e533673b27dc078455fd068f56d88d18b8bb35017ec01e1bce6dfe42663e9489",
+      "wav_sha256": "2c41ecdbbfdf7909a6214e03794e5b6e249152a46c587aa86eb3ea959b480306"
+    },
+    {
+      "scene": "scene_0023_talk_with_friend",
+      "metadata_sha256": "f8fa0757a4a5effc6414544dcd10ee816e720cbfcd10cc9aab31ae84c33e3f46",
+      "wav_sha256": "e4654a0bf0dbff12aa95b10d2ca350ed06707deefcc024ac431a9955d9ab213a"
+    },
+    {
+      "scene": "scene_0024_cafe",
+      "metadata_sha256": "85ac2918acb2b13c508ee0ee50544fed00b8b63d3b73727a25faaacc6cb85697",
+      "wav_sha256": "9f6e630742015ec616e1dc2560c3dc49ad6149ca6eebfdff6f6ce2644b1dd78a"
+    },
+    {
+      "scene": "scene_0025_street",
+      "metadata_sha256": "10457653a0de7ccb93f6b44f08e1a44248f9a8765633da5975e199bab140e3b8",
+      "wav_sha256": "fb8f954781c9f59bcf41da5b5b591fc66d4f71038c02b949ba61e7e0817474a5"
+    },
+    {
+      "scene": "scene_0026_kitchen",
+      "metadata_sha256": "2544498595a9ab2dac16268896f8b3d52f8d9cf2b9eac75638f537d0f71f6cc0",
+      "wav_sha256": "18a5ccde961c48c96db55ab971f26e21dca0ac6f297b869de77500c916fdf747"
+    },
+    {
+      "scene": "scene_0027_park",
+      "metadata_sha256": "8552b1040c722d0c9a16dd13ff78a3b6625deb142ba200386ab8a6a682df1a8f",
+      "wav_sha256": "33dbef54bf3eaac6524d60d4c9f58241eeb299f3b2fda02c5f44119711a2acfc"
+    },
+    {
+      "scene": "scene_0028_home_alone",
+      "metadata_sha256": "86e5d1adcc8baf1f1bd09e339a112b53a19e8fc6b6ad506e911973ade019238b",
+      "wav_sha256": "0c735207b03543becd1fae808c633b0de316566f9c4066cf3f29c807d289f903"
+    },
+    {
+      "scene": "scene_0029_talk_with_friend",
+      "metadata_sha256": "cb250ef96783c8d29dff3fe844faa8e332d8c5e4d09a9e6a0f76853842d0d0c5",
+      "wav_sha256": "f66137308675daacece41ee570f179f43021ac195bd914cfe2e8b3f7341fabf2"
+    },
+    {
+      "scene": "scene_0030_cafe",
+      "metadata_sha256": "3575ada0ee59d2b0b536d81e82d821f5a82d89bf14e7cf4a031723698a18c62f",
+      "wav_sha256": "269dc2bb5a7830f85cb7b3e068ebdc6d731c3abbf5e0919904e3881987cd4c0a"
+    },
+    {
+      "scene": "scene_0031_street",
+      "metadata_sha256": "91cd143107f7a9402ee08c0dca622666e236f063e0f620c112c81983d9b7f529",
+      "wav_sha256": "1dcce9e1a65943e1b3548b240196e2099a877c17c604aa7427bd8507169922ca"
+    },
+    {
+      "scene": "scene_0032_kitchen",
+      "metadata_sha256": "74b6a384678f9d5117df375f7b0b682dcd7dec6b3d9430cbba9b949c543f5e6a",
+      "wav_sha256": "cf08091cb91384076e4ec8d090e8796f5f920bd70f02df0722dda42d691111ac"
+    },
+    {
+      "scene": "scene_0033_park",
+      "metadata_sha256": "aa39f29f4f284bf87e4e72e727ddece9a62c6c67dd856120c7fa3dc6ee54d75b",
+      "wav_sha256": "4b9a7923317f3511b440c865ce39ada13d4599ba0135de837dee008ecde1840e"
+    },
+    {
+      "scene": "scene_0034_home_alone",
+      "metadata_sha256": "687329c9478fdfe3ff080abcd32ca33ef5b4de0fc363ba729332943fa02e8254",
+      "wav_sha256": "d92c6955ceae5557faab10a49f2f98db51f6deac11b1176f63df3e1b814a6ea0"
+    },
+    {
+      "scene": "scene_0035_talk_with_friend",
+      "metadata_sha256": "401691471fd6048d3a26f56260e486087c218a7d6f7a3e187bdb5d4150c90de6",
+      "wav_sha256": "b4750dc186244782fd4e841a0ec69a6f1dc68b2bbebfff10766ee016281d0011"
+    },
+    {
+      "scene": "scene_0036_cafe",
+      "metadata_sha256": "5b5dccc44c7a2f0595a1e0eaf7c4e6414f6e03430ea48bccf20dfe4a0043a722",
+      "wav_sha256": "c31511a81c81d5740260b96ac5ce8ea6dda7a1726339ac4953be10971da1a741"
+    },
+    {
+      "scene": "scene_0037_street",
+      "metadata_sha256": "200706c3cb5b9738d53d991007296729494fcdc1d3277b7afbabc27f9993cad9",
+      "wav_sha256": "45411c98db26178c59d4ac980f17e9d2a3b847e06f5d4403ae4e3bb60572513b"
+    },
+    {
+      "scene": "scene_0038_kitchen",
+      "metadata_sha256": "0586f1a19b86a84fda7d9fd076ef07a8d4b53a2441a1109917cf2165702b8b57",
+      "wav_sha256": "d46055e8bcf81e19ff9dd0824ee36369d87e9c99c1451a435c401896647280e5"
+    },
+    {
+      "scene": "scene_0039_park",
+      "metadata_sha256": "393a6a70aa6f3c8bf0288629ca86b90828a208b5aa769fab6c3ef0ecefb36abf",
+      "wav_sha256": "7a76ac616c00f8e5bfc6eb1dadac836fd5216ce379a1aed9ec3642ea570a2bc2"
+    },
+    {
+      "scene": "scene_0040_home_alone",
+      "metadata_sha256": "f9fb930ada03db598f85a1b2d9b0583fa941a0185be31483dbf567c0c27fe312",
+      "wav_sha256": "917ad9f7bf46a0d850a479b6a8284b3a3004ae718c9790f3bd097b9202c14b75"
+    },
+    {
+      "scene": "scene_0041_talk_with_friend",
+      "metadata_sha256": "133ca834f17fc8777d7be8cae90ecdbfb6ad429dd2cc1f86e86f7920d6162789",
+      "wav_sha256": "a40f4aa5c1d5ef9e1b1449978852ebef6447d05e4e20f55866202df05cd7259e"
+    },
+    {
+      "scene": "scene_0042_cafe",
+      "metadata_sha256": "5237f80c1a0fee612db71ffcb24c1b19db95291f9af8a9002b1f24029cf45f56",
+      "wav_sha256": "c3c0a50e858aeccc3c02bb4bcb3aab993d45d387e19b2ad0531853f09984d95c"
+    },
+    {
+      "scene": "scene_0043_street",
+      "metadata_sha256": "93988f6dffaf6d8066705a6ee648fdfcdf72469621279d0dde75d624ce634775",
+      "wav_sha256": "9ba9ebfe2d340d0a9f1891407abdf658e03e33fa0bb57d19e1d0517acc562d4f"
+    },
+    {
+      "scene": "scene_0044_kitchen",
+      "metadata_sha256": "184284ed8cbf6ef859a26c276334b2f1239c4a450016a6b50e4ce654afa432b3",
+      "wav_sha256": "42a4d4048f006d31c4d565b3b761747445a14a6ecfb0e77673aed4674de5dde5"
+    },
+    {
+      "scene": "scene_0045_park",
+      "metadata_sha256": "941d7e6edb286a641b0176577229da264f948b5bc6c8661de05f2c2a451ab775",
+      "wav_sha256": "708857fe8c79e098d1a85f1b544830e8e4640bb95eed164fba12d821d5800680"
+    },
+    {
+      "scene": "scene_0046_home_alone",
+      "metadata_sha256": "323023321dfed46db387d16001fbb2e07c4045b6b7f11fcec2a577a6b5e5a4a1",
+      "wav_sha256": "6e04ccebbdc586b4fc103f2ea52fe7e8033f6ae95d44e55388a3310192274b10"
+    },
+    {
+      "scene": "scene_0047_talk_with_friend",
+      "metadata_sha256": "01387c15a76771e6fa49faa6e93c99d4d5b87ec0b01533a1c7fb0c761bc24a89",
+      "wav_sha256": "232c338f66130b8f4a6e8c7d3ce678aafd5664299008b6bd4e16911f176cc24f"
+    },
+    {
+      "scene": "scene_0048_cafe",
+      "metadata_sha256": "dc068e938145955c28c246499c2bb33c082288e19561901d846327d94a1b81f6",
+      "wav_sha256": "5ff796b7011aa17989f9c5c487304c623455486c3049683b626aabe548f06980"
+    },
+    {
+      "scene": "scene_0049_street",
+      "metadata_sha256": "f020fb8582334f0dac8a4448fa9c753f5c075941aca1ab2d847680cfed836ccb",
+      "wav_sha256": "c166f8136e2551229b5bcf3dd432f546fc4dfd5830bc15e866c4a9c5bf3365f3"
+    },
+    {
+      "scene": "scene_0050_kitchen",
+      "metadata_sha256": "6bb559c4557731783dc3fae04391a20258d60c8559f1cd605b99b8ea54d69af6",
+      "wav_sha256": "73be11512e820404fedda6a83444f9ae4fde54ef987b5d20fa965e9bcd4b90b3"
+    },
+    {
+      "scene": "scene_0051_park",
+      "metadata_sha256": "fc817ec6924e5773e0099a909907d1ca03012feb0efcacd4ba08cd304266028c",
+      "wav_sha256": "04c8dbdc703a53fd2a750a1c683b2e8148e68fc05b77dbb6c40a34ad5895da7d"
+    },
+    {
+      "scene": "scene_0052_home_alone",
+      "metadata_sha256": "f51930f119084c4b8607df7466b2439bb2234082ff0521fa036f6715687c1b8f",
+      "wav_sha256": "a7ead5970624999eeb8ce81e7c29c729fc0b3bce5dce32d04a484399141175f8"
+    },
+    {
+      "scene": "scene_0053_talk_with_friend",
+      "metadata_sha256": "8097f9b6eac1efdaf56d2a8667ba5d493f46509c8a582a60db1780d6a6a04b69",
+      "wav_sha256": "ef9f5da7c428400e9fcc2af6cda740d4a9b8591d4e2948224742fcafe4d72514"
+    },
+    {
+      "scene": "scene_0054_cafe",
+      "metadata_sha256": "46c32aa45a647276c8d686fff170a9abd42ab34d6333026b76e1d6f6df8001be",
+      "wav_sha256": "5b6d5cc5d68c0657fc5dc71c62a496e8f113df7e6903939a99298581dce5977f"
+    },
+    {
+      "scene": "scene_0055_street",
+      "metadata_sha256": "0445cbb72233819e1ce18062983568c34048102a8850f37616a2f55c833c67b5",
+      "wav_sha256": "0ed765735dadc6074f6b37db1a0463ec75da9ca88219c10f6fe532b85441b7f4"
+    },
+    {
+      "scene": "scene_0056_kitchen",
+      "metadata_sha256": "13a614188f87f70fa960b83cc0219fa9d7fd27672b4ed595956f9f00b9313c87",
+      "wav_sha256": "9b81ae00aeccb83d240d7887caa0a6e14e7454f1caf4ba53004f8157b71c3356"
+    },
+    {
+      "scene": "scene_0057_park",
+      "metadata_sha256": "55543ccb8da6aa70e4fe3bedef1464513a9b092f9b12f13bcee909563021c6e0",
+      "wav_sha256": "9ca05c71d9bf846e612f6ab07861c0bb3bd527cd041676c0047fc05cc0f24c8d"
+    },
+    {
+      "scene": "scene_0058_home_alone",
+      "metadata_sha256": "bc41966618d8fbae3a57435597c6f982db7e25cd2ecf7bfbe511599777d644e1",
+      "wav_sha256": "215d4f3320f6ef354bb588ca23fbd839c83be59e4add3822665947c1edd03737"
+    },
+    {
+      "scene": "scene_0059_talk_with_friend",
+      "metadata_sha256": "b37257f99f439eee845f3d66460ab0b850f8430f851677c716c7a43215ce8a58",
+      "wav_sha256": "0fa9012aef28d5ff1156ee94efdb0cec3578f6fcb3478031dece566f8eca69de"
+    },
+    {
+      "scene": "scene_0060_cafe",
+      "metadata_sha256": "b083e300d3e3492287be1d2bb7eb53dcda3f414a2786c572a63dbfa92c8322f5",
+      "wav_sha256": "7ee1b545585bdfd964472522a792f398d4685a6680d923f50230cb7bc7f16aa9"
+    },
+    {
+      "scene": "scene_0061_street",
+      "metadata_sha256": "74c1636eb4da4f46aae154d20c3fbdecde21f181257ad1fe2fa6aab8f500f0a1",
+      "wav_sha256": "6f1f41f1a922ebd8010e1d621bf069a2afdc623858e720bc4bf4f657bcd1c9ab"
+    },
+    {
+      "scene": "scene_0062_kitchen",
+      "metadata_sha256": "7de6d51809fff026f8c4d87901016f57f0c759c70d7d8652b13b8125af41ab9d",
+      "wav_sha256": "e3a30abc217cbbb65a6ec8e920f283986d8b94e41b610ca7639a6e076634ef22"
+    },
+    {
+      "scene": "scene_0063_park",
+      "metadata_sha256": "1ed70a56e35a22abbb1cadd46e283728483085bb6880318277ecb9f5c2a631c0",
+      "wav_sha256": "aa0b9b4ed15555b7a341fa0902f3efb3e4bb9e24274842bf6eefbe3c689523d6"
+    },
+    {
+      "scene": "scene_0064_home_alone",
+      "metadata_sha256": "f0cc641973aa866d3ce1ab2571e0c224e7beb2e47b936ca36b636773ac5d44aa",
+      "wav_sha256": "e75c3cd37c6eee46c60617f124f569e2c38ee7ee4abd325f6951018f80056ef0"
+    },
+    {
+      "scene": "scene_0065_talk_with_friend",
+      "metadata_sha256": "02d8c3a9c438bb61f966763c447c557e5b69ef5a259aa4e7f1a93cefd811d8c9",
+      "wav_sha256": "03ad7182df404ca3a2da8e6af3f57e416f408c2876e64db2fc76fe67ee3e2909"
+    },
+    {
+      "scene": "scene_0066_cafe",
+      "metadata_sha256": "29356ec366a512eefba29670b5c2fbd29faec2bdad7aa772bc8e537179922374",
+      "wav_sha256": "388259480677899f3d63cf739029e6b987b45d26db712c828d6b7c5299f268e8"
+    },
+    {
+      "scene": "scene_0067_street",
+      "metadata_sha256": "08c4d4fc5fd1ae47ac8eb1d37439c70ef17244973f6e6f071be4b745f07ec74f",
+      "wav_sha256": "57d5e8cac7c93e43a6125e6e0b2f678ca450563ae09e1e46fc990db62ce6c70b"
+    },
+    {
+      "scene": "scene_0068_kitchen",
+      "metadata_sha256": "bafb0c592148a11a558426da6f40f1eda47b4eb7a884ebe988b63f9aceec28bc",
+      "wav_sha256": "929e4b9b28b4f7215e275e08cd0e7845221041a27738cd4728cee237e61848a1"
+    },
+    {
+      "scene": "scene_0069_park",
+      "metadata_sha256": "493256a3b6cdd8bf2b7f0b709860cf8503d2183a120e0ed528e6f3e42027ce3b",
+      "wav_sha256": "7b484c57626c04b188c8448310a4cfd1006be03bd4ec4d403a440609d12428c9"
+    },
+    {
+      "scene": "scene_0070_home_alone",
+      "metadata_sha256": "db9f10d1f0c9a32bdde959b1506341bf12aaf26eaec6186f0da73f8f8c16ec1c",
+      "wav_sha256": "b591d02ba75bb52a22578d500bc9a68bd0a304589c7bea497d4092e616c43b42"
+    },
+    {
+      "scene": "scene_0071_talk_with_friend",
+      "metadata_sha256": "fd03b5fc79897d5de1b76ccd9d324c7c3dee8adc257dedce11bfc87d8ba01076",
+      "wav_sha256": "cccd9757f9776b8e63019dffd5affe22069dc8f20d23dfa7d49471b881d6a60c"
+    },
+    {
+      "scene": "scene_0072_cafe",
+      "metadata_sha256": "3cd94175b4c132b21429521c9691be1c748c644d7062475da70bdd1f7ec80569",
+      "wav_sha256": "e412f73520b611cf6c0534d35875d32b3de60dba9b35cee33df1edc5ee74ed98"
+    },
+    {
+      "scene": "scene_0073_street",
+      "metadata_sha256": "b7872539d16684d4c7047da387e0f59b608a23a98782de4f84532c1edf06a4a0",
+      "wav_sha256": "d5f701f0b6a1c6a2efd315ef9ff4c3947083a33f6abd6fe6733ee5794f892cc5"
+    },
+    {
+      "scene": "scene_0074_kitchen",
+      "metadata_sha256": "fd10994e8f74461ee715263d7563fb16a318392f36a965e3ac4fbce406bada92",
+      "wav_sha256": "bea0eec59126d4fd4a26cc5b83f1d6473d548cdc4268658c1351f04b16a3054e"
+    },
+    {
+      "scene": "scene_0075_park",
+      "metadata_sha256": "5c820667f6b68252c29835493af15df45fa689d5ae7b06ff2898061601a1a799",
+      "wav_sha256": "65125ee5ed1e7f12103fde5d0949ef533a810e7e14ad833c6881ca6c6c558aa0"
+    },
+    {
+      "scene": "scene_0076_home_alone",
+      "metadata_sha256": "8b79bd298242d53c90a24eac576ef84300d30c393f8b61acec49a323b3076e69",
+      "wav_sha256": "3cf0699930cf39944cc1f2eb66437487f1d197c18639c7450d983ac374096e7b"
+    },
+    {
+      "scene": "scene_0077_talk_with_friend",
+      "metadata_sha256": "bbbe83138d7ca9158c6a930751a955efaec7c21a568c8b73318b63fc45de5d9f",
+      "wav_sha256": "414d984e58cf8ece00eedd7379c200353605bb98152692efca05519700c5142c"
+    },
+    {
+      "scene": "scene_0078_cafe",
+      "metadata_sha256": "72d3a8985230c8bdbcd68de84b580282f9d2f7ff42bcf63f121c73a983e2c011",
+      "wav_sha256": "2838b43da1addf22de095941859ef074f7aea2b4e3ba758d89e36842e77602e7"
+    },
+    {
+      "scene": "scene_0079_street",
+      "metadata_sha256": "c25abc3d536ee37ee63a07d1b3070cfd9903ef37de8c456c2e8f5e44935212e7",
+      "wav_sha256": "0883e1cdeb32c608f1e7cbf78498d9847dafbdc8f86bb8c426bc14e6be146e29"
+    },
+    {
+      "scene": "scene_0080_kitchen",
+      "metadata_sha256": "0e8a75f3ebc42cca1b7824b09b5bae0c0c6e03ed40145ba45f3b78df8b19ed73",
+      "wav_sha256": "0df98ab5bad55b701ec4171e0fd6d85c642fffe8aefe7a114fc41ce7ab28a572"
+    },
+    {
+      "scene": "scene_0081_park",
+      "metadata_sha256": "b8c09c8522e1e2ab0059db588c508a1c96db4743de4e11d2667558fc78e6d22e",
+      "wav_sha256": "b13c7505292e205e4a7c95b9fd11a92040a46e3f2ee5395f13b191448ceef503"
+    },
+    {
+      "scene": "scene_0082_home_alone",
+      "metadata_sha256": "da736b80dc9f01777e635b03fe6490e133017d8782f8d8b91a43d9436d22b5f1",
+      "wav_sha256": "21f1bbfadb3fb175176e5949fc04865c3a1c2a6cca9acc9a3d9f21082ed98b86"
+    },
+    {
+      "scene": "scene_0083_talk_with_friend",
+      "metadata_sha256": "7a952120f43bf3903fafd2d8db563838fa2dfd1d1d15da4c3e23112d5406bef6",
+      "wav_sha256": "3921d438bfdcf3e9534cd96283262f7feb3102de9178cc751d4e69ae60838d97"
+    },
+    {
+      "scene": "scene_0084_cafe",
+      "metadata_sha256": "c6d0d969208fab4cf67da88c143e209217c17a065891358044dea346411a71d4",
+      "wav_sha256": "2b897ca2743512538b752fe94ff7afa11dedb880ed96aebc115d7f2c494f070b"
+    },
+    {
+      "scene": "scene_0085_street",
+      "metadata_sha256": "85468b96d1ebdbfae73bcf2bc6b6113034b618fc22e034ea8f869a2332ec4c14",
+      "wav_sha256": "e9533847dba46419762b22911419c792d641f79ad3f7661e5377bd504d7a3fd3"
+    },
+    {
+      "scene": "scene_0086_kitchen",
+      "metadata_sha256": "0f063dbe701d9d3c99f14ce43509cbc596b9ebc9488ad61c8ffe87105fc6bb91",
+      "wav_sha256": "9763c307165c380d1e083c85651737be8c075c356cc5c7d97ad9cc4ae698948a"
+    },
+    {
+      "scene": "scene_0087_park",
+      "metadata_sha256": "4da6277e2495764a773fa211584c250e853092f25cdc7fef8d5caf6e53de4a27",
+      "wav_sha256": "a89844d793ad8704dda079cacfb66ea6504790f4294c3750214ccabb531a9d84"
+    },
+    {
+      "scene": "scene_0088_home_alone",
+      "metadata_sha256": "d0e52d196e3c085b48ed31902c8cf358f07ff7396b939431be00f3bf2db517ec",
+      "wav_sha256": "fa3da88e40a562a99363348f4510acb429b3941cbf8fdc38969be2216c8c3781"
+    },
+    {
+      "scene": "scene_0089_talk_with_friend",
+      "metadata_sha256": "1defe9b8e8c84586e15caa91a60137530e7169a8d632ccbc2fe601f2eea2a555",
+      "wav_sha256": "16ee610bdae73ce424ce11ab4870f51adc22102e4670ab3934f6722c35486c87"
+    },
+    {
+      "scene": "scene_0090_cafe",
+      "metadata_sha256": "369d50052965bf1d497f1bc1e8554b4d425c9952342d98460f8393089987b94f",
+      "wav_sha256": "ff494c73f47caf09c87fbf58f6fa8c4b04f98198714128ea39b8457024050f72"
+    },
+    {
+      "scene": "scene_0091_street",
+      "metadata_sha256": "eae456e67c7cef06ec644e5a8792cff22387e779a2f9ddf4c925522a601390cf",
+      "wav_sha256": "0683f1104d62a24987329187e1c2ff806456a89759ac2c795ca432e19d4d3dea"
+    },
+    {
+      "scene": "scene_0092_kitchen",
+      "metadata_sha256": "824ce8a882b2212a5d147d42e83c0d72a4ab55a3611fc80d0c5d4184c5f4bc9e",
+      "wav_sha256": "79851e4be68125c46c021f583109f1330d4afd1f3f2b4f45b653559adc67e6db"
+    },
+    {
+      "scene": "scene_0093_park",
+      "metadata_sha256": "2d045ee876b3652650824658e90df8c25bacb958a8cf4cca5a7bf1f5ab55245c",
+      "wav_sha256": "9c8ffabd16f5afa4130a3162ad00356374d458b8c61a85310986190bda1f9d03"
+    },
+    {
+      "scene": "scene_0094_home_alone",
+      "metadata_sha256": "7c46dfe6689b82943413027005166d577c9ddb60eca3356d88e22efb5aed6235",
+      "wav_sha256": "02976d741c2639e6ebded035d47cd7273523f3e025dc9eb37b2bfa36aacbf531"
+    },
+    {
+      "scene": "scene_0095_talk_with_friend",
+      "metadata_sha256": "ba94d322f364865f59541fcf7f8060d2ff20bf6216b50956354aabb80cedb335",
+      "wav_sha256": "444f6970f5df06307c2b181657c16a1b47102188d331379ee1108c818c6f119b"
+    },
+    {
+      "scene": "scene_0096_cafe",
+      "metadata_sha256": "608992fbe9670ba5d6cbef0e8d188e9c90422607b22ae2952e4ba717c8c03162",
+      "wav_sha256": "21936019b7f0e7e290be978743f28d7100059d98cd4f7e80761d6ab9008441bf"
+    },
+    {
+      "scene": "scene_0097_street",
+      "metadata_sha256": "59a181cc77c8128fae6883ee363bcd5a868c97d393458c3abf41ab52d197f8be",
+      "wav_sha256": "7ced87f2c1bb2f440b1e1f492b5172015a0955326ee9f2dad81ac1d66edd44dd"
+    },
+    {
+      "scene": "scene_0098_kitchen",
+      "metadata_sha256": "de8e3f7bf6ecbd2de60af34ad39c818771d891b4de85eb920f26c5b271720750",
+      "wav_sha256": "ff992bdda51fb442ef09d8bf3ef88ec8e69e5fcdfcef70f8870484dd4e857b0e"
+    },
+    {
+      "scene": "scene_0099_park",
+      "metadata_sha256": "887b7766ba357fb595334948b189004a2abd5782e06fdb3c5dc69038389d5224",
+      "wav_sha256": "6d6e01b5bf449df92a7e855b0ae0f9a4def6e6dda362924f4c49ef0a7ac8e512"
+    },
+    {
+      "scene": "scene_0100_home_alone",
+      "metadata_sha256": "3e540c59ec91df92ab948697352ab4e4063d15731d1766be9204a9c69a959e47",
+      "wav_sha256": "c919274032f2b0e4bc3eda39d88a66956fe2cb991968cf0ebb7d4d0e80a7d3a9"
+    },
+    {
+      "scene": "scene_0101_talk_with_friend",
+      "metadata_sha256": "54d3b770476bcdea4150ffec7076bf6a16f7b80586697e62357318f2a37bf631",
+      "wav_sha256": "a861509c48780454abffc4901c027360092222bf49fad5ad4d9d7ab32d54541b"
+    },
+    {
+      "scene": "scene_0102_cafe",
+      "metadata_sha256": "e1e48c2ef3e9567563316478dcbd3ce93ec86a437929f998c87682467fddc224",
+      "wav_sha256": "1fae86adf3fc6db7dd17e1174886e963bca1a336ed99aa59acf384ab15d4e61f"
+    },
+    {
+      "scene": "scene_0103_street",
+      "metadata_sha256": "3f52af7301d3cfb13c234d56b6b17943b172d2fd7d878f5446b2529a0d7df847",
+      "wav_sha256": "0b68b84c840683a09328248d3deafef16dbd95e8ddc46a792723dac0634b8ce0"
+    },
+    {
+      "scene": "scene_0104_kitchen",
+      "metadata_sha256": "abe6e84cc7fe6dbf4df4c32b35d948aa306b2a80b352072cb201de66082ef6cc",
+      "wav_sha256": "e0f33f55dc1e55160a718f2f8792edf8c76593aa309ed4083df0f838ff3ea9f5"
+    },
+    {
+      "scene": "scene_0105_park",
+      "metadata_sha256": "c34e9495307ca209ae37f72ab885546b407b8252e92749a9595879d8b7afe91e",
+      "wav_sha256": "a240a12772f101686c0d6771c33025c4406ac4f837cc4f1e4c3b44b422012151"
+    },
+    {
+      "scene": "scene_0106_home_alone",
+      "metadata_sha256": "54a2f1376785bf761c295356466e45dddb1108187d863f1c0da81cf592e02f45",
+      "wav_sha256": "fd342944de18b7ee1d163daea37c211ae6be6da278a5d5e3dcf2ac2d038f3e06"
+    },
+    {
+      "scene": "scene_0107_talk_with_friend",
+      "metadata_sha256": "e07a32fd6f3818596bbbdfe89046840a958323dc0446cbcc8dc79a0a50bee8e6",
+      "wav_sha256": "4629b3e8ed53e2af16661c512dc0bf6afad513cccb16b12a5866e60cb2117eb7"
+    },
+    {
+      "scene": "scene_0108_cafe",
+      "metadata_sha256": "47b43a8a834f42404459605be4cb9f75e1f384df701b1fb76b2d0ea4d4680a1c",
+      "wav_sha256": "392236b89fdccef56d56f852ef9b0cbbde9db09b0f44486c870cd6f2324e9684"
+    },
+    {
+      "scene": "scene_0109_street",
+      "metadata_sha256": "a17ec4821d8f8fc287547a4ccc603d0a58a4ffbf0147cc5a7e80da2a1cda4f15",
+      "wav_sha256": "3dd782b7fb73140faba421f448c36282b0d6fa8623cc109685ff05a9e5278d08"
+    },
+    {
+      "scene": "scene_0110_kitchen",
+      "metadata_sha256": "3060e4083b6156a67736e80cbbd5f63b8e6726eea81c1a32ef5bec4f95e11f0d",
+      "wav_sha256": "b55a4a1c4339fbda7be8ed9bf845201318c2afd500814f181973a7a1b3a94344"
+    },
+    {
+      "scene": "scene_0111_park",
+      "metadata_sha256": "d0f31221fa0a1cdfe60ed56acdc5a919697d23c96e53193d71f89db0bd6216bf",
+      "wav_sha256": "9964cbd53504b4e2dfe55d354273f2ffcb171200f1b6fd119565d7c29099ff99"
+    },
+    {
+      "scene": "scene_0112_home_alone",
+      "metadata_sha256": "6969221282dd5935595bc8f702ec0d0381d975d8bee19987200d668932fbcec3",
+      "wav_sha256": "f390e53aaf5463407d8afa62ac4474441ca64ea181438e021fac516c3a7ee49c"
+    },
+    {
+      "scene": "scene_0113_talk_with_friend",
+      "metadata_sha256": "391bba42830265354d3fed5fed478db2954b9fab15f96784e1698ebd34e44479",
+      "wav_sha256": "7449db1cc2434fc5d0431db2aa8a886c62930133e8832084dd591a0d8b9e0dee"
+    },
+    {
+      "scene": "scene_0114_cafe",
+      "metadata_sha256": "f3cca165053ed22d4f49c4c83444a2381f341ae0760853a6785042be328dacb7",
+      "wav_sha256": "a83b47b066864fcc286d1d49854e59d898abf34a3cb07e5fb29e8a38890daa22"
+    },
+    {
+      "scene": "scene_0115_street",
+      "metadata_sha256": "0f700549c39c09de0a3cd2c4532ceb0fe919a6bfa7adc00d41a97145aa9c1dfc",
+      "wav_sha256": "643e1ec5aa6c5c2bf1adce020660c420123e3b693b99e913f79577d097b883c6"
+    },
+    {
+      "scene": "scene_0116_kitchen",
+      "metadata_sha256": "fcfd5c881292dc0965e94746d317310758be8e11b5e3ac014bbe61d04c045588",
+      "wav_sha256": "2ecaf883e86bd4cad799fee979c5305296e95d3efa3c0a80ae2933bee981674f"
+    },
+    {
+      "scene": "scene_0117_park",
+      "metadata_sha256": "37819f57f5b0d52213429e27c9c2e5609ac7131de75d572a34971cc71b231ba6",
+      "wav_sha256": "f53852b271cc41747c06838dc7ae338015d2f1aebbd0a1b009670d6d83117162"
+    },
+    {
+      "scene": "scene_0118_home_alone",
+      "metadata_sha256": "a20d4a0c1d6acda02c68018516c2df3817d5a3aa20fc6e882619bc06b3a634b6",
+      "wav_sha256": "b66d985ab142e425ebe1e853c505317e285491be1f63197305f6aa2851546565"
+    },
+    {
+      "scene": "scene_0119_talk_with_friend",
+      "metadata_sha256": "4a2f3ab85e9e3f970c1703923cfe534b59a271b01ae5805cc652a56c91be36da",
+      "wav_sha256": "b8c4e7dd1267017a1ba2d12fb28a7fd8ae7b725a2b310dbb82822fce898a2fff"
+    },
+    {
+      "scene": "scene_0120_cafe",
+      "metadata_sha256": "7a3364250a292f66708be20027cd42574c2f8c06ec1df9deb0771e101c93be88",
+      "wav_sha256": "c53c31e678d6bbbb3fabbcd002c101f3cb48be34a0fb0851a97516e1ce41c0cf"
+    },
+    {
+      "scene": "scene_0121_street",
+      "metadata_sha256": "dce47c53328bb9116936cf430da505cdcf5223a679e1532a0f75e90e4515001a",
+      "wav_sha256": "5deb0bc62cbc27d44964434b09cb4f60e917c384a677f1b4db6b9cf9e7eee2bb"
+    },
+    {
+      "scene": "scene_0122_kitchen",
+      "metadata_sha256": "888f138c553c2083267fd3657eb202a55e73e23ebb96ffed616b10b2520d8d2e",
+      "wav_sha256": "9d0ce9b8c9f09abbf0980b19b6db9182d5fab5f3943db1854da3c7eb59a022bb"
+    },
+    {
+      "scene": "scene_0123_park",
+      "metadata_sha256": "5ce242d80d3702b50c4c9875d817b856ae24dbc87dcd244540bfd177585070da",
+      "wav_sha256": "b3608a9997f89ef81785fb392a261178b96e03c5e8d6c7370abba9d951a13f2b"
+    },
+    {
+      "scene": "scene_0124_home_alone",
+      "metadata_sha256": "b781d83ae16454d5a42120836c217b8531d8c033930e3287ba60e078c78c0729",
+      "wav_sha256": "90e758cdf429503fb509aaff8ff7ad138c01aacf3300532398e541347abc94b3"
+    },
+    {
+      "scene": "scene_0125_talk_with_friend",
+      "metadata_sha256": "1eccfc2a9ef713d120afdf4aaf504f5f1a8963bc7a6fed156153737bd9e9bd1f",
+      "wav_sha256": "bd6b44bb0015fbda678894b4d0b62b90a8d6a02d4f6ee8360fa217b37df2a1ae"
+    },
+    {
+      "scene": "scene_0126_cafe",
+      "metadata_sha256": "a9f79925eb5a86bab71f470c6b4e7bb1c3bb5ab7af850d90257b99c8d654f023",
+      "wav_sha256": "386c286cc8b48f3e6d57ee98cf6ecd6a704e3845d061d4812ec7575a08d635b2"
+    },
+    {
+      "scene": "scene_0127_street",
+      "metadata_sha256": "ab48e08d185e45e88ec98ddbe2cbfa6a704ee052e2d32166760b0a15d4e6d753",
+      "wav_sha256": "2c1d28fa93148a15f80748376da9370d2989db84ea4edfed3946384810131ba1"
+    },
+    {
+      "scene": "scene_0128_kitchen",
+      "metadata_sha256": "d941fe6fc0884b11c923aa73be1f0fc88d60657b4b7c90616ef017b9629cd25b",
+      "wav_sha256": "15113b359cafba51efdd4258d8f47670395ed828f217587c7d8822729931963c"
+    },
+    {
+      "scene": "scene_0129_park",
+      "metadata_sha256": "a1d57bfb38b50083d804dda5dedd9f484c7c618dcdad5a3a3c9ef240bfdabd2f",
+      "wav_sha256": "2b3a155f4e905c6111f59b712c1934f4a2fd83c5cd264d4190113e4fe56aa335"
+    },
+    {
+      "scene": "scene_0130_home_alone",
+      "metadata_sha256": "e5933f05f773fb0b1356b564e65d7ca24080662dff92597d02ac76f152f28403",
+      "wav_sha256": "2caed64066d5e06d636f7ed0f89610a0a9d89816193096e725faa814dc71b5ba"
+    },
+    {
+      "scene": "scene_0131_talk_with_friend",
+      "metadata_sha256": "35d601be5659d95d074559a01c56b430c173cbcfabaf0ff0e4b401409a6adbee",
+      "wav_sha256": "5d15ea555a4b5ca5b43956514068a019b5c109a6c5189f9f6fb430e639ce7d35"
+    },
+    {
+      "scene": "scene_0132_cafe",
+      "metadata_sha256": "05179b01f8372285b6e7943610021be4b303ea6b47fd2b2901e66d4dc135dd87",
+      "wav_sha256": "77dfb122384e92e8ec44bcb7a941b2a207f8e95eb20b2a47ceb2b0e9f3ce38e1"
+    },
+    {
+      "scene": "scene_0133_street",
+      "metadata_sha256": "282b23deab1854600856a2019a8cc810f96e204c3ae4f1eb4cd6a39bbcf61d2a",
+      "wav_sha256": "e173ecfe151510a5e5330a39820cc10162a6ab92fae60a0432277583e23d68f2"
+    },
+    {
+      "scene": "scene_0134_kitchen",
+      "metadata_sha256": "3e8a9bc42f909893edc3d476c5e7ab2babb991130fb587d3aa768255b2f1798b",
+      "wav_sha256": "2cb8ddd9c3ed90444bffd31f9179a65118123f4d30989eab6b7d149e85b063fa"
+    },
+    {
+      "scene": "scene_0135_park",
+      "metadata_sha256": "f95c8a9a0c03fcefefbed79e0d3a8eda4b3d19af368f4290651b0a5982a81288",
+      "wav_sha256": "5a546f9d73eea5d920b29ef249af13076b97c5b15136f883e9b54504d8d38dd4"
+    },
+    {
+      "scene": "scene_0136_home_alone",
+      "metadata_sha256": "9d425f6427ac92be1741bf281f1f3d12bf3fc6951890d0c2b855fe80e4260132",
+      "wav_sha256": "4e3a13ac69acff30e75154026ebda445df7841056bdc61d0064b672b78e3eff1"
+    },
+    {
+      "scene": "scene_0137_talk_with_friend",
+      "metadata_sha256": "78ff6f5cdbe59ce9e5a3e094c08f0a588fa16c36b1690908a49cbd46f7cad85a",
+      "wav_sha256": "c38796f6aba8e14174b5e742751e3bfcbe534a9db428ebf279dbfaefdb003493"
+    },
+    {
+      "scene": "scene_0138_cafe",
+      "metadata_sha256": "54afc88358527a2c648b1104f794ef828804afd16444989e26e9981e9df70d0d",
+      "wav_sha256": "e6f13a0837c2df6da2d8a86ce21139abef6584d007976a8cfef19e154a5dfdee"
+    },
+    {
+      "scene": "scene_0139_street",
+      "metadata_sha256": "cfc940058fe4d362833ff9a5bfae8998544152a1635d176860bfa3449bcc121b",
+      "wav_sha256": "e4118aae97c59c7fbe94ac96ee4ac1ea721e773e5d1ae0633eb8a364c054ba76"
+    },
+    {
+      "scene": "scene_0140_kitchen",
+      "metadata_sha256": "c8c23743e02ecec27eea0ca7dacc009509cdcf514f46a7c659426c8687b697c9",
+      "wav_sha256": "653d7414c3364a980d024ee18bab436b0aee2f6e28ca7466d294395e0bf60a80"
+    },
+    {
+      "scene": "scene_0141_park",
+      "metadata_sha256": "8aa0645ffdaeb3f4f19f631bf71c9c960432d73cc324916705064d3b7de5bb54",
+      "wav_sha256": "d336e79a28569586f13510349a71e117f6c23effcb0548eb0c5b1beeec3ede23"
+    },
+    {
+      "scene": "scene_0142_home_alone",
+      "metadata_sha256": "40689665c2853c7671d727b993cf5d20784b5fdd4460250ff080d4611b2d525c",
+      "wav_sha256": "267c57697b486ad4f3069d0152344ca52102d1dfb861cf0c6ad1a331e0f1ff48"
+    },
+    {
+      "scene": "scene_0143_talk_with_friend",
+      "metadata_sha256": "3ae2f3f9c628d9c8d17f5fc57e2ea05a243d1e51e78ce1cf09248dce1433309d",
+      "wav_sha256": "30f63e04c2603386ab444623d43c62bd2a47187af76299cfe73dd857670233bc"
+    },
+    {
+      "scene": "scene_0144_cafe",
+      "metadata_sha256": "159d58136d3ed805002a108ef16507b1c802e035dfa25fa47a077fb20574a37a",
+      "wav_sha256": "6d60be881a4e1a380bc4a889b6041031ab1c55c4c21808aef724e429e401e205"
+    },
+    {
+      "scene": "scene_0145_street",
+      "metadata_sha256": "00e533c59ebe292d67517f3fe99353cd8ffea53ab1a310f79a77a72a4b5727e7",
+      "wav_sha256": "54ed2149e313d1e3cb72113f6a1dcba92f7ceec95e9ee0b5edc4c2252447b8e0"
+    },
+    {
+      "scene": "scene_0146_kitchen",
+      "metadata_sha256": "6cf83ae087029c827a544fc5dbb3173b99a4760522830672852809e4eccb5235",
+      "wav_sha256": "d2728d3adc43a8d4d79fbbab2e57d51ee2b56e2e3369f6fb6e59f52523971ecc"
+    },
+    {
+      "scene": "scene_0147_park",
+      "metadata_sha256": "79d32ef180ab5405cdbecf9038a377c32bed5da61686b1d2057aa7ded5ca17e1",
+      "wav_sha256": "41c9b9d7f472968c2065a4118b420bbce31a5b7f82b1854c91802d981990a8c7"
+    },
+    {
+      "scene": "scene_0148_home_alone",
+      "metadata_sha256": "6c653183bdc8fa9faea659374893ec5a3aa8525ecf92c919d57d97f4b33f6549",
+      "wav_sha256": "a5da958a7bf1cccf73c44ee73491f3f6ab9194151bbb9a289be3987b8f514a55"
+    },
+    {
+      "scene": "scene_0149_talk_with_friend",
+      "metadata_sha256": "ca6849dcb9c17d1d6944ceae0282bee68d18ca6056772e349758485b2b2577c5",
+      "wav_sha256": "aa833dcce3e040537781ae139516581107118463c753d0e5ef41687756df13bd"
+    },
+    {
+      "scene": "scene_0150_cafe",
+      "metadata_sha256": "e1f8b63e66fdee3caa0b181088bf0a089e69544153d2103a4afaa1ebc4d29150",
+      "wav_sha256": "a79b85b520ee0aa0770907ed14b0f6b7ae5a9087cb2f4c2832f542bf1be6ce82"
+    },
+    {
+      "scene": "scene_0151_street",
+      "metadata_sha256": "6d595c5e8c6a4ee5e7d4c0ff7732c3771423e131ab79a9995b917d48bb913059",
+      "wav_sha256": "93ebfb97f5a3334cc279aa9471e9de5a9816eef84bc7e6df4d9c2fa5fc7793e7"
+    },
+    {
+      "scene": "scene_0152_kitchen",
+      "metadata_sha256": "4f68c62acb3ca8e833c714997d10dda62da9025422f6c16eb621271fcf2099e6",
+      "wav_sha256": "663fcedc3de852cc7377e9957c0223c969306dab8b9d2f6f7efba87fe0b65e2a"
+    },
+    {
+      "scene": "scene_0153_park",
+      "metadata_sha256": "9d8393f6718e52925ac0de0896ec9804135f250cb25cb4dff19a6807323f4f48",
+      "wav_sha256": "6b2ea14c0a61051c35e626a3458e4faa864bec0edb5f6d09458cbca79f02929b"
+    },
+    {
+      "scene": "scene_0154_home_alone",
+      "metadata_sha256": "658d693c25e5a7244bcbc38c345cc9298c2d2baae006ef747a185bc4c9d9dc67",
+      "wav_sha256": "d0768e37c71ab2b6c71b48c6413070878f5b680fe7775b93ee51d2e4c53ff7f7"
+    },
+    {
+      "scene": "scene_0155_talk_with_friend",
+      "metadata_sha256": "3b07c23eeb7f3ecc81bdf6da5131a5827f37831d05d207bbef5ec601fe895fde",
+      "wav_sha256": "32a45aadbf6c5aa6c2da926c240b2c0fde11de3b6740c0cd0cc427e7dceb7b7e"
+    },
+    {
+      "scene": "scene_0156_cafe",
+      "metadata_sha256": "dee1c7bb47046a4b5dcfea13b4248c817fa7fe21738fa9befb257b42b9853258",
+      "wav_sha256": "a39acb5ecbdcc1f8862bf7874943ed9d4a61aecf4733a18e9856d10114f0b1a2"
+    },
+    {
+      "scene": "scene_0157_street",
+      "metadata_sha256": "8ee09aa59543190a8708ebf4a4427b0a7320fac3a7e0f52a01a93b32379efb77",
+      "wav_sha256": "e5b85db79e67b933599d34ae9c7d366c3ddcd31dfdb791ea6dc8bca3657c0537"
+    },
+    {
+      "scene": "scene_0158_kitchen",
+      "metadata_sha256": "755d7abf524e7176739f01d86bd42d8507834fba63d6832fbd6caf0a60a9672e",
+      "wav_sha256": "b2a8071624fce1d17bafff740092f796b4eaacbf1a4e1d0d565c486075d85fec"
+    },
+    {
+      "scene": "scene_0159_park",
+      "metadata_sha256": "c3f70ecc82588bace59de9f8e7d337d88601887e7cfc8a3e9cbe1f0f38f79020",
+      "wav_sha256": "f334616869860b0406599e60e0a42be3fab3c8d907bf8a9249fa2fff9526f524"
+    },
+    {
+      "scene": "scene_0160_home_alone",
+      "metadata_sha256": "88bc7bbe27ee1a0cce6c150bdb26e73c42c0f0dc1bf58c3984bfe5b10cc5a468",
+      "wav_sha256": "e20953b8ec853ed608ca1a2d1c58563e95a49e79d411951081b309bdda479cf4"
+    },
+    {
+      "scene": "scene_0161_talk_with_friend",
+      "metadata_sha256": "e0f450b4e6f39c24fea94d43f034be06da95f864ee39f7f23ef8be39df9e0778",
+      "wav_sha256": "fb80a83f5663946f79257035aaab78928183a81ca4a49726f265cd1bbdf03695"
+    },
+    {
+      "scene": "scene_0162_cafe",
+      "metadata_sha256": "52dfb86aebd3a2a1617e508f74ad4914d9220354009b4572e41afd74e584c2cb",
+      "wav_sha256": "39fbb8831df2a0b29adf59023386d5321b605374d421ee9ff7cf5c051421d202"
+    },
+    {
+      "scene": "scene_0163_street",
+      "metadata_sha256": "f403a5793caf7bd80d5eff6e86226e94717e32b08955bb2c6c4ded66c3b686f4",
+      "wav_sha256": "3aade0788d98b14dd332530401640cb6e7467ac7ed73b47a333371d0c515bc07"
+    },
+    {
+      "scene": "scene_0164_kitchen",
+      "metadata_sha256": "b6e2791f1b8e380ece442848c0e37c2b3d88da260d25de213d1ebac4979c11a3",
+      "wav_sha256": "cd15bc904a7904d239aedabb1a9ee39d421ffedd25e15980d118f3dd29b75958"
+    },
+    {
+      "scene": "scene_0165_park",
+      "metadata_sha256": "e43c746373b76c9880b25229b8a31fde1ffe0409a6bd474c34d68240c591467c",
+      "wav_sha256": "d1fbbf0f34a09f74d9615c3ee271d969cad36b0085b62e9be34e5b722a267811"
+    },
+    {
+      "scene": "scene_0166_home_alone",
+      "metadata_sha256": "68ec2c8a4f0e454ebd5390af0be6a613d070bfbcb502c96cf313c6df4b91949d",
+      "wav_sha256": "3f5051101ee4105385190fd957e45e501281f12f3da9d698577e3c3fd7e6716b"
+    },
+    {
+      "scene": "scene_0167_talk_with_friend",
+      "metadata_sha256": "9eaafecae95627bf6f775bfcf0d1702948cb376e74e6699607bfea808dd8c2a1",
+      "wav_sha256": "d7f892df898be572aca2e3ace8c23600f3885d1b3c66ca2ddc6cd9571f2aa089"
+    },
+    {
+      "scene": "scene_0168_cafe",
+      "metadata_sha256": "385c16fd84af9d0761eb9bfcf2992bd2625d717c754870592464d80b3ca0d5e1",
+      "wav_sha256": "1632bb9896c39c198b52c05ca0a86a2fdcf469a6e87edd0b19c431f2c6e3270d"
+    },
+    {
+      "scene": "scene_0169_street",
+      "metadata_sha256": "2f2d2c4e882d382a11ea9dd7483df5411d66c036b879e7fba01461d094de445e",
+      "wav_sha256": "e681423b7a137d36f0f17bb7b0dfa0e0584f4e84354436f14751876335cea415"
+    },
+    {
+      "scene": "scene_0170_kitchen",
+      "metadata_sha256": "08852457763f409e07c52155f7ea29720e4dcc50e883878a484dea9345d9a307",
+      "wav_sha256": "07d59563c226ada90e35ed34659fb807a991850f10e45370d836835d505fb436"
+    },
+    {
+      "scene": "scene_0171_park",
+      "metadata_sha256": "f3ab160be74e3d85048cd0fdfc2f9ecc727e0f0e7e2c2d6de57de989b39c7f5a",
+      "wav_sha256": "20f972af2cfc0f12ddd846e1373a4671059f9a60b770a5cc683fdd337e0e771b"
+    },
+    {
+      "scene": "scene_0172_home_alone",
+      "metadata_sha256": "d82783c37b116e7649b68289a23ab51d94d568edbf6180009481ab2288c659a9",
+      "wav_sha256": "f736e8bca4151e36d1ae0ebf94769fe79a0667d7cc849b6d82f3ae26000318be"
+    },
+    {
+      "scene": "scene_0173_talk_with_friend",
+      "metadata_sha256": "2c03394d6a91307f8a29346b86c73d3649a735041b4d361803a8fdf1031e2385",
+      "wav_sha256": "b0582ed04ec571b11df7309b371832f1f583c02eb3630fd1529ef3580fa600cb"
+    },
+    {
+      "scene": "scene_0174_cafe",
+      "metadata_sha256": "3fc699f4270042e936ae252a3dc1d0e832b45c24e6f7502bdcd5be5d5c281b55",
+      "wav_sha256": "60183add55659291829838650152aac12b5074c9292f62fbe33b7ddb9de7c5e2"
+    },
+    {
+      "scene": "scene_0175_street",
+      "metadata_sha256": "110ad8853664a1bbc3d0aac9c737f3d3b8b31377c9c5a4818d121adfca54d56e",
+      "wav_sha256": "d215bba1441b1080a300cf91017a361580506cd92a9443dba7376ca72e19467b"
+    },
+    {
+      "scene": "scene_0176_kitchen",
+      "metadata_sha256": "c5457090853bf167e20413981cf6d9d5987a4da75aeb92c8deb139dc44cc6dae",
+      "wav_sha256": "9b096dc657d08dae8c507756819f1f0620ee913c7a494b4848d4c1073afb5a35"
+    },
+    {
+      "scene": "scene_0177_park",
+      "metadata_sha256": "fd9db3c2f70774d3b2fcdc9261c2d8b0cc56671ebdf34c904e6824d5b2776704",
+      "wav_sha256": "bb9c1ac14838b0342d88dd5008424835b41dbb3bbe1aaedfa64b233d49862675"
+    },
+    {
+      "scene": "scene_0178_home_alone",
+      "metadata_sha256": "afffd077b00b9195a33cf95dfed4c8820b4d8f97d24f65df2ded08c009a49aca",
+      "wav_sha256": "b270812e9e6b3add1f181339f8632a21938758102fd63208f55039330944b097"
+    },
+    {
+      "scene": "scene_0179_talk_with_friend",
+      "metadata_sha256": "0b556dd08c42d295b5d0a43196753dc6f8e14454344e6379c9e01c79bbd660d5",
+      "wav_sha256": "3619a4a7f9681ec7285fb576fe7c5914588eee9a9d27a0c68ab82bf84074ebe7"
+    },
+    {
+      "scene": "scene_0180_cafe",
+      "metadata_sha256": "9a23ec70a44dda0d6e78cb69cb065602e24a02b108cb8f49cfa258d1fbddca58",
+      "wav_sha256": "3894141b5d62ef0f8919ec3c8844a8ac159e3c3fa4ea0c5e8798ca86334847de"
+    },
+    {
+      "scene": "scene_0181_street",
+      "metadata_sha256": "d00f10a87a74cca693959855e2343466975616243b931e80bf304731afb193c1",
+      "wav_sha256": "f10d0ed5b7eeff917c7eea1e2ef677484dd4a62a86d56bd9625edb9626e40933"
+    },
+    {
+      "scene": "scene_0182_kitchen",
+      "metadata_sha256": "e2a358f90152000eb4ea3e149611e2ef7323430b3ecbd4d09f3b8b6c3bbdb000",
+      "wav_sha256": "cf053f0a0c8e33a6199c957c1faf759715f65710431fa76b5f1ab0fbea054abe"
+    },
+    {
+      "scene": "scene_0183_park",
+      "metadata_sha256": "13b588d2a516dd091c76141b556c743becda55fefce7a3d1ca578f022ed3cc60",
+      "wav_sha256": "facede36120881f4a0439352c16f51ea7f9d920155c8f3788b885bcaf82c3844"
+    },
+    {
+      "scene": "scene_0184_home_alone",
+      "metadata_sha256": "d06f81e5858080f71aff7782e7a9c3cdc11e1f20a5cdb6364dccc440e71446c8",
+      "wav_sha256": "7bfbc3fd70ed4ef545584f3cf372932ceb51975ff5253545f3546fd75da2b561"
+    },
+    {
+      "scene": "scene_0185_talk_with_friend",
+      "metadata_sha256": "807f9475456fb8a03ea35a649637fa21fd47e1465ecc04bc441db3b250554919",
+      "wav_sha256": "6191a4e6e4f576bddcf0d1e174dc1a87a60fbe981b4c10de5e0d19ebaeeb2677"
+    },
+    {
+      "scene": "scene_0186_cafe",
+      "metadata_sha256": "c7f302b015b7933ea4d2c5adf6ab09fb486c7046989a2aab306ed71899c3f909",
+      "wav_sha256": "02ab37041ce9a6b587658e6524ea0d74b539bca45c01de5a1b0a77d83166d340"
+    },
+    {
+      "scene": "scene_0187_street",
+      "metadata_sha256": "fd9708e39a4730144d669bf0652ea9381db83d7097341111290727f0967d53ea",
+      "wav_sha256": "defa92da0d3561e8ccaace54ac757139d53340c388d4b55b915f3b978322647d"
+    },
+    {
+      "scene": "scene_0188_kitchen",
+      "metadata_sha256": "707551211a2b9feadd3b8585c15bad2cba0a02b23ea134c8164eb64969c7208d",
+      "wav_sha256": "a6f5bd076107ae388da97fbcdc9bb04e06de60815493d3a4b2280b891c3d6a3e"
+    },
+    {
+      "scene": "scene_0189_park",
+      "metadata_sha256": "2a3ca6281f4e2d0f194ff21d081abb28bd15a0d45c89788985343c5d54714190",
+      "wav_sha256": "2443a682ef2a6579812a706d9a7991e55967a9aa265482741e57785a184640ee"
+    },
+    {
+      "scene": "scene_0190_home_alone",
+      "metadata_sha256": "694bd6835055cab46e338ecf33e2e66b986c43d8a67aa585f3ecbf62a4068fb8",
+      "wav_sha256": "92ef8d087c4c57f3fa98d6ce57f89841f889a5ede791bbe10d6acb528a969f99"
+    },
+    {
+      "scene": "scene_0191_talk_with_friend",
+      "metadata_sha256": "715b3351d71cd0ffa753959034fdbb2a1f5a9afa64313c1c1b068f3c274acbaf",
+      "wav_sha256": "3c41a89d67152ebc898784384652b9815dfc232a3a291665aa822ce3efcc1ab5"
+    },
+    {
+      "scene": "scene_0192_cafe",
+      "metadata_sha256": "0cd9bd8ca19cc399afb74981c44e40f1861f6e357f7e6bc7a7ba1c5a1b54b81c",
+      "wav_sha256": "c45ed70ae310f63ed327353721a1e05994618c749bc641f0943c81d2aae8f7c1"
+    },
+    {
+      "scene": "scene_0193_street",
+      "metadata_sha256": "d467c0d9b12c9a8f95bebc450318613f677aac67264bd18d93a19611c89855e2",
+      "wav_sha256": "71693ac8fd1ca788f2947197439261267f8ddf119f5a8aa1a78e6fed3d73cec2"
+    },
+    {
+      "scene": "scene_0194_kitchen",
+      "metadata_sha256": "cc636c1ce14a191877cfcb6631a04c171ba651e24c01e77fe3cd678782782cd1",
+      "wav_sha256": "b82e82d1186a9a42fc094b8102fa2a24663bde3229bb9f04864bed03646c820b"
+    },
+    {
+      "scene": "scene_0195_park",
+      "metadata_sha256": "94acfedbdf692f7e2645286077af32421f1653a888c343c7dd88b034360a4e52",
+      "wav_sha256": "fa777723128cb8d5e97dedcd91445abb3a25cb2285b7221a9bc0b68afba37f56"
+    },
+    {
+      "scene": "scene_0196_home_alone",
+      "metadata_sha256": "c186feb406c4c680a0055b1bc177612d5a44760a0aef4e9224f521fdad7ecb99",
+      "wav_sha256": "6680e9dcae0e5e696bbb3467a79cf549d23c0d945f6386ebfaeb7bf032afe292"
+    },
+    {
+      "scene": "scene_0197_talk_with_friend",
+      "metadata_sha256": "b8575c33ed55ab1a11a6bf48dec9f3ddd6e9bcb479eb018ec21bcf23ab1fca76",
+      "wav_sha256": "ac4a20667b1dafe3a537eea8d0e7e9a5687129346d65b5e46c42db5541429752"
+    },
+    {
+      "scene": "scene_0198_cafe",
+      "metadata_sha256": "194c828b8f87bbd007e94a2727405b18dacff70cd7f50ce8809a6008f3ea7094",
+      "wav_sha256": "af165fae6c427821cef1edb482e4c3d5486d78d4d99279ca6a10fbd2054a556f"
+    },
+    {
+      "scene": "scene_0199_street",
+      "metadata_sha256": "0c9aed89a1f824c280487b6fb2932b936cabe63e021e25db524a3d911a11c1c9",
+      "wav_sha256": "598a3f60b319f46d93d699ae7906f4839c0e867498cec5f622fdaf05beee9cd9"
+    },
+    {
+      "scene": "street",
+      "metadata_sha256": "da7806b14a3d69a6ad20b643fa025adc5708dd597753546ba4367936b6478341",
+      "wav_sha256": "9442889808cd7f127edf812ce2401faa3a8caa0b2a7574273fcf2470a85374e7"
+    },
+    {
+      "scene": "talk_with_friend",
+      "metadata_sha256": "71cb975f0b95c05b15b32fbcbe7ac3d36bd5518e10f08986e8efd7e1223134ea",
+      "wav_sha256": "eb86dcf141255bedb78f97b9f4a14a8469d3f6aa7e691e0383bbfcc1e9d0dfa9"
+    }
+  ]
+}

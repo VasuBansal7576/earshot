@@ -22,6 +22,7 @@ typedef struct {
     SirenTrack tracks[12];
     unsigned track_pos;
     unsigned char ridges[128][24];
+    unsigned char ridge_before[24], ridge_middle[24], ridge_now[24];
     float history[2][256];
     double window[256], tw_re[128], tw_im[128];
     unsigned pos;

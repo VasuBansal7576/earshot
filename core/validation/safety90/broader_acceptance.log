@@ -1,0 +1,22 @@
+../world/.venv/bin/python tests/check_targets.py
+criteria evaluated against saved /Users/vasu/Desktop/Earshot/core/validation/safety90/development.json; no audio rescore
+development detection_rate value=0.996 limit=0.99: PASS
+development false_alarms_per_hour value=0 limit=10: PASS
+development wail_p50_s value=0.6581581439929852 limit=1: PASS
+development wail_p99_s value=2.7636880679042464 limit=2: FAIL
+development yelp_p50_s value=0.8735893053845327 limit=1: PASS
+development yelp_p99_s value=4.159312878595077 limit=2: FAIL
+development hilo_p50_s value=1.1010714995086905 limit=1: FAIL
+development hilo_p99_s value=4.186076028039475 limit=2: FAIL
+development T3_p50_s value=1.1720682147029404 limit=1.6: PASS
+criteria evaluated against saved /Users/vasu/Desktop/Earshot/core/validation/safety90/final_heldout.json; no audio rescore
+heldout detection_rate value=1.0 limit=0.99: PASS
+heldout false_alarms_per_hour value=10 limit=10: PASS
+heldout wail_p50_s value=0.6439496143255707 limit=1: PASS
+heldout wail_p99_s value=3.073577147161994 limit=2: FAIL
+heldout yelp_p50_s value=0.9221170272333381 limit=1: PASS
+heldout yelp_p99_s value=4.266511320721598 limit=2: FAIL
+heldout hilo_p50_s value=1.1153924910533468 limit=1: FAIL
+heldout hilo_p99_s value=3.5169672794740796 limit=2: FAIL
+heldout T3_p50_s value=1.1625684857644023 limit=1.6: PASS
+make: *** [acceptance] Error 1

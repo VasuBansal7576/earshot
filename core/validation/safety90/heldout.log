@@ -1,0 +1,9 @@
+evaluation backgrounds alarm_free=66 excluded_danger=0
+safety background duration_s=3600 false_events=10 false_alarms_per_hour=10.000 active_s=20.220
+safety events processed=100/500
+safety events processed=200/500
+safety events processed=300/500
+safety events processed=400/500
+safety events processed=500/500
+safety summary {"alarm_free_scene_count": 66, "any_danger_detected": 500, "background_unique_duration_s": 396.0, "classes": {"T3": {"detected": 100, "events": 100, "p50_latency_s": 1.1625684857644023, "p99_latency_s": 2.2431967498722103, "rate": 1.0}, "T4": {"detected": 100, "events": 100, "p50_latency_s": 0.7194578674242178, "p99_latency_s": 6.516199990115097, "rate": 1.0}, "hilo": {"detected": 100, "events": 100, "p50_latency_s": 1.1153924910533468, "p99_latency_s": 3.5169672794740796, "rate": 1.0}, "wail": {"detected": 100, "events": 100, "p50_latency_s": 0.6439496143255707, "p99_latency_s": 3.073577147161994, "rate": 1.0}, "yelp": {"detected": 100, "events": 100, "p50_latency_s": 0.9221170272333381, "p99_latency_s": 4.266511320721598, "rate": 1.0}}, "detected_correct_class": 500, "detection_rate": 1.0, "events": 500, "excluded_danger_scene_count": 0, "false_active_s": 20.22, "false_alarms_per_hour": 10, "p50_latency_s_detected_only": 0.9459179472792558, "p99_latency_s_detected_only": 3.995421478273398}
+safety evaluation final_heldout complete elapsed_s=10.298

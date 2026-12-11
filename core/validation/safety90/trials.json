@@ -1,0 +1,230 @@
+[
+  {
+    "trial": "a",
+    "short_occupancy": 0.8,
+    "short_min_quality": 2.3,
+    "source_sha256": "4a325f5066bca310ab27971f36430a095a15f5c67884a1b6d58ea0ad7465d915",
+    "dev": {
+      "events": 500,
+      "detected_correct_class": 498,
+      "detection_rate": 0.996,
+      "any_danger_detected": 498,
+      "p50_latency_s_detected_only": 0.8587670988694023,
+      "p99_latency_s_detected_only": 3.463119101819227,
+      "false_alarms_per_hour": 0,
+      "false_active_s": 0.0,
+      "background_unique_duration_s": 396.0,
+      "alarm_free_scene_count": 66,
+      "excluded_danger_scene_count": 134,
+      "classes": {
+        "wail": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.5932779823236165,
+          "p99_latency_s": 2.7399280679042466
+        },
+        "yelp": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.8217002860371906,
+          "p99_latency_s": 3.059867728423182
+        },
+        "hilo": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.9769318638349949,
+          "p99_latency_s": 4.151972404620244
+        },
+        "T3": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 1.1720682147029404,
+          "p99_latency_s": 2.181375072022765
+        },
+        "T4": {
+          "events": 100,
+          "detected": 98,
+          "rate": 0.98,
+          "p50_latency_s": 0.7193914198270925,
+          "p99_latency_s": 0.9231195590913774
+        }
+      }
+    },
+    "expanded_false_per_hour": 18
+  },
+  {
+    "trial": "b",
+    "short_occupancy": 0.86,
+    "short_min_quality": 2.5,
+    "source_sha256": "d79961bd80f5d68021b023bc920c7ffb9f47bb0558bee54af538c0a010d15747",
+    "dev": {
+      "events": 500,
+      "detected_correct_class": 498,
+      "detection_rate": 0.996,
+      "any_danger_detected": 498,
+      "p50_latency_s_detected_only": 0.87874481571464,
+      "p99_latency_s_detected_only": 3.576907999650762,
+      "false_alarms_per_hour": 0,
+      "false_active_s": 0.0,
+      "background_unique_duration_s": 396.0,
+      "alarm_free_scene_count": 66,
+      "excluded_danger_scene_count": 134,
+      "classes": {
+        "wail": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.6521581439929852,
+          "p99_latency_s": 2.7636880679042464
+        },
+        "yelp": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.867487618805528,
+          "p99_latency_s": 3.5704677284231816
+        },
+        "hilo": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.9878246300906246,
+          "p99_latency_s": 4.163852404620244
+        },
+        "T3": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 1.1720682147029404,
+          "p99_latency_s": 2.181375072022765
+        },
+        "T4": {
+          "events": 100,
+          "detected": 98,
+          "rate": 0.98,
+          "p50_latency_s": 0.7193914198270925,
+          "p99_latency_s": 0.9231195590913774
+        }
+      }
+    },
+    "expanded_false_per_hour": 6
+  },
+  {
+    "trial": "c",
+    "short_occupancy": 0.9,
+    "short_min_quality": 3.0,
+    "source_sha256": "8be99213b60e50e7f5250489f096bd3cc834580aaa2414ba06201679fd5a86a7",
+    "dev": {
+      "events": 500,
+      "detected_correct_class": 498,
+      "detection_rate": 0.996,
+      "any_danger_detected": 498,
+      "p50_latency_s_detected_only": 0.9138636413609635,
+      "p99_latency_s_detected_only": 3.576907999650762,
+      "false_alarms_per_hour": 0,
+      "false_active_s": 0.0,
+      "background_unique_duration_s": 396.0,
+      "alarm_free_scene_count": 66,
+      "excluded_danger_scene_count": 134,
+      "classes": {
+        "wail": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.6739780685934381,
+          "p99_latency_s": 2.7755680679042465
+        },
+        "yelp": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.9027411738853017,
+          "p99_latency_s": 3.570587728423182
+        },
+        "hilo": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.9938246300906246,
+          "p99_latency_s": 4.175732404620244
+        },
+        "T3": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 1.1720682147029404,
+          "p99_latency_s": 2.181375072022765
+        },
+        "T4": {
+          "events": 100,
+          "detected": 98,
+          "rate": 0.98,
+          "p50_latency_s": 0.7193914198270925,
+          "p99_latency_s": 0.9231195590913774
+        }
+      }
+    },
+    "expanded_false_per_hour": 6
+  },
+  {
+    "trial": "d",
+    "short_occupancy": 0.86,
+    "short_min_quality": 3.5,
+    "source_sha256": "91cc4f4c274c9d5d5744a4bf88d075635cc7a64618987d2f96c1b5a1cbe8c278",
+    "dev": {
+      "events": 500,
+      "detected_correct_class": 498,
+      "detection_rate": 0.996,
+      "any_danger_detected": 498,
+      "p50_latency_s_detected_only": 0.87874481571464,
+      "p99_latency_s_detected_only": 3.576907999650762,
+      "false_alarms_per_hour": 0,
+      "false_active_s": 0.0,
+      "background_unique_duration_s": 396.0,
+      "alarm_free_scene_count": 66,
+      "excluded_danger_scene_count": 134,
+      "classes": {
+        "wail": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.6521581439929852,
+          "p99_latency_s": 2.7636880679042464
+        },
+        "yelp": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.867487618805528,
+          "p99_latency_s": 3.5704677284231816
+        },
+        "hilo": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 0.9878246300906246,
+          "p99_latency_s": 4.163852404620244
+        },
+        "T3": {
+          "events": 100,
+          "detected": 100,
+          "rate": 1.0,
+          "p50_latency_s": 1.1720682147029404,
+          "p99_latency_s": 2.181375072022765
+        },
+        "T4": {
+          "events": 100,
+          "detected": 98,
+          "rate": 0.98,
+          "p50_latency_s": 0.7193914198270925,
+          "p99_latency_s": 0.9231195590913774
+        }
+      }
+    },
+    "expanded_false_per_hour": 6
+  }
+]

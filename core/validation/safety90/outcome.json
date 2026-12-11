@@ -1,0 +1,76 @@
+{
+  "promoted": true,
+  "checks": {
+    "detection": true,
+    "false_alerts": true,
+    "call_time": true,
+    "within_timebox": true
+  },
+  "finished_utc": "2026-12-11T18:35:49.335672+00:00",
+  "elapsed_seconds": 956.335672,
+  "heldout_scores_used": 1,
+  "freeze_sha256": "f2940ac664115af23713ad7a8977ea906b213fa1b78a6fd5e157cdf1a514a9e8",
+  "heldout_record_sha256": "dfe3edee7e7ee1b8aeb0fb76930d043b8b22ea5285bdbf7de77e9c30f97e2442",
+  "source_sha256": {
+    "safety.c": "0cc3d1cc71e3503c21abc8a92d3853c8b826eda9396aaa2d4ea5610075cf752a",
+    "safety.h": "de2c51c71d58a582cbf48426681797f2bde8921943f0a24a184c95c2fc787ae7"
+  },
+  "heldout_summary": {
+    "events": 500,
+    "detected_correct_class": 500,
+    "detection_rate": 1.0,
+    "any_danger_detected": 500,
+    "p50_latency_s_detected_only": 0.9459179472792558,
+    "p99_latency_s_detected_only": 3.995421478273398,
+    "false_alarms_per_hour": 10,
+    "false_active_s": 20.22,
+    "background_unique_duration_s": 396.0,
+    "alarm_free_scene_count": 66,
+    "excluded_danger_scene_count": 0,
+    "classes": {
+      "wail": {
+        "events": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "p50_latency_s": 0.6439496143255707,
+        "p99_latency_s": 3.073577147161994
+      },
+      "yelp": {
+        "events": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "p50_latency_s": 0.9221170272333381,
+        "p99_latency_s": 4.266511320721598
+      },
+      "hilo": {
+        "events": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "p50_latency_s": 1.1153924910533468,
+        "p99_latency_s": 3.5169672794740796
+      },
+      "T3": {
+        "events": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "p50_latency_s": 1.1625684857644023,
+        "p99_latency_s": 2.2431967498722103
+      },
+      "T4": {
+        "events": 100,
+        "detected": 100,
+        "rate": 1.0,
+        "p50_latency_s": 0.7194578674242178,
+        "p99_latency_s": 6.516199990115097
+      }
+    }
+  },
+  "timing": {
+    "blocks": 1000000,
+    "p50_us": 4.0,
+    "p99_us": 5.0,
+    "worst_observed_us": 28.0,
+    "over_6ms": 0,
+    "elapsed_s": 3.846
+  }
+}
