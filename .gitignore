@@ -7,3 +7,15 @@
 /build/
 /qnx800/
 .env
+.venv/
+__pycache__/
+*.mp3
+*.flac
+*.tar.gz
+*.cred
+out/
+downloads/
+third_party/
+*.qcow2
+*.img
+*.ifs
