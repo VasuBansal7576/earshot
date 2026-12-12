@@ -1,0 +1,37 @@
+{
+  "protocol": "8694450aaad6bb28eb95d49cf89f3b8b48a518646ff07f7be713b65a54ff761d",
+  "dev": "454b0415bef149a8018da2e96c423664d47704da76a3f39e4253bd9af8319ad3",
+  "selection_code": "f41e8dc852fa68d0a46b1549009e10862e6d1fd97871f2a3cb38dd2911ec6177",
+  "tune": "2e663c939ff8cea0abeadd103bda22dc419fa365a8568ab46a960f0949ed1617",
+  "unit": "one hundredth",
+  "thresholds": {
+    "siren": {
+      "single": 81,
+      "consecutive": 81,
+      "minimum_single": 80,
+      "minimum_pair": 76,
+      "uploader_weight": "73/64",
+      "hits": [
+        12,
+        10
+      ],
+      "uploaders": 16,
+      "files": 19,
+      "off_target": 367
+    },
+    "horn": {
+      "single": 90,
+      "consecutive": 79,
+      "minimum_single": 90,
+      "minimum_pair": 79,
+      "uploader_weight": "351/400",
+      "hits": [
+        26,
+        15
+      ],
+      "uploaders": 16,
+      "files": 44,
+      "off_target": 342
+    }
+  }
+}
