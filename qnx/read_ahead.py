@@ -3,6 +3,7 @@
 import csv
 import subprocess
 import sys
+from pathlib import Path
 
 import hearing_trial as h
 import numpy as np
@@ -15,8 +16,7 @@ N = 5000
 KEYS = ("preset", "g_voice_db", "g_rest_db", "gains", "profile", "tracks", "horn", "empathy")
 
 
-def record(folder, window):
-    source = h.WORLD / "kitchen/mix_binaural.wav"
+def record(folder, window, source):
     before = h.configure("moderate", "cafe")
     folder.mkdir()
     with (folder / "bridge.log").open("w") as log:
@@ -97,14 +97,35 @@ def record(folder, window):
 
 
 if __name__ == "__main__":
-    if not __debug__ or DEV != INTERACTIVE or sys.argv[1:] != ["--record"]:
-        raise SystemExit("Use --record on the idle development guest.")
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--record", action="store_true")
+    mode.add_argument(
+        "--interrupted",
+        type=Path,
+        help="Also repeat on the untrimmed kitchen from the interrupted build",
+    )
+    options = parser.parse_args()
+    if not __debug__ or DEV != INTERACTIVE:
+        raise SystemExit("Use the idle development guest with assertions enabled.")
+    source = h.WORLD / "kitchen/mix_binaural.wav"
+    if options.interrupted:
+        assert options.interrupted.resolve().parent == h.ROOT / "out"
+        source = options.interrupted.resolve() / "world/out/kitchen/mix_binaural.wav"
+        sound, rate = sf.read(source, dtype="float32")
+        assert (
+            rate == 16000
+            and h.sha(sound) == "c3d3127c726d584de5dc12b0e2e0e7df764b2eacb1691803cf5212f674a699c5"
+        )
+        WORK = h.ROOT / "out/window-test-untrimmed"
     before = h.ready()
     assert before["preset"] == "cafe" and before["profile"] == "normal" and not before["tracks"]
     WORK.mkdir(exist_ok=False)
     with h.audio_network():
         try:
-            records = [record(WORK / str(i + 1), w) for i, w in enumerate(ORDER)]
+            records = [record(WORK / str(i + 1), w, source) for i, w in enumerate(ORDER)]
             h.save(WORK / "records.json", records)
         finally:
             after = h.configure("normal", "cafe")
