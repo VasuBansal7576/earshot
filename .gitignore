@@ -53,3 +53,4 @@ models/qnx_ort/private*/
 
 # Six-second reference input for the QNX quick check
 !site/listen/kitchen.wav
+!site/listen/markers.wav

@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source infra/env.sh
 for tool in docker uv ffmpeg git ssh; do command -v "$tool" >/dev/null || { echo "Missing $tool"; exit 1; }; done
+if ! docker info >/dev/null 2>&1; then bash infra/start_colima.sh; fi
 docker image inspect "$QNX_HVF_IMAGE" >/dev/null
 for file in "$QNX_SDP/qnxsdp-env.sh" "$QNX_HVF_HOME/install/bin/qemu-system-aarch64" infra/state/ssh/{guest,guest.pub,known_hosts} infra/vm/a64/local/options; do
     test -f "$file" || { echo "Missing $file. Finish the licensed host setup and SSH verification in BUILD.md."; exit 1; }
@@ -15,6 +16,9 @@ prepare_env(){
     fi
 }
 prepare_env world 3.12 requirements.txt
+if ! world/.venv/bin/python -c 'import aiohttp, numpy, soundfile, sounddevice, qrcode, soxr, scipy' 2>/dev/null; then
+    uv pip install --python world/.venv/bin/python -r world/requirements.txt
+fi
 prepare_env models 3.11 requirements.lock.txt
 prepare_env hearing 3.12 requirements.txt
 uv pip install --python hearing/.venv/bin/python 'qrcode==8.2' 'aiohttp>=3.10,<4'
@@ -35,6 +39,12 @@ if [[ ! -f models/qnx_ort/bundle/lib/libonnxruntime.so.1.24.4 ]]; then
     models/.venv/bin/python models/qnx_ort/fetch_prebuilt.py
 fi
 world/.venv/bin/python world/bootstrap.py
+for sound in mix a b me exchange focus-a focus-b focus-auto; do
+    if [[ ! -s "models/out/voice/demo/$sound.wav" ]]; then
+        models/.venv/bin/python models/voice_demo.py --samples-only
+        break
+    fi
+done
 if [[ ! -f world/out/talk_with_friend/mix_binaural.wav ]]; then
     (cd world && .venv/bin/python scenes.py --demo --eval-count 200 --seed 42 --target-speech-dbfs -21.0)
 fi

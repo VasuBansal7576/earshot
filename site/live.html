@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ee">
+<title>Listen live · Earshot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/live.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+  <nav><a href="index.html">Recordings</a><a href="guard.html">Mute test</a><a href="studio.html">Studio</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <span class="eyebrow">Private listening room</span>
+      <h1>Listen <em>live.</em></h1>
+    </div>
+    <div id="connection" class="tag" role="status">Local app required</div>
+  </div>
+  <div id="offline">
+    <h2>Use your own <em>QNX guest.</em></h2>
+    <p>Open <b>Live.command</b> on the Mac running Earshot. You can play a scene, try a recording or listen through headphones. Only the local app can request your microphone.</p>
+    <a class="localbtn" href="index.html#listen">Try the recordings</a> <a class="more" href="../BUILD.md">Set up your Mac ↗</a>
+  </div>
+  <div id="app" hidden>
+    <div id="offline-note" hidden>
+      <strong>Waiting for the QNX guest.</strong> Start the secure audio service with <code>make setup</code>. Earshot will reconnect here. <a href="index.html">Listen to saved scenes ↗</a>
+    </div>
+    <div class="console">
+      <div class="inputcol">
+        <div class="panel">
+          <div class="toprow">
+            <label for="source">Sound source</label>
+            <select id="source">
+              <optgroup label="30-second scenes">
+                <option value="talk_with_friend">A friend in a café</option>
+                <option value="cafe">Busy café</option>
+                <option value="kitchen">Kitchen</option>
+                <option value="park">Park</option>
+                <option value="street">Street</option>
+                <option value="home_alone">Home · alarm</option>
+              </optgroup>
+              <optgroup label="Voice focus"><option value="readers">Two readers</option></optgroup>
+              <optgroup label="Your sound">
+                <option value="recording">Audio file</option>
+                <option value="microphone">Microphone</option>
+              </optgroup>
+            </select>
+          </div>
+          <div id="file-hint" class="consent" hidden>
+            <label>Choose a recording <input type="file" id="file" accept="audio/*"></label>
+            <p>The first 30 seconds loop locally. Use audio you have permission to share with this computer.</p>
+          </div>
+          <div id="mic-hint" class="consent" hidden>
+            <p>No speakers. Feedback can be loud. Start at low volume and stop if uncomfortable. Ask everyone nearby first.</p>
+            <label><input type="checkbox" id="headphones"> I’m wearing headphones and have permission</label>
+            <label><input type="checkbox" id="remember"> Keep the last 8 seconds in this tab for replay</label>
+            <p>Audio goes only to this Mac and its QNX guest. Switching tabs stops the microphone. The session ends after five minutes.</p>
+          </div>
+          <div id="speakers" hidden>
+            <div role="group" aria-label="Listen to a reader">
+              <button data-speaker="both">Both</button>
+              <button data-speaker="a" aria-pressed="true">Reader A</button>
+              <button data-speaker="b">Reader B</button>
+              <button data-speaker="auto">Auto</button>
+            </div>
+            <p>The Mac separated both voices in advance. Auto uses the turn-taking experiment. QNX mixes your choice as you listen.</p>
+          </div>
+          <div class="monitor-top">
+            <span id="lane">Standby</span>
+            <span id="clock">00:00.0</span>
+          </div>
+          <div class="scope">
+            <div class="label"><span>Room</span><span id="in-level">—</span></div>
+            <canvas id="before" aria-hidden="true"></canvas>
+            <div class="label"><span>QNX output</span><span id="out-level">—</span></div>
+            <canvas id="after" aria-hidden="true"></canvas>
+          </div>
+          <div id="warning" hidden role="status"></div>
+          <div class="playrow">
+            <button id="start" class="primary" disabled><span class="glyph" aria-hidden="true"></span><span id="start-label">Start listening</span></button>
+            <button id="rewind" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.7 7.7"/></svg>Last phrase
+            </button>
+          </div>
+          <div class="volume">
+            <button id="mute" aria-pressed="false" aria-label="Mute playback">
+              <svg width="23" height="21" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="loud" d="M17 8q4 4 0 8m3-11q6 7 0 14"/><path id="quiet" d="m17 10 5 5m0-5-5 5"/></svg>
+            </button>
+            <input type="range" id="volume" min="0" max="70" value="22" aria-label="Listening volume">
+            <output id="volume-label" for="volume">22%</output>
+          </div>
+          <div class="receipt" id="receipt" hidden>
+            <div class="toprow"><strong id="receipt-title">Last phrase</strong><button id="forget">Erase</button></div>
+            <div class="duet-row"><button id="listen-in">Room</button><button id="listen-out" aria-pressed="true">Earshot</button></div>
+            <audio id="replay" controls preload="metadata"></audio>
+            <div class="downloads"><a id="save-in" download="earshot-room.wav">Save room WAV ↓</a><a id="save-out" download="earshot-output.wav">Save QNX WAV ↓</a></div>
+            <p id="memory-hint"></p>
+          </div>
+        </div>
+        <p id="hint" role="status">Start at low volume. Headphones help. No microphone is used for scenes.</p>
+      </div>
+      <div class="settings">
+        <div class="heading"><h2>Your mix</h2><button class="link" id="reset">Reset</button></div>
+        <fieldset id="mixer" disabled>
+          <legend class="sr">Sound controls</legend>
+          <div class="presets" role="group" aria-label="Presets">
+            <button data-preset="cafe">Café</button><button data-preset="focus">Focus</button>
+            <button data-preset="street">Street</button><button data-preset="nature">Nature</button>
+            <button data-preset="home">Home</button><button data-preset="raw">Flat</button>
+          </div>
+          <div class="sliders">
+            <div class="fader">
+              <label for="speech">Speech</label><output for="speech" id="speech-db">—</output>
+              <input type="range" id="speech" min="-60" max="12" step="1" value="0">
+            </div>
+            <div class="fader">
+              <label for="rest">Background</label><output for="rest" id="rest-db">—</output>
+              <input type="range" id="rest" min="-60" max="12" step="1" value="0">
+            </div>
+          </div>
+          <div class="profile"><label for="fit">Hearing profile</label>
+            <select id="fit"><option value="normal">No fitting</option><option value="mild">Mild</option><option value="moderate">Moderate</option><option value="sloping">High frequency</option><option value="personal" disabled hidden>Personal</option></select>
+          </div>
+          <label class="toggle"><input type="checkbox" id="multi">Mix individual sounds</label>
+          <p class="note" id="channel-caption">Turn this on to adjust 20 estimated sound types. The speech model runs separately.</p>
+          <div class="links"><a href="#tracks" id="show-tracks" hidden>Adjust all channels ↓</a><a class="control-link" id="phone" target="_blank" href="http://127.0.0.1:7001/#fit" rel="noopener noreferrer">Personal fitting ↗</a></div>
+        </fieldset>
+      </div>
+    </div>
+    <section id="tracks" hidden>
+      <span class="eyebrow">Live estimates</span><h2>Mix the room</h2>
+      <p class="note">Speech uses its own model. Other sounds can leak into each other. Changing the background slider resets all non-speech gains. A blank meter means that estimate is unavailable.</p>
+      <div id="bank"></div>
+    </section>
+    <section class="underhood">
+      <div>
+        <span class="eyebrow">Inside QNX</span>
+        <h2>Mid-sentence, <em>stop the AI.</em></h2>
+        <p>In a running scene, stop the main speech worker. Listen for the smaller model, then watch the main worker return. If both miss a block, QNX can use the original stereo sound.</p>
+        <fieldset id="trials" disabled><legend class="sr">Experimental controls</legend>
+          <button data-test="kill_ai">Restart main AI</button>
+          <button data-test="hang_ai">Pause for 2 s</button>
+        </fieldset>
+        <p id="event" role="status" class="note">Available on a simulated scene. The demo leaves your microphone alone.</p>
+      </div>
+      <div id="metrics">
+        <dl>
+          <div><dt>Blocks received</dt><dd id="count">0</dd></div>
+          <div><dt>Guest round trip</dt><dd id="rtt">—</dd></div>
+          <div><dt>Playback underruns</dt><dd id="shorts">0</dd></div>
+          <div><dt>Output gaps over 12 ms</dt><dd id="gaps">—</dd></div>
+          <div><dt>Worker restarts</dt><dd id="restarts">—</dd></div>
+          <div><dt>Peak after limiting</dt><dd id="peak">—</dd></div>
+        </dl>
+        <p class="note">Current session only. The round trip excludes the browser’s playback buffer, your sound device and Bluetooth. A digital level cannot predict earphone loudness.</p>
+        <a href="faults.html">Explore a million-block test ↗</a>
+      </div>
+    </section>
+    <details id="delay">
+      <summary>Measure speaker and earbud delay</summary>
+      <div class="delay-body">
+        <div>
+          <p>Place a separate recorder near the Mac microphone and the output you’re testing. For earbuds, take them out of your ears. Keep levels low and avoid feedback.</p>
+          <p>Use an external player for the markers. Record the direct sound and the return in one WAV for each route. Use the same room and microphone position.</p>
+          <a href="listen/markers.wav" download>Download six quiet markers ↓</a>
+        </div>
+        <div>
+          <label>Mac speakers<input type="file" accept="audio/*" id="speaker-file"></label>
+          <label>Earbuds<input type="file" accept="audio/*" id="bud-file"></label>
+          <button class="localbtn" id="measure">Measure recordings</button>
+          <p id="delay-result" role="status">Use recorded files containing at least three clear pairs.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</main>
+<footer>
+  <b>Earshot</b><a href="index.html#try">Focus on a voice ↗</a>
+  <a href="trace.html">Kernel trace ↗</a><a href="../LIMITS.md">Limits</a>
+  <p>Research prototype. No medical or hearing protection. Warning patterns can be missed or detected late. Simulated scenes use LibriSpeech voices and CIPIC spatial filters. <a href="../world/ASSETS.md">Credits</a></p>
+</footer>
+<script src="listen/audio.js"></script><script src="listen/scene-previews.js"></script><script src="listen/live.js"></script>
+</body></html>

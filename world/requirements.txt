@@ -1,3 +1,2 @@
 -r ../bridge/requirements.txt
-scipy==1.17.1
 soxr==1.2.0
