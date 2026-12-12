@@ -79,6 +79,7 @@ INPUTS = [
     "tests/*.h",
     "tests/*.c",
     "tests/playout.cjs",
+    "tests/return_clock.cjs",
     "world/*.py",
     "world/requirements.txt",
     "world/source_manifest.json",
