@@ -1,0 +1,492 @@
+{
+  "schema": 1,
+  "inputs": "75a4a803fe522d1c8d224a4a352ee01972581b11ed72e4b290722cb9dd6eee24",
+  "cases": {
+    "012_-6": {
+      "delta": "f272455d2b8afaabafa4fbadbc102d11d3ad2474dddfc2929c5dca1097989807",
+      "bytes": 237472,
+      "stereo": "9fa0589c666a45111a1caf1a8f86af00ba199f0e3847392ec5911b3202c0846f",
+      "raw": "1d7317ebf976649d544aa72d6d694205aec4c9a8600da7bfe83b185ce475e088",
+      "browser": "e1834c76a3c14485e5b5ceac51c19b4870c4204de996612b8012e1d5f9ff2bc0",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": -6,
+      "seat": 0,
+      "scores": [
+        {
+          "room": -7.514671,
+          "forward": 4.354917,
+          "change": 11.869588
+        },
+        {
+          "room": -9.867195,
+          "forward": -15.308882,
+          "change": -5.441687
+        },
+        {
+          "room": -10.636708,
+          "forward": -25.225139,
+          "change": -14.58843
+        }
+      ]
+    },
+    "012_0": {
+      "delta": "a6f74191f0061224f5dbdee4bf151f76d6f92c30ea22ec15015ee2665acbf188",
+      "bytes": 239874,
+      "stereo": "4a1ea262696990863d617d9d416561648f93542303338c4122460cf84188809c",
+      "raw": "34b6612d112c74da1a8748a1ecb2cf6f00243b5bd609e8ad2c51d5b94bf3e5a4",
+      "browser": "9e500a44dfc245ef0001671e526d6e9c0aeb54cf8399b3cef5c55504b36fc9c9",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": 0,
+      "seat": 0,
+      "scores": [
+        {
+          "room": -1.496286,
+          "forward": 8.237871,
+          "change": 9.734156
+        },
+        {
+          "room": -3.818027,
+          "forward": -16.032001,
+          "change": -12.213974
+        },
+        {
+          "room": -4.572231,
+          "forward": -29.621605,
+          "change": -25.049373
+        }
+      ]
+    },
+    "012_6": {
+      "delta": "6d90d428c87f41ef0f08c7c58cf10594e4976a0344ba05f390923bd38d05d11a",
+      "bytes": 234233,
+      "stereo": "b37fa80e5230a6d0e29f46c09c82bc6a9d230cbbd3e4fff7e0bfb07a03ce00b8",
+      "raw": "5c4556405fcf9411e4e6ab939515780590eb20544f494e5fb49aa822d759144e",
+      "browser": "9e58422b1ae58721e670aef55479dd36c0b024f4cbce83b8c6c6ca6501c7569a",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": 6,
+      "seat": 0,
+      "scores": [
+        {
+          "room": 4.512914,
+          "forward": 10.165197,
+          "change": 5.652283
+        },
+        {
+          "room": 2.206512,
+          "forward": -19.096214,
+          "change": -21.302726
+        },
+        {
+          "room": 1.459904,
+          "forward": -34.51262,
+          "change": -35.972525
+        }
+      ]
+    },
+    "021_-6": {
+      "delta": "3ecd270618ba14b216b240e6ce299348b82fe0732c780702deb50c300ee59039",
+      "bytes": 236280,
+      "stereo": "872ead6c675e764d93a0b264dab6725dd2fa7946e643fee0159602391c748762",
+      "raw": "67a905ba28932f08bf75329a8e127af3be4702ac3b68fc9afc3a2649eaa2f2cf",
+      "browser": "b0cf224e0c0f99f4e0453000808f236ce85c0ecae8b45058d6f99cd705924944",
+      "max_error": 1.4901161193847656e-08,
+      "level_db": -6,
+      "seat": 0,
+      "scores": [
+        {
+          "room": -6.708331,
+          "forward": 4.558231,
+          "change": 11.266562
+        },
+        {
+          "room": -9.573754,
+          "forward": -14.215413,
+          "change": -4.641659
+        },
+        {
+          "room": -11.200269,
+          "forward": -31.166914,
+          "change": -19.966645
+        }
+      ]
+    },
+    "021_0": {
+      "delta": "c8992d9238e9254b6568059ca7b41e23301a62695d8e981ac03827bacc595087",
+      "bytes": 239636,
+      "stereo": "7e090fe28fdc83c1d773d5e357e00f8885a67096c0035b55d8e5097320450826",
+      "raw": "f970d3d2b5930d9f3474761de190af458f475b5ad778eb5a83eee3401d1968cd",
+      "browser": "e610b12f043498c367eb2877417d3b762d4013c28821d863086db81b075cd7d8",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": 0,
+      "seat": 0,
+      "scores": [
+        {
+          "room": -0.756214,
+          "forward": 8.01981,
+          "change": 8.776024
+        },
+        {
+          "room": -3.557591,
+          "forward": -15.472219,
+          "change": -11.914628
+        },
+        {
+          "room": -5.143798,
+          "forward": -35.564244,
+          "change": -30.420447
+        }
+      ]
+    },
+    "021_6": {
+      "delta": "834927425eedf42354648c29d7ac78d58437a89dc00ef832559153e69381b34f",
+      "bytes": 230532,
+      "stereo": "93fc41437781d7d36f9c92617c8b5101a25bd17054b4755f29b36d7e46227fcc",
+      "raw": "e970e84a703eab20ba9bc2fedaf7594d6a036add0090aecc4b295ac6d77d3a32",
+      "browser": "16efb851038b647d86ab9164dbdde4d48a496053b5b02bba91f0025d4d49319a",
+      "max_error": 1.4901161193847656e-08,
+      "level_db": 6,
+      "seat": 0,
+      "scores": [
+        {
+          "room": 5.219688,
+          "forward": 10.290733,
+          "change": 5.071046
+        },
+        {
+          "room": 2.450499,
+          "forward": -18.625992,
+          "change": -21.076491
+        },
+        {
+          "room": 0.884367,
+          "forward": -40.454118,
+          "change": -41.338485
+        }
+      ]
+    },
+    "102_-6": {
+      "delta": "d4a238bf00bda57c1495699347ba31e4ff6c318f5345e123e79f8ca2037a3ab7",
+      "bytes": 234955,
+      "stereo": "e04f3215c3d62b157925abd207549dfdcd6da6715e3678b34597545595485364",
+      "raw": "2f020ba9927a8613c008fd129523005049cd103f9f3413e77239ec8cea5b8464",
+      "browser": "aaa8b0367ceb6b61ffe2a90f38edd185f6e7b9ba3e068f9274a11cf24c84f68d",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": -6,
+      "seat": 1,
+      "scores": [
+        {
+          "room": -8.953248,
+          "forward": -19.374745,
+          "change": -10.421497
+        },
+        {
+          "room": -7.515476,
+          "forward": -1.206942,
+          "change": 6.308534
+        },
+        {
+          "room": -8.140204,
+          "forward": -18.750453,
+          "change": -10.610249
+        }
+      ]
+    },
+    "102_0": {
+      "delta": "ca269c92178a716e85d481a5901e64065397109ea12c01704c93e52214bbce99",
+      "bytes": 237946,
+      "stereo": "46510cd90de73a5e8305a98a2d3dfe464d85ded5ab29578bc9b3bd3e374270f2",
+      "raw": "65e2601e6e87366ad6748508bc4810874851579b67a1520be16f66516863e928",
+      "browser": "ad520f912c3ac4ab1f1c1f965aab8935d22b70c731f292e3e4782fd675f822b2",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": 0,
+      "seat": 1,
+      "scores": [
+        {
+          "room": -2.897732,
+          "forward": -18.042403,
+          "change": -15.144671
+        },
+        {
+          "room": -1.532211,
+          "forward": 4.100528,
+          "change": 5.632739
+        },
+        {
+          "room": -2.163857,
+          "forward": -19.333972,
+          "change": -17.170115
+        }
+      ]
+    },
+    "102_6": {
+      "delta": "4b7bce3395b53540876b24093dc46ff9bf8d26501969129cf6a69414b6ff08e4",
+      "bytes": 230527,
+      "stereo": "4b92d22b6d9226f0e8d2c842c8f7d9cd2682f9d66d998b023607f83166f07db4",
+      "raw": "f0cc34c2eab445a331920d46ae5b6a4c8d83fe930fa73c52f8df2e5aca873f57",
+      "browser": "1245e2a970c563128339524ffd999ab63a528a336532ee46aa369af20a46d861",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": 6,
+      "seat": 1,
+      "scores": [
+        {
+          "room": 3.129959,
+          "forward": -17.884018,
+          "change": -21.013977
+        },
+        {
+          "room": 4.45939,
+          "forward": 8.373076,
+          "change": 3.913686
+        },
+        {
+          "room": 3.824264,
+          "forward": -23.059057,
+          "change": -26.883321
+        }
+      ]
+    },
+    "120_-6": {
+      "delta": "8757c583b1c98fa2a5cd83ba603ec4c81f18fac13137708990f83ab5e5e708ef",
+      "bytes": 235810,
+      "stereo": "2691775b43a5829be1153dac492f598c216a3253c6e1d69c5e0955a9efbd397c",
+      "raw": "c12df18500592737f83910fb0fd93c8f474a69d7aad88389c7baecb16570c916",
+      "browser": "28afebc51f4d443358be360080a3259b0062772310293dc85337d78d0753bc24",
+      "max_error": 1.4901161193847656e-08,
+      "level_db": -6,
+      "seat": 2,
+      "scores": [
+        {
+          "room": -10.954573,
+          "forward": -29.076463,
+          "change": -18.12189
+        },
+        {
+          "room": -8.648396,
+          "forward": -11.746741,
+          "change": -3.098345
+        },
+        {
+          "room": -6.317203,
+          "forward": 4.080327,
+          "change": 10.39753
+        }
+      ]
+    },
+    "120_0": {
+      "delta": "4203f367f18c8c2d0d1b41ecf870cfe8181beb1893376a72d3ce0b227447054e",
+      "bytes": 237441,
+      "stereo": "f7a42e69f4e883f96b2d27688a4710cf8101dc0d74edeb7690897e9883b3eb65",
+      "raw": "7359eafb923ef6de59e8807b4148f0cb0bef82aa1daeea3ee0910ea937f95c08",
+      "browser": "2da659a9d1146347219314cc4d6517c7b81882f24518808d3a1269f42f6ed26e",
+      "max_error": 1.4901161193847656e-08,
+      "level_db": 0,
+      "seat": 2,
+      "scores": [
+        {
+          "room": -4.888472,
+          "forward": -34.303737,
+          "change": -29.415265
+        },
+        {
+          "room": -2.660035,
+          "forward": -10.575667,
+          "change": -7.915632
+        },
+        {
+          "room": -0.369714,
+          "forward": 7.920909,
+          "change": 8.290623
+        }
+      ]
+    },
+    "120_6": {
+      "delta": "4d8c85122aa86f4bdfc43c08bd3703d7338cb958a46a1dc3f319f19b4d4aeecf",
+      "bytes": 229472,
+      "stereo": "914f9072bff74cd61f2883661b8df4c040f8f1a5d6d68ea1ec9c0a34a4da553f",
+      "raw": "a3a372e87d6d03bfd8153e9c398e30a3e917b1c32cc8d729548f11471fcf89e6",
+      "browser": "d7e9ed3c39d5efeaec7aad9904bf63c745cd39d70c9a75d912d4716439ea7523",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": 6,
+      "seat": 2,
+      "scores": [
+        {
+          "room": 1.144469,
+          "forward": -41.944928,
+          "change": -43.089397
+        },
+        {
+          "room": 3.334127,
+          "forward": -11.055224,
+          "change": -14.38935
+        },
+        {
+          "room": 5.603848,
+          "forward": 10.706858,
+          "change": 5.10301
+        }
+      ]
+    },
+    "201_-6": {
+      "delta": "83f9a4e872d3e5f1ee9d18ace0f7d08ea9b6584f8c9e7eb960f68552ac3b49e1",
+      "bytes": 235903,
+      "stereo": "0444441bfed6e4c4c898a824a3997d63b989863627237af6663b6051fb6d3297",
+      "raw": "034989d873d7106bc0a126d172f30ea8e6988763545812122e33671a6cf3c33d",
+      "browser": "0fd05fd77cf1e42259d9caa4432b04c35d7c30511b8942cad91e50e84f227823",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": -6,
+      "seat": 1,
+      "scores": [
+        {
+          "room": -7.883331,
+          "forward": -15.727016,
+          "change": -7.843685
+        },
+        {
+          "room": -7.900297,
+          "forward": -1.39011,
+          "change": 6.510187
+        },
+        {
+          "room": -9.303465,
+          "forward": -23.558642,
+          "change": -14.255177
+        }
+      ]
+    },
+    "201_0": {
+      "delta": "59ce94a06bb4a0b76b1f5dd5de1d5377f39851110926471eb0bea9d8be6e1b24",
+      "bytes": 238074,
+      "stereo": "1df5d8bb27d5325cbe92510ccd5e825db09fdee4a64485c90458760df9ba0737",
+      "raw": "47662d259ba614fea58e6ab471485121b887921f6684cae22c083074f4da7889",
+      "browser": "d9427eca1c745031fcf0e47a550b10b81b052452658a1a584fd0119373d2d906",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": 0,
+      "seat": 1,
+      "scores": [
+        {
+          "room": -1.929693,
+          "forward": -14.041046,
+          "change": -12.111353
+        },
+        {
+          "room": -1.912688,
+          "forward": 4.034584,
+          "change": 5.947272
+        },
+        {
+          "room": -3.237284,
+          "forward": -24.325344,
+          "change": -21.08806
+        }
+      ]
+    },
+    "201_6": {
+      "delta": "ee846c1b5fbbbdfe8e81040aaa94f16fbc0406da9f5b9e622f43f1b416648235",
+      "bytes": 230300,
+      "stereo": "591af54c9dea1e09ab6bd5ce570aaefc8a9784791f6d0e1ca0015e35c8ef1aac",
+      "raw": "0e3aeec75d769f2ad7d9535d26c70510b06cd7a991214d0452980e438240e03c",
+      "browser": "17e591a4cad855190fb06f989685f6bd25a546e0e291ac5735faa5297d89a364",
+      "max_error": 1.4901161193847656e-08,
+      "level_db": 6,
+      "seat": 1,
+      "scores": [
+        {
+          "room": 4.046978,
+          "forward": -14.280799,
+          "change": -18.327776
+        },
+        {
+          "room": 4.081095,
+          "forward": 8.290679,
+          "change": 4.209583
+        },
+        {
+          "room": 2.795696,
+          "forward": -26.572503,
+          "change": -29.368199
+        }
+      ]
+    },
+    "210_-6": {
+      "delta": "620e9a1a8019339048ee4250f46238c421635aa917cc44de52cb8f29a5cc6e67",
+      "bytes": 237809,
+      "stereo": "fbbf9544886930430c912db938ad47728f40b0ca3b694287cc5c47fd07ae39b6",
+      "raw": "6071b99fa32c1e24b09bb6f5a5fa84db9e6f95869d008e05e8504577811eb798",
+      "browser": "a7d3cbd658e18214f5c3bc5183f8d866adb30611748056a653d1cb5e669ad9b7",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": -6,
+      "seat": 2,
+      "scores": [
+        {
+          "room": -10.703447,
+          "forward": -22.991133,
+          "change": -12.287686
+        },
+        {
+          "room": -9.30692,
+          "forward": -13.821029,
+          "change": -4.514109
+        },
+        {
+          "room": -6.83674,
+          "forward": 3.73117,
+          "change": 10.56791
+        }
+      ]
+    },
+    "210_0": {
+      "delta": "2dad28b249c1691478db8de508364d72dbdb1e92a5511ad1b4fcac5a518be3db",
+      "bytes": 238013,
+      "stereo": "bf8ea8eab61536a4d94dd4936619e8e9cd48558fe401af907bf58a5577050588",
+      "raw": "7ab40fa88119199becf191707bbb30b53bafaaf10b0ce91b79141f344552b3f5",
+      "browser": "1f8d64fffacd4060882e023ed772dca4b918cf6a115002454731f196932c7f3e",
+      "max_error": 2.9802322387695312e-08,
+      "level_db": 0,
+      "seat": 2,
+      "scores": [
+        {
+          "room": -4.649188,
+          "forward": -27.19001,
+          "change": -22.540822
+        },
+        {
+          "room": -3.279081,
+          "forward": -11.952651,
+          "change": -8.67357
+        },
+        {
+          "room": -0.820539,
+          "forward": 7.581008,
+          "change": 8.401547
+        }
+      ]
+    },
+    "210_6": {
+      "delta": "b5125303192d4d79f30c0593efee76eab9afdfa739af8edc91b650e16df2d8af",
+      "bytes": 230857,
+      "stereo": "1c57cd9c854ef142118b16c79bde32646d8de875572a91655dc764d458bbd036",
+      "raw": "6c5c70a53a467fba960f5bac8beae139b44c005bd55f07440d8a0369932fbe49",
+      "browser": "b3b67f8b22636c92a831f7936670e2b186a5239cee0245eaa8224b74996da8f9",
+      "max_error": 1.4901161193847656e-08,
+      "level_db": 6,
+      "seat": 2,
+      "scores": [
+        {
+          "room": 1.377879,
+          "forward": -34.200751,
+          "change": -35.578631
+        },
+        {
+          "room": 2.734838,
+          "forward": -11.841617,
+          "change": -14.576455
+        },
+        {
+          "room": 5.187569,
+          "forward": 10.764596,
+          "change": 5.577027
+        }
+      ]
+    }
+  }
+}

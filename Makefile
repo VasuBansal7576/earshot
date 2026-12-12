@@ -79,6 +79,7 @@ test: contract
 	$(PY) tests/timing.py
 	$(PY) tests/live_room.py
 	$(PY) tests/phone_link.py
+	$(PY) tests/table_api.py
 	$(PY) tests/phrase_trace.py
 	$(PY) tests/arm_routes.py
 	$(PY) world/recordings/second/tests.py
@@ -203,6 +204,14 @@ follow-study: evaluation-inputs front-guest follow-guest follow-check
 	$(PY) tests/turn_evidence.py
 front-guest:
 	bash direction/build.sh guest
+.PHONY: table-study table-check
+table-study: front-guest
+	$(PY) direction/table/assets.py --check
+	$(PY) direction/table/capture.py --record
+	$(PY) direction/table/report.py --raw
+table-check:
+	$(PY) direction/table/report.py --controls
+	$(PY) direction/table/report.py --check
 .PHONY: conversation-guest conversation-study
 conversation-guest:
 	bash direction/conversation/build.sh guest

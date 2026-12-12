@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "manifest": "abddbff7449f9b2fde753792ff026fa8f18a485b8714065cb18ef63f644850d1",
+  "counts": {
+    "-6": {
+      "arrangements": 6,
+      "target_improved": 6,
+      "other_improved": 0,
+      "target_strictly_best": 6,
+      "target_range_db": [
+        6.308534,
+        11.869588
+      ],
+      "other_range_db": [
+        -19.966645,
+        -3.098345
+      ]
+    },
+    "0": {
+      "arrangements": 6,
+      "target_improved": 6,
+      "other_improved": 0,
+      "target_strictly_best": 6,
+      "target_range_db": [
+        5.632739,
+        9.734156
+      ],
+      "other_range_db": [
+        -30.420447,
+        -7.915632
+      ]
+    },
+    "6": {
+      "arrangements": 6,
+      "target_improved": 6,
+      "other_improved": 0,
+      "target_strictly_best": 6,
+      "target_range_db": [
+        3.913686,
+        5.652283
+      ],
+      "other_range_db": [
+        -43.089397,
+        -14.38935
+      ]
+    },
+    "all": {
+      "arrangements": 18,
+      "target_improved": 18,
+      "other_improved": 0,
+      "target_strictly_best": 18,
+      "target_range_db": [
+        3.913686,
+        11.869588
+      ],
+      "other_range_db": [
+        -43.089397,
+        -3.098345
+      ]
+    }
+  },
+  "views": 54,
+  "samples": 5184000,
+  "blocks": 54000,
+  "max_room_error": 1.4899e-08,
+  "max_browser_error": 2.9802322387695312e-08,
+  "signal_to_error_db": 145.509666,
+  "block_us": [
+    105.0,
+    193.6254,
+    10180.625
+  ],
+  "request_seconds": [
+    0.178397,
+    0.199654,
+    0.20043
+  ],
+  "sum_recording_bytes": 4235134
+}

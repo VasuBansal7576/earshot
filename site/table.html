@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="Find a familiar voice among three readers. Turn toward each seat, compare the same sentence and make a table with your own recording.">
+  <title>Find one voice · Earshot</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="listen/room.css">
+  <link rel="stylesheet" href="listen/table.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+  <nav><a href="index.html">Listening room</a><a href="front.html">Face forward ↗</a></nav>
+</header>
+<main>
+  <section class="stage" aria-labelledby="title">
+    <div class="lesson">
+      <span class="eyebrow">One table / Three voices</span>
+      <h1 id="title">Find <em>one voice.</em></h1>
+      <p class="lede">Three people talk at once. Learn one voice, then turn toward the person you think it belongs to.</p>
+      <p class="quiet">Start quietly. Headphones help. The seats simulate three listening directions.</p>
+      <div class="clue">
+        <button type="button" id="solo" class="primary" disabled>Play the voice alone</button>
+        <span id="voice-name">Example reader</span>
+      </div>
+      <div class="setting">
+        <label for="level">Voice level</label>
+        <select id="level" disabled>
+          <option value="-6">Quieter · −6 dB</option>
+          <option value="0" selected>Same as the others</option>
+          <option value="6">Louder · +6 dB</option>
+        </select>
+      </div>
+      <details id="personal">
+        <summary>Use your own voice</summary>
+        <p>Choose two to six seconds of speech. We use the first six seconds of longer files and mix the two channels down to one. A regular phone recording works.</p>
+        <p>Use a clip you have permission to process. It stays in this tab<span id="private-local" hidden> unless you choose to check the table on this Mac’s QNX guest</span>.</p>
+        <input type="file" id="clip" accept="audio/*" hidden>
+        <button type="button" id="choose" class="black">Choose a clip</button>
+        <div id="recorder" hidden>
+          <label><input type="checkbox" id="consent"> Everyone nearby agrees to recording.</label>
+          <div class="rec-controls">
+            <button type="button" id="record" class="black" disabled>Record six seconds</button>
+            <button type="button" id="discard" class="link" hidden>Cancel</button>
+          </div>
+          <p id="rec-state" role="status"></p>
+          <progress id="rec-time" hidden max="6" value="0" aria-label="Seconds recorded"></progress>
+        </div>
+      </details>
+      <button id="erase" class="link" type="button" hidden>Clear my clip and restore the example</button>
+      <p id="notice" role="status"></p>
+    </div>
+    <div class="instrument" id="deck" aria-busy="true">
+      <div class="row cap"><span>Turn toward a seat</span><span id="engine">Preparing…</span></div>
+      <div class="table" id="plan" role="group" aria-label="Facing direction">
+        <svg viewBox="0 0 480 246" aria-hidden="true" id="space">
+          <defs>
+            <linearGradient id="light" x1="0" x2="0" y1="1" y2="0">
+              <stop stop-color="#baffde" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#baffde" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#5d707a" stroke-width=".9" fill="none">
+            <path d="M24 222A216 216 0 0 1 456 222" stroke-dasharray="2 6"/>
+            <path d="M70 222A170 170 0 0 1 410 222"/>
+            <path d="M128 222A112 112 0 0 1 352 222" stroke-dasharray="2 5"/>
+            <path d="M186 222A54 54 0 0 1 294 222"/>
+            <path d="M240 222 108 65M240 222V14M240 222 372 65" opacity=".55"/>
+          </g>
+          <g id="face">
+            <path d="M240 222 177 23Q240 -4 303 23Z" fill="url(#light)"/>
+            <g stroke="#baffde" stroke-linejoin="round" stroke-linecap="round">
+              <circle cx="240" cy="222" r="18" fill="#132834" stroke-width="2"/>
+              <path d="M215 218v8m50-8v8" fill="none" stroke-width="4"/>
+              <path d="M240 191l-4 7h8z" fill="#baffde"/>
+              <path d="M230 222h2m4-4v8m4-11v14m4-11v8m4-4h2" stroke-width="2"/>
+            </g>
+          </g>
+        </svg>
+        <button type="button" data-seat="0" aria-pressed="false" disabled><span></span>Left</button>
+        <button type="button" data-seat="1" aria-pressed="true" disabled><span></span>Center</button>
+        <button type="button" data-seat="2" aria-pressed="false" disabled><span></span>Right</button>
+      </div>
+      <div class="paths" role="group" aria-label="Listen to">
+        <button type="button" data-mix="0" aria-pressed="true" disabled>Everyone</button>
+        <button type="button" data-mix="1" aria-pressed="false" disabled>In front</button>
+      </div>
+      <div class="track"><canvas id="wave" aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" id="seek" aria-label="Playback position" disabled></div>
+      <div class="row controls">
+        <button type="button" id="play" disabled>Play table</button>
+        <button type="button" id="again" disabled>Start over</button>
+        <span id="time"></span>
+      </div>
+      <p id="guide" role="status">Loading the three readers…</p>
+      <div class="row choice">
+        <button type="button" id="guess" disabled>Choose center</button>
+        <button type="button" id="shuffle" disabled>Shuffle seats</button>
+      </div>
+    </div>
+  </section>
+  <section id="outcome" hidden aria-labelledby="answer">
+    <div>
+      <span class="eyebrow">Your choice</span>
+      <h2 id="answer" tabindex="-1"></h2>
+      <p id="result"></p>
+      <button id="retry" class="black" type="button">Replay facing the speaker</button>
+      <p class="note">The filter uses left and right sound, without knowing which voice you want. All listening choices use the same average signal level.</p>
+    </div>
+    <div>
+      <table>
+        <caption>How closely did the output match the voice?</caption>
+        <thead><tr><th scope="col">Facing</th><th scope="col">Room</th><th scope="col">In front</th><th scope="col">Change</th></tr></thead>
+        <tbody id="numbers"></tbody>
+      </table>
+      <p class="note">SI-SNR in dB. Higher means a closer match to the voice alone. A negative change means the filter made the match worse. This score can’t tell us what you heard.</p>
+      <p id="parity" class="note"></p>
+      <div id="local" hidden>
+        <h3>Try the same table on QNX</h3>
+        <p>Send only the three stereo mixtures to the local QNX guest. It runs the direction filter once for each seat. Nothing is written to an audio file.</p>
+        <label id="agree-row" hidden><input type="checkbox" id="agree"> Process my three mixes on this Mac’s QNX guest.</label>
+        <button type="button" id="run" class="black">Check on local QNX</button>
+        <p id="receipt" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section class="notes" aria-label="About the experiment">
+    <details>
+      <summary>How do the seats work?</summary>
+      <p>Press a seat to hear the voice in front of you. With a seat focused, the left and right arrow keys turn between readers. Switch to Everyone to hear the full mix at the same angle.</p>
+      <p>The speakers sit 40 degrees apart. Each turn changes the angle of all three voices. We apply a measured response for each ear and add the signals together. Only that stereo mix enters the filter. These are fixed views. The illustration doesn’t track your head.</p>
+      <p>The level control changes the target before simulating the ears. The comparison player matches the stereo RMS and lines up the same moment across all versions. The filter adds 64 samples of delay, so every recording loses the same four milliseconds at the end for listening.</p>
+      <p>For each of six seating orders, three levels and three listening directions, a restricted QNX program processed the example. The page checks the browser version against the stored QNX samples and plays the QNX estimate. Your own voice uses the browser version unless you choose local QNX. This tests the directional filter in isolation. The live mixer, warning path and hearing profile are separate.</p>
+      <p><a href="../direction/TABLE.md">Method</a> · <a href="../direction/TABLE_RESULTS.md">What happened in all 18 arrangements</a> · <a href="../docs/evidence/field/table/summary.json">Results</a> · <a href="../docs/evidence/field/table/receipts.json">Recording log</a></p>
+    </details>
+    <div class="next"><a href="front.html">Compare 180 rooms ↗</a><a href="turn.html">Keep following one voice ↗</a></div>
+  </section>
+</main>
+<footer><p>Research prototype. Three excerpts from <a href="https://www.openslr.org/12/">LibriSpeech test-clean</a> by Vassil Panayotov et al., from LibriVox, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Trimmed, mixed and placed at simulated angles. CIPIC HRTF Database © 2001 The Regents of the University of California. All rights reserved. <a href="../world/ASSETS.md">Full notice</a> · <a href="listen/table/inputs.json">Audio sources</a></p></footer>
+<script src="listen/audio.js"></script>
+<script src="listen/transport.js"></script>
+<script src="listen/table-core.js"></script>
+<script src="listen/table-mic.js"></script>
+<script src="listen/table.js"></script>
+</body>
+</html>

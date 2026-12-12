@@ -15,6 +15,7 @@ import follow_clip
 import live
 import phrase_trace
 import pairing
+import table_guest
 
 ROOT = live.ROOT
 MAX_INPUT = 12 + live.RATE * 4 * 53
@@ -143,6 +144,12 @@ class Room:
             raise web.HTTPUnsupportedMediaType()
         if not request.content_length or request.content_length > MAX_INPUT:
             raise web.HTTPBadRequest()
+        if request.path == "/table":
+            if ("Content-Encoding" in request.headers or request.raw_path != "/table" or
+                    not table_guest.MIN_BYTES <= request.content_length <= table_guest.MAX_BYTES):
+                raise web.HTTPBadRequest()
+            if self.sharing or self.busy.locked():
+                raise web.HTTPConflict()
         try:
             data = await asyncio.wait_for(request.read(), 8)
         except asyncio.TimeoutError:
@@ -161,7 +168,9 @@ class Room:
         focus = request.path == "/focus"
         follow = request.path == "/follow"
         try:
-            if follow:
+            if request.path == "/table":
+                views = table_guest.parse(data)
+            elif follow:
                 parts = follow_clip.parse(data)
             else:
                 samples = clips.parse(data, focus)
@@ -172,6 +181,9 @@ class Room:
         async with self.busy:
             state = await live.ready(self.client)
             try:
+                if request.path == "/table":
+                    pcm, headers = await asyncio.to_thread(table_guest.process, views)
+                    return web.Response(body=pcm, headers=headers, content_type="application/octet-stream")
                 if request.path == "/studio":
                     from studio import estimate
                     stereo = np.frombuffer(samples, dtype="<f4").reshape(-1, 2)
@@ -210,7 +222,7 @@ class Room:
         app.router.add_get("/listen", self.stream, allow_head=False)
         app.router.add_get("/status", self.status)
         app.router.add_get("/model/{name:small|big|big5}", self.model)
-        for route in ("/process", "/studio", "/focus", "/follow", "/delay"):
+        for route in ("/process", "/studio", "/focus", "/follow", "/delay", "/table"):
             app.router.add_post(route, self.post)
         if self.target is live.Guest.ARM:
             app.router.add_post("/end-trial", self.close_trial)
