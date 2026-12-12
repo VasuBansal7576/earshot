@@ -13,6 +13,7 @@ CHECKS = [
     ("tests/shortcut_scores.py", "--check"),
     ("tests/voice_evidence.py",),
     ("tests/direction_evidence.py", "--player"),
+    ("bridge/comparison.py", "--check"),
     ("tests/audit_mutations.py",),
     ("web/offline.py", "--check"),
 ]

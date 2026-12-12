@@ -27,8 +27,16 @@ demo:
 	./Live.command
 phone:
 	./Phone.command
+.PHONY: empathy compare-long
+SCENE ?= cafe
+TAKE ?= 1
 compare:
-	$(PY) bridge/comparison.py
+	$(PY) bridge/comparison.py --play --scene "$(SCENE)" --take "$(TAKE)"
+compare-long:
+	$(PY) bridge/comparison.py --play --long --scene "$(SCENE)"
+empathy:
+	hearing/.venv/bin/python hearing/empathy_qnx.py --workers 2
+	$(PY) bridge/comparison.py --long --check
 contract:
 	mkdir -p core/out
 	clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined tests/controller_policy.c -o core/out/controller-policy
@@ -49,6 +57,7 @@ test: contract
 	$(PY) tests/endurance_controls.py
 	$(PY) tests/timing.py
 	$(PY) tests/live_room.py
+	$(PY) bridge/comparison.py --check
 	$(PY) tests/turn_api.py
 	node tests/playout.cjs > core/out/playout.json
 	node tests/focus_mix.cjs
@@ -65,7 +74,7 @@ gate: test
 guest-test:
 	$(PY) qnx/guest_contract.py
 	$(PY) qnx/check_protocol.py
-	$(PY) tests/remote.py
+	$(PY) tests/remote.py --comparison
 	$(PY) tests/live_room.py --guest
 timing:
 	$(PY) qnx/timing_run.py
