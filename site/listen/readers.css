@@ -1,0 +1,22 @@
+.recorded-links{display:flex;gap:9px 22px;flex-wrap:wrap}
+#books{align-items:start}
+#books h2{font-size:clamp(47px,4.65vw,76px)}
+#books a{color:var(--blue)}
+#books-list{display:grid;gap:12px}
+#books-list button{display:flex;flex-wrap:wrap;gap:3px 16px;align-items:center;justify-content:space-between;border:1px solid #82938c;font-weight:650;border-radius:14px;min-height:48px;padding:9px 15px;text-align:left;font-size:17px}
+#books-list button:hover{background:var(--mint)}
+#books-list small{font-weight:500;font-size:15px;color:var(--muted)}
+#books-panel label{font-size:17px;font-weight:600;margin-right:16px}
+#books-mode{font-size:17px;min-height:44px;padding:4px 12px;color:var(--ink);background:transparent;border:1px solid #73867f;border-radius:10px}
+#books-table{width:100%;font-size:18px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#books-table caption{font-size:16px;color:var(--muted);text-align:left;margin:18px 0 7px}
+#books-table td,#books-table th{font:inherit;text-align:right;border-bottom:1px solid var(--line);padding:10px 2px}
+#books-table th{font-weight:600}
+#books-table th:first-child{text-align:left}
+#books-details{font-size:17px;border-block:1px solid var(--line)}
+#books-details summary{font-weight:600;padding:12px 0;cursor:pointer;color:var(--blue)}
+@media (max-width:480px){
+ #books-table{font-size:15px}
+ #books-list button{font-size:16px}
+ #books-panel label{display:block;margin:0 0 6px}
+}

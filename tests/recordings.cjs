@@ -3,6 +3,7 @@ const second=require('../site/listen/recordings/second.json');
 const assert=require('node:assert/strict'),path=require('node:path');
 const {chromium}=require('playwright-core');
 const data=require('../docs/evidence/field/recordings.json');
+const readers=require('../docs/evidence/field/readers/summary.json');
 (async()=>{
  const [base,folder]=process.argv.slice(2);
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
@@ -21,7 +22,9 @@ const data=require('../docs/evidence/field/recordings.json');
      await p.selectOption(id,String(option));await ready();
    };
    await ready();
-   assert.equal(await p.locator('#clip option').count(),8);
+   assert.equal(await p.locator('#clip option').count(),8+readers.samples.length);
+   assert.equal(await p.locator('#books-list button').count(),readers.samples.length);
+   await p.click('#books-details summary');
    await p.locator('#model-panel:visible').waitFor();
    await p.locator('#model-clip:visible').waitFor();
    await p.click('#model-details summary');
@@ -76,6 +79,37 @@ const data=require('../docs/evidence/field/recordings.json');
      }
    }
    assert.equal(loaded.length,8);
+   for(const [k,sample] of readers.samples.entries()){
+     await p.locator('#books-list button').nth(k).click();
+     await ready();
+     assert.equal(await p.inputValue('#clip'),String(sample.id));
+     assert.equal(await p.isVisible('#model-clip'),false);
+     assert.equal(new URL(p.url()).hash,'#first');
+     assert.equal(await p.evaluate(()=>document.activeElement.id),'clip');
+     for(const [j,take] of sample.trials.entries()){
+       await select('#setting',j);
+       const key=['default','quiet','horn'][j];
+       assert.equal(await p.inputValue('#books-mode'),key);
+       assert.equal(await p.isEnabled('#jump'),take.opened>0);
+       assert.equal(await p.getAttribute('#creator','href'),sample.original);
+       const totals=Object.values(readers.results).map(d=>d[key]);
+       assert.deepEqual(await p.locator('#books-table tbody td').allTextContents(),
+        totals.flatMap(s=>[s.open.toLocaleString('en-US')+' / '+s.files.toLocaleString('en-US'),
+          s.readers_open+' / '+s.readers]));
+       assert.match(await p.innerText('#state'),/decisions agree|Browser and QNX differ/);
+     }
+   }
+   assert.equal(loaded.length,8+readers.samples.length);
+   await p.reload();await ready();
+   assert.equal(await p.inputValue('#clip'),String(readers.samples.at(-1).id));
+   const books=base+'docs/evidence/field/readers/summary.json';
+   await p.route(books,r=>r.fulfill({json:{...readers,results:{}}}));
+   await p.reload();await ready();
+   assert.equal(await p.locator('#clip option').count(),8);
+   assert.equal(await p.isVisible('#books-panel'),false);
+   assert.equal(await p.inputValue('#clip'),String(data.samples[0].id));
+   await p.unroute(books);await p.reload();await ready();
+   console.log('PASS',readers.samples.length*3,'book replays, two complete splits, selection and tampered study handling.');
    for(const key of ['open','siren','horn','same_energy_or_more']){
      await p.selectOption('#view',key);
      const rows=await p.locator('#groups [role=cell]').allTextContents();

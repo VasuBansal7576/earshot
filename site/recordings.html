@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="listen/room.css">
 <link rel="stylesheet" href="listen/recorded.css">
 <link rel="stylesheet" href="listen/second.css">
+<link rel="stylesheet" href="listen/readers.css">
 </head>
 <body>
 <header>
@@ -18,11 +19,11 @@
 <main>
 <section class="split" id="first">
   <div class="statement">
-    <span class="eyebrow">QNX 8.0 &nbsp; / &nbsp; FSD50K</span>
+    <span class="eyebrow" id="collection-name">QNX 8.0 &nbsp; / &nbsp; FSD50K</span>
     <h1>What did mute <em>let through?</em></h1>
     <p class="lede" id="headline">We tested 288 recordings from Freesound. Select a siren, a horn or a household sound. Listen before and after muting every slider.</p>
-    <p class="note">These files mix field recordings and sound effects. Their labels describe the whole file. Never rely on this prototype to hear a warning.</p>
-    <a class="more" href="#collection">See all seven groups ↓</a>
+    <p class="note" id="about-file">The field recordings and effects have labels for the whole file. Never rely on this prototype to hear a warning.</p>
+    <div class="recorded-links"><a class="more" href="#collection">Seven groups ↓</a><a class="more" href="#books">80 readers ↓</a></div>
   </div>
   <div class="recorder">
     <div class="row"><label for="clip">Recording</label><select disabled id="clip"></select></div>
@@ -94,6 +95,39 @@
   <p id="finding"></p>
   <p class="note">“Quieter” reduces both channels to one eighth of their amplitude. “Horn on” keeps the original test level. It gave the horn response on two dishes and pans recordings and none of the 31 vehicle horn files. Other responses opened the room on 15 horn files. A short opening can pass only a small part of a recording.</p>
 </section>
+<section id="books" aria-labelledby="books-title" class="about" data-proof="9ae43eb91cd9494440009e548983772791b40fd3fc520b2ea3693009da2b37ac">
+  <div>
+    <span class="eyebrow">LibriSpeech &nbsp; / &nbsp; 5,323 files</span>
+    <h2 id="books-title">What if it’s <em>just a voice?</em></h2>
+    <p>In <a href="passing.html#opening">Café 78</a>, a voice triggered the siren detector. We checked two full audiobook collections on QNX with every slider muted.</p>
+    <p id="books-state" role="status">Checking the readings…</p>
+    <div id="books-list"></div>
+  </div>
+  <div>
+    <div id="books-panel" hidden>
+      <label for="books-mode">Detector setting</label>
+      <select id="books-mode">
+        <option value="default">Default</option>
+        <option value="quiet">Quieter</option>
+        <option value="horn">Horn on</option>
+      </select>
+      <table id="books-table">
+        <caption>Readings and readers with any opening</caption>
+        <thead><tr><th scope="col">Set</th><th scope="col">Files</th><th scope="col">Readers</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="books-info" class="note"></p>
+      <details id="books-details">
+        <summary>How to read these numbers</summary>
+        <p class="note">We used both complete clean splits. We matched each file’s peak, copied it to both ears and reset the detector at the start. We split 15 long files and reset again in the middle. We counted each file and reader once per setting.</p>
+        <p class="note">A new episode starts when the detector goes from closed to open. Switching between warning labels keeps the same episode. A background sound could also cause a response. These rates describe readings, with resets between them.</p>
+        <p class="note">We selected the first opening and the most open blocks at the default setting, plus the first horn label with that option on. If the default had no response, we kept the first example instead.</p>
+      </details>
+    </div>
+    <p class="note"><a href="../world/recordings/readers/PROTOCOL.md">Protocol</a> · <a href="../world/recordings/readers/RESULTS.md">What happened</a> · <a href="../docs/evidence/field/readers/summary.json">Results</a> · <a href="../docs/evidence/field/readers/parts.csv" download>All parts ↓</a> · <a href="../docs/evidence/field/readers/decisions.gz" download>Decisions ↓</a></p>
+    <p class="note">Adapted from <a href="https://www.openslr.org/12/">LibriSpeech</a> by Vassil Panayotov and colleagues, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </div>
+</section>
 <section id="second" aria-labelledby="second-head">
  <div class="about">
   <div>
@@ -156,5 +190,6 @@
 <footer><span>Earshot · Research prototype</span><a href="guard.html">Try another clip ↗</a></footer>
 <script src="listen/transport.js"></script>
 <script src="listen/second.js"></script>
+<script src="listen/readers.js"></script>
 <script src="listen/recorded.js"></script>
 </body></html>

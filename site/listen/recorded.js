@@ -8,6 +8,8 @@
  const groups=['Sirens','Vehicle horns','Doorbells','Bicycle bells','Microwaves','Dishes and pans','Road traffic'];
  const modes=['default','quiet','horn'];
  const settingTitles=['Default','Quieter','Horn on'];
+ const about=$('about-file').textContent;
+ let previousHeadline;
  const $buttons=[...document.querySelectorAll('[data-route]')];
  let source,clip,mode,request=0,worker,current,route=0,opening=-1,lastPaint=0;
  const player=new EarshotPlayer((t,playing)=>{
@@ -130,6 +132,14 @@
    const id=Number($('clip').value);
    clip=source.samples.find(x=>x.id===id);
    mode=Number($('setting').value);
+   const reading=!!clip.reader;
+   text('collection-name',reading?'QNX 8.0  /  LibriSpeech':'QNX 8.0  /  FSD50K');
+   text('headline',reading?'This reading came from '+clip.split+'. Compare the original with what got through the muted room.':previousHeadline);
+   text('about-file',reading?'Selection · '+clip.why.join(' and ')+'. '+(clip.from_frame?'This part starts '+(clip.from_frame/16000).toFixed(2)+' seconds into the file. ':'')+
+     'A background sound can also cause an opening.':about);
+   if(reading&&$('books-mode').value!==modes[mode]){
+     $('books-mode').value=modes[mode];$('books-mode').dispatchEvent(new Event('change'));
+   }
    const link=new URL(location.href);
    link.searchParams.set('clip',String(clip.id));
    link.searchParams.set('test',modes[mode]);
@@ -166,7 +176,25 @@
          (x.files-x.open)+' of them, every slider stayed muted and the detector never opened the room.');
      text('agreement','On '+fmt(sets.reduce((n,v)=>n+v.all.blocks,0))+' blocks across all tests, QNX and the WebAssembly module disagreed on '+
           fmt(sets.reduce((n,v)=>n+v.all.web_differences,0))+' decisions.');
-     $('clip').replaceChildren(...source.samples.map((s,i)=>new Option(titles[i],s.id)));
+     previousHeadline=$('headline').textContent;
+     const add=(title,options)=>{
+       const group=document.createElement('optgroup');group.label=title;
+       group.append(...options);$('clip').append(group);
+     };
+     const readings=await window.EarshotReaders((id,setting)=>{
+       $('clip').value=String(id);
+       $('setting').value=String(modes.indexOf(setting));
+       const target=new URL(location.href);target.hash='first';
+       history.replaceState(null,'',target);
+       choose();$('clip').focus({preventScroll:true});
+       $('first').scrollIntoView({block:'start'});
+     });
+     $('clip').replaceChildren();
+     add('FSD50K',source.samples.map((s,i)=>new Option(titles[i],s.id)));
+     if(readings.length){
+       add('LibriSpeech',readings.map(s=>new Option(s.label,s.id)));
+       source.samples.push(...readings);
+     }
      const query=new URLSearchParams(location.search);
      if(source.samples.some(s=>String(s.id)===query.get('clip')))$('clip').value=query.get('clip');
      $('setting').value=String(Math.max(0,modes.indexOf(query.get('test'))));
