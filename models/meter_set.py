@@ -18,6 +18,7 @@ OUT = ROOT/'out/meter'
 MANIFEST = ROOT.parent/'docs/evidence/field/meter_inputs.json'
 SAMPLES = 833 * 96
 SEED = 481250
+FADERS = 610420
 
 
 class Set(Quota):
@@ -42,7 +43,7 @@ def draw(seed):
     return rows
 
 
-def main(followup=False):
+def main(followup=False, faders=False):
     torch.set_num_threads(1)
     opts = json.loads((ROOT/'downloads/big5/config.json').read_text())['onflight_test_data_args']
     hrtf = str(DATA/'hrtf/CIPIC/test_hrtf.txt')
@@ -52,11 +53,17 @@ def main(followup=False):
     ds = Set(**opts)
     ds.multi_ch_simulator = LoggedCIPIC(hrtf,16000)
     assert ds.fg_sounds == CLASSES
-    OUT.mkdir(parents=True,exist_ok=True)
+    out = OUT.with_name("faders") if faders else OUT
+    out.mkdir(parents=True,exist_ok=True)
     rows = []
     start=582010 if followup else SEED
     plan=draw(start) if followup else draw(SEED)+draw(SEED+100)
     manifest=MANIFEST.with_name('shortcut_inputs.json') if followup else MANIFEST
+    if faders:
+        start = FADERS
+        plan = draw(start)
+        manifest = out / 'inputs.json'
+        assert sorted((row[0],len(row)) for row in plan) == [(i,k) for i in range(20) for k in range(1,6)]
     for i, labels in enumerate(plan):
         seed = start+i
         np.random.seed(seed)
@@ -73,13 +80,21 @@ def main(followup=False):
         assert pcm.shape==(SAMPLES,2) and np.isfinite(pcm).all()
         target = ref*gain
         assert np.all(np.max(abs(target),axis=1)>1e-7), (i,labels)
-        sf.write(OUT/f'{seed}.wav',pcm,16000,subtype='FLOAT')
+        sf.write(out/f'{seed}.wav',pcm,16000,subtype='FLOAT')
         rows.append(dict(seed=seed,split='challenge' if followup else 'calibration' if i<100 else 'evaluation',
                          classes=sorted(labels),samples=SAMPLES,
                          reference_rms_dbfs=[round(float(x),3) for x in 20*np.log10(np.sqrt(np.mean(target**2,axis=1)))],
                          gain=gain, subject=ds.multi_ch_simulator.subject, paths=ds.paths,
                          indices=list(map(int,ds.multi_ch_simulator.indices)),
                          sha256=hashlib.sha256(pcm.tobytes()).hexdigest()))
+        if faders:
+            # The source draw is ordered. The five-output model maps references
+            # to ascending class indices, even when there are fewer than five.
+            idx = sorted(labels).index(labels[0])
+            stem = np.asarray(target[idx], dtype='<f4', order='C')
+            sf.write(out/f'{seed}-stem.wav',stem,16000,subtype='FLOAT')
+            rows[-1].update(split='faders', target=labels[0], draw=labels,
+                            reference_sha256=hashlib.sha256(stem.tobytes()).hexdigest())
         if i%10==9:print(i+1,'mixtures',flush=True)
     assert len({row['sha256'] for row in rows})==len(plan)
     manifest.write_text(json.dumps(dict(labels=CLASSES,scenes=rows),indent=2,allow_nan=False)+'\n')
@@ -87,5 +102,8 @@ def main(followup=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--challenge',action='store_true')
-    main(parser.parse_args().challenge)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--challenge',action='store_true')
+    mode.add_argument('--faders',action='store_true')
+    args=parser.parse_args()
+    main(args.challenge,args.faders)
