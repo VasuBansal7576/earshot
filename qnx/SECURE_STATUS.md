@@ -1,61 +1,28 @@
-# Verified secure development profile
+# What the worker policy enforces
 
-**2026-12-11 23:41 IST: resolved; SSH and all standard services boot.**
-Active QEMU PID is recorded in `infra/state/qemu.pid` (62726 at validation).
-Both real AI workers transitioned successfully to `earshot_ai_t`, confirmed by
-`pidin -F "%a %_"`. Actual per-worker probe output is in
-`qnx/logs/security-probes.log`: socket and priority63/100 and uid0 restore denied
-EPERM; output shm write-open and control-map mprotect(RW) denied EACCES.
-Big worker and its ORT helper use runmask/inherit0x6; small uses0x8.
+[Worker logs](../docs/evidence/field/worker_checks.json) · [Denial codes](../docs/evidence/field/denials.json) · [QNX policy](secure/earshot.policy) · [Probe source](src/ai.c)
 
-Fixes: include both ordinary and typed-plus attach variants; define the SSH
-`privsep` derived type; load policy after filesystems and before networking;
-retain a one-way SETTYPEID ability restricted to only earshot_ai_t while dropping
-uid, then enter that role, which removes/locks that ability. The base system
-and SSH privilege-separation role remain deliberately permissive for development.
-This is AI confinement, not production OS hardening. Output-ring denial is DAC,
-socket denial is the public-channel type boundary, priority63/100 denial uses
-procnto -P31 plus absence of the priority ability. AI can still change priority
-within the unprivileged range up to30; do not claim every priority increase fails.
+Both inference workers enter `earshot_ai_t` as UID and GID 65534. They open their input and control mappings read-only and their own result mappings read-write before this transition. The output owner alone publishes audio after the limiter.
 
-The original checkpoint below records failures and recovery context.
+| Operation attempted in the worker | Observed result |
+| --- | --- |
+| Open output or safety/control shared memory for writing | `EACCES` (13) |
+| Add write permission to the control mapping | `EACCES` (13) |
+| Open a network socket | `EPERM` (1) |
+| Raise priority to 63 or 100 | `EPERM` (1) |
+| Regain UID 0 | `EPERM` (1) |
+| Open the mixer or horn control for writing | `EPERM` (1) |
 
-# Secure profile checkpoint
+The original test requires `EPERM` for every operation. QNX returned a different denial code for three memory operations. Test 13 retains that failure. The worker also has a separate startup check. It refuses to start on a successful forbidden operation, a failed type transition or an unexpected error.
 
-2026-12-11 23:33 IST. Profile: `infra/vm/a64-secure`; standard profile remains
-`infra/vm/a64`. Build: `qnx/secure/build.sh`; boot: `infra/boot_qnx.sh --secure`.
-Do not run either image builder against a running profile's disk.
+## Scope
 
-The separate profile contains procnto `-P31` (unprivileged max 30), startup cluster
-`-c ai:0x6`, compiled `secpol.bin`, target secpolcompile, slm/slmctl, and a local
-UNIX serial/monitor socket for recovery. Default services deliberately retain
-broad development privileges. Only `earshot_ai_t` is intended to be confined.
-AI opens its read-only input/control and writable private result maps before
-transitioning type. Its wrapper probes output shm write-open, priority63/100,
-sockets, uid0 restoration and read-only-control mprotect. These probes must all
-be observed on a running guest before any enforcement claim.
+File permissions protect the root-owned 0600 shared objects. The security policy restricts new connections to the public resource managers. Raising a worker to the protected priorities also requires a privilege that its role lacks. The `procnto -P31` threshold still allows unprivileged priority changes up to 30.
 
-**Historical blocker:** policy attachment matching for the standard image's resource
-managers. Loading before disk startup prevented `/dev/hd0` from registering.
-Loading in startup_postfs allows all disks/filesystems to mount. Networking then
-aborted in `io-sock` at `secpol_resmgr_attach`; no SSH. SDK `secpolmonitor` and
-`slog2info` were used from the UNIX console; no successful AI denial test yet.
-`*:` is described in installed docs but rejected by this compiler. `all+` alone
-also fails to permit ordinary ANY attaches (random/pipe). Latest experiment
-combines ordinary, typed-only and typed-plus attachments for the unconfined role.
+The policy targets the two model workers. The rest of this development image, including SSH and trusted system services, retains broad privileges. A compromised trusted process, malicious model loader before the transition or a compromised hypervisor is outside these tests. Use the loopback forwards and the dedicated key described in [BUILD](../BUILD.md).
 
-Console: `infra/state/qemu-console.sock`, boot output:
-`infra/logs/qemu-console.log`; QEMU diagnostics: `infra/logs/qemu.log`; PID:
-`infra/state/qemu.pid`. Small diagnostic sender is `/tmp/earshot-console-send.py`.
-Optional `/proc/boot/attach_probe.so` interposes secpol_resmgr_attach to report
-path/type/flags/errno. It is a local diagnostic build, not a runtime dependency.
-The original standard guest's data and captured stub runs remain intact.
+## Reproduce
 
-## Superseding restart evidence
+Build the [secure profile](secure/build.sh) on a stopped image only. The policy loads after the filesystems mount, before networking starts. Ordinary and typed resource-manager attachments and SSH privilege separation are necessary for this image to boot. Inspect the current roles with `pidin -F "%a %_"` inside QNX.
 
-The initial search missed QPLMS in the SDK target tree. The real deployment now uses
-`usr/sbin/plms`, `usr/sbin/plmsctrl` and `usr/lib/libplms.so.1` from the local
-AArch64 SDP installation. See the [worker configuration](workers.plms) and
-[restart measurements](../docs/evidence/revision/plms.json). The custom
-supervisor only observes worker changes in this profile. Stub and injected-delay
-modes still use its waitpid path.
+The [QPLMS configuration](workers.plms) starts both deployed inference workers. The supervisor observes their replacement. [Measured restarts](../docs/evidence/field/plms.json) include model initialization and the return to audio. The stub configuration still uses the supervisor's own restart path.
