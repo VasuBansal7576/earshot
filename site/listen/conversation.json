@@ -1,0 +1,701 @@
+{
+  "method": "2685e9657594c6471c0deb287d6de7cf6c179a5508c9cea8b55a187d1e7ff39e",
+  "prepare_ms": 2163.983229,
+  "warnings": 83728,
+  "blocks": 114000,
+  "frames": 95826,
+  "primary": {
+    "n": 57,
+    "means": {
+      "room": 0.2741653757614809,
+      "fit": 0.19028662825232975,
+      "speech": 0.25160473514840687,
+      "front": 0.26521806598301917,
+      "combined": 0.2512843287545835
+    },
+    "delta": {
+      "mean": -0.00032040639382335595,
+      "median": -0.006590010102622279,
+      "ci95": [
+        -0.008824014966467016,
+        0.008835016959891006
+      ],
+      "higher": 23,
+      "lower": 34,
+      "tied": 0,
+      "min": -0.05833801083857598,
+      "max": 0.09850200776908341,
+      "lowest": "scene_0047_talk_with_friend",
+      "highest": "scene_0113_talk_with_friend"
+    }
+  },
+  "all": {
+    "n": 170,
+    "means": {
+      "room": 0.5297592342537916,
+      "fit": 0.47950010361923334,
+      "speech": 0.5648829691147024,
+      "front": 0.5758344629842481,
+      "combined": 0.5713908022482288
+    },
+    "delta": {
+      "mean": 0.006507833133526363,
+      "median": -0.0006138317169156471,
+      "ci95": [
+        -0.003766151710489223,
+        0.019385420623729034
+      ],
+      "higher": 79,
+      "lower": 91,
+      "tied": 0,
+      "min": -0.13322514710520839,
+      "max": 0.6212788813348761,
+      "lowest": "scene_0117_park",
+      "highest": "scene_0146_kitchen"
+    }
+  },
+  "groups": {
+    "cafe": {
+      "n": 29,
+      "means": {
+        "room": 0.27026802303409236,
+        "fit": 0.18443099785341435,
+        "speech": 0.2543842151728529,
+        "front": 0.27155661237350215,
+        "combined": 0.2574490648886762
+      },
+      "delta": {
+        "mean": 0.003064849715823219,
+        "median": -0.006348025896031589,
+        "ci95": [
+          -0.008957291469257445,
+          0.016339240530832938
+        ],
+        "higher": 12,
+        "lower": 17,
+        "tied": 0,
+        "min": -0.05141038475979265,
+        "max": 0.09301151100155614,
+        "lowest": "scene_0120_cafe",
+        "highest": "scene_0036_cafe"
+      }
+    },
+    "street": {
+      "n": 29,
+      "means": {
+        "room": 0.45110366399354795,
+        "fit": 0.3639534846952912,
+        "speech": 0.44865740875155763,
+        "front": 0.4389885324512483,
+        "combined": 0.42678014720528606
+      },
+      "delta": {
+        "mean": -0.02187726154627167,
+        "median": -0.014900669676865985,
+        "ci95": [
+          -0.0322555670912956,
+          -0.012298437730243725
+        ],
+        "higher": 7,
+        "lower": 22,
+        "tied": 0,
+        "min": -0.09668748140189498,
+        "max": 0.035376628592072856,
+        "lowest": "scene_0091_street",
+        "highest": "scene_0085_street"
+      }
+    },
+    "kitchen": {
+      "n": 28,
+      "means": {
+        "room": 0.6562095171009756,
+        "fit": 0.65853554629683,
+        "speech": 0.8128593821763638,
+        "front": 0.8913628997055768,
+        "combined": 0.8904605304167921
+      },
+      "delta": {
+        "mean": 0.07760114824042828,
+        "median": 0.0403869232540085,
+        "ci95": [
+          0.030212478773214174,
+          0.14128714292390415
+        ],
+        "higher": 22,
+        "lower": 6,
+        "tied": 0,
+        "min": -0.033352961470574316,
+        "max": 0.6212788813348761,
+        "lowest": "scene_0062_kitchen",
+        "highest": "scene_0146_kitchen"
+      }
+    },
+    "park": {
+      "n": 28,
+      "means": {
+        "room": 0.8117775213096625,
+        "fit": 0.8092969937873381,
+        "speech": 0.9254242071869598,
+        "front": 0.9181401605693991,
+        "combined": 0.9074387181601987
+      },
+      "delta": {
+        "mean": -0.017985489026761194,
+        "median": -0.010600916251912507,
+        "ci95": [
+          -0.03603980856477512,
+          -0.0017851696866936632
+        ],
+        "higher": 10,
+        "lower": 18,
+        "tied": 0,
+        "min": -0.13322514710520839,
+        "max": 0.06879320338746775,
+        "lowest": "scene_0117_park",
+        "highest": "scene_0033_park"
+      }
+    },
+    "home_alone": {
+      "n": 28,
+      "means": {
+        "room": 0.7230714311939067,
+        "fit": 0.6790970580845256,
+        "speech": 0.714486767502571,
+        "front": 0.6920598506251622,
+        "combined": 0.7176938005028072
+      },
+      "delta": {
+        "mean": 0.003207033000236192,
+        "median": 0.00010679941185037789,
+        "ci95": [
+          -0.0040528568662036805,
+          0.012030686977590885
+        ],
+        "higher": 17,
+        "lower": 11,
+        "tied": 0,
+        "min": -0.034337310786895836,
+        "max": 0.08669800939831307,
+        "lowest": "scene_0166_home_alone",
+        "highest": "scene_0112_home_alone"
+      }
+    },
+    "talk_with_friend": {
+      "n": 28,
+      "means": {
+        "room": 0.27820191965770474,
+        "fit": 0.19635138830834928,
+        "speech": 0.24872598798023055,
+        "front": 0.25865314293573327,
+        "combined": 0.24489942347284463
+      },
+      "delta": {
+        "mean": -0.00382656450738588,
+        "median": -0.00977836253733199,
+        "ci95": [
+          -0.01534774158755781,
+          0.009285291348608388
+        ],
+        "higher": 11,
+        "lower": 17,
+        "tied": 0,
+        "min": -0.05833801083857598,
+        "max": 0.09850200776908341,
+        "lowest": "scene_0047_talk_with_friend",
+        "highest": "scene_0113_talk_with_friend"
+      }
+    }
+  },
+  "off_axis": {
+    "n": 30,
+    "si_snr_db": -18.484356716033847,
+    "front_gain_db": -15.058841150589108,
+    "combined_gain_db": -15.155131567611827,
+    "better": 0,
+    "worse": 30,
+    "vs_front_db": -0.09629041702271604,
+    "better_than_front": 10
+  },
+  "clips": [
+    {
+      "scene": "scene_0030_cafe",
+      "id": 30,
+      "recipe": "cafe",
+      "why": [
+        "first"
+      ],
+      "scores": {
+        "room": 0.7706830666723026,
+        "fit": 0.20445024102230422,
+        "speech": 0.30854941197521785,
+        "front": 0.37477477422700894,
+        "combined": 0.3707811435856327
+      },
+      "rms": 0.02715200256396019,
+      "files": {
+        "room": {
+          "path": "audio/conversation/0030-room.flac",
+          "sha256": "661917883beaf3fbc0fed03fb3620be427d1588d3f50722d1a29213d6147f6d8",
+          "bytes": 425250,
+          "gain": 0.274381854339093,
+          "pcm": "e08081763c55094a56011dc7e9fe8a0ac7408b69915d5728a019db59ded5a47f"
+        },
+        "fit": {
+          "path": "audio/conversation/0030-fit.flac",
+          "sha256": "57d56794211c72e8d5e1e1beeeceb5fa26ae746605214e93d3151b449111ba8d",
+          "bytes": 437329,
+          "gain": 0.19254611904612778,
+          "pcm": "bfeff519ec9a225f6a57b716c47932bcdedc5140a93ac544879943eda62c4afb"
+        },
+        "speech": {
+          "path": "audio/conversation/0030-speech.flac",
+          "sha256": "857bb819d940dfa4c70bf136a534b22a28da2899ff1d68138a57d2c8347a14b9",
+          "bytes": 421819,
+          "gain": 0.20376922766371652,
+          "pcm": "4b1a0708eb9ef9b226c0ba424041ce937583b22e6eda58db39af92bd12210c2b"
+        },
+        "front": {
+          "path": "audio/conversation/0030-front.flac",
+          "sha256": "be064b8ffedca4b98de5605fe3d617427464f7c79e06ff2602945473dedf3a77",
+          "bytes": 425873,
+          "gain": 0.19790692722612915,
+          "pcm": "b96cb56e8440aa6e8eae6f20cfb50239bf473bd92127589d67fd496b2032e377"
+        },
+        "combined": {
+          "path": "audio/conversation/0030-combined.flac",
+          "sha256": "1600bd1603cdacd9b60017eb95acdb457c20fe4427363de7516f254747d9e0cc",
+          "bytes": 422710,
+          "gain": 0.19933066740775937,
+          "pcm": "c11ec2b98946345cc6c2ba71af4b81cd0f7be5e53f3b4b3b9be7c7afeb202e1a"
+        },
+        "target": {
+          "path": "audio/conversation/0030-target.flac",
+          "sha256": "5185a281a5804c3a261e60fee0d308b3b8b4ade1112edb6f02fddb10f152c8a7",
+          "bytes": 306444,
+          "gain": 0.593403799246064,
+          "pcm": "b439f363ab71a9201aaa2ed54281d133162a9ba2c5f7c4040117accc0b38d225"
+        }
+      }
+    },
+    {
+      "scene": "scene_0031_street",
+      "id": 31,
+      "recipe": "street",
+      "why": [
+        "first"
+      ],
+      "scores": {
+        "room": 0.5080506514634558,
+        "fit": 0.38585240058287423,
+        "speech": 0.24525993816180153,
+        "front": 0.28393175818222716,
+        "combined": 0.23939059642233856
+      },
+      "rms": 0.04533637570692994,
+      "files": {
+        "room": {
+          "path": "audio/conversation/0031-room.flac",
+          "sha256": "de733502856ee79384a01b9f78ddeef74e49b1b13cab05c0f6b406db3b9302f9",
+          "bytes": 404868,
+          "gain": 0.4077970164073864,
+          "pcm": "5ae8e1f8723f0bd27f0c5da5f0fc56aa1792f144b60deb4b3d9db6477860d695"
+        },
+        "fit": {
+          "path": "audio/conversation/0031-fit.flac",
+          "sha256": "5ae7f6e227b440947192a5fe5e00d09066be6efe9efabeb7283a42d9391a5d26",
+          "bytes": 422626,
+          "gain": 0.30976623571870715,
+          "pcm": "9e5f8f63488727740e9a2ef7c76c5c47345787c70b0a514321326b3985553d38"
+        },
+        "speech": {
+          "path": "audio/conversation/0031-speech.flac",
+          "sha256": "b7a332ce04e0ff296e628485208008f9bae09ba95ec73d6e4c237290bab354be",
+          "bytes": 407628,
+          "gain": 0.3115116917103237,
+          "pcm": "8dbb8692522eee3e872a99f25d470cac2c7ab08c3db3c347f7168915ce681fc6"
+        },
+        "front": {
+          "path": "audio/conversation/0031-front.flac",
+          "sha256": "931ab95218528895d994d0eea7eaa52c84d88944e65dbbba7fa7cd4d079628fc",
+          "bytes": 411925,
+          "gain": 0.3080535100232336,
+          "pcm": "3bd659ffb82fe072bcc82f7bf90433f77b226c529bbc082629d1c981c53f45d9"
+        },
+        "combined": {
+          "path": "audio/conversation/0031-combined.flac",
+          "sha256": "d8fd5f63e3d57778dfc987216e819cb31a76b71cc16945e32a5afc4397a0c679",
+          "bytes": 407967,
+          "gain": 0.3103316662740978,
+          "pcm": "7d5a67a50c9323fea100287b5a840bdd28af77609593b5de249b9ddd499129f5"
+        },
+        "target": {
+          "path": "audio/conversation/0031-target.flac",
+          "sha256": "8a845b7db8e30eb404f4e8ee904dc2e33311483c45da91c49af13331c480d5df",
+          "bytes": 350180,
+          "gain": 1.2737045851181976,
+          "pcm": "37865626f2ab37c0b4d1620492f56a00068df996376e73b861fb04fdb247a173"
+        }
+      }
+    },
+    {
+      "scene": "scene_0032_kitchen",
+      "id": 32,
+      "recipe": "kitchen",
+      "why": [
+        "first"
+      ],
+      "scores": {
+        "room": 0.6554583104519356,
+        "fit": 0.6781947559042283,
+        "speech": 0.7949553777441629,
+        "front": 0.8365921824239898,
+        "combined": 0.8379894309598261
+      },
+      "rms": 0.027373187270317078,
+      "files": {
+        "room": {
+          "path": "audio/conversation/0032-room.flac",
+          "sha256": "53725ec3f5a7755401adedee45f84f6b6a3ade1f4ff616c337e46e092a3fa28e",
+          "bytes": 442408,
+          "gain": 0.5505716147172788,
+          "pcm": "956381c2d553cf3bca4ffac5b8064d8ba51272db954c34aa4ec7165984655794"
+        },
+        "fit": {
+          "path": "audio/conversation/0032-fit.flac",
+          "sha256": "ae3fe30f670f4d04b6a8fe3f78e920e2809c7bcf005bb0742848fdee4ed5ecf1",
+          "bytes": 455676,
+          "gain": 0.20902291787491467,
+          "pcm": "f78574b8a3e92688011a61609a853c0dae84ecd04f37a3130492b60404542c8d"
+        },
+        "speech": {
+          "path": "audio/conversation/0032-speech.flac",
+          "sha256": "514abaa9d6af9fb2ea766ea004b449fad7479db7a46d1c704ca06de32e6cd951",
+          "bytes": 418469,
+          "gain": 0.25594046447128477,
+          "pcm": "b5c12227a9af4e438d4df3a4492ab37d44886576285d0404d15759e7271e1d0d"
+        },
+        "front": {
+          "path": "audio/conversation/0032-front.flac",
+          "sha256": "875cf00c42ee844f2cec281b19bd2da906ae2815b998caf6a4b1f5f854888b4f",
+          "bytes": 422423,
+          "gain": 0.24447797450094005,
+          "pcm": "86508ec24afe034e9a8b187adad290a7235335ed80f535a9f28e035dedd9192f"
+        },
+        "combined": {
+          "path": "audio/conversation/0032-combined.flac",
+          "sha256": "a2764c75d400ab802ee26266d6914d8ce31ed4c5e3b828f7caeda1bc39a6ae7c",
+          "bytes": 419183,
+          "gain": 0.2497573605587851,
+          "pcm": "e2ee3efaa1c8ee7a4be70857c324ec6de0a89512a46aa8ed3c9c4e58a4a1edde"
+        },
+        "target": {
+          "path": "audio/conversation/0032-target.flac",
+          "sha256": "433bb542915e8a0c14608a372b1fc1bc2ff224d730680439a1e9069a6ff23530",
+          "bytes": 330720,
+          "gain": 0.8194360145519413,
+          "pcm": "7a22cd18b393f8ff64adf685cb65e568cd406b06162afd3a37f4a76371d94536"
+        }
+      }
+    },
+    {
+      "scene": "scene_0033_park",
+      "id": 33,
+      "recipe": "park",
+      "why": [
+        "first"
+      ],
+      "scores": {
+        "room": 0.7901133675262844,
+        "fit": 0.8487344871828568,
+        "speech": 0.8986571934712196,
+        "front": 0.953312383625536,
+        "combined": 0.9674503968586874
+      },
+      "rms": 0.040394537048289936,
+      "files": {
+        "room": {
+          "path": "audio/conversation/0033-room.flac",
+          "sha256": "31fadb9936a2a28ce5e2628647e64f7e9ff1ea554ffdddcb40e57d92311b0330",
+          "bytes": 422130,
+          "gain": 0.9676341721259174,
+          "pcm": "738b1e43b1e02c7af39cdd72844d38bab082b10dadabad6b3464a76cc4ea2b8a"
+        },
+        "fit": {
+          "path": "audio/conversation/0033-fit.flac",
+          "sha256": "8493d7b616a9b013c7b5afbcea4fca07e2c4e5a046f60bdc0d37a59c54fa9f5b",
+          "bytes": 454508,
+          "gain": 0.4446058459007197,
+          "pcm": "1d30210cec366311d02b8da6c97c0ab0fd8d5a494a21b94bd8abe6a7fdb96d13"
+        },
+        "speech": {
+          "path": "audio/conversation/0033-speech.flac",
+          "sha256": "00238d591660a0fbe08e7ba1f8a528a2ab6a61f3e65ef8f4c2c3914cd051b4e4",
+          "bytes": 406621,
+          "gain": 0.41503144380856605,
+          "pcm": "52151f1e637a07d961b0dea373c6c451d374b1df463df05a3816af591c45ff3f"
+        },
+        "front": {
+          "path": "audio/conversation/0033-front.flac",
+          "sha256": "a46eb777989808fe99fbee1c2de06d1b47cd8a4ccf6ebec4d60f2a719f6f848c",
+          "bytes": 415760,
+          "gain": 0.39669709135941195,
+          "pcm": "6e823131351f8306a8c97ca0a36f95c07a64983a16c11d73f76ae4c8ba97914b"
+        },
+        "combined": {
+          "path": "audio/conversation/0033-combined.flac",
+          "sha256": "9468e23846620d7b13b29e524d372c824d06e500d2d65ed991ca15eee8968029",
+          "bytes": 408736,
+          "gain": 0.3999102324985657,
+          "pcm": "f775c725bd45e9e271256e82afac56b4163e7312a2775b05f2c9a4caae49672b"
+        },
+        "target": {
+          "path": "audio/conversation/0033-target.flac",
+          "sha256": "95125da94f2a039a224973e68a25a6b4e083950c4ee07073712a9f6832d759dc",
+          "bytes": 353066,
+          "gain": 1.0408608842214444,
+          "pcm": "30492f6f0dd8c09aa5755fc52f6f691fa2e74d171391752bd349db7b5cd99afc"
+        }
+      }
+    },
+    {
+      "scene": "scene_0034_home_alone",
+      "id": 34,
+      "recipe": "home_alone",
+      "why": [
+        "first"
+      ],
+      "scores": {
+        "room": 0.824718324809973,
+        "fit": 0.6628440305504394,
+        "speech": 0.7596428773765731,
+        "front": 0.6876045561942405,
+        "combined": 0.7587731943078849
+      },
+      "rms": 0.025889227851081175,
+      "files": {
+        "room": {
+          "path": "audio/conversation/0034-room.flac",
+          "sha256": "ece5ac77f3499f00884d9a7484b5791e37a59096d4c8e20bd4d1253e834da1ba",
+          "bytes": 363135,
+          "gain": 0.4399142243440482,
+          "pcm": "f2bde107aca5a9e63b87059d3198d9c913bab4967490898bb0405b7d7f5ba21d"
+        },
+        "fit": {
+          "path": "audio/conversation/0034-fit.flac",
+          "sha256": "949ad51059b479c935b1253eb6f1ba09f281885f075b15586b51bdf8d18a3129",
+          "bytes": 371965,
+          "gain": 0.3113045150747911,
+          "pcm": "2c18aeed2b6f4357ae4ba158bbc85eca7707334d0b6cd558572d061c864d22fa"
+        },
+        "speech": {
+          "path": "audio/conversation/0034-speech.flac",
+          "sha256": "8fe0cf6fc88e5820ac7d2e6f0604ee9bb607a261f41e52af028f22bbede600cc",
+          "bytes": 362875,
+          "gain": 0.31608003888109604,
+          "pcm": "6fd8ba9d57ad39332e513a51233ec0eebd0264c8fa73c838fd41f32d12c20726"
+        },
+        "front": {
+          "path": "audio/conversation/0034-front.flac",
+          "sha256": "31b7ecee4dff38b796891d59877842ddcf4615b194d7089c497d594e7c18dc70",
+          "bytes": 365712,
+          "gain": 0.3143556926761418,
+          "pcm": "472d2d9872e790e3943cc8dfec79f1f69e3896f484605e83a7e4ae26276b956f"
+        },
+        "combined": {
+          "path": "audio/conversation/0034-combined.flac",
+          "sha256": "781f69c8322273fdb303e802e9ae498fa7038240532f8c328180a6ad848ab885",
+          "bytes": 362901,
+          "gain": 0.3160797144599315,
+          "pcm": "12dffdaba5a61d595427190f03217a25bb965597b62bd5e1f037174415a65c63"
+        },
+        "target": {
+          "path": "audio/conversation/0034-target.flac",
+          "sha256": "406840ead9d9877144039f0fdaf45c878e826c23a68c832fa3ad91928c02dc94",
+          "bytes": 301124,
+          "gain": 1.434881143878463,
+          "pcm": "9883e34b5af579e10c433ccf290fd202467c86917aeb981714c7c55daa86b1ca"
+        }
+      }
+    },
+    {
+      "scene": "scene_0035_talk_with_friend",
+      "id": 35,
+      "recipe": "talk_with_friend",
+      "why": [
+        "first"
+      ],
+      "scores": {
+        "room": 0.37404311233367055,
+        "fit": 0.127140962111089,
+        "speech": 0.2630467148544079,
+        "front": 0.3317961197541136,
+        "combined": 0.2820834630156619
+      },
+      "rms": 0.03173525123969829,
+      "files": {
+        "room": {
+          "path": "audio/conversation/0035-room.flac",
+          "sha256": "b36e9ff9db36dec98c75bf516e158ca4032eb5a7cb56d4ca20c4f61ff1138b4a",
+          "bytes": 414249,
+          "gain": 0.3896845997997063,
+          "pcm": "e9972e0c05a9ed4a6518167fe5d2d0331540c3dc4c01aa2467439c858e807a9c"
+        },
+        "fit": {
+          "path": "audio/conversation/0035-fit.flac",
+          "sha256": "8b26a05320bd829de7faf2667837da8b6355d32a5da9d53eea0457046f28e042",
+          "bytes": 428310,
+          "gain": 0.2724221061661413,
+          "pcm": "791ef2933ed34769fa44453aeecf330fc1706a2c89f18788e698cdfddd76f437"
+        },
+        "speech": {
+          "path": "audio/conversation/0035-speech.flac",
+          "sha256": "1cd5317ac4447ad5cb05f32ffbc4c73738e23ce97c3877d22f21200b47fdb794",
+          "bytes": 412842,
+          "gain": 0.27861815914261606,
+          "pcm": "4bb89ef44629dfe54b2cb10db11d1f44f32773dacf30ea78e0271f83a4c3d8da"
+        },
+        "front": {
+          "path": "audio/conversation/0035-front.flac",
+          "sha256": "ef43014c3088dd5fbe87e372005ae849da81cbddbde311b4ff12bfb63d299af6",
+          "bytes": 417745,
+          "gain": 0.27677006346894345,
+          "pcm": "577a473337868df305617d9ff7ccaab33cf263acc7ec5c8a0ddc55761f418f4c"
+        },
+        "combined": {
+          "path": "audio/conversation/0035-combined.flac",
+          "sha256": "66577196ad6e00599906e2376c260ff792ac49d12f8f43ae34d8cc3760721be5",
+          "bytes": 412675,
+          "gain": 0.27822339771581106,
+          "pcm": "c2331811e6efa0eb47e7770a6b4d6ddb253d6bcf0e4289744aeb82220dd3d7bf"
+        },
+        "target": {
+          "path": "audio/conversation/0035-target.flac",
+          "sha256": "0ff3c021a5b27c6ecf50c91224187190d6cc27a56913e78a310407e5a5dee9c3",
+          "bytes": 341618,
+          "gain": 0.878739054290718,
+          "pcm": "b5d2fc0e603de85363d07242153137093d9860e31b3793e92e94caa8631dc4e4"
+        }
+      }
+    },
+    {
+      "scene": "scene_0146_kitchen",
+      "id": 146,
+      "recipe": "kitchen",
+      "why": [
+        "highest"
+      ],
+      "scores": {
+        "room": 0.23674406762922698,
+        "fit": 0.146790769214105,
+        "speech": 0.22624082212379013,
+        "front": 0.8656248511403749,
+        "combined": 0.8475197034586662
+      },
+      "rms": 0.03228611957020877,
+      "files": {
+        "room": {
+          "path": "audio/conversation/0146-room.flac",
+          "sha256": "7d4c6ab53692ddfe55aae4298aab3e62c2c0ef6b1edf5449f097288ecea692e9",
+          "bytes": 425445,
+          "gain": 0.4605101189256701,
+          "pcm": "70d932923a966e7e13196a1db4dd6c4e5f51a22440b2b331ea2afc99fff990bc"
+        },
+        "fit": {
+          "path": "audio/conversation/0146-fit.flac",
+          "sha256": "28d5deef849ad7f67f16abf10a8f13db3714efd9a7f5804a37c704166c74c034",
+          "bytes": 449885,
+          "gain": 0.30053520279795737,
+          "pcm": "7d2df335dc9e1a86fbbbf41ca5cffcefdf6df9c6c51e89769463121127ee52a3"
+        },
+        "speech": {
+          "path": "audio/conversation/0146-speech.flac",
+          "sha256": "34001f5c178cca7c27e0dcf6dc96f41767ee94cbe068710efa16d301afc16a89",
+          "bytes": 404524,
+          "gain": 0.36659985118490757,
+          "pcm": "70d954bf6d409850282470e259c6d5788fb581f89d30823f058d3798b61ea808"
+        },
+        "front": {
+          "path": "audio/conversation/0146-front.flac",
+          "sha256": "241077a04c77f58792652d72faf6c65fca6371b89545b76e17ee4438123d93dc",
+          "bytes": 410821,
+          "gain": 0.32200690702832657,
+          "pcm": "880bfb22feaaa2e7590066023b9c10ff4259b2c310e9e6291ce18cc9015ccb9c"
+        },
+        "combined": {
+          "path": "audio/conversation/0146-combined.flac",
+          "sha256": "c19f2a9586e1cff6898ad8ab99da7881c4fc21a29194c087d7684c38b321136e",
+          "bytes": 408057,
+          "gain": 0.332904753753586,
+          "pcm": "9626c4b104751b341865868b9be19ff7fbf75ef992ba13aa74e58ba474f0ecb9"
+        },
+        "target": {
+          "path": "audio/conversation/0146-target.flac",
+          "sha256": "54467d5e72af3df846a483763f669faf6fbadbaa9d30f59b7d4c02a3312d88dd",
+          "bytes": 316376,
+          "gain": 0.5389835515273582,
+          "pcm": "114bbaff0d1855357c1884158f20a5b7925d46cf04e3409ed47738b7dada97f3"
+        }
+      }
+    },
+    {
+      "scene": "scene_0117_park",
+      "id": 117,
+      "recipe": "park",
+      "why": [
+        "lowest"
+      ],
+      "scores": {
+        "room": 0.5758680874126213,
+        "fit": 0.4939601918135208,
+        "speech": 0.8270612690788549,
+        "front": 0.7357784370395298,
+        "combined": 0.6938361219736465
+      },
+      "rms": 0.01693783656634939,
+      "files": {
+        "room": {
+          "path": "audio/conversation/0117-room.flac",
+          "sha256": "55b8e53d9f00dd0315b965abae4cd7fbc9a02017028534d10c277cb4df988c61",
+          "bytes": 396134,
+          "gain": 0.48722992086306743,
+          "pcm": "9053514924de5381b3bb9e6c0fc2192411c95640318f9e4c71c153e28b9f1d5e"
+        },
+        "fit": {
+          "path": "audio/conversation/0117-fit.flac",
+          "sha256": "d0ed39f60eb309baaceb13db29aec28dcc929d6691b26dd9364676878ed72a10",
+          "bytes": 423034,
+          "gain": 0.1984149924670545,
+          "pcm": "04825da8342d7f20a0f0dbd4c935d4086444edb117c5b0fccc3d8430281c59ce"
+        },
+        "speech": {
+          "path": "audio/conversation/0117-speech.flac",
+          "sha256": "a1a24a120ec064fa2c6a0c8e4421ed2df72dd6567761166cda659d872e3795d9",
+          "bytes": 372214,
+          "gain": 0.19720177674911435,
+          "pcm": "f4e660f461911f5f4a64a172d4e2526b8bc7a6eb47285362c9da64bddce50e6d"
+        },
+        "front": {
+          "path": "audio/conversation/0117-front.flac",
+          "sha256": "d35cc20133c549026b04382d0acd8e7dc81ea50d15c66a62815fa132c7b0753b",
+          "bytes": 384185,
+          "gain": 0.19030816743854478,
+          "pcm": "0e71fc4111089b1ffa50ba948cdc3b710cdcea60747ae4a702ed65a0a9807211"
+        },
+        "combined": {
+          "path": "audio/conversation/0117-combined.flac",
+          "sha256": "b90fcaf2b71c55934c9f3a98f191d514d95eb05ce34a6b81471cddb214f2c501",
+          "bytes": 376544,
+          "gain": 0.19215456101357387,
+          "pcm": "61b6fcc2cc4fd015a7ce882be8dac573458577a80cc9a5d33be833868c986a68"
+        },
+        "target": {
+          "path": "audio/conversation/0117-target.flac",
+          "sha256": "11afa2d0531ae1d5f02cab6ab3654dc9b03ee3620af5f9a2012a8b28a0ebb6d6",
+          "bytes": 328339,
+          "gain": 0.5516877405167674,
+          "pcm": "f208673fe0a9da71f7e60c76793a383bdefcb909f388ec64ecc8fbcac9ef0fe6"
+        }
+      }
+    }
+  ]
+}

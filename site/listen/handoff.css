@@ -63,7 +63,7 @@
  .examine{padding-top:10px}#narrow{max-width:520px}#narrow-key{max-width:520px}
 }
 @media(max-width:675px){
- nav a:first-child{display:none}
+ nav a:first-child,nav .mute-link{display:none}
  .hear{gap:8px}.hear .tabs button{font-size:13px}
  #hear-fail{padding:10px 14px;min-width:105px;font-size:15px}
  #hear-reset{min-width:30px}#clock-line{font-size:11px}

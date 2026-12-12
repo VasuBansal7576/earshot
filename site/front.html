@@ -9,6 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="listen/room.css">
 <link rel="stylesheet" href="listen/front.css">
+<link rel="stylesheet" href="listen/conversation.css">
 </head>
 <body>
 <header>
@@ -86,8 +87,66 @@
   </section>
   <div class="under">
     <span id="provenance">Original simulation · Matched playback levels · Start quietly</span>
+    <a href="#conversation">Combine direction and speech ↘</a>
     <a href="live.html#front_near" id="live-link">Use your QNX guest ↗</a>
   </div>
+  <section id="conversation" hidden>
+    <div class="split">
+      <div>
+        <span class="eyebrow">170 more rooms / QNX 8</span>
+        <h2>Which voice <em>comes through?</em></h2>
+        <p>A dish drops in front of you. Someone else speaks to your left. What if Earshot listens straight ahead first, then picks out speech?</p>
+        <p class="note">Start with <b>Target</b> to learn the voice. Then compare <b>Speech</b> with <b>Both</b> while the same recording plays. Listen quietly. Playback levels are matched.</p>
+        <a class="more" href="focus.html#across">Try both filters on your recording ↗</a>
+      </div>
+      <div id="conversation-player">
+        <label for="conversation-scene" class="micro">Listen to a room</label>
+        <select id="conversation-scene"></select>
+        <div id="conversation-mode" role="group" aria-label="Speech in front recording">
+          <button data-take="target">Target</button><button data-take="room">Room</button><button data-take="fit">Fitting</button>
+          <button data-take="speech">Speech</button><button data-take="front">Front</button><button data-take="combined">Both</button>
+        </div>
+        <p id="conversation-guide"></p>
+        <div id="conversation-route">
+          <div id="conversation-strip" aria-hidden="true"></div>
+          <div id="conversation-readout"></div>
+        </div>
+        <div class="player-controls">
+          <button id="conversation-play">▶ Play</button>
+          <input type="range" id="conversation-seek" min="0" max="1000" value="0" aria-label="Conversation position">
+          <span id="conversation-time">0.0 s</span>
+        </div>
+        <div class="row">
+          <label class="loop-control"><input type="checkbox" id="conversation-loop"> Repeat</label>
+          <a download id="conversation-file">Target FLAC ↓</a>
+        </div>
+        <p id="conversation-status" role="status"></p>
+        <details id="scene-scores"><summary>See this room’s scores</summary><div id="room-scores"></div></details>
+      </div>
+    </div>
+    <h3>When two other people are talking</h3>
+    <p id="conversation-finding"></p>
+    <p id="conversation-siren" class="note"></p>
+    <p class="note">HASPI estimates how intelligible speech is on a scale from 0 to 1. A higher score is better. Each row compares the standard speech model with both filters for the same moderate profile.</p>
+    <div id="conversation-rows"></div>
+    <p class="note" id="conversation-cost"></p>
+    <details id="conversation-design">
+      <summary>How we chose the recordings</summary>
+      <p>We kept the first example of each room type and both extremes across all 170 cases. Only the target reader is on the Target track. The two filters never get this reference. We matched the stereo RMS for playback after scoring.</p>
+      <p>QNX prepares the directional estimate before streaming. The combined route keeps one eighth of each original channel, adds seven eighths of the forward estimate and runs the large speech model. Both stages prepare estimates from a file. At playback the guest still decides when to use them.</p>
+      <p>Every processed version uses the moderate profile. With a model available, the mix has speech at +6 dB and the room at −20 dB. The warning detector always hears both original channels. A detected warning can bring the whole room back. The backup can also replace either estimate.</p>
+      <p id="conversation-aggregate"></p>
+      <p>These are model estimates for this set of generated scenes. Repeated voices and backgrounds limit what a scene-by-scene interval can tell us. Nobody was asked to identify words.</p>
+    </details>
+    <div class="sources">
+      <a href="../direction/CONVERSATION.md">Test plan ↗</a>
+      <a href="../direction/CONVERSATION_RESULTS.md">Findings ↗</a>
+      <a href="../docs/evidence/field/conversation.json">QNX measurements ↗</a>
+      <a href="../docs/evidence/field/conversation.csv">850 scores ↓</a>
+      <a href="../docs/evidence/field/conversation_captures.jsonl">680 captures ↓</a>
+      <a href="../docs/evidence/field/conversation_traces.zip" download>32 playback traces ↓</a>
+    </div>
+  </section>
   <section id="listening" hidden>
     <div class="split">
       <div>
@@ -150,4 +209,5 @@
 <footer><a class="brand" href="index.html">Earshot</a><p>Speech from <a href="https://www.openslr.org/12/">LibriSpeech</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Room simulations use CIPIC head responses under their own <a href="../world/ASSETS.md">use notice</a>.</p></footer>
 <script src="listen/audio.js"></script><script src="listen/transport.js"></script>
 <script src="listen/front-core.js"></script><script src="listen/front.js"></script>
+<script src="listen/conversation.js"></script>
 </body></html>

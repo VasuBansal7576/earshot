@@ -13,6 +13,8 @@
   ];
   const buttons=all('[data-path]'), choices=all('[data-measure]');
   const player=new EarshotPlayer(tick,.48);
+  player.addEventListener('play',()=>window.dispatchEvent(new Event('earshot-angle-play')));
+  window.addEventListener('earshot-conversation-play',()=>player.pause());
   let study,module,chosen=0,metric=1,version=0,cancel,session=null,privateFile=false,download=null;
   let waveform=null,frame=0,task=null,clipId=0,decoder;
   function msg(text){$('message').textContent=text}
