@@ -1,0 +1,115 @@
+{
+  "source": {
+    "core/safety.c": "0cc3d1cc71e3503c21abc8a92d3853c8b826eda9396aaa2d4ea5610075cf752a",
+    "core/safety.h": "de2c51c71d58a582cbf48426681797f2bde8921943f0a24a184c95c2fc787ae7",
+    "core/adapter.c": "9b7a3b8ba9e4e14021aadbdc6d57d1edaf7690ed2eaac0c025360c96f4e8946a",
+    "core/confirmation.h": "d24112b10f945971251ba5468f036569434198db912e96c9e0cd8610d3d40a85",
+    "core/coherence.h": "3583637d00a5e65562205ffc8dc74fed4ad2e0aab2b974e1940cd6a82956095e",
+    "core/alternating.h": "7f8f3cc82b020347cc216faa58dbb002564f5773c1c9c57ec9199dd5f4178789",
+    "qnx/src/extended_adapter.c": "b38edf5952af9cd0a29228fbaf0ad11ff5a36ac550c0faf7bb774f2ce9ee0ef2",
+    "core/ladder.c": "75602a88520300fb9d39cb29efbcb2449aedbceb4f582ee644897a3012e8c860",
+    "core/limiter.c": "f57946f1614ae21d7100f032f333b88afeae6290a5f99e45084fbb0fd4a4b26c",
+    "core/pipeline.c": "90f159401b3184c8b935b4e316d4da6b0ce59d0bceb1e708b19496fa28b07a27",
+    "core/fit.c": "6135aa2ac906f3a8c0fd5bdd1f5550320f5bfbcf6719c6de99a95e7fd965885a",
+    "core/mixer.c": "a8c67ccfcda486bb87a35e4742776669db5398f0e2a004898ea613118064a8ef",
+    "core/ladder.h": "6a259f423574d91e23ad0823c4b47bea94f0ee896ff053dbf142898039d1f803",
+    "core/pipeline.h": "3358f0a2efe7cc8ad89bcd869f64ae6f50791019a56fcde72e28e5ebafded91c",
+    "core/common.h": "e65b3165c20dfed40e98129c0dcfe020024c7d6e11bdebc98a851715d8586151",
+    "core/fit.h": "fea739376fcc76f4eb81a9217e0e931154d83dc2fb83a937068e04def809784c",
+    "core/limiter.h": "721a47accb3d9833e01370056d8af3d0492c1962c3be580777def5966874181b",
+    "core/mixer.h": "9f433f6f1f8c055ceb23cb474033d2c53ffbe14c66a5ec844eef924fbaafbb79",
+    "core/adapter.h": "0695ffe276230b0116c77cfbaace8007f44c06253a6d2154c6e2a88e80415ccc",
+    "core/reference_filters.h": "68e95691682345ea4bbff318970047aaeaf60d8b8d783c49f56c7efb385e6f1f",
+    "qnx/include/pipeline.h": "cf331f592eb1c364966a889cf9d891d4f2fe7579f12adbd8accb432fbfb333d9",
+    "tests/alarm_route.py": "8191c3aeefdf5a6e5b0cde8a87a91bf034d7961539d0a25d00bedaa54f439aa7",
+    "tests/alarm_route.c": "7107a4e05f0bcc1f0887dc3247f343372504c082c799c905bcc84b4e6a7a8b60",
+    "tests/decoys.py": "1919e0a52c8beb4940e4be036e7ba18f26a13c6796df4c0f98e936d14b5769a8",
+    "world/synth.py": "74b8831aa58007376cc35751ea90bbf2cc412c3700e55e7c01e6013f0f0a5784"
+  },
+  "opened": 500,
+  "seed": 982451,
+  "events": 500,
+  "detected": 499,
+  "latency_ms_p50_p99_max": [
+    823.6875,
+    3766.623749999996,
+    6336.3125
+  ],
+  "peak": 0.5011872053146362,
+  "input_sha256": "3d765df9e95bd1d6cbe0a9b67007685320e9b78246585d43b35f60fc66ee1e94",
+  "flags": [
+    "-DES_CUE_GAIN_DB=0"
+  ],
+  "backgrounds": 66,
+  "first_open_ms_p50_p99_max": [
+    440.21875,
+    3696.5481249999993,
+    6470.3125
+  ],
+  "active_delta_db": {
+    "n": 500,
+    "at_least_input": 0,
+    "min_median_max": [
+      -12.580252083635234,
+      -0.15617971063845115,
+      -0.0015408267514319728
+    ]
+  },
+  "steady_delta_db": {
+    "n": 496,
+    "at_least_input": 117,
+    "min_median_max": [
+      -1.2556758457728407,
+      -0.009594000772625191,
+      0.0
+    ]
+  },
+  "left_db": {
+    "n": 500,
+    "at_least_input": 0,
+    "min_median_max": [
+      -12.17470079585997,
+      -0.15974982062989201,
+      -0.0016071909765917004
+    ]
+  },
+  "right_db": {
+    "n": 500,
+    "at_least_input": 0,
+    "min_median_max": [
+      -12.766456661052922,
+      -0.1585298929960883,
+      -0.0014492211224601376
+    ]
+  },
+  "matched_warning_db": {
+    "n": 500,
+    "at_least_input": 0,
+    "min_median_max": [
+      -25.52425035801461,
+      -0.10047978978828462,
+      -0.003355560743377526
+    ]
+  },
+  "open_fraction_min_p01_median_max": [
+    0.04961314012217875,
+    0.840611211209983,
+    0.9918625877516438,
+    0.9998740656804967
+  ],
+  "settled_fraction_min_p01_median_max": [
+    0.04215366153958445,
+    0.825432863988375,
+    0.9914551546670425,
+    0.9998530782715257
+  ],
+  "first_100ms_settled_fraction_min_p01_median_max": [
+    0.0,
+    0.0,
+    0.0,
+    0.7688382765826026
+  ],
+  "both_ears_at_input": 0,
+  "joint_detection_and_level": 0,
+  "csv_sha256": "9d8e295749b437f9552c8701cf9992ed8acf54d3bc9a26072f15f86dc5b0b96c"
+}

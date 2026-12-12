@@ -1,0 +1,11 @@
+520Hz x3 first=1182ms class=2 expected=2
+520Hz x4 first=648ms class=3 expected=3
+500Hz x4 first=648ms class=3 expected=3
+545Hz x3 first=1182ms class=2 expected=2
+520Hz x0 first=-1ms class=0 expected=0
+3100Hz x3 first=48ms class=2 expected=2
+3100Hz x4 first=48ms class=3 expected=3
+680Hz x1 first=276ms class=1 expected=1
+Opposite-phase AI during override, energy ratio 1.7739765
+Isolated stereo override, missing monitor and clean session failures=0
+Cue limiter attacks=10000 max_dBFS=-6.000696 max_rise=0.100000 failures=0
