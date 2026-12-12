@@ -17,6 +17,7 @@ import phrase_trace
 import pairing
 import table_guest
 import kitchen
+import word_replay
 
 ROOT = live.ROOT
 MAX_INPUT = 12 + live.RATE * 4 * 53
@@ -39,6 +40,8 @@ async def static(request, target=live.Guest.NORMAL):
         # never advertise helper requests that would go to the ordinary guest.
         return web.FileResponse(path)
     label = ' data-arm="1"' if target is live.Guest.ARM else ""
+    if route == "/live.html" and target is live.Guest.NORMAL and word_replay.available():
+        label = ' data-words="1"'
     html = path.read_text().replace("<body>", f'<body data-local="1"{label}>', 1)
     if route == "/index.html":
         html = html.replace("</body>", '<script src="listen/local.js"></script></body>')
@@ -215,6 +218,9 @@ class Room:
                 "X-Blocks": str(len(output)//live.DATA_SIZE), "X-Zero": str(zero),
                 "X-Profile": str(state["profile"]), "X-Turn-Links": str(links)})
 
+    async def words(self, request):
+        return await word_replay.lookup(self, request)
+
     async def pair_phone(self, request):
         return await pairing.pair(self, request)
 
@@ -236,6 +242,7 @@ class Room:
             app.router.add_post("/end-trial", self.close_trial)
         else:
             app.router.add_get("/pair", self.pair_phone, allow_head=False)
+            app.router.add_post("/words", self.words)
             app.on_shutdown.append(self.end_pairing)
         app.router.add_get("/{path:.*}", self.page)
         return app

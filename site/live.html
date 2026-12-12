@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="listen/room.css">
 <link rel="stylesheet" href="listen/live.css">
 <link rel="stylesheet" href="listen/repeat.css">
+<link rel="stylesheet" href="listen/find-word.css">
 </head>
 <body>
 <header>
@@ -141,6 +142,7 @@
             </fieldset>
             <button id="word-start" disabled>Start and restart on “sail”</button>
             <p id="word-status" role="status">Keep this tab open. You can stop at any time.</p>
+            <p data-development><a href="kitchen.html">Try a restart with your own voice ↗</a></p>
           </details>
           <div class="monitor-top">
             <span id="lane">Standby</span>
@@ -201,6 +203,21 @@
             <div class="toprow"><strong id="receipt-title">Last phrase</strong><button id="forget">Erase</button></div>
             <div class="duet-row"><button id="listen-in">Room</button><button id="listen-out" aria-pressed="true">Earshot</button></div>
             <audio id="replay" controls preload="metadata"></audio>
+            <details id="find" data-development hidden>
+              <summary>Find a word in this phrase</summary>
+              <p>Whisper tiny.en can guess the English words in each version. Select a guess to hear that moment twice. It can invent words, confuse speakers and get the time wrong.</p>
+              <div id="find-permission">
+                <label><input id="find-allow" type="checkbox" autocomplete="off"> Everyone recorded agrees to word recognition. Send both clips to the local QNX guest again.</label>
+                <button id="find-go" disabled>Check both clips</button>
+              </div>
+              <p id="find-status" role="status"></p>
+              <div id="find-answer" hidden>
+                <h3>Room</h3><div class="find-words" id="find-room"></div>
+                <h3>Earshot</h3><div class="find-words" id="find-speech"></div>
+              </div>
+              <button id="find-clear" hidden>Clear the words</button>
+              <p>This Mac and its guest process the audio in memory. Clearing the result won’t cancel work already sent. <a href="lookup.html" target="_blank" rel="noopener">See where it missed ↗</a></p>
+            </details>
             <details id="repeat" hidden><summary>Replay a few words</summary></details>
             <div class="downloads"><a id="save-in" download="earshot-room.wav">Save room WAV ↓</a><a id="save-out" download="earshot-output.wav">Save QNX WAV ↓</a></div>
             <p id="memory-hint"></p>
@@ -321,7 +338,7 @@
 </main>
 <footer>
   <b>Earshot</b><a href="index.html#try">Focus on a voice ↗</a>
-  <a href="trace.html">Kernel trace ↗</a><a href="../LIMITS.md">Limits</a>
+  <a href="trace.html">Kernel trace ↗</a><a href="lookup.html">Word lookup experiment ↗</a><a href="../LIMITS.md">Limits</a>
   <p>Research prototype. No medical or hearing protection. Warning patterns can be missed or detected late. Simulated scenes use LibriSpeech voices and CIPIC spatial filters. <a href="../world/ASSETS.md">Credits</a></p>
 </footer>
 <script src="listen/audio.js"></script><script src="listen/scene-previews.js"></script>
@@ -329,5 +346,6 @@
 <script src="listen/slow.js"></script><script src="listen/repeat.js"></script>
 <script src="listen/mix-link.js"></script><script src="listen/carry.js"></script>
 <script src="listen/pair.js"></script><script src="listen/ab.js"></script><script src="listen/restart.js"></script><script src="listen/rejoin.js"></script>
+<script src="listen/find-word.js"></script>
 <script src="listen/live.js"></script>
 </body></html>

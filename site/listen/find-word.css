@@ -1,0 +1,15 @@
+#find{border-top:1px solid #526d78;margin:16px 0 6px;padding-top:10px}
+#find summary{font-size:16px;font-weight:600;min-height:44px;padding:11px 0;cursor:pointer;color:var(--mint)}
+#find h3{margin:16px 0 8px;color:#def0f4;font-size:15px;font-weight:600}
+#find label{display:flex;align-items:flex-start;gap:10px;font-size:15px;margin:15px 0;line-height:1.45}
+#find-allow{flex:none;accent-color:var(--mint);width:20px;height:20px;margin:.1em 0 0}
+#find-status{color:var(--mint)}
+#find button{min-height:44px;padding:9px 14px;font-size:16px;color:var(--paper);border:1px solid #72969f;border-radius:10px}
+#find button:hover:enabled{border-color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
+#find button:focus-visible,#find summary:focus-visible,#find input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#find #find-go,#find button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:transparent;font-weight:600}
+#find #find-clear{color:var(--mint);margin:12px 0 0;border:none;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+#find a{color:var(--mint)}
+.find-words{display:flex;flex-wrap:wrap;gap:6px;font-size:15px}
+#find .find-words button{max-width:100%;overflow-wrap:anywhere;padding:7px 10px}
+@media(forced-colors:active){#find button[aria-pressed=true]{border:2px solid Highlight}}

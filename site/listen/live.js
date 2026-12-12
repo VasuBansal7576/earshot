@@ -134,11 +134,16 @@
   const share=arm?null:window.EarshotPair(changeState);
   const restricted=[...$('source').options].filter(option=>!builtIn.has(option.value)&&!option.disabled);
   let sharing=false;
+  const find=arm?null:window.EarshotFind?.({
+    tracks:()=>savedSamples,repeat,onBusy:changeState,
+    privateRoom:()=>!share?.active&&!session&&pageActive
+  });
   function changeState() {
+    find?.sync();
     const mic = $('source').value === 'microphone';
     const file = $('source').value === 'recording';
     const ready = !!last && !!last.ai_ready_pid && !!last.small_ready_pid;
-    const reading=!!inspection?.pending;
+    const reading=!!inspection?.pending||!!find?.busy;
     const transferring=carry.update(last,!!session||reading||!ready,
       $('source').value==='readers'||$('forward').checked);
     const paired=!!share?.active;
@@ -655,6 +660,7 @@
   }
 
   function erase() {
+    find?.hide();
     repeat.clear();
     discardTake();
     const audio = $('replay');
@@ -689,7 +695,8 @@
     $('receipt').hidden = false;
     repeat.set();
     set('receipt-title','Last '+(buffers[0].length/(2*rate)).toFixed(1)+' seconds');
-    set('memory-hint','These files stay in this tab until erased or replaced. Downloads keep the original float samples. Playback levels differ.');
+    find?.sync();
+    set('memory-hint','This tab keeps both clips until you erase or replace them. Downloads keep the original float samples. Playback levels differ.');
     playPhrase(1,true);
     $('replay').focus({preventScroll:true});
   }

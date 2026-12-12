@@ -1,0 +1,715 @@
+{
+  "archive": "9300074aa5dffc93515ad6da8ca8301be3ced5e719084c21322dc916fd8aa3f2",
+  "stamp": {
+    "sources": {
+      "captions/words.cpp": "5c0761c1daa9637430862c58fd56d2fb7cc52bd68f3468ab386c535d77a0a49f",
+      "captions/build.sh": "c2f3a2ed2c6d488baee0f813684ed38c8428fccdcb959de6e7cc4ff879ba42e3",
+      "captions/compiler.sh": "28dbb66f31b55bd36fe693d7d8d79fe98faa330c9210d6aeba19292a1176dbd4",
+      "captions/assets.py": "d4538ddb16bc8e6b8010bea641cb5e3aa27bcaead96d8219c9d6ea1405e42773"
+    },
+    "source_commit": "96ec4d9823e9d0211944172da35f9f29134af990",
+    "source_tree": "bf31a3c3535eea85fef3bb7e5b4fee55132dc1c3",
+    "weights": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+    "files": {
+      "captions/PROTOCOL.md": "5b3add948af60610f81f6227f77140f7eccde69851498b04cc24ea85f6742755",
+      "web/session/items.json": "c015d7d2c9242b096f9f2a848398906aa746d7dea1e54416c6ef51ae98948ae1",
+      "captions/inputs.sha256": "282a025a7acac3c5075e2f34c814b81d431ec8061fb53513327bfe68e468ff56",
+      "docs/evidence/field/conversation.csv": "4494fce2cf838134a87bec320c9a7c7d6e0128d68c1cdc6790dca1b51879f3b4",
+      "captions/guest.py": "1f3aa026c9e290613df4da9c27b4acad2c0297025918d6ec712ee6283ecdadb8",
+      "captions/phrasing.py": "c669c361feb239a9fe79a18def1003d1d5da3645355a9afec22facf918465afe",
+      "captions/study.py": "6f68f40194187c82a79f874ff74c7362543dd5ebb4eecce1557386dc95c4025d"
+    },
+    "helper": "e7e18d05dc0498eb8aa41ea9fabb420f439f6348adaa6018b38bb738a0ace977"
+  },
+  "counts": {
+    "room": {
+      "hit": 14,
+      "distractor": 0,
+      "other": 5,
+      "none": 5
+    },
+    "fit": {
+      "hit": 11,
+      "distractor": 0,
+      "other": 8,
+      "none": 5
+    },
+    "speech": {
+      "hit": 14,
+      "distractor": 0,
+      "other": 6,
+      "none": 4
+    },
+    "front": {
+      "hit": 13,
+      "distractor": 0,
+      "other": 8,
+      "none": 3
+    },
+    "combined": {
+      "hit": 14,
+      "distractor": 0,
+      "other": 6,
+      "none": 4
+    }
+  },
+  "room_and_speech": {
+    "both": 13,
+    "room_only": 1,
+    "speech_only": 1,
+    "neither": 9
+  },
+  "clips": [
+    {
+      "id": 54,
+      "result": {
+        "room": {
+          "label": "none",
+          "shown": 0
+        },
+        "fit": {
+          "label": "other",
+          "shown": 2
+        },
+        "speech": {
+          "label": "other",
+          "shown": 2
+        },
+        "front": {
+          "label": "none",
+          "shown": 0
+        },
+        "combined": {
+          "label": "other",
+          "shown": 2
+        }
+      }
+    },
+    {
+      "id": 84,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 5
+        },
+        "fit": {
+          "label": "other",
+          "shown": 5
+        },
+        "speech": {
+          "label": "other",
+          "shown": 8
+        },
+        "front": {
+          "label": "none",
+          "shown": 0
+        },
+        "combined": {
+          "label": "none",
+          "shown": 0
+        }
+      }
+    },
+    {
+      "id": 102,
+      "result": {
+        "room": {
+          "label": "none",
+          "shown": 0
+        },
+        "fit": {
+          "label": "other",
+          "shown": 11
+        },
+        "speech": {
+          "label": "other",
+          "shown": 11
+        },
+        "front": {
+          "label": "other",
+          "shown": 5
+        },
+        "combined": {
+          "label": "none",
+          "shown": 0
+        }
+      }
+    },
+    {
+      "id": 72,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 4
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 4
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 2
+        },
+        "front": {
+          "label": "hit",
+          "shown": 4
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 2
+        }
+      }
+    },
+    {
+      "id": 79,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 19
+        },
+        "fit": {
+          "label": "other",
+          "shown": 19
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 19
+        },
+        "front": {
+          "label": "hit",
+          "shown": 19
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 19
+        }
+      }
+    },
+    {
+      "id": 91,
+      "result": {
+        "room": {
+          "label": "other",
+          "shown": 10
+        },
+        "fit": {
+          "label": "other",
+          "shown": 10
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 10
+        },
+        "front": {
+          "label": "other",
+          "shown": 10
+        },
+        "combined": {
+          "label": "other",
+          "shown": 6
+        }
+      }
+    },
+    {
+      "id": 115,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 5
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 5
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 5
+        },
+        "front": {
+          "label": "hit",
+          "shown": 10
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 10
+        }
+      }
+    },
+    {
+      "id": 67,
+      "result": {
+        "room": {
+          "label": "other",
+          "shown": 17
+        },
+        "fit": {
+          "label": "other",
+          "shown": 20
+        },
+        "speech": {
+          "label": "other",
+          "shown": 15
+        },
+        "front": {
+          "label": "other",
+          "shown": 19
+        },
+        "combined": {
+          "label": "other",
+          "shown": 20
+        }
+      }
+    },
+    {
+      "id": 86,
+      "result": {
+        "room": {
+          "label": "none",
+          "shown": 0
+        },
+        "fit": {
+          "label": "none",
+          "shown": 0
+        },
+        "speech": {
+          "label": "none",
+          "shown": 0
+        },
+        "front": {
+          "label": "other",
+          "shown": 17
+        },
+        "combined": {
+          "label": "other",
+          "shown": 18
+        }
+      }
+    },
+    {
+      "id": 80,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 13
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 15
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 12
+        },
+        "front": {
+          "label": "hit",
+          "shown": 14
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 14
+        }
+      }
+    },
+    {
+      "id": 68,
+      "result": {
+        "room": {
+          "label": "other",
+          "shown": 28
+        },
+        "fit": {
+          "label": "none",
+          "shown": 0
+        },
+        "speech": {
+          "label": "other",
+          "shown": 13
+        },
+        "front": {
+          "label": "hit",
+          "shown": 13
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 12
+        }
+      }
+    },
+    {
+      "id": 98,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 12
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 12
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 15
+        },
+        "front": {
+          "label": "hit",
+          "shown": 15
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 12
+        }
+      }
+    },
+    {
+      "id": 117,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 13
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 13
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 13
+        },
+        "front": {
+          "label": "hit",
+          "shown": 13
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 13
+        }
+      }
+    },
+    {
+      "id": 111,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 15
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 15
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 17
+        },
+        "front": {
+          "label": "hit",
+          "shown": 15
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 15
+        }
+      }
+    },
+    {
+      "id": 93,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 13
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 14
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 15
+        },
+        "front": {
+          "label": "hit",
+          "shown": 12
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 14
+        }
+      }
+    },
+    {
+      "id": 99,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 10
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 10
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 10
+        },
+        "front": {
+          "label": "hit",
+          "shown": 10
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 10
+        }
+      }
+    },
+    {
+      "id": 40,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 9
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 9
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 9
+        },
+        "front": {
+          "label": "hit",
+          "shown": 9
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 9
+        }
+      }
+    },
+    {
+      "id": 82,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 10
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 9
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 9
+        },
+        "front": {
+          "label": "hit",
+          "shown": 9
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 9
+        }
+      }
+    },
+    {
+      "id": 88,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 12
+        },
+        "fit": {
+          "label": "none",
+          "shown": 0
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 12
+        },
+        "front": {
+          "label": "other",
+          "shown": 13
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 12
+        }
+      }
+    },
+    {
+      "id": 112,
+      "result": {
+        "room": {
+          "label": "hit",
+          "shown": 11
+        },
+        "fit": {
+          "label": "hit",
+          "shown": 11
+        },
+        "speech": {
+          "label": "hit",
+          "shown": 11
+        },
+        "front": {
+          "label": "hit",
+          "shown": 11
+        },
+        "combined": {
+          "label": "hit",
+          "shown": 11
+        }
+      }
+    },
+    {
+      "id": 47,
+      "result": {
+        "room": {
+          "label": "none",
+          "shown": 0
+        },
+        "fit": {
+          "label": "none",
+          "shown": 0
+        },
+        "speech": {
+          "label": "none",
+          "shown": 0
+        },
+        "front": {
+          "label": "other",
+          "shown": 2
+        },
+        "combined": {
+          "label": "none",
+          "shown": 0
+        }
+      }
+    },
+    {
+      "id": 59,
+      "result": {
+        "room": {
+          "label": "none",
+          "shown": 0
+        },
+        "fit": {
+          "label": "none",
+          "shown": 0
+        },
+        "speech": {
+          "label": "none",
+          "shown": 0
+        },
+        "front": {
+          "label": "none",
+          "shown": 0
+        },
+        "combined": {
+          "label": "none",
+          "shown": 0
+        }
+      }
+    },
+    {
+      "id": 89,
+      "result": {
+        "room": {
+          "label": "other",
+          "shown": 8
+        },
+        "fit": {
+          "label": "other",
+          "shown": 8
+        },
+        "speech": {
+          "label": "other",
+          "shown": 8
+        },
+        "front": {
+          "label": "other",
+          "shown": 8
+        },
+        "combined": {
+          "label": "other",
+          "shown": 8
+        }
+      }
+    },
+    {
+      "id": 95,
+      "result": {
+        "room": {
+          "label": "other",
+          "shown": 4
+        },
+        "fit": {
+          "label": "other",
+          "shown": 8
+        },
+        "speech": {
+          "label": "none",
+          "shown": 0
+        },
+        "front": {
+          "label": "other",
+          "shown": 4
+        },
+        "combined": {
+          "label": "other",
+          "shown": 4
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "control": "zero",
+      "shown": 0
+    },
+    {
+      "control": "constant",
+      "shown": 0
+    },
+    {
+      "control": "tone-220",
+      "shown": 0
+    },
+    {
+      "control": "tone-440",
+      "shown": 0
+    },
+    {
+      "control": "tone-880",
+      "shown": 0
+    },
+    {
+      "control": "noise-1",
+      "shown": 0
+    },
+    {
+      "control": "noise-2",
+      "shown": 0
+    },
+    {
+      "control": "noise-3",
+      "shown": 0
+    }
+  ],
+  "false_outputs": 0,
+  "release": true,
+  "incomplete": [],
+  "ms_median_max": {
+    "init": [
+      37.3309795,
+      43.474667
+    ],
+    "decode": [
+      2123.8928125,
+      2289.681792
+    ],
+    "eight_clip_request": [
+      17570.627291,
+      17827.642417
+    ]
+  }
+}

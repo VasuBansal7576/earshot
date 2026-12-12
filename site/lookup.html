@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Compare what a small English speech recognizer guessed on QNX with the reference words in 24 simulated rooms. Listen to the mistakes.">
+<title>The missing word · Earshot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/repeat.css">
+<link rel="stylesheet" href="listen/lookup.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+  <nav><a href="session.html">Listen blind ↗</a><a href="compare.html#words">Six details ↗</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <span class="eyebrow">24 voices / 120 recordings</span>
+      <h1>What was that <em>word?</em></h1>
+      <p class="lede">Can a small speech recognizer pick out a detail when another voice gets in the way?</p>
+      <p>We ran Whisper tiny.en inside QNX on 24 sentences, before and after filtering. It heard the audio without the questions or answer choices.</p>
+      <p class="note">The model can invent words, switch speakers and miss the timing. These are simulated rooms and machine guesses. Always check the recording.</p>
+    </div>
+    <div id="gate">
+      <span class="micro">Before you look</span>
+      <h2>Want to try first?</h2>
+      <p>This page reveals the answers to the listening exercise. Take it first if you want to compare mixes without knowing the words.</p>
+      <a class="localbtn" href="session.html">Try 24 sentences ↗</a>
+      <button class="plain" id="show">Show answers and guesses</button>
+      <p id="error" role="status"></p>
+    </div>
+    <div id="deck" hidden>
+      <label class="micro" for="case">Choose a question</label>
+      <select id="case" aria-describedby="full-question"></select>
+      <p id="full-question"></p>
+      <div class="row" id="reader"></div>
+      <div id="choices" role="group" aria-label="Processing">
+        <button data-route="room" aria-pressed="false">Room</button>
+        <button data-route="fit" aria-pressed="false">Fit</button>
+        <button data-route="speech" aria-pressed="true">Speech</button>
+        <button data-route="front" aria-pressed="false">Front</button>
+        <button data-route="combined" aria-pressed="false">Both</button>
+      </div>
+      <p id="version"></p>
+      <div id="playback">
+        <button id="play" class="primary">▶ Play</button>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Playback position">
+        <span id="time">0.0 s</span>
+      </div>
+      <p id="status" role="status"></p>
+      <span class="micro" id="heading">Machine guess</span>
+      <div id="tokens" role="group" aria-labelledby="heading"></div>
+      <p id="result" role="status"></p>
+      <p class="hint">Tap a word to hear that moment twice, first in the room, then in the selected version. Word times are approximate.</p>
+      <details id="repeat"><summary>Replay a phrase</summary></details>
+      <details id="reference">
+        <summary>Check the reader’s opening</summary>
+        <blockquote id="line"></blockquote>
+        <p id="answer"></p><p id="runtime"></p>
+        <a id="file" download>Download mono FLAC ↓</a>
+      </details>
+      <div id="step" class="row">
+        <button id="previous">← Previous</button>
+        <button id="next">Next question →</button>
+      </div>
+    </div>
+  </section>
+  <div class="under"><span>Start quietly. Playback levels are matched. The recognizer used the original levels.</span><a href="front.html#conversation">See how the filters work ↗</a></div>
+  <section id="findings" hidden>
+    <span class="eyebrow">01 / Correct alternative alone</span>
+    <h2>Find a miss.</h2>
+    <div class="intro">
+      <p class="lede" id="summary"></p>
+      <p>A hit means the guessed words include the chosen answer and neither of the other choices. A wrong choice counts even if the right answer is there too. Other text can be partly right or completely unrelated.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <div id="legend"><span>Hit</span><span>Wrong choice</span><span>Other text</span><span>No words</span></div>
+        <div id="bars"></div>
+      </div>
+      <div id="pick">
+        <label for="filter">Find a question by outcome</label>
+        <select id="filter">
+          <option value="all">All 24</option>
+          <option value="speech">Speech hit, room missed</option>
+          <option value="room">Room hit, speech missed</option>
+          <option value="neither">Both missed</option>
+          <option value="both">Both hit</option>
+          <option value="wrong">Any wrong choice</option>
+          <option value="none">Any version with no words</option>
+        </select>
+        <p id="total" role="status"></p>
+        <div id="questions"></div>
+      </div>
+    </div>
+    <details id="matrix">
+      <summary>Inspect all 120 results</summary>
+      <p>Choose any outcome to open that recording. The numbers refer to the questions on this page.</p>
+      <div id="table"></div>
+    </details>
+  </section>
+  <section id="protocol">
+    <span class="eyebrow">02 / Limits of word lookup</span>
+    <h2>When would we show it?</h2>
+    <div class="cols">
+      <div>
+        <h3>Before the test</h3>
+        <p>Room and Speech each needed at least 12 hits and at most one wrong choice across 24 questions. Eight controls with no voice had to produce no displayed words. We fixed those rules before running the recognizer.</p>
+        <p id="decision" class="decision" hidden></p>
+      </div>
+      <div>
+        <h3>Inside QNX</h3>
+        <p>We averaged the two channels of each recording and ran the same English model with no preceding text. We withheld guesses on very quiet audio, repeated words and uncertain segments. The model had no role in deciding what sound to play.</p>
+        <p id="timing"></p>
+      </div>
+    </div>
+    <details id="controls" hidden>
+      <summary>What did the model say when no one spoke?</summary>
+      <div id="silence"></div>
+    </details>
+    <p class="note">These short English clips come from the <a href="session.html">listening exercise</a>. The exercise also simulates a hearing profile. Here the mono recordings come directly from the inputs to the speech recognizer, rounded to 24 bits. The test cannot measure what a listener understands.</p>
+    <div class="sources">
+      <a href="../captions/RESULTS.md">Results and local replay ↗</a>
+      <a href="../captions/PROTOCOL.md">Protocol ↗</a>
+      <a href="../docs/evidence/field/words/lookup.json">Results and answer key ↗</a>
+      <a href="../docs/evidence/field/words/tokens.jsonl.gz" download>QNX model output ↓</a>
+      <a href="https://github.com/openai/whisper/blob/main/model-card.md">Whisper limitations ↗</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="index.html">Earshot</a>
+  <p><a href="https://www.openslr.org/12/">LibriSpeech</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../world/ASSETS.md">Recording credits ↗</a></p>
+</footer>
+<script src="listen/audio.js"></script>
+<script src="listen/transport.js"></script>
+<script src="listen/slow.js"></script>
+<script src="listen/repeat.js"></script>
+<script src="listen/lookup.js"></script>
+</body>
+</html>
