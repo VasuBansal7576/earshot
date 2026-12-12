@@ -1,0 +1,12 @@
+{
+  "big/checkpoints/last.pt": "f31c74014305e5e862c03ba92ed46e9f9fb606b6d1acab7b6cbfb7928e9a1e87",
+  "big/config.json": "be07ec68f0d344f80f4d440bcdd79045ea0c41873dcd2da76e9b569694b671c9",
+  "big20/checkpoints/best.pt": "91e7ba3929aadee9152fd65020cbbad7ddf31863895bfe33df5c4fb2dc0847db",
+  "big20/config.json": "1542387b3e277cfbba112218df50fee834c72f08c5ed11e226ed58c7740c74e1",
+  "big5/checkpoints/last.pt": "59545e7cfb1299771ea29088c12160be4bef340b9aca0c05aacafded3691a342",
+  "big5/config.json": "ff94b966faaa587901802bcadb27df5a61a2e8edf97b5f78acb9e2cc459b17c8",
+  "mlp5/checkpoints/last.pt": "5963768150f7557dcc288afa2c9403052ef4a66628966d514121b6559ee9fe6e",
+  "mlp5/config.json": "50b5be1cb7b23796aabb8a24966513be88e708dca042cf9d7ce2a42d099529a6",
+  "small/checkpoints/last.pt": "38e9c07a39d9a0f4aa93367c5742c5bc22cf1dc8f5d37a3c45acf8a5a93c455f",
+  "small/config.json": "54a3d8db6f16c07566bcf53ead6b3f72b0c2af5ba53a3c357727d8d71c2e21f6"
+}

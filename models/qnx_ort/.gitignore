@@ -8,3 +8,5 @@ logs/
 downloads/
 deploy.tar
 production.tar
+*.qnx
+sdk-smoke

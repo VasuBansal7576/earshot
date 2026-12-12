@@ -66,6 +66,7 @@ pytest==9.2.0
 python-dateutil==4.0.0
 pytorch-lightning==2.6.6
 pyyaml==6.0.4
+qrcode==8.2
 requests==2.34.2
 resampy==0.4.3
 safetensors==0.8.0

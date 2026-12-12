@@ -1,95 +1,218 @@
-#!/usr/bin/env python3
-"""Fetch official QNX8 aarch64 ORT and resolve its real ELF DT_NEEDED closure.
+"""Use the 90 recorded QNX ARM64 packages and verify the ELF dependency closure.
 
-SONAME naming map informed by qverify/setup_store.py, Apache-2.0,
-https://github.com/Rebell-Leader/qverify @57d3aca733fab442799ffa61c18958c48f6231fa.
-No guest package install and no SDK mutation. Package SHA256s are recorded locally;
-these are not claimed to be upstream published SHA256 signatures.
+The ledger contains checksums of reproducible inputs, not vendor signatures.
+No package installation, guest access or SDK edits. Use Python 3.11.4 or newer.
 """
-import hashlib,json,re,struct,tarfile,urllib.request
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import struct
+import tarfile
+import tempfile
+import urllib.request
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent;ARCH='aarch64';BASE='https://repo.oss.qnx.com';REPOS=['8.0.5/extra','8.0.5/core','8.0.3/extra','8.0.3/core']
-MAP={'libprotobuf':'libprotobuf','libprotobuf-lite':'libprotobuf-lite','libutf8_range':'libutf8-range','libutf8_validity':'libutf8-range','libonnx':'onnx','libonnx_proto':'onnx','libre2':'re2','libflatbuffers':'flatbuffers','libicuuc':'icu-libs','libicui18n':'icu-libs','libicudata':'icu-data','libiconv':'libiconv','libcharset':'libiconv','libc++':'libc++','libc++abi':'libc++','libunwind':'libunwind','libz':'zlib-ng'}
-def get(url,dest):
- dest.parent.mkdir(parents=True,exist_ok=True)
- if not dest.exists():
-  print('fetch',url,flush=True)
-  with urllib.request.urlopen(url,timeout=90) as r: data=r.read()
-  dest.write_bytes(data)
- return dest
+
+ROOT = Path(__file__).resolve().parent
+ARCH = "aarch64"
+LICENSE_HASH = "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+
+
+def packages():
+    seen = set()
+    for line in (ROOT / "PACKAGES.md").read_text().splitlines():
+        if "[APK]" not in line:
+            continue
+        cols = [col.strip() for col in line.split("|")[1:-1]]
+        key, licence, count, checksum, link = cols
+        name, version = key.split()
+        url = link.removeprefix("[APK](").removesuffix(")")
+        if name in seen or not re.fullmatch(
+            r"https://repo[.]oss[.]qnx[.]com/[0-9.]+/(?:core|extra)/aarch64/"
+            + re.escape(f"{name}-{version}.apk"),
+            url,
+        ):
+            raise ValueError("Unexpected ledger entry " + key)
+        seen.add(name)
+        yield {
+            "name": name,
+            "version": version,
+            "license": licence,
+            "url": url,
+            "bytes": int(count),
+            "sha256": checksum.strip("`"),
+            "arch": ARCH,
+            "repo": url.split(".com/")[1].split("/aarch64")[0],
+        }
+    if len(seen) != 90:
+        raise ValueError("Incomplete package ledger")
+
+
+def get(rec, offline):
+    path = ROOT / "packages/apk" / Path(rec["url"]).name
+    if path.exists():
+        if (
+            path.stat().st_size != rec["bytes"]
+            or hashlib.sha256(path.read_bytes()).hexdigest() != rec["sha256"]
+        ):
+            raise ValueError(f"Unexpected cached package, left untouched: {path}")
+    else:
+        if offline:
+            raise FileNotFoundError(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(rec["url"], timeout=90) as r:
+            data = r.read(rec["bytes"] + 1)
+        if len(data) != rec["bytes"] or hashlib.sha256(data).hexdigest() != rec["sha256"]:
+            raise ValueError(f"Unexpected package: {path.name}")
+        with path.open("xb") as output:
+            output.write(data)
+    return path
+
 
 def needed(path):
- data=path.read_bytes()
- if data[:4]!=b'\x7fELF':return []
- assert data[4:6]==b'\x02\x01',(path,'need ELF64LE')
- e=struct.unpack_from('<16sHHIQQQIHHHHHH',data);assert e[2]==183,(path,'notAarch64',e[2]);phoff=e[5];phents=e[9];phnum=e[10]
- loads=[];dynamic=None
- for i in range(phnum):
-  h=struct.unpack_from('<IIQQQQQQ',data,phoff+i*phents)
-  if h[0]==1:loads.append(h)
-  if h[0]==2:dynamic=h
- if dynamic is None:return []
- tags=[]
- for off in range(dynamic[2],dynamic[2]+dynamic[5],16):
-  tag,val=struct.unpack_from('<qQ',data,off)
-  if tag==0:break
-  tags.append((tag,val))
- tab=next((v for t,v in tags if t==5),None)
- if tab is None:return []
- segment=next(h for h in loads if h[3]<=tab<h[3]+h[5]);stroff=segment[2]+tab-segment[3];out=[]
- for t,v in tags:
-  if t==1:
-   off=stroff+v;end=data.index(0,off);out.append(data[off:end].decode())
- return out
+    data = path.read_bytes()
+    if data[:4] != b"\x7fELF":
+        return []
+    assert data[4:6] == b"\x02\x01", (path, "need ELF64LE")
+    e = struct.unpack_from("<16sHHIQQQIHHHHHH", data)
+    assert e[2] == 183, (path, "notAarch64", e[2])
+    phoff = e[5]
+    phents = e[9]
+    phnum = e[10]
+    loads = []
+    dynamic = None
+    for i in range(phnum):
+        h = struct.unpack_from("<IIQQQQQQ", data, phoff + i * phents)
+        if h[0] == 1:
+            loads.append(h)
+        if h[0] == 2:
+            dynamic = h
+    if dynamic is None:
+        return []
+    tags = []
+    for off in range(dynamic[2], dynamic[2] + dynamic[5], 16):
+        tag, val = struct.unpack_from("<qQ", data, off)
+        if tag == 0:
+            break
+        tags.append((tag, val))
+    tab = next((v for t, v in tags if t == 5), None)
+    if tab is None:
+        return []
+    segment = next(h for h in loads if h[3] <= tab < h[3] + h[5])
+    stroff = segment[2] + tab - segment[3]
+    out = []
+    for t, v in tags:
+        if t == 1:
+            off = stroff + v
+            end = data.index(0, off)
+            out.append(data[off:end].decode())
+    return out
 
-def unpack(apk,dest):
- dest.mkdir(parents=True,exist_ok=True)
- with tarfile.open(apk) as t:
-  members=[m for m in t.getmembers() if not m.name.startswith('.') and not Path(m.name).is_absolute() and '..' not in Path(m.name).parts]
-  t.extractall(dest,members=members,filter='data')
- return dest
 
-def main():
- providers={};records={};have={};sdproot=Path.home()/'qnx800/target/qnx/aarch64le';sdp={p.name:str(p) for d in ['lib','usr/lib'] for p in (sdproot/d).glob('*.so*')};pending=[]
- for repo in REPOS:
-  try:
-   path=get(f'{BASE}/{repo}/{ARCH}/APKINDEX.tar.gz',ROOT/'packages/index'/repo.replace('/','-')/'APKINDEX.tar.gz')
-  except Exception as e:print('index error',repo,str(e),flush=True);continue
-  with tarfile.open(path) as t:s=t.extractfile('APKINDEX').read().decode()
-  for block in s.split('\n\n'):
-   d={line[0]:line[2:] for line in block.splitlines() if len(line)>2 and line[1]==':'}
-   if 'P' not in d:continue
-   rec={'name':d['P'],'version':d['V'],'repo':repo,'arch':d.get('A'),'license':d.get('L'),'size':int(d.get('S',0)),'upstream':d.get('U'),'declared_dependencies':d.get('D','')}
-   cur=providers.get(rec['name']);key=lambda s:tuple(int(v) for v in re.findall(r'\d+',s))
-   if cur is None or (cur['repo']==repo and key(rec['version'])>key(cur['version'])):providers[rec['name']]=rec
- def fetch(name):
-  if name in records:return
-  if name not in providers:raise RuntimeError('no package provider for '+name)
-  rec=providers[name].copy();key=f'{rec["name"]}-{rec["version"]}';url=f'{BASE}/{rec["repo"]}/{ARCH}/{key}.apk';path=get(url,ROOT/'packages/apk'/f'{key}.apk');assert path.stat().st_size==rec['size'],key
-  rec.update(url=url,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),bytes=path.stat().st_size);dest=unpack(path,ROOT/'packages/extract'/key);records[name]=rec
-  for p in (dest/'usr/lib').glob('*.so*'):
-   if p.is_file() or p.is_symlink():
-    have[p.name]=str(p)
-    if not p.is_symlink():pending.extend(needed(p))
- fetch('onnxruntime');fetch('onnxruntime-dev');satisfied={};missing=[]
- while pending:
-  so=pending.pop()
-  if so in have:continue
-  if so in sdp:satisfied[so]=sdp[so];continue
-  base=so.split('.so')[0];pkg='abseil-cpp-'+base[len('libabsl_'):].replace('_','-') if base.startswith('libabsl_') else MAP.get(base)
-  if not pkg:missing.append(so);continue
-  fetch(pkg)
-  if so not in have:missing.append(so)
- # Staged runtime is private and contains only runtime libraries, no target install.
- lib=ROOT/'bundle/lib';lib.mkdir(parents=True,exist_ok=True)
- import shutil
- for so,src in have.items():
-  dest=lib/so
-  if dest.exists() or dest.is_symlink():dest.unlink()
-  p=Path(src)
-  if p.is_symlink():dest.symlink_to(p.readlink().name)
-  else:shutil.copyfile(p,dest)
- manifest={'source':'QNX official public APK repository','architecture':ARCH,'root':records['onnxruntime'],'packages':list(records.values()),'satisfied_by_sdk_pending_guest_verification':satisfied,'unresolved':sorted(set(missing)),'libraries':have,'binary_elf_machine':183,'bundled_library_count':len(have),'total_apk_bytes':sum(r['bytes'] for r in records.values())}
- (ROOT/'packages/manifest.json').write_text(json.dumps(manifest,indent=2));print('DONE',len(records),'packages',len(have),'libs; missing',missing,flush=True)
- if missing:raise SystemExit(1)
-if __name__=='__main__':main()
+def unpack(apk, dest):
+    dest.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(apk) as t:
+        members = [
+            m
+            for m in t.getmembers()
+            if not m.name.startswith(".")
+            and not Path(m.name).is_absolute()
+            and ".." not in Path(m.name).parts
+        ]
+        t.extractall(dest, members=members, filter="data")
+    return dest
+
+
+def install(src, dest, offline):
+    if dest.is_symlink() or dest.exists():
+        same = (
+            dest.is_symlink() and src.is_symlink() and dest.readlink() == Path(src.readlink().name)
+            if src.is_symlink()
+            else not dest.is_symlink() and dest.is_file() and dest.read_bytes() == src.read_bytes()
+        )
+        if not same:
+            raise ValueError("Preserved different content in " + str(dest))
+        return
+    if offline:
+        raise FileNotFoundError(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if src.is_symlink():
+        dest.symlink_to(src.readlink().name)
+    else:
+        shutil.copyfile(src, dest)
+
+
+def main(offline):
+    licence = ROOT / "LICENSE-ORT"
+    if hashlib.sha256(licence.read_bytes()).hexdigest() != LICENSE_HASH:
+        raise ValueError("Unexpected ONNX Runtime licence")
+    install(licence, ROOT / "downloads/onnxruntime-LICENSE", offline)
+
+    records = list(packages())
+    sdproot = Path.home() / "qnx800/target/qnx/aarch64le"
+    sdp = {p.name: str(p) for d in ["lib", "usr/lib"] for p in (sdproot / d).glob("*.so*")}
+    have = {}
+    required = set()
+    lib = ROOT / "bundle/lib"
+    with tempfile.TemporaryDirectory() as stage:
+        for r in records:
+            key = Path(r["url"]).stem
+            path = unpack(get(r, offline), Path(stage) / key)
+            if r["name"] == "onnxruntime-dev":
+                for p in (path / "usr/include").rglob("*"):
+                    if p.is_file():
+                        install(p, ROOT / "packages/extract" / key / p.relative_to(path), offline)
+                # qcc links the versioned library directly. The SDK's unversioned
+                # linker alias isn't part of the measured runtime bundle.
+                continue
+            for p in sorted((path / "usr/lib").glob("*.so*")):
+                if not (p.is_symlink() or p.is_file()):
+                    continue
+                if p.name in have:
+                    raise ValueError("Duplicate runtime library " + p.name)
+                have[p.name] = str(p.relative_to(stage))
+                if p.is_symlink():
+                    required.add(p.readlink().name)
+                else:
+                    required.update(needed(p))
+        missing = sorted(required - have.keys() - sdp.keys())
+        if missing or len(have) != 106:
+            raise ValueError(f"Expected 106 runtime libraries, found {len(have)}. Unresolved {missing}")
+        if lib.exists() and any(p.name not in have for p in lib.iterdir()):
+            raise ValueError("Unexpected file in " + str(lib))
+        for so, name in have.items():
+            install(Path(stage) / name, lib / so, offline)
+    header = (
+        ROOT / "packages/extract/onnxruntime-dev-1.24.4-r0/usr/include/onnxruntime/onnxruntime_c_api.h"
+    )
+    if not header.is_file():
+        raise FileNotFoundError(header)
+    manifest = {
+        "source": "QNX official public APK repository",
+        "architecture": ARCH,
+        "root": next(r for r in records if r["name"] == "onnxruntime"),
+        "packages": records,
+        "satisfied_by_sdk_pending_guest_verification": sorted(required - have.keys()),
+        "unresolved": missing,
+        "libraries": have,
+        "binary_elf_machine": 183,
+        "bundled_library_count": len(have),
+        "total_apk_bytes": sum(r["bytes"] for r in records),
+    }
+    if not offline:
+        (ROOT / "packages/manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(
+        "Verified", len(records), "packages,", len(have), "libraries, ONNX Runtime headers and licence."
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", action="store_true", help="Verify an existing build without network access or edits"
+    )
+    if not __debug__:
+        parser.error("Run without Python optimization")
+    main(parser.parse_args().check)
