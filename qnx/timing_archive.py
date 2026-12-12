@@ -36,17 +36,17 @@ def packed(values):
     return stored.tobytes()
 
 
-def pack(report):
+def pack(report, folder=D):
     """Discard only redundant keys after validating both rotations and every source-worker join."""
     for k, expected in report["capture_sha256"].items():
-        require(expected == digest(D / k), f"Capture changed: {k}")
-    original = join(lines(OUTPUT), lines(WORKERS), BLOCKS, report["output_ticks"])
+        require(expected == digest(folder / k), f"Capture changed: {k}")
+    original = join(lines(OUTPUT, folder), lines(WORKERS, folder), BLOCKS, report["output_ticks"])
     require(
         all(report[k] == v for k, v in original.items()), "Regenerate timing.json from the same capture"
     )
     initial = prior = None
     ticks = []
-    for row in lines(OUTPUT):
+    for row in lines(OUTPUT, folder):
         start = row["arrival_ns"]
         if initial is None:
             initial = prior = start
@@ -63,19 +63,19 @@ def pack(report):
         )
         prior = start
     workers = {lane: np.full((3, BLOCKS), -1, dtype=np.int64) for lane in LANES[1:]}
-    for row in lines(WORKERS):
+    for row in lines(WORKERS, folder):
         start, end = row["step_begin_ns"], row["step_end_ns"]
         workers[row["worker"]][:, row["seq"]] = (
             start - row["arrival_ns"],
             end - start,
             row["ready_ns"] - end,
         )
-    with (D / "timing.csv").open(newline="") as f:
+    with (folder / "timing.csv").open(newline="") as f:
         reader = csv.DictReader(f)
         sent, received = np.array(
             [(int(r["host_send_ns"]), int(r["host_receive_ns"])) for r in reader], dtype=np.int64
         ).T
-    x, rate = sf.read(D / "out.wav", dtype="float32", always_2d=True)
+    x, rate = sf.read(folder / "out.wav", dtype="float32", always_2d=True)
     require(x.shape == (96 * BLOCKS, 2) and rate == 16000, "Audio shape")
     peaks = np.max(abs(x.reshape(-1, 192)), axis=1).astype("<f4")
     header = {

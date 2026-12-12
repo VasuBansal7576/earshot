@@ -62,9 +62,9 @@ def timing(values):
                            (np.percentile(xs, [50, 99, 100]) / 1e6).tolist())))
 
 
-def lines(name):
+def lines(name, folder=D):
     for suffix in ('.previous', ''):
-        path = D / (name + suffix + '.gz')
+        path = folder / (name + suffix + '.gz')
         with gzip.open(path, 'rb') as f:
             for line in f:
                 yield json.loads(line)
@@ -135,26 +135,31 @@ def join(ticks, workers, blocks, count):
     }
 
 
-def analyze():
-    start, end, capture = [read(D/(name+'.json')) for name in ('before','after','summary')]
+def analyze_capture(folder):
+    start, end, capture = [read(folder/(name+'.json')) for name in ('before','after','summary')]
     require(start['blocks'] == start['source_blocks'] == 0 and end['source_blocks'] == BLOCKS, 'Unexpected stream bounds')
     require(not any(end[k] for k in ('streaming','trace_lost','tx_drops')), 'Incomplete trace')
     require(capture['received'] == capture['sent'] == BLOCKS and not capture['seq_errors']
             and not capture['mic'] and not capture['playback_enabled'], 'Invalid capture')
     for key in ('ai_pid','small_pid'):
         require(start[key] == end[key] > 1, 'Unexpected worker restart')
-    report = join(lines(OUTPUT), lines(WORKERS), BLOCKS, end['blocks'])
+    report = join(lines(OUTPUT, folder), lines(WORKERS, folder), BLOCKS, end['blocks'])
     require(report['intervals_over_12ms'] == end['intervals_over_12ms'], 'Gap count differs')
-    samples, rate = sf.read(D/'out.wav', dtype='float32', always_2d=True)
+    samples, rate = sf.read(folder/'out.wav', dtype='float32', always_2d=True)
     require(rate == 16000 and samples.shape == (BLOCKS * 96,2) and np.isfinite(samples).all(), 'Invalid QNX audio')
     zero = int((np.max(abs(samples.reshape(-1,192)), axis=1) == 0).sum())
     require(zero == capture['silent_blocks'], 'PCM silence count differs')
     report['peak'] = float(np.max(abs(samples)))
     report['guest_delacktime_ms'] = start.get('guest_delacktime_ms')
     report['stream'] = {k:capture[k] for k in ('received','silent_blocks','seq_errors')}
-    report['host_delivery'] = host_delivery(D/'timing.csv', BLOCKS)
-    report['capture_sha256'] = {p.name:digest(p) for p in sorted(D.iterdir())
+    report['host_delivery'] = host_delivery(folder/'timing.csv', BLOCKS)
+    report['capture_sha256'] = {p.name:digest(p) for p in sorted(folder.iterdir())
                                 if p.suffix in ('.gz','.wav','.csv','.kev','.json')}
+    return report
+
+
+def analyze():
+    report = analyze_capture(D)
     print(json.dumps(report,indent=2))
     write(E/'timing.json',report)
 

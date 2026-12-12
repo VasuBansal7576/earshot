@@ -12,7 +12,17 @@
 enum {F=129,H=64,LMAX=6,CMAX=32};
 typedef struct {const float *wi,*wh,*bi,*bh;} Rnn;
 typedef struct {const float *nw,*nb,*iw,*ib,*ow,*ob,*cw,*cb,*dw,*db; Rnn fw,bw,inter; const float *lnw,*lnb,*ilw,*ilb; float a[CMAX],b[CMAX];} Block;
-struct EarModel {int c,k,l; size_t ns; const unsigned char *blob; size_t bytes; uint32_t nt,payload,nf; const float *conv,*convb,*lnw,*lnb,*deconv,*deconvb,*dr,*di,*ir,*ii,*win; Block blocks[LMAX];};
+struct EarModel {int c,k,l; size_t ns; const unsigned char *blob; size_t bytes; uint32_t nt,payload,nf; const float *conv,*convb,*lnw,*lnb,*deconv,*deconvb,*dr,*di,*ir,*ii,*win; Block blocks[LMAX];
+#ifdef EAR_FAST_NEON
+ float recurrence[LMAX][2][4*H*H];
+#endif
+};
+#ifdef EAR_FAST_NEON
+#if !defined(EAR_NEON)
+#error EAR_FAST_NEON requires AArch64
+#endif
+static void pack_weights(float *tiles, const float *source);
+#endif
 typedef struct {float frame[512],feat[4*F],x[F*CMAX],norm[F*CMAX],tmp[F*CMAX],rnn[F*2*H],proj[F*CMAX],z[2*F],wave[160];} Work;
 static uint32_t u32(const unsigned char *p){uint32_t x;memcpy(&x,p,4);return x;}
 static uint64_t u64(const unsigned char *p){uint64_t x;memcpy(&x,p,8);return x;}
@@ -72,6 +82,10 @@ int ear_init(void*mem,size_t n,const void*blob,size_t bytes){
  char intra[]="tfgridnet.blocks.0.intra_seq2seq",inter[]="tfgridnet.blocks.0.inter_rnn";
  intra[sizeof(pre)-2]=inter[sizeof(pre)-2]=pre[sizeof(pre)-2];
  if(!rnn_init(m,&b->fw,intra,0)||!rnn_init(m,&b->bw,intra,1)||!rnn_init(m,&b->inter,inter,0))return -7;
+#ifdef EAR_FAST_NEON
+ pack_weights(m->recurrence[j][0],b->fw.wh);
+ pack_weights(m->recurrence[j][1],b->bw.wh);
+#endif
  if(j){char film[]="tfgridnet.film_layers.film_layer_0";
  film[sizeof(film)-2]=(char)('0'+j);
  const float*aw=get(m,film,".a.weight"),*ab=get(m,film,".a.bias"),*bw=get(m,film,".b.weight"),*bb=get(m,film,".b.bias");if(!aw||!ab||!bw||!bb)return -8;for(int c=0;c<m->c;c++){b->a[c]=aw[c*20+17]+ab[c];b->b[c]=bw[c*20+17]+bb[c];}}
@@ -111,6 +125,8 @@ static void ln(float*y,const float*x,const float*w,const float*b,int n){
 }
 #if defined(__wasm_simd128__) && !defined(EAR_SCALAR_ACTIVATIONS)
 #include "wasm_cells.h"
+#elif defined(EAR_FAST_NEON)
+#include "native_cells.h"
 #endif
 #ifdef EARSHOT_WASM_CELLS_H
 // The temporal LSTMs have independent state for each frequency bin. Reuse
@@ -142,7 +158,7 @@ static void four_cells(const Rnn*r,const float*x,float*h,float*c,int channels) {
 #endif
 static void cell(const Rnn*r,const float*x,float*h,float*c,int ni){
  float a[4*H],b[4*H];mv(a,x,r->wi,r->bi,ni,4*H);mv(b,h,r->wh,r->bh,H,4*H);
-#ifdef EARSHOT_WASM_CELLS_H
+#if defined(EARSHOT_WASM_CELLS_H) || defined(EAR_FAST_NEON)
  update_cell(a,b,h,c);
 #else
  for(int i=0;i<H;i++){float ig=1.f/(1.f+expf(-(a[i]+b[i]))),fg=1.f/(1.f+expf(-(a[H+i]+b[H+i]))),g=tanhf(a[2*H+i]+b[2*H+i]),og=1.f/(1.f+expf(-(a[3*H+i]+b[3*H+i])));c[i]=fg*c[i]+ig*g;h[i]=og*tanhf(c[i]);}
@@ -155,7 +171,14 @@ int ear_step(const EarModel*m,const float in[192],const float*si,float out[96],f
  for(int ch=0;ch<2;ch++){memcpy(w->frame+ch*256,si+ch*160,160*4);memcpy(w->frame+ch*256+160,in+ch*96,96*4);}
  for(int ch=0;ch<2;ch++)memcpy(so+ch*160,w->frame+ch*256+96,160*4);
  /* Matrices serialized from common.py, no trigonometry in the real-time path. */
+#ifdef EAR_FAST_NEON
+ for(int ch=0;ch<2;ch++){
+  fourier(w->feat+ch*F,w->frame+ch*256,m->dr,256,F,F);
+  fourier(w->feat+(ch+2)*F,w->frame+ch*256,m->di,256,F,F);
+ }
+#else
  for(int ch=0;ch<2;ch++)for(int f=0;f<F;f++){float re=0,im=0;for(int n=0;n<256;n++){float v=w->frame[ch*256+n];re+=v*m->dr[n*F+f];im+=v*m->di[n*F+f];}w->feat[ch*F+f]=re;w->feat[(ch+2)*F+f]=im;}
+#endif
  float*conv=so+320;float*dec=conv+4*2*F;float*states=dec+C*2*F;
  for(int f=0;f<F;f++)for(int c=0;c<C;c++){float v=m->convb[c];for(int i=0;i<4;i++)for(int t=0;t<3;t++)for(int k=0;k<3;k++){int q=f+k-1;if(q>=0&&q<F){float z=t==2?w->feat[i*F+q]:conv[(i*2+t)*F+q];v+=z*m->conv[((c*4+i)*3+t)*3+k];}}w->tmp[f*C+c]=v;}
  for(int i=0;i<4;i++){memmove(conv+i*2*F,conv+(i*2+1)*F,F*4);memcpy(conv+(i*2+1)*F,w->feat+i*F,F*4);}
@@ -164,15 +187,21 @@ int ear_step(const EarModel*m,const float in[192],const float*si,float out[96],f
   if(j)for(int f=0;f<F;f++)for(int c=0;c<C;c++)w->x[f*C+c]=w->x[f*C+c]*b->a[c]+b->b[c];
   if(K>1){for(int q=0;q<Q;q++)for(int o=0;o<C;o++){float v=b->cb[o];for(int i=0;i<C;i++)for(int k=0;k<K;k++)v+=w->x[(q*K+k)*C+i]*b->cw[(o*C+i)*K+k];w->tmp[q*C+o]=fmaxf(0,v);}for(int q=0;q<Q;q++)ln(w->norm+q*C,w->tmp+q*C,b->nw,b->nb,C);}
   else for(int q=0;q<Q;q++)ln(w->norm+q*C,w->x+q*C,b->nw,b->nb,C);
+#ifdef EAR_FAST_NEON
+  frequency(&b->fw,m->recurrence[j][0],w->norm,w->rnn,C,Q,0);
+  frequency(&b->bw,m->recurrence[j][1],w->norm,w->rnn+H,C,Q,1);
+  rows(w->proj,w->rnn,b->iw,b->ib,2*H,C,Q);
+#else
   float h[H]={0},c[H]={0};for(int q=0;q<Q;q++){cell(&b->fw,w->norm+q*C,h,c,C);memcpy(w->rnn+q*2*H,h,H*4);}
   memset(h,0,sizeof(h));memset(c,0,sizeof(c));for(int q=Q-1;q>=0;q--){cell(&b->bw,w->norm+q*C,h,c,C);memcpy(w->rnn+q*2*H+H,h,H*4);}
   for(int q=0;q<Q;q++)mv(w->proj+q*C,w->rnn+q*2*H,b->iw,b->ib,2*H,C);
+#endif
   if(K>1){for(int f=0;f<F;f++)for(int o=0;o<C;o++){float v=b->db[o];if(f<Q*K)for(int i=0;i<C;i++)v+=w->proj[(f/K)*C+i]*b->dw[(i*C+o)*K+f%K];w->x[f*C+o]+=v;}}
   else for(int i=0;i<F*C;i++)w->x[i]+=w->proj[i];
   for(int f=0;f<F;f++)ln(w->norm+f*C,w->x+f*C,b->lnw,b->lnb,C);
   float*cs=states+j*2*F*H,*hs=cs+F*H;
   int f=0;
-#ifdef EARSHOT_WASM_CELLS_H
+#if defined(EARSHOT_WASM_CELLS_H) || defined(EAR_FAST_NEON)
   for(;f+4<=F;f+=4) {
    four_cells(&b->inter,w->norm+f*C,hs+f*H,cs+f*H,C);
    mv_four(w->tmp+f*C,hs+f*H,b->ilw,b->ilb,H,C);
@@ -185,7 +214,13 @@ int ear_step(const EarModel*m,const float in[192],const float*si,float out[96],f
  for(int o=0;o<2;o++)for(int f=0;f<F;f++){float v=m->deconvb[o];for(int c=0;c<C;c++)for(int t=0;t<3;t++)for(int k=0;k<3;k++){int q=f+1-k;if(q>=0&&q<F){float z=t==2?w->x[q*C+c]:dec[(c*2+t)*F+q];v+=z*m->deconv[((c*2+o)*3+2-t)*3+k];}}w->z[o*F+f]=v;}
  for(int c=0;c<C;c++){memmove(dec+c*2*F,dec+(c*2+1)*F,F*4);for(int f=0;f<F;f++)dec[(c*2+1)*F+f]=w->x[f*C+c];}
  float*ist=states+6*2*F*H;
+#ifdef EAR_FAST_NEON
+ fourier(w->wave,w->z,m->ir+96,F,160,256);
+ fourier(w->tmp,w->z+F,m->ii+96,F,160,256);
+ for(int n=0;n<160;n++)w->wave[n]=(w->wave[n]+w->tmp[n])*m->win[n];
+#else
  for(int n=0;n<160;n++){float re=0,im=0;for(int f=0;f<F;f++){re+=w->z[f]*m->ir[f*256+n+96];im+=w->z[F+f]*m->ii[f*256+n+96];}w->wave[n]=(re+im)*m->win[n];}
+#endif
  for(int n=0;n<96;n++)out[n]=w->wave[n]+(n<64?ist[(n+96)*2+1]:0);
  for(int n=0;n<160;n++){ist[n*2]=ist[n*2+1];ist[n*2+1]=w->wave[n];}
  return 0;
