@@ -47,7 +47,7 @@ function simulate(stamps,adaptive,quality=false,Monitor=Processor){
   const pair=[new Float32Array(128),new Float32Array(128)];
   const inputs=[],outputs=[pair],evt={data:packet};
   let i=0,count=0,sq=0,peak=0,maxQueue=0,first=null,bound=0,worst=0;
-  const waiting=[],hist=new Uint32Array(4097);
+  const waiting=[],hist=new Uint32Array(p.capacity+1);
   let dry=0;
   while(i<stamps.length){
     while(i<stamps.length&&stamps[i]<=currentFrame/16){p.port.onmessage(evt);i++}
@@ -98,6 +98,8 @@ function jitter(n,ppm){
   const a=[];for(let i=0;i<n;i++)a.push(i*period+1.9*Math.sin(i*.47)+2);
   return a;
 }
+module.exports={Processor,simulate,jitter};
+if(require.main!==module)return;
 const report={method:'128 frames at 16 kHz every 8 ms through the final arrival. Simulated callback phase starts at the first return. No device, browser or Bluetooth delay. Queue measured after each callback from playback start.'};
 function compare(stamps,key,quality=false) {
   const exact=simulate(stamps,false,quality);

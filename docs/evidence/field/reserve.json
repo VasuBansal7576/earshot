@@ -1,0 +1,155 @@
+{
+  "method": "128 frames at 16 kHz, first callback aligned to first return. Stop at last packet, before draining queue. Simulated playback. No device.",
+  "worklet_sha256": "1f171b1f53e74ce7808a8adb47ece753b1e37dace5277c55d2a6297c201d401c",
+  "reserve_frames": 7680,
+  "soak": {
+    "clock_sha256": "4cc3eb805d6188284ae7e6c2ff60ba35068897c92151ed795513ea0e11e18f26",
+    "first_30s": {
+      "adaptive": {
+        "blocks": 5000,
+        "startup_ms": 32,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 32,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          21.125,
+          31.3125,
+          34.1875,
+          34.1875,
+          34.1875
+        ],
+        "at_rate_bound_s": 0.34400000000000003
+      },
+      "reserve": {
+        "blocks": 5000,
+        "startup_ms": 480,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 480,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          468.875,
+          475.75,
+          478.1875,
+          478.1875,
+          478.25
+        ],
+        "at_rate_bound_s": 0
+      }
+    },
+    "full": {
+      "adaptive": {
+        "blocks": 1000000,
+        "startup_ms": 32,
+        "interruptions": 23,
+        "waiting_ms": 1509.75,
+        "startup_plus_waiting_ms": 1541.75,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          17.375,
+          28.1875,
+          42,
+          45.875,
+          52.5
+        ],
+        "at_rate_bound_s": 361.064
+      },
+      "reserve": {
+        "blocks": 1000000,
+        "startup_ms": 480,
+        "interruptions": 1,
+        "waiting_ms": 582.125,
+        "startup_plus_waiting_ms": 1062.125,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          226.0625,
+          475.5,
+          478.1875,
+          479.1875,
+          480
+        ],
+        "at_rate_bound_s": 589.696
+      }
+    }
+  },
+  "quiet": {
+    "clock_sha256": "c79671c63df7fefb0cfb06bbb69ad588c609fff497138e8af514c59a95ee9644",
+    "first_30s": {
+      "adaptive": {
+        "blocks": 5000,
+        "startup_ms": 24,
+        "interruptions": 1,
+        "waiting_ms": 34.625,
+        "startup_plus_waiting_ms": 58.625,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          19.3125,
+          33.6875,
+          46.1875,
+          46.4375,
+          46.5
+        ],
+        "at_rate_bound_s": 1.44
+      },
+      "reserve": {
+        "blocks": 5000,
+        "startup_ms": 480,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 480,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          453.625,
+          473.9375,
+          477.9375,
+          478.125,
+          478.1875
+        ],
+        "at_rate_bound_s": 5.5760000000000005
+      }
+    },
+    "full": {
+      "adaptive": {
+        "blocks": 1000000,
+        "startup_ms": 24,
+        "interruptions": 19,
+        "waiting_ms": 929.625,
+        "startup_plus_waiting_ms": 953.625,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          18.1875,
+          35.3125,
+          44,
+          46,
+          48
+        ],
+        "at_rate_bound_s": 526.064
+      },
+      "reserve": {
+        "blocks": 1000000,
+        "startup_ms": 480,
+        "interruptions": 1,
+        "waiting_ms": 522.875,
+        "startup_plus_waiting_ms": 1002.875,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          432.9375,
+          474.375,
+          478.0625,
+          478.75,
+          480.5625
+        ],
+        "at_rate_bound_s": 424.712
+      }
+    }
+  }
+}
