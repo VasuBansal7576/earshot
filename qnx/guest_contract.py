@@ -7,12 +7,13 @@ import socket
 import struct
 import subprocess
 import time
+from datetime import datetime, timezone
 import numpy as np
 from acceptance import ROOT, SSH, stats
 from fault_session import FaultSession
 from socket_client import ws_connect, ws_send_text, wait_for
 
-E = ROOT / "docs/evidence/field"
+E = ROOT / "bridge/out/guest-contract"
 FRAME = struct.Struct("<QQ192f")
 
 
@@ -77,6 +78,8 @@ sleep 1
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Run the guest checks with assertions enabled")
     initial = stats()
     assert initial["engine"]=="onnxruntime" and not initial["streaming"]
     assert initial["safety_engine"]==initial["pipeline"]=="core_real"
@@ -146,7 +149,10 @@ def main():
         report["sessions"]=stats()["source_sessions"]-initial["source_sessions"]
         print(json.dumps(report,indent=2))
         E.mkdir(parents=True,exist_ok=True)
-        (E/"guest_contract.json").write_text(json.dumps(report,indent=2)+"\n")
+        path = E / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ.json")
+        with path.open("x") as recording:
+            recording.write(json.dumps(report,indent=2)+"\n")
+        print("Saved", path)
     finally:
         control.close()
         reset()
