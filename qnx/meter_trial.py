@@ -96,11 +96,15 @@ def verify(source):
     return row
 
 
-def run(limit):
+def run(limit,challenge=False):
     assert not check() and not stats()['streaming']
     D.mkdir(exist_ok=True,parents=True)
-    sources=read(E/'meter_inputs.json')['scenes']
-    assert len(sources)==200 and 1<=limit<=200
+    key='shortcut' if challenge else 'meter'
+    sources=read(E/(key+'_inputs.json'))['scenes']
+    size=100 if challenge else 200
+    if limit is None:
+        limit=size
+    assert len(sources)==size and 1<=limit<=size
     try:
         configure('on')
         records=[]
@@ -111,8 +115,8 @@ def run(limit):
                 row=verify(source)
                 records.append(row)
                 print(i+1,source['seed'],row['full_polls'],row['polls'],flush=True)
-        if limit==200:
-            (E/'meter_frames.jsonl').write_text(''.join(
+        if limit==size:
+            (E/(key+'_frames.jsonl')).write_text(''.join(
                 json.dumps(row,separators=(',',':'),allow_nan=False)+'\n' for row in records))
     finally:
         configure('off')
@@ -120,7 +124,8 @@ def run(limit):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--limit',type=int,default=200)
+    parser.add_argument('--limit',type=int)
+    parser.add_argument('--challenge',action='store_true')
     args=parser.parse_args()
     with audio_network():
-        run(args.limit)
+        run(args.limit,args.challenge)

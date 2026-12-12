@@ -4,6 +4,7 @@ One to five foreground classes per scene. Each class occurs 15 times per
 100 scenes, with independently seeded room filtering and background stems.
 The SAME source clips recur across splits. No audio leaves the local machine.
 """
+import argparse
 from collections import Counter
 import hashlib
 import json
@@ -41,7 +42,7 @@ def draw(seed):
     return rows
 
 
-def main():
+def main(followup=False):
     torch.set_num_threads(1)
     opts = json.loads((ROOT/'downloads/big5/config.json').read_text())['onflight_test_data_args']
     hrtf = str(DATA/'hrtf/CIPIC/test_hrtf.txt')
@@ -53,8 +54,11 @@ def main():
     assert ds.fg_sounds == CLASSES
     OUT.mkdir(parents=True,exist_ok=True)
     rows = []
-    for i, labels in enumerate(draw(SEED)+draw(SEED+100)):
-        seed = SEED+i
+    start=582010 if followup else SEED
+    plan=draw(start) if followup else draw(SEED)+draw(SEED+100)
+    manifest=MANIFEST.with_name('shortcut_inputs.json') if followup else MANIFEST
+    for i, labels in enumerate(plan):
+        seed = start+i
         np.random.seed(seed)
         ds.paths = []
         ds.foreground = labels
@@ -70,16 +74,18 @@ def main():
         target = ref*gain
         assert np.all(np.max(abs(target),axis=1)>1e-7), (i,labels)
         sf.write(OUT/f'{seed}.wav',pcm,16000,subtype='FLOAT')
-        rows.append(dict(seed=seed,split='calibration' if i<100 else 'evaluation',
+        rows.append(dict(seed=seed,split='challenge' if followup else 'calibration' if i<100 else 'evaluation',
                          classes=sorted(labels),samples=SAMPLES,
                          reference_rms_dbfs=[round(float(x),3) for x in 20*np.log10(np.sqrt(np.mean(target**2,axis=1)))],
                          gain=gain, subject=ds.multi_ch_simulator.subject, paths=ds.paths,
                          indices=list(map(int,ds.multi_ch_simulator.indices)),
                          sha256=hashlib.sha256(pcm.tobytes()).hexdigest()))
         if i%10==9:print(i+1,'mixtures',flush=True)
-    assert len({row['sha256'] for row in rows})==200
-    MANIFEST.write_text(json.dumps(dict(labels=CLASSES,scenes=rows),indent=2,allow_nan=False)+'\n')
+    assert len({row['sha256'] for row in rows})==len(plan)
+    manifest.write_text(json.dumps(dict(labels=CLASSES,scenes=rows),indent=2,allow_nan=False)+'\n')
 
 
 if __name__=='__main__':
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--challenge',action='store_true')
+    main(parser.parse_args().challenge)

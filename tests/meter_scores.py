@@ -31,14 +31,14 @@ def rank(observation, margin):
     return sorted(candidates,key=lambda k:-levels[k])[:3]
 
 
-def scores(rows,margin):
+def scores(rows,margin,decisions=None):
     shown=hits=available=first=total=empty=missing=0
     classes=[Counter() for _ in range(20)]
-    for item,record in rows:
+    for index,(item,record) in enumerate(rows):
         truth=set(item['classes'])
         seen=set()
-        for observation in record['observations']:
-            top=rank(observation,margin)
+        for frame,observation in enumerate(record['observations']):
+            top=(rank(observation,margin) if decisions is None else decisions[index][frame])
             seen.update(top)
             shown+=len(top)
             hits+=len(truth.intersection(top))

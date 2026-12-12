@@ -1595,6 +1595,7 @@
     for(const id of ["bar-in","bar-out","bar-gr","law3-bar"])$(id).style.width="0";
     $("stems").hidden=$("selector").hidden=true;
     $("around").replaceChildren();shownSounds="";
+    clearRank();
     state.slackHistory=[];renderSparkline();
     msg("multi-status","Waiting for guest");msg("chaos-receipt","Connection unavailable. No command will be queued.");
     document.querySelectorAll("[data-chaos]").forEach(b=>b.disabled=true);
@@ -1902,16 +1903,62 @@
     msg("show-all",state.showAll?"Hide sliders":"Adjust 20 sounds");
     $("show-all").setAttribute("aria-expanded",String(state.showAll));
   };
-  let shownSounds="",lastRank=0;
+  // Begin shortcut model. Keep this page self-contained for the QNX resource manager.
+  const shortcutModel={"steps":5,"banks":[[2,3,13,16,17],[0,1,4,8,9],[5,6,10,11,12],[7,14,15,18,19]],"threshold":-0.4,"floor":-63,"development":"5839848c4da1dfc1a20d76c17bca45eb00971484a77aad03125fe22b061d0008","recipes":"072776fa41cb4b68bd95f1628fca09ec9cf2cd7d449186b7f22383a2d974e844","bias":-1.3517955,"w":[-0.1279933,0.0316431,0.0660827,-0.0472098,0.0273122,0.0287662,0.0303952,-0.0802319,-0.6146357,-0.1972839,0.2497613,0.7336153,0.0071127,-0.431291,-0.3020733,0.152385,0.2839255,-0.0350866,0.188931,0.8739351,-0.2735507,-0.0627325,-0.0294441,0.2218598,-0.368074,-0.3062288,-0.4163433,0.3855418,0.5476571,-0.3989672,-0.5377356,0.1768258,-0.6434544,0.0009238,0.0377322,0.0713114,-0.5527428,-0.4998619,-0.0746833,0.2006038,0.4412826,0.1257664,0.2302085,0.4481738,0.0594119,-0.4145356,0.2685485,-0.0254806,-0.0254111,-0.3618187,-0.0004388,-0.0553924,0.107298,-0.3430675,0.6047659,-0.2120538,-0.2224939,0.3169035,0.2436648,-0.4394216,0.1252883,-0.0009485,-0.0981345,0.4316716,-0.2830068,0.2575313,-0.0666652,0.2428112,-0.1355904,-0.1961192,-0.2790971,0.0153149,0.3087017,0.0976475,0.0228974,-0.0331896,0.1691253,-0.3280282,-0.1081664,0.3872964,0.0468457,-0.420108,-0.0573679,0.1347554,0.0601153,0.1665639,-0.0670955,0.0255273,0.0194795,-0.0204857,-0.0071845,0.0202158,-0.0450213,0.0607814,-0.0469959,0.0461349,0.0387083,-0.0587279,0.0139892,-0.0295326,-0.1241371,0.0376234,0.0455193,-0.0749841,0.0254686,0.0701644,0.0162181,0.3201761,0.1100955,-0.239411,0.0505079,0.0312069,0.848337,-0.0435363,-0.0802319,-0.6146357,-0.1972839,0.2497613,0.7336153,0.0071127,-0.431291,-0.3020733,0.152385,0.2839255,-0.0350866,0.188931,0.8739351,-0.2735507,-0.0627325,-0.0294441,0.2218598,-0.368074,-0.3062288,-0.4163433,0.3765626,-0.0930535,0.334315,-0.2214883,0.1303947,0.4178453,1.1004598,-0.6098674,-0.7207397,-0.132653,-0.1360435,0.3635619,0.6054507,-0.2477146,0.065256,-0.3755498,-0.9881895,-0.0198358,0.8768619,-0.4053967,0.124867,-0.0075,-0.2431867,0.7045068,0.1470744,-0.4826708,0.2579292,-0.1539834,0.372991,-0.0533845,0.6965878,-0.1390541,-0.153707,-0.7019339,-0.5805831,0.2704057,-0.0178846,0.3444477,-0.301064,-0.0333495,0.330757,0.0792821,0.0269903,-0.3134235,-0.1829115,0.004795,-0.4451514,-0.0969063,0.7630634,0.3260326,0.1259783,0.0609547,-0.13308,0.3893976,0.312095,-0.0984762,-0.2914328,-0.5202628,-0.7037263,0.3972317,-0.1233469,-0.0576036,-0.0383299,-0.0234807,-0.05768,0.0782622,0.0424962,-0.0831205,0.0384583,-0.0407115,-0.0194906,-0.0891558,0.0005178,0.1048799,-0.0389227,-0.0628829,0.0550211,-0.080351,0.096894,-0.4089293,0.2676852,0.4385795,0.5636394,-0.0205266,-0.0252456,0.5606814,-0.1373851,-0.0802319,-0.6146357,-0.1972839,0.2497613,0.7336153,0.0071127,-0.431291,-0.3020733,0.152385,0.2839255,-0.0350866,0.188931,0.8739351,-0.2735507,-0.0627325,-0.0294441,0.2218598,-0.368074,-0.3062288,-0.4163433,0.5307264,1.1440451,0.6574962,-0.2875274,0.048856,-0.7671799,0.1485903,0.1558481,0.091757,-0.1005124,0.1407371,-0.5742639,0.0214054,0.2628926,0.1810841,-1.0392992,-0.1281972,-0.3027357,-0.5026841,0.5866468,0.1632379,0.0472409,-0.0242129,0.5912929,0.0428712,0.5218584,-0.2248662,0.1256567,0.1294264,-0.293976,0.0308756,-0.1425426,-1.223834,0.0123384,0.488736,-0.008586,-0.3224224,0.041199,0.0155481,0.0096321,0.3693629,-0.1656156,0.308952,0.1737242,0.0227246,-0.3692929,0.2855248,-0.1354376,0.2375587,-0.1095691,-0.4252327,-0.3872846,-0.2776452,-0.1341329,0.2792136,0.1983719,0.1106318,-0.5848762,-0.0548514,0.632628,0.1783273,-0.051356,0.089452,-0.0153487,-0.1350588,-0.0062371,-0.0164987,0.2986583,-0.0370393,-0.1024972,-0.0585061,0.1411385,0.0771423,-0.2082439,-0.0582278,0.0890699,0.1416294,0.0603854,-0.0482,0.4828431]};
+  function rankSounds(){
+    const m=shortcutModel,history=[];
+    const clip=x=>Math.min(45,Math.max(-45,x))/12;
+    return function suggest(values){
+      if(!Array.isArray(values)||values.length!==20||!values.every(Number.isFinite)){
+        history.length=0;return [];
+      }
+      const x=values.map(v=>Math.max(-100,v)),order=x.slice().sort((a,b)=>a-b);
+      const median=(order[9]+order[10])/2,total=x.reduce((a,b)=>a+b,0);
+      const context=x.map(v=>Math.max(-4,Math.min(2,(v+50)/12)));
+      const now=x.map((v,k)=>{
+        const peers=m.banks.find(b=>b.includes(k)).filter(i=>i!==k).map(i=>x[i]);
+        const level=(v+50)/12,contrast=clip(v-peers.reduce((a,b)=>a+b,0)/4);
+        const above=clip(v-Math.max(...peers));
+        const row=new Float64Array(107);
+        row.set([level,clip(v-order[v===order[19]?18:19]),clip(v-(total-v)/19),
+          contrast,above,Math.max(0,(v-order[19])/12+1),clip(v-median)]);
+        row[7+k]=1;row[27+k]=level;row[47+k]=contrast;row[67+k]=above;
+        row.set(context,87);
+        return row;
+      });
+      history.push(now);
+      if(history.length>m.steps)history.shift();
+      const found=[];
+      for(let k=0;k<20;k++){
+        if(x[k]<=m.floor)continue;
+        let score=m.bias;
+        for(let j=0;j<107;j++){
+          let sum=0,max=-Infinity;
+          for(const frame of history){
+            const v=frame[k][j];sum+=v;if(v>max)max=v;
+          }
+          score+=m.w[j]*now[k][j]+m.w[107+j]*max+m.w[214+j]*sum/history.length;
+        }
+        if(score>=m.threshold)found.push({k,score});
+      }
+      return found.sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.k);
+    };
+  }
+  // End shortcut model.
+  const suggest=rankSounds();
+  let shownSounds="",lastRank=0,rankSession=null;
+  function clearRank(){
+    suggest(null);lastRank=0;rankSession=null;
+  }
   function around(s){
     const now=Date.now();
-    if(now<lastRank+700&&s.streaming&&s.meter_mask)return;
-    lastRank=now;
-    const top=stemLabels.map((name,i)=>({i,name,value:s.meter?.[i]??-120}))
-      .filter(x=>s.streaming&&s.tracks_active&&(s.meter_mask&(1<<x.i))&&x.value>-63)
-      .sort((a,b)=>b.value-a.value).slice(0,3);
+    const complete=s.streaming&&s.tracks&&s.tracks_active&&s.meter_mask===(1<<20)-1;
+    if(!complete||rankSession!==s.source_sessions||now-lastRank>1800||now<lastRank)clearRank();
+    if(complete&&now<lastRank+700)return;
+    if(complete){lastRank=now;rankSession=s.source_sessions}
+    const top=suggest(complete?s.meter:null).map(i=>({i,name:stemLabels[i]}));
     const signature=top.map(x=>x.i).join(",")||"empty";
-    if(signature===shownSounds||$("around").contains(document.activeElement))return;
+    if(signature===shownSounds||top.length&&$("around").contains(document.activeElement))return;
     shownSounds=signature;
     $("around").replaceChildren();
     if(!top.length){msg("around","No strong estimates right now");return}
@@ -1945,9 +1992,9 @@
       $("stems").hidden=!s.tracks||!state.showAll;
       msg("multi-status",s.focused?"Voice focus · the detector hears the original room.":!s.tracks?
         "Speech and background · enable for individual controls.":!active?"Ready for an audio stream.":s.tracks_active?
-        "Loudest estimates · tap to adjust. Sounds can leak across tracks.":"Waiting for the 20-track model.");
+        "Possible sounds · tap to adjust. Estimates can be wrong.":"Waiting for the 20-track model.");
+      around(s);
       if(s.tracks){
-        around(s);
         const mask=Number(s.meter_mask??0);
         stemRows.forEach((render,i)=>render(s.gains[i],active&&s.tracks_active&&(mask&(1<<i))?s.meter[i]:null));
       }
