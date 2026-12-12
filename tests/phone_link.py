@@ -112,8 +112,11 @@ async def fixture(guest=False, *, periodic=True):
                     change = msg.json()
                     requests.append(change)
                     if change["t"] == "preset":
-                        state["preset"] = change["name"]
+                        assert change["name"] == "cafe"
+                        state["preset"] = "cafe"
+                        state["g_voice_db"] = state["gains"][17] = 6
                     if change["t"] == "set" and "g_voice_db" in change:
+                        state["preset"] = "custom"
                         state["g_voice_db"] = state["gains"][17] = change["g_voice_db"]
                     for dest in list(peers):
                         if not dest.closed:
@@ -235,8 +238,9 @@ async def test():
         async with client.ws_connect(main, origin=origin) as other:
             await other.send_str("invite")
             await wait_for_state(other, "busy")
-        for source in ("recording", "microphone", "readers", "cafe&forward=1"):
-            await refused(client, origin + "/listen?source=" + source, origin, 409)
+        with patch("phrase_trace.available", return_value=True):
+            for source in ("recording", "recording&take=kitchen", "microphone", "readers", "cafe&forward=1"):
+                await refused(client, origin + "/listen?source=" + source, origin, 409)
         for path, status in [
             (url, 200),
             (url + "?x=1", 403),

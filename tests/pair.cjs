@@ -117,7 +117,7 @@ const [base,folder,guest]=process.argv.slice(2);
     assert(await mac.locator('#source option[value=microphone]').isDisabled());
     assert(await mac.locator('#source option[value=recording]').isDisabled());
     assert(!await mac.locator('#source option[value=park]').isDisabled());
-    const previous=last.g_voice_db,prior=last.preset;
+    const before=last,previous=before.g_voice_db,prior=before.preset;
     const dir=previous<12?'ArrowRight':'ArrowLeft';
     const voice=phone.locator('#slider-voice');
     const valueChanged=async target=>mac.waitForFunction(n=>+document.getElementById('speech').value===n,target);
@@ -125,12 +125,16 @@ const [base,folder,guest]=process.argv.slice(2);
       await voice.press(dir);
       await valueChanged(previous+(dir==='ArrowRight'?1:-1));
     }finally{
-      if(['cafe','street','focus','home','nature','raw'].includes(prior))
+      // Sending a second fader change before the preset acknowledgement
+      // reaches the Mac restores the level but silently selects "custom".
+      if(['cafe','street','focus','home','nature','raw'].includes(prior)){
         await phone.click('[data-preset="'+prior+'"]');
-      if(+await voice.inputValue()!==previous||last.g_voice_db!==previous){
+      }else{
         await voice.evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input'))},previous);
       }
       await valueChanged(previous);
+      for(const key of ['preset','g_voice_db','g_rest_db','gains','profile','tracks','horn'])
+        assert.deepEqual(last[key],before[key],'Restore QNX '+key);
     }
     await mac.click('#pair-toggle');
     await mac.click('#pair-stop');
