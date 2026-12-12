@@ -14,9 +14,10 @@ from aiohttp import web
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'bridge'))
 from listening_room import Room
+from phone_link import fixture as phone_fixture
 
 STANDARD=('gallery','room','conversation','blind','questions','studio','carry','focus','guard','warnings','recordings','taps','priority','handoff','words',
-          'device','front','turn','results','compute','archive','presets','offline','phone','loop','session')
+          'device','front','turn','results','compute','archive','presets','offline','phone','pair','loop','session')
 GUEST=('live','experience','monitor','loop_guest','inspect','target')
 EXTRA=('accessibility','engines','inspect_fixture','target_fixture')
 
@@ -47,21 +48,22 @@ async def run(args):
             argv=[url,folder]
             if name=='phone':
                 argv.append('--guided')
-            elif name in ('turn','carry') and args.guest:
+            elif name in ('turn','carry','pair') and args.guest:
                 argv.append('--guest')
             elif name=='experience':
                 argv=['http://127.0.0.1:7001/',url]
             t=time.monotonic()
             print('Running',name,flush=True)
-            with (folder/(name+'.log')).open('w') as log:
-                child=await asyncio.create_subprocess_exec('node','tests/'+name+'.cjs',*argv,cwd=ROOT,
-                    stdout=log,stderr=subprocess.STDOUT)
-                try:
-                    status=await asyncio.wait_for(child.wait(),timeout=420)
-                finally:
-                    if child.returncode is None:
-                        child.terminate()
-                        await child.wait()
+            async with (phone_fixture(args.guest) if name=='pair' else nullcontext()):
+                with (folder/(name+'.log')).open('w') as log:
+                    child=await asyncio.create_subprocess_exec('node','tests/'+name+'.cjs',*argv,cwd=ROOT,
+                        stdout=log,stderr=subprocess.STDOUT)
+                    try:
+                        status=await asyncio.wait_for(child.wait(),timeout=420)
+                    finally:
+                        if child.returncode is None:
+                            child.terminate()
+                            await child.wait()
             history.append(dict(name=name,exit=status,seconds=round(time.monotonic()-t,2)))
             (folder/'report.json').write_text(json.dumps(history,indent=2)+'\n')
             print((folder/(name+'.log')).read_text()[-2200:],flush=True)

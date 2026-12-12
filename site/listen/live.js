@@ -28,8 +28,8 @@
   });
   $('replay').addEventListener('play',()=>repeat.stop());
   $('replay').addEventListener('volumechange',repeat.gain);
-  const supported = () => !$('forward').checked &&
-    ['talk_with_friend','cafe','kitchen','park','street','home_alone'].includes($('source').value);
+  const builtIn = new Set(['talk_with_friend','cafe','kitchen','park','street','home_alone']);
+  const supported = () => !$('forward').checked && builtIn.has($('source').value);
   let inspection;
   const aim = window.EarshotRestart;
   let targetWord='sail';
@@ -131,6 +131,9 @@
     };
   }
 
+  const share=arm?null:window.EarshotPair(changeState);
+  const restricted=[...$('source').options].filter(option=>!builtIn.has(option.value)&&!option.disabled);
+  let sharing=false;
   function changeState() {
     const mic = $('source').value === 'microphone';
     const file = $('source').value === 'recording';
@@ -138,17 +141,24 @@
     const reading=!!inspection?.pending;
     const transferring=carry.update(last,!!session||reading||!ready,
       $('source').value==='readers'||$('forward').checked);
-    $('start').disabled = reading || transferring || (!session && (!ready || !!last?.streaming || mic && !$('headphones').checked || file && !$('file').files.length));
+    const paired=!!share?.active;
+    share?.update(ready&&!session&&!last.streaming&&!reading&&!transferring&&supported());
+    $('start').disabled = (paired&&!supported()) || reading || transferring || (!session && (!ready || !!last?.streaming || mic && !$('headphones').checked || file && !$('file').files.length));
     $('inspect-options').hidden=!supported();
     const picking=!!session?.pick;
-    $('challenge').hidden=!wordScene()||!!session&&!picking;
-    $('word-start').disabled=!picking&&($('start').disabled||!window.crypto?.subtle);
+    $('challenge').hidden=paired||!wordScene()||!!session&&!picking;
+    $('word-start').disabled=paired||!picking&&($('start').disabled||!window.crypto?.subtle);
     $('word-choices').disabled=picking||reading;
     $('word-start').classList.toggle('running',picking);
     set('word-start',picking?'Stop this take':'Start and restart on “'+targetWord+'”');
     $('inspect').disabled=picking||!(session?.inspect && session.history?.count>=80) || !!trial;
     $('source').disabled = !!session;
     for (const key of ['file','headphones','remember','adaptive','forward']) $(key).disabled = !!session;
+    if(paired)$('forward').disabled=true;
+    if(paired!==sharing){
+      sharing=paired;
+      for(const option of restricted)option.disabled=paired;
+    }
     $('combined').disabled = !!session || !$('forward').checked;
     const canBuffer=!mic && $('adaptive').checked;
     if(!canBuffer) $('reserve').checked=false;
@@ -174,6 +184,7 @@
     if (state.engine !== engine || state.pipeline !== 'core_real' ||
         state.safety_engine !== 'core_real' || !state.high_res_timer) {
       last=null;
+      share?.disconnect();
       stop('The guest build changed. Playback stopped.');
       changeState();
       set('connection','Check build');
@@ -268,6 +279,7 @@
     socket.onclose = () => {
       if (control !== socket || trialEnded) return;
       last = null;
+      share?.disconnect();
       if (session) stop('The control connection closed. Playback stopped.');
       changeState();
       if (pageActive) reconnect = setTimeout(connect, 2500);
@@ -507,7 +519,7 @@
   async function start(pick=null) {
     if (session || !last || $('start').disabled) return;
     const source = $('source').value;
-    if(pick&&(!wordScene()||document.hidden))return;
+    if(pick&&(!wordScene()||document.hidden||share?.active))return;
     const mic = source === 'microphone';
     if (mic && (!$('headphones').checked || document.hidden)) return;
     erase();

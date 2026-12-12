@@ -14,6 +14,7 @@ import gallery
 import follow_clip
 import live
 import phrase_trace
+import pairing
 
 ROOT = live.ROOT
 MAX_INPUT = 12 + live.RATE * 4 * 53
@@ -47,6 +48,7 @@ class Room:
         self.target = target
         self.closed = asyncio.Event()
         self.authority = None
+        self.sharing = None
         self.busy = asyncio.Lock()
         self.client = None
 
@@ -59,10 +61,10 @@ class Room:
 
     @web.middleware
     async def local_only(self, request, handler):
-        if request.host != self.authority or not self.authority:
+        if request.headers.getall("Host", []) != [self.authority] or not self.authority:
             raise web.HTTPForbidden()
-        if request.path in ("/control", "/listen") or request.method == "POST":
-            if request.headers.get("Origin") != "http://" + self.authority:
+        if request.path in ("/control", "/listen", "/pair") or request.method == "POST":
+            if request.headers.getall("Origin", []) != ["http://" + self.authority]:
                 raise web.HTTPForbidden()
         try:
             response = await handler(request)
@@ -106,6 +108,8 @@ class Room:
             raise web.HTTPBadRequest(text="Unknown source.")
         if self.target is live.Guest.ARM and (forward != "0" or name == "readers" or name in live.spatial.DEMOS):
             raise web.HTTPBadRequest(text="Use the development guest for direction or voice focus.")
+        if self.sharing and (name not in live.SCENES or forward != "0"):
+            raise web.HTTPConflict(text="Disconnect the phone before using this source.")
         if self.busy.locked():
             raise web.HTTPConflict()
         async with self.busy:
@@ -163,7 +167,7 @@ class Room:
                 samples = clips.parse(data, focus)
         except ValueError as exc:
             raise web.HTTPBadRequest(text=str(exc)) from exc
-        if self.busy.locked():
+        if self.busy.locked() or self.sharing:
             raise web.HTTPConflict()
         async with self.busy:
             state = await live.ready(self.client)
@@ -191,6 +195,14 @@ class Room:
                 "X-Blocks": str(len(output)//live.DATA_SIZE), "X-Zero": str(zero),
                 "X-Profile": str(state["profile"]), "X-Turn-Links": str(links)})
 
+    async def pair_phone(self, request):
+        return await pairing.pair(self, request)
+
+    async def end_pairing(self, app):
+        if self.sharing:
+            self.sharing.active = False
+            await pairing.close(self.sharing.owner)
+
     def application(self):
         app = web.Application(middlewares=[self.local_only], client_max_size=MAX_INPUT + 1)
         app.cleanup_ctx.append(self.start)
@@ -202,6 +214,9 @@ class Room:
             app.router.add_post(route, self.post)
         if self.target is live.Guest.ARM:
             app.router.add_post("/end-trial", self.close_trial)
+        else:
+            app.router.add_get("/pair", self.pair_phone, allow_head=False)
+            app.on_shutdown.append(self.end_pairing)
         app.router.add_get("/{path:.*}", self.page)
         return app
 

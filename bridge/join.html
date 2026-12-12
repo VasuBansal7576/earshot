@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ee">
+<title>Pair with Earshot</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light}
+body{color:#132834;background:#f7f5ee;font:18px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;max-width:550px;width:87%;margin:auto}
+header{font-weight:700;font-size:26px;padding:29px 0 18px;border-bottom:1px solid #b9c5c0;display:flex;gap:10px;align-items:center}
+svg{color:#1747ce}
+main{padding:clamp(45px,9vh,110px) 0}
+h1{font:normal clamp(49px,10vw,72px)/1 Georgia,serif;letter-spacing:-.05em;margin:0 0 .46em}
+p{max-width:40ch}
+#code{font:600 clamp(58px,14vw,92px)/1.05 ui-monospace,Menlo,monospace;margin:28px 0;color:#1747ce;letter-spacing:.09em}
+button{border:0;font:600 17px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#1747ce;color:white;padding:15px 24px;border-radius:40px;cursor:pointer}
+button:focus-visible{outline:3px solid #132834;outline-offset:5px}
+.note{border-top:1px solid #b9c5c0;margin:38px 0 0;padding-top:18px;font-size:15px;color:#485c62}
+</style>
+</head>
+<body>
+<header><svg width="36" height="34" viewBox="0 0 39 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6"/></svg>Earshot</header>
+<main>
+<div role="status">
+<h1 id="title">Your phone is the remote.</h1>
+<p id="code" hidden></p>
+<p id="status">Use the mix and restart controls here. Sound stays on the Mac.</p>
+</div>
+<button id="join" type="button">Request controls</button>
+<p class="note">Use only on trusted private Wi-Fi. This connection uses unencrypted HTTP. Keep the invitation and control links private.</p>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+let current;
+function reset(){
+  current=null;
+  by('title').textContent='Could not connect.';
+  by('status').textContent='Check that the invitation is still open on your Mac. Only one phone can request access at a time.';
+  by('join').hidden=false;
+  by('join').textContent='Try again';
+  by('code').textContent='';
+  by('code').hidden=true;
+}
+by('join').onclick=()=>{
+  if(current)return;
+  by('join').hidden=true;
+  by('title').textContent='Connecting…';
+  by('status').textContent='Keep the invitation open on the Mac.';
+  const socket=current=new WebSocket('ws://'+location.host+location.pathname+'join');
+  socket.onmessage=({data})=>{
+    if(socket!==current)return;
+    const msg=JSON.parse(data);
+    if(msg.code && /^[0-9]{4}$/.test(msg.code)){
+      by('title').textContent='Check this code.';
+      by('code').textContent=msg.code;
+      by('code').hidden=false;
+      by('status').textContent='If these four digits match, approve this phone on your Mac within one minute.';
+    }else if(msg.path===location.pathname+'remote/'){
+      current=null;
+      by('title').textContent='Phone approved.';
+      by('status').textContent='Opening the QNX controller…';
+      location.replace(msg.path);
+    }else socket.close();
+  };
+  socket.onclose=()=>{if(current===socket)reset()};
+};
+window.addEventListener('pagehide',()=>current?.close());
+</script>
+</body>
+</html>

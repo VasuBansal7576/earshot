@@ -21,8 +21,43 @@
       <span class="eyebrow" id="room-type">Private listening room</span>
       <h1>Listen <em>live.</em></h1>
     </div>
-    <div id="connection" class="tag" role="status">Local app required</div>
+    <div class="presence">
+      <div id="connection" class="tag" role="status">Local app required</div>
+      <button id="pair-toggle" hidden data-development type="button" aria-haspopup="dialog">
+        <svg width="16" height="21" viewBox="0 0 16 21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="1" width="12" height="19" rx="3"/><path d="M6 16.5h4"/></svg>
+        <span id="pair-label">Use your phone</span>
+      </button>
+    </div>
   </div>
+  <dialog id="pair-panel" data-development aria-labelledby="pair-title">
+    <div class="pair-top">
+      <span class="eyebrow">Phone remote</span>
+      <button id="pair-x" type="button" aria-label="Close phone setup">×</button>
+    </div>
+    <h2 id="pair-title">Mix from your phone.</h2>
+    <p id="pair-state" role="status">Use your phone to adjust the mix and test the workers. The scene plays on the Mac.</p>
+    <section id="pair-setup" aria-label="Pairing options">
+      <p>Put both devices on the same trusted, private Wi-Fi. The connection uses unencrypted HTTP. Only approve the code shown on your own phone.</p>
+      <label><input type="checkbox" id="pair-ok"> I’m on a trusted private network.</label>
+      <p class="hint" id="pair-hint">Stop listening and choose a 30-second scene with Face forward off.</p>
+      <button id="pair-start" type="button" disabled>Show a QR code</button>
+    </section>
+    <div id="pair-invite" hidden>
+      <canvas id="pair-qr" role="img" aria-label="Scan to request the controls. A text address is available below."></canvas>
+      <details id="pair-address"><summary>Use the invitation address</summary><code id="pair-url"></code></details>
+    </div>
+    <div id="pair-confirm" hidden>
+      <p id="pair-digits"></p>
+      <button id="pair-allow" type="button">The code matches. Allow this phone.</button>
+    </div>
+    <div id="pair-session" hidden>
+      <p class="hint">The invitation and controls expire after ten minutes. Keep this tab open. While paired, this room plays only built-in 30-second scenes. Your phone can change the gains and run fault tests.</p>
+      <div class="pair-actions">
+        <button id="pair-done" type="button" hidden>Back to listening</button>
+        <button id="pair-stop" type="button">Cancel invitation</button>
+      </div>
+    </div>
+  </dialog>
   <div id="arm-session" hidden>
     <p id="arm-state" role="status"><b>Arm speech engine.</b> One CPU per speech model on a temporary QNX guest. Use a scene or your own sound. <a href="compute.html" target="_blank" rel="noopener">See the measurements ↗</a></p>
     <button id="end-trial" type="button">End trial</button>
@@ -282,5 +317,5 @@
 <script src="listen/transport.js"></script><script src="listen/take.js"></script>
 <script src="listen/slow.js"></script><script src="listen/repeat.js"></script>
 <script src="listen/mix-link.js"></script><script src="listen/carry.js"></script>
-<script src="listen/ab.js"></script><script src="listen/restart.js"></script><script src="listen/live.js"></script>
+<script src="listen/pair.js"></script><script src="listen/ab.js"></script><script src="listen/restart.js"></script><script src="listen/live.js"></script>
 </body></html>

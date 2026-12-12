@@ -78,6 +78,7 @@ test: contract
 	$(PY) tests/deferred_trace.py
 	$(PY) tests/timing.py
 	$(PY) tests/live_room.py
+	$(PY) tests/phone_link.py
 	$(PY) tests/phrase_trace.py
 	$(PY) tests/arm_routes.py
 	$(PY) world/recordings/second/tests.py
