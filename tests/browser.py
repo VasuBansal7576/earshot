@@ -16,7 +16,7 @@ sys.path.insert(0,str(ROOT/'bridge'))
 from listening_room import Room
 from phone_link import fixture as phone_fixture
 
-STANDARD=('gallery','room','rejoin_live','conversation','blind','questions','studio','carry','focus','guard','warnings','recordings','taps','priority','handoff','words',
+STANDARD=('gallery','room','rejoin_live','conversation','blind','questions','studio','personal','remix','carry','focus','guard','warnings','recordings','taps','priority','handoff','words',
           'device','front','turn','results','compute','archive','presets','offline','phone','pair','loop','session')
 GUEST=('live','experience','monitor','loop_guest','inspect','target')
 EXTRA=('accessibility','engines','inspect_fixture','target_fixture')

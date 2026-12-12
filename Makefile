@@ -276,6 +276,8 @@ browser-studio:
 	bash web/stems/build.sh
 	node web/stems/render.cjs --controls
 	$(PY) web/stems/study.py --controls
+	$(PY) web/remix/build.py --build
+	node tests/mix_snapshot.cjs
 
 browser-ai:
 	python3 web/voice_layout.py

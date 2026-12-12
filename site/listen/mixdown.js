@@ -3,6 +3,7 @@
 'use strict';
 (() => {
   let revision=0, current=null, worker, restoring=true;
+  const offline=document.body.dataset.edition==='remix';
   const key='earshot-studio-v1';
   const ack=s=>$('ack').textContent=s;
   const pack=()=>{
@@ -12,6 +13,7 @@
   const {encode,decode}=EarshotMix;
   const saved=()=>{try{return decode(localStorage.getItem(key))}catch{return null}};
   const toggle=()=>{
+    if(offline)return;
     $('restore').hidden=$('clear-settings').hidden=!saved();
     $('restore').disabled=$('keep').disabled=!channels;
   };
@@ -43,21 +45,23 @@
     else player.play().catch(e=>ack(e.message));
   };
   $('seek-print').oninput=()=>player.seek(Number($('seek-print').value)*.006);
-  $('keep').onclick=()=>{
-    try{
-      localStorage.setItem(key,encode(pack()));
-      toggle();ack('Saved just the gains and profile on this device.');
-    }catch {ack('Settings cannot be stored in this browser.')}
-  };
-  $('restore').onclick=()=>{
-    const mix=saved();
-    if(mix){apply(mix);ack('Loaded your settings for this scene.')}
-    else {toggle();ack('No saved settings on this device.')}
-  };
-  $('clear-settings').onclick=()=>{
-    try{localStorage.removeItem(key);toggle();ack('Removed your saved settings.')}
-    catch {ack('Storage is unavailable.')}
-  };
+  if(!offline){
+    $('keep').onclick=()=>{
+      try{
+        localStorage.setItem(key,encode(pack()));
+        toggle();ack('Saved just the gains and profile on this device.');
+      }catch {ack('Settings cannot be stored in this browser.')}
+    };
+    $('restore').onclick=()=>{
+      const mix=saved();
+      if(mix){apply(mix);ack('Loaded your settings for this scene.')}
+      else {toggle();ack('No saved settings on this device.')}
+    };
+    $('clear-settings').onclick=()=>{
+      try{localStorage.removeItem(key);toggle();ack('Removed your saved settings.')}
+      catch {ack('Storage is unavailable.')}
+    };
+  }
   function invalidate(){
     revision++;
     player.clear();current=null;
@@ -66,15 +70,17 @@
     $('bounce').textContent='Render mix';
     if($('save').hasAttribute('href'))URL.revokeObjectURL($('save').href);
     $('save').removeAttribute('href');
-    const scene=$('room').selectedOptions[0]?.dataset.id;
-    $('mix-link').hidden=!scene||!channels;
-    if(!$('mix-link').hidden)
-      $('mix-link').href='studio.html?scene='+scene+'&mix='+encode(pack());
-    else $('mix-link').removeAttribute('href');
-    const live=$('live-levels');
-    live.hidden=document.body.dataset.local!=='1'||!channels;
-    if(!live.hidden)live.href='live.html#mix='+encode({...pack(),profile:0});
-    else live.removeAttribute('href');
+    if(!offline){
+      const scene=$('room').selectedOptions[0]?.dataset.id;
+      $('mix-link').hidden=!scene||!channels;
+      if(!$('mix-link').hidden)
+        $('mix-link').href='studio.html?scene='+scene+'&mix='+encode(pack());
+      else $('mix-link').removeAttribute('href');
+      const live=$('live-levels');
+      live.hidden=document.body.dataset.local!=='1'||!channels;
+      if(!live.hidden)live.href='live.html#mix='+encode({...pack(),profile:0});
+      else live.removeAttribute('href');
+    }
     ack('');toggle();
     $('info').textContent=solo<0?'Render to apply the warning detector, fitting and limiter in this tab.':
       'Solo is active. Render uses only '+labels[solo]+' plus any warning overrides.';
@@ -124,7 +130,7 @@
     const id=revision;
     try {
       if(!worker){
-        worker=new Worker('listen/dsp-worker.js');
+        worker=new Worker(offline?window.remixWorker:'listen/dsp-worker.js');
         worker.onmessage=receive;
         worker.onerror=()=>{
           worker.terminate();worker=null;invalidate();
@@ -139,7 +145,7 @@
   new ResizeObserver(draw).observe($('bands'));
   addEventListener('studio-preview',()=>player.pause());
   addEventListener('mixchange',invalidate);
-  addEventListener('studio-ready',()=>{
+  if(!offline)addEventListener('studio-ready',()=>{
     const query=new URLSearchParams(location.search);
     if(restoring&&query.has('mix')){
       const mix=decode(query.get('mix'));

@@ -28,6 +28,7 @@ CHECKS = [
     ("world/recordings/second/score.py", "--check"),
     ("world/recordings/second/tests.py", "--archive"),
     ("web/studio_pack.py", "--check"),
+    ("web/remix/build.py", "--check"),
     ("world/recipes.py", "--check"),
     ("tests/room_inputs.py",),
     ("tests/file_window.py",),
@@ -74,6 +75,7 @@ def main():
     subprocess.run(["node", "tests/saved_takes.cjs", "--check"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/repeat.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/spot.cjs"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tests/mix_snapshot.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/wave.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/ab.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/restart.cjs"], cwd=ROOT, check=True)

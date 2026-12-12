@@ -6,7 +6,7 @@
 <body>
 <header><a class="brand" href="index.html">Earshot</a><nav><a href="guard.html">Mute test</a><a href="index.html#voices">Voice focus</a><a href="index.html#fault">Crash replay</a></nav></header>
 <main>
-<div class="intro"><div><span class="eyebrow">Sound mixer / QNX recordings</span><h1>Keep the <em>birds.</em></h1></div>
+<div class="intro"><div><span class="eyebrow">Sound mixer / 20 channels</span><h1>Keep the <em>birds.</em></h1></div>
 <p>Can you bring the birds back without turning up the whole park? Listen to the original, choose Speech, then raise Birds. Some sounds leak into other channels.</p></div>
 <div class="desk">
   <label>Scene<select id="room" aria-label="Scene"></select></label>
@@ -17,11 +17,40 @@
   <span id="elapsed">0.0 s</span>
   <div class="ruler"><div></div><input id="seeker" type="range" min="0" max="1000" value="0" aria-label="Preview position"></div>
 </div>
+<div class="studio-links">
 <a class="more" id="ab" href="index.html#listen">Compare the scored recordings ↗</a>
 <a class="more" href="compare.html#presets">Pick a phone preset by ear ↗</a>
 <a class="more" href="focus.html">Separate speech in your own clip ↗</a>
+</div>
 <p role="status" id="message">Loading the park recording…</p>
-<div id="upload-panel" hidden><label>Try my own clip <input id="studio-file" type="file" accept="audio/*"></label><p>Up to 12 seconds. Uses the local QNX guest in batch mode. Processing can take longer than playback. Use audio you have permission to process.</p></div>
+<button type="button" id="personal-return" hidden>Clear recording and return to scene</button>
+<details id="personal" class="personal">
+ <summary>Mix your own recording <span>In this tab · up to 12 s</span></summary>
+ <div class="personal-grid">
+  <div>
+   <h2>What’s in your room?</h2>
+   <p>Choose a clip you have permission to use. Earshot estimates 20 sounds from the first 12 seconds. Your recording stays in this tab.</p>
+   <p id="personal-source">Starting downloads an 11.4 MB model from Hugging Face. Separation can take a minute or more.</p>
+   <details id="personal-advanced"><summary>Use a model file instead</summary>
+    <p>Choose the original <a href="https://huggingface.co/ooshyun/fine_grained_soundscape_control/tree/5197565959392e3a56376908cfb4a984c0f7c768/tfgridnet_large_snr_ctl_v2_5ch_5spk_5out_20000samples_20sounds_16000sr_96chunk_film_all_except_first_onflight/checkpoints" target="_blank" rel="noreferrer">UW five-output checkpoint ↗</a> to skip the model download.</p>
+    <label>Model · last.pt <input type="file" id="personal-model" accept=".pt"></label>
+    <button type="button" id="personal-reset" hidden>Remove model file</button>
+   </details>
+  </div>
+  <div>
+   <label>Audio · 20 MB maximum<input type="file" id="personal-file" accept="audio/*"></label>
+   <div class="personal-actions">
+    <button type="button" id="personal-start" disabled>Separate 20 sounds</button>
+    <button type="button" id="personal-example">Try this scene</button>
+    <button type="button" id="personal-cancel" hidden>Cancel</button>
+   </div>
+   <progress id="personal-meter" hidden aria-label="Separation progress" max="100"></progress>
+   <p id="personal-status" role="status"></p>
+   <button type="button" id="personal-forget" hidden>Clear selected file</button>
+  </div>
+ </div>
+</details>
+<div id="upload-panel" hidden><label>Send a clip to this Mac’s QNX guest <input id="studio-file" type="file" accept="audio/*"></label><p>Choosing a file starts local QNX processing of the first 12 seconds. Processing can take longer than playback. Use audio you have permission to process.</p></div>
 <div class="renders">
  <div class="settings">
   <div><span class="eyebrow">Mixdown</span><h2>Take it with you.</h2></div>
@@ -35,6 +64,15 @@
    <span id="info">Render to apply the warning detector, fitting and limiter in this tab.</span>
    <div><a id="mix-link" hidden>Link to this mix ↗</a><a id="live-levels" hidden>Review in Live ↗</a><button id="keep">Save settings</button><button id="restore" hidden>Recall</button><button id="clear-settings" hidden>Forget</button></div>
  </div>
+ <details class="save-project" id="save-project">
+   <summary>Save an editable copy</summary>
+   <p>Open the saved HTML in a browser to remix this recording offline. It keeps both original channels and <b>all estimates, even muted voices</b>. Only share recordings you have permission to share.</p>
+   <div class="save-project-actions">
+    <button type="button" id="make-project" disabled>Prepare file</button>
+    <a id="take-project" hidden download="Earshot-mixer.html">Save offline mixer ↓</a>
+    <span id="project-status" role="status"></span>
+   </div>
+ </details>
  <div id="printed" hidden>
   <div class="row">
    <div class="tabs" role="group" aria-label="Compare rendered mix">
@@ -50,11 +88,14 @@
 </div>
 <div id="bank"></div>
 <details class="method"><summary>How does this work?</summary>
-<p>Earshot runs the University of Washington’s guided five-output model four times on QNX. Each pass estimates a different group of sounds. These recordings use the larger model. The live phone mixer uses a faster model that lets more noise through. The remaining stereo signal keeps everything the model missed. With all gains equal, the parts add back to the room.</p>
+<p>The 30 scenes use recorded QNX estimates. For “Mix your own recording”, this browser runs the same large five-output model in four passes. “Try this scene” reprocesses the stereo recording stored in this page’s listening pack. The 16-bit pack has some rounding. No sound file is sent to the model publisher.</p>
+<p>For the included scenes, Earshot runs the University of Washington’s guided five-output model four times on QNX. Each pass estimates a different group of sounds. These recordings use the larger model. The live phone mixer uses a faster model that lets more noise through. The remaining stereo signal keeps everything the model missed. With all gains equal, the parts add back to the room.</p>
 <p>The loop previews fader changes immediately at reduced volume. Its meters show model estimates, which can include other sounds. Render mix runs the same C detector, stereo override, fitting and limiter in your browser using the recorded estimates. Open blocks appear in orange. They can restore the room even with everything muted. The detector can miss sounds and make mistakes. Never use this experiment to evaluate a real warning.</p>
 <p>A rendered WAV retains the 64-sample alignment and any fitting delay. It is the same duration as the input. We do not extend the last frame to recover the filter tail. Solo exports the selected estimate at its original level. Saved settings and links contain only slider levels, the profile and, for links, the example number. No recording is saved with them.</p>
 <a href="../docs/evidence/full/studio.json">Recording details and hashes</a></details>
 </main>
 <footer><a href="index.html">Listening room</a><a href="lab.html">Audio lab</a><a href="../CREDITS.md">Credits</a></footer>
 <script src="listen/data.js"></script><script src="listen/audio.js"></script><script src="listen/transport.js"></script>
-<script src="listen/mix-link.js"></script><script src="listen/studio.js"></script><script src="listen/mixdown.js"></script></body></html>
+<script src="listen/mix-link.js"></script><script src="listen/faders.js"></script><script src="listen/studio.js"></script><script src="listen/mixdown.js"></script>
+<script src="listen/bank-core.js"></script><script src="listen/personal.js"></script>
+<script src="listen/remix-codec.js"></script><script src="listen/remix-id.js"></script><script src="listen/remix-save.js"></script></body></html>

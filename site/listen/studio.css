@@ -61,3 +61,51 @@
  #printed .tabs{flex-basis:100%;max-width:none}
  .quick>div{gap:14px}
 }
+
+.personal{margin:0 0 18px;border:1px solid #a6b7ac;border-radius:15px;background:#e6ede6;font-size:16px}
+.personal>summary{padding:17px 21px;cursor:pointer;font-weight:680}
+.personal>summary span{float:right;font-size:14px;font-weight:500;color:var(--muted);padding-top:2px}
+.personal h2{font-size:clamp(32px,3.5vw,41px);margin:0 0 12px;line-height:1.04}
+.personal-grid{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:14px 26px 24px}
+.personal-grid>div{min-width:0}
+.personal-grid p{margin:6px 0 12px;line-height:1.46}
+.personal-grid label,.personal-grid input{display:block;max-width:100%;font-size:15px}
+.personal-grid label{font-weight:600}
+.personal-grid input{width:100%;margin:7px 0 12px}
+.personal-grid input::file-selector-button{font:inherit;border:1px solid #9cafa7;border-radius:6px;background:var(--paper);padding:10px 14px;margin-right:9px;color:var(--ink);cursor:pointer}
+.personal-actions{display:flex;flex-wrap:wrap;gap:10px}
+.personal-actions button{border-radius:24px;border:1px solid #82958b;padding:11px 18px;font-size:15px}
+.personal-actions button:hover{border-color:var(--ink)}
+.personal-actions button:disabled{color:#5a6867;cursor:default}
+.personal-actions #personal-start:enabled{background:var(--blue);color:white;border-color:var(--blue)}
+#personal-source,#personal-advanced,#personal-status{font-size:15px}
+#personal-status{color:#1b437f;margin-top:14px}
+#personal-meter{width:100%;height:15px;margin-top:16px;accent-color:var(--blue)}
+#personal-advanced summary,#personal-reset,#personal-forget,#personal-return{color:#133fac;cursor:pointer;font-size:15px;font-weight:600}
+#personal-reset,#personal-forget,#personal-return{text-decoration:underline;text-underline-offset:3px}
+#personal-return{display:block;margin:-11px 0 15px;min-height:35px}
+#personal summary:focus-visible,.personal input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#upload-panel{border-left:3px solid var(--blue);padding-left:16px}
+#upload-panel p{margin:4px 0}
+#upload-panel label{font-weight:600;color:var(--ink)}
+@media(max-width:700px){
+ .personal-grid{grid-template-columns:1fr;gap:20px;padding:8px 18px 19px}
+ .personal>summary{padding:14px 18px}
+ .personal>summary span{display:block;float:none;padding-left:18px}
+ .personal-actions button{padding:10px 13px}
+}
+@media(max-width:430px){
+ .desk select{max-width:130px}
+ .desk label,.desk select{font-size:14px}
+ .personal-actions button{padding-inline:12px}
+}
+.studio-links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px}
+.studio-links .more{display:inline-flex;min-height:30px;align-items:center;margin:0}
+.save-project{border-top:1px solid var(--line);margin-top:12px;padding:14px 0 0}
+.save-project summary{font-weight:640;cursor:pointer;color:var(--blue)}
+.save-project p{margin:8px 0 16px;max-width:68ch}
+.save-project-actions{display:flex;align-items:center;gap:10px 17px;flex-wrap:wrap}
+#take-project{font-weight:620;color:var(--blue)}
+#project-status{color:var(--muted)}
+.personal,.save-project{scroll-margin-top:120px}
+@media(max-width:680px){.personal,.save-project{scroll-margin-top:200px}}
