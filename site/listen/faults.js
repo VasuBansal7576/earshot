@@ -156,6 +156,15 @@
     const at=Number(params.get('tick'));
     $('panel').disabled=false;
     overviewDraw();jump(Number.isInteger(at)&&at>0&&at<=n?at-1:data.slowest);
+    if(measured)window.earshotStall(chosen,info,source=>{
+      const i=seq.indexOf(source);
+      if(i<0)return;
+      jump(i);slider.focus({preventScroll:true});
+      slider.scrollIntoView({block:'center'});
+    }).catch(()=>{
+      $('stall').hidden=false;
+      $('stall').textContent='The listening excerpt could not be verified. The guest trace above remains available.';
+    });
     let frame;
     window.addEventListener('resize',()=>{
       cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{overviewDraw();plot()});

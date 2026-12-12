@@ -70,15 +70,21 @@ window.EarshotAudio = (() => {
       this.count = 0;
     }
   }
-  async function evidence(file, blocks=1400) {
-    const response=await fetch(file.path);
+  async function recording(file, signal) {
+    const response=await fetch(file.path,{signal});
     if(!response.ok)throw Error('Missing recording.');
     const bytes=await response.arrayBuffer();
+    if(file.bytes!==undefined&&bytes.byteLength!==file.bytes)throw Error('Incomplete recording.');
     if(globalThis.crypto?.subtle){
       const digest=await crypto.subtle.digest('SHA-256',bytes);
       const hex=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
       if(hex!==file.sha256)throw Error('The audio and its trace do not match.');
     }
+    return bytes;
+  }
+
+  async function evidence(file, blocks=1400) {
+    const bytes=await recording(file);
     const dv=new DataView(bytes);
     const uint=i=>dv.getUint32(i,true);
     let format=0;
@@ -95,5 +101,5 @@ window.EarshotAudio = (() => {
     }
     throw Error('Unrecognized stereo recording.');
   }
-  return {rate, frames, samples, decode, wav, History, evidence};
+  return {rate, frames, samples, decode, wav, History, evidence, recording};
 })();

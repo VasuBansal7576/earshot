@@ -31,7 +31,8 @@ class EarshotMonitor extends AudioWorkletProcessor {
     this.written=0;
     this.fifo=new Float32Array(this.capacity*2);
     this.tail=this.head=this.under=this.over=0;
-    this.target=(this.reserve?80:5)*96;
+    const packets=args.reserveMs===120?20:args.reserveMs===720?120:80;
+    this.target=(this.reserve?packets:5)*96;
     this.firstPacket=this.startupFrames=null;
     this.lastLow=-4*sampleRate-1;
     this.fadeIn=false;

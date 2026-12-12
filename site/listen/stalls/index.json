@@ -1,0 +1,106 @@
+{
+  "rate": 16000,
+  "callback": 128,
+  "frames": 96000,
+  "worklet_sha256": "874bd3c24f4e6578cd1483ca4ee67dd9204e5b93ef9f021ddd3e4603ca99a961",
+  "field": {
+    "after_seq": 884073,
+    "before_seq": 884074,
+    "return_gap_ns": 361469042,
+    "source_frame": 40320,
+    "first_seq": 883354,
+    "end_seq_exclusive": 885154,
+    "start_seq": 883654,
+    "original_sha256": "3064e7665a878f892c3e2914d00d9641d3570a395f034f748e1df2d5e7aeba65",
+    "clock_sha256": "4cc3eb805d6188284ae7e6c2ff60ba35068897c92151ed795513ea0e11e18f26",
+    "master": {
+      "file": "field-source.wav",
+      "sha256": "8b38ccbf114ee059d9d1b0d1755075bebca452fa18eb943ccadac9bb9480344e",
+      "frames": 172800
+    },
+    "clips": {
+      "file": {
+        "file": "field-file.wav",
+        "sha256": "967c2704b5dc4403f85df059270234f7d2625eece1ce120736538d61e34eda31",
+        "frames": 96000,
+        "waiting_ms": 0,
+        "gaps": []
+      },
+      "adaptive": {
+        "file": "field-adaptive.wav",
+        "sha256": "b41d467d5a08cae10c55e9300e0935067097f256c3b359cd9311255ee4675c1d",
+        "frames": 96000,
+        "startup_ms": 32,
+        "callback_frame": 84869788,
+        "alignment_error_samples": 0.42688,
+        "gaps": [
+          [
+            40368,
+            46436
+          ]
+        ],
+        "waiting_ms": 379.25
+      },
+      "reserve": {
+        "file": "field-reserve.wav",
+        "sha256": "b36ff4fcb69afcf1b5b40580a131acc272fffe205a1215cfcb55da7df3a0e540",
+        "frames": 96000,
+        "startup_ms": 480,
+        "callback_frame": 84876739,
+        "alignment_error_samples": -0.465676,
+        "gaps": [],
+        "waiting_ms": 0
+      }
+    }
+  },
+  "quiet": {
+    "after_seq": 923566,
+    "before_seq": 923567,
+    "return_gap_ns": 82993916,
+    "source_frame": 40320,
+    "first_seq": 922847,
+    "end_seq_exclusive": 924647,
+    "start_seq": 923147,
+    "original_sha256": "c648929be683a26e5af649174bd582f6c6b0f6c9fbd0830c3ba4970b61ecce9f",
+    "clock_sha256": "c79671c63df7fefb0cfb06bbb69ad588c609fff497138e8af514c59a95ee9644",
+    "master": {
+      "file": "quiet-source.wav",
+      "sha256": "77122537d9572726069faef565ba65ad538972725298a2fb2726ceb1685889f9",
+      "frames": 172800
+    },
+    "clips": {
+      "file": {
+        "file": "quiet-file.wav",
+        "sha256": "244bd96ca3e7199407c96679f71d226f3bdc90de4c52e788b6eb4381ecd500a2",
+        "frames": 96000,
+        "waiting_ms": 0,
+        "gaps": []
+      },
+      "adaptive": {
+        "file": "quiet-adaptive.wav",
+        "sha256": "17125e604aa82cd0552ae6fe338c09d951a7cdf8f30e28fca0ca28f742265d87",
+        "frames": 96000,
+        "startup_ms": 24,
+        "callback_frame": 88680190,
+        "alignment_error_samples": -0.297541,
+        "gaps": [
+          [
+            40314,
+            41474
+          ]
+        ],
+        "waiting_ms": 72.5
+      },
+      "reserve": {
+        "file": "quiet-reserve.wav",
+        "sha256": "5bba680726f7f3fbda0002b21c443120e255fc4654f99e6912ddea9fd4288e32",
+        "frames": 96000,
+        "startup_ms": 480,
+        "callback_frame": 88687295,
+        "alignment_error_samples": -0.397426,
+        "gaps": [],
+        "waiting_ms": 0
+      }
+    }
+  }
+}

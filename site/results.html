@@ -98,6 +98,19 @@ summary{padding:4px 0}
  .meter-results tr>*:first-child{max-width:85px}
  .meter-results th,.meter-results td{font-size:12px;line-height:1.4}
 }
+#reserve .legend{margin:25px 0 15px}
+#reserve label{display:block;margin:24px 0 6px;font-weight:600}
+#buffer-case{max-width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--muted);border-radius:8px;padding:10px 8px}
+#reserve .total-label{display:flex;gap:5px 16px;justify-content:space-between;flex-wrap:wrap;margin:18px 0 5px;line-height:1.25}
+#reserve .total-label b{font-variant-numeric:tabular-nums}
+#reserve .track{gap:0;background:#dce4df;border-radius:5px;height:30px}
+#reserve .track i,#reserve .legend .startup{background:var(--blue)}
+#reserve .track em,#reserve .legend .wait{background:var(--orange)}
+#reserve .track i,#reserve .track em{display:block}
+#reserve .track+small{display:block;font-size:15px;color:var(--muted);margin-top:5px}
+#reserve .metric{margin-top:28px}
+#reserve p{overflow-wrap:anywhere}
+@media(max-width:520px){#buffer-case{font-size:16px}#reserve .total-label{font-size:16px}}
 </style><link rel="stylesheet" href="listen/curves.css"></head><body>
 <header><a class="brand" href="index.html">Earshot</a><nav><a href="index.html">Listening room</a><a href="trace.html">Trace</a></nav></header>
 <main>
@@ -139,6 +152,7 @@ summary{padding:4px 0}
 <span class="eyebrow">02 / Timing</span>
 <h2>Where time goes</h2>
 <p>Each packet contains 6 ms of sound. A model can finish quickly and the packet can still arrive late. These measurements separate computation, output and the trip back to the Mac.</p>
+<p><a class="more" href="loop.html">Measure the sound returning to your phone ↗</a></p>
 <div class="legend"><span class="big"></span>Median<span class="after"></span>99th percentile</div>
 <div id="costs"></div>
 <p id="speed"></p>
@@ -148,6 +162,7 @@ summary{padding:4px 0}
 <p class="note" id="times"></p></details>
 <details id="stream-report" open><summary>Does the model keep up? · milliseconds</summary>
 <p id="model-budget"></p>
+<p><a class="more" href="compute.html">Move the deadline across four runs of two speech engines ↗</a></p>
 <label>Test conditions
   <select id="stream-window">
     <option value="model_compute">Live graph · first 100,000</option>
@@ -176,6 +191,31 @@ summary{padding:4px 0}
 <p class="sources"><a class="more" id="playout">Monitor test ↓</a> · <a class="more" id="return-clock" download>Exact return times ↓</a></p></details>
 <p class="sources"><a class="more" href="../docs/evidence/field/clock_before.json">Before ↓</a> · <a class="more" href="../docs/evidence/field/clock_after.json">After ↓</a> · <a class="more" id="clocks">Per-path timing ↓</a> · <a class="more" href="../docs/evidence/field/build.json">Verified build ↓</a></p>
 <a class="more" href="device.html">Follow a recording through a QNX sound driver ↗</a>
+</section>
+<section id="reserve">
+  <span class="eyebrow">Playback / Recordings only</span>
+  <h2>Pay the wait <em>up front?</em></h2>
+  <p>Playing sooner leaves less sound in reserve when packets arrive late. Compare the default with three buffers for recordings. Each extra millisecond also delays the next change at the mixer.</p>
+  <label for="buffer-case">Compare on the same stream</label>
+  <select id="buffer-case">
+    <optgroup label="Simulated callbacks">
+      <option value="quiet/full">Quiet Mac · 100 minutes</option>
+      <option value="quiet/first_30s">Quiet Mac · first 30 seconds</option>
+      <option value="soak/full">Mixed use · 100 minutes</option>
+      <option value="soak/first_30s">Mixed use · first 30 seconds</option>
+    </optgroup>
+    <optgroup label="Chrome and QNX">
+      <option value="browser/0">Chrome · normal delivery</option>
+      <option value="browser/1">Chrome · 250 ms holds</option>
+    </optgroup>
+  </select>
+  <div class="legend"><span class="startup"></span>Startup<span class="wait"></span>Waiting after startup</div>
+  <div id="queue-bars"></div>
+  <p id="buffer-result" class="metric" role="status"></p>
+  <p><a class="more" href="faults.html?run=field#stall">Hear the longest wait in the mixed-use run ↗</a></p>
+  <p class="note" id="buffer-scope"></p>
+  <p class="note">All four adjust playback speed by up to 0.25%. The QNX results, saved WAVs and missed deadlines stay unchanged. The longer queues are unavailable with a microphone. No physical speaker or Bluetooth link was measured.</p>
+  <p class="sources"><a class="more" href="../docs/RESERVE.md">Protocol ↗</a> · <a class="more" href="../docs/evidence/field/reserve.json">Clock replays ↓</a> · <a class="more" href="../docs/evidence/field/monitor.json">Chrome observations ↓</a></p>
 </section>
 <section>
 <span class="eyebrow">03 / 200 simulated scenes</span>
@@ -215,6 +255,26 @@ summary{padding:4px 0}
     <p class="sources"><a class="more" href="../docs/evidence/field/SHORTCUT_PROTOCOL.md">Test plan ↗</a> · <a class="more" href="../docs/evidence/field/shortcuts.json">Every decision ↓</a> · <a class="more" href="../docs/evidence/field/shortcut_frames.jsonl">QNX levels ↓</a></p>
   </details>
 </div>
+</section>
+<section id="faders" class="meter-results">
+  <span class="eyebrow">The mixer / 300 QNX recordings</span>
+  <h2>Did that fader move <em>the right sound?</em></h2>
+  <p>We mixed 100 rooms with known sources. For each one we turned a single control down, left it neutral and turned it up. All other controls stayed at zero dB.</p>
+  <label for="move">Requested change</label>
+  <select id="move"><option value="-6">Turn down 6 dB</option><option value="6">Turn up 6 dB</option></select>
+  <p class="metric" id="move-result" aria-live="polite"></p>
+  <details id="move-details">
+    <summary>See the 20 controls</summary>
+    <p class="note">Target shows the median change to the named sound, in dB. Rest shows the median absolute change to the other sounds. The last column counts changes within 2 dB of the request. Each control got five mixtures. The source clips recur.</p>
+    <table aria-label="Measured level changes in QNX recordings">
+      <thead><tr><th>Sound</th><th>Target</th><th>Rest</th><th>Within 2 dB</th></tr></thead>
+      <tbody id="move-values"></tbody>
+    </table>
+    <p class="note" id="move-counts"></p>
+    <p class="note">We estimated both levels together by comparing the center of the stereo output with the isolated sound and the rest of the input. The fit cannot assign every artifact to a source. Alarm overrides, model misses and the limiter all count.</p>
+    <p class="sources"><a class="more" href="../docs/FADER_RESULTS.md">Findings ↗</a> · <a class="more" href="../docs/FADERS.md">Method ↗</a> · <a class="more" href="../docs/evidence/field/faders.json">Scores ↓</a> · <a class="more" href="../docs/evidence/field/faders.jsonl">All 100 triples ↓</a></p>
+  </details>
+  <p><a class="more" href="compare.html#presets">Pick a preset by ear ↗</a></p>
 </section>
 <section id="voices" hidden><span class="eyebrow">04 / Speaker selection</span>
 <h2>When the other person talks</h2><p id="talkers"></p><p class="note">The exchange used scripted alternating turns. The test mix used the simulated rooms. Choosing the right voice and producing clearer audio are different problems. Scores cover the accepted clips before QNX mixing.</p>

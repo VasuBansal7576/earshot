@@ -8,6 +8,8 @@ from gate import BALANCED, SCORES, REFERENCES, evaluate, report
 from shortcut_scores import challenge
 from voice_evidence import check as voice_check
 from trial_paths import TRIALS, primary
+from fader_scores import check as fader_check
+from monitor_evidence import check as monitor_check
 
 LISTEN = ROOT / 'site/listen'
 RUN_FIELDS = ('blocks','kills','hangs','zero_pcm','seq_errors','finish_interval_ms_p50_p99_max',
@@ -108,7 +110,9 @@ def assets():
               speech=[read(FIELD/(name+'.json'))[model]['speech']['mean_db'] for name,model in SCORES+REFERENCES],
               speech_pairs=speech_pairs(FIELD),
               paired={}, runs=runs, primary=primary().name, stream=stream(), scheduling=scheduling(),
-              voice_rooms=voice_check(), meters=meters(), benchmark=read(FIELD/'benchmark.json'), fitting=read(FIELD/'fit_curves.json'),
+              voice_rooms=voice_check(), meters=meters(), faders=fader_check(),
+              reserve=monitor_check(),
+              benchmark=read(FIELD/'benchmark.json'), fitting=read(FIELD/'fit_curves.json'),
               gate=[{k:r[k] for k in ('id','title','result','detail')} for r in checks])
     data['mixer']=[]
     for stage in ('before','after'):

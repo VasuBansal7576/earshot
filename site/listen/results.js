@@ -187,6 +187,48 @@
   $('player-run').value=data.primary;
   $('player-run').onchange=playback;
   playback();
+  function compareReserve(){
+    const [set,part]=$('buffer-case').value.split('/');
+    const actual=set==='browser', source=data.reserve;
+    const sample=actual?source.browser.trials[Number(part)]:source.recorded[set][part];
+    const a=sample.adaptive,b=sample.reserve;
+    const rows=[['Default',a],['120 ms',sample.short],['480 ms',b],['720 ms',sample.deep]];
+    const total=v=>v.startup_plus_waiting_ms;
+    const ms=x=>x.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' ms';
+    const scale=100/Math.max(1,...rows.map(([,policy])=>total(policy)));
+    const chart=$('queue-bars');
+    chart.replaceChildren();
+    for (const [name,v] of rows){
+      const caption=document.createElement('div'),number=document.createElement('b');
+      caption.className='total-label';
+      caption.textContent=name;
+      number.textContent=ms(total(v))+' total';
+      caption.append(number);
+      const bar=document.createElement('div'),initial=document.createElement('i'),waiting=document.createElement('em');
+      bar.className='track';
+      bar.setAttribute('aria-hidden','true');
+      initial.style.width=v.startup_ms*scale+'%';
+      waiting.style.width=v.waiting_ms*scale+'%';
+      bar.append(initial,waiting);
+      const detail=document.createElement('small');
+      detail.textContent=ms(v.startup_ms)+' startup · '+ms(v.waiting_ms)+' waiting · '+
+        n(v.interruptions)+(v.interruptions===1?' stop':' stops')+' · '+n(v.discarded_frames)+' frames discarded';
+      chart.append(caption,bar,detail);
+    }
+    const delta=total(b)-total(a);
+    $('buffer-result').textContent='With the 480 ms buffer, waiting after startup changed from '+ms(a.waiting_ms)+
+      ' to '+ms(b.waiting_ms)+'. Including startup, the total '+
+      (delta===0?'stayed the same.':(delta<0?'fell by ':'rose by ')+ms(Math.abs(delta))+'.');
+    $('buffer-scope').textContent=actual?
+      'Four audio processors on one muted Chrome clock received the same '+n(sample.blocks)+' QNX returns. '+
+      (sample.delayed?'We deliberately held packets for 250 ms every five seconds and released them in sequence. This delay was added in the browser.':
+        'The browser sent each packet to all four players as it arrived.') :
+      'An offline replay of '+n(a.blocks)+' actual return times with a simulated callback every 8 ms. '+
+      (set==='soak'?'This recording informed the choice of buffer lengths.':
+        'We chose 480 ms before this recording, then tested 120 ms and 720 ms after examining both recordings.');
+  }
+  $('buffer-case').onchange=compareReserve;
+  compareReserve();
   const selected=methods[rule];
   const ruleName=key=>$('rank-rule').querySelector('[value="'+key+'"]').textContent;
   for(const key of ['original','margin','learned']){
@@ -211,6 +253,28 @@
   $('rank-rule').value=rule;
   $('rank-rule').onchange=renderMeterCounts;
   renderMeterCounts();
+  function renderChanges(){
+    const key=$('move').value,{all,classes,totals}=data.faders;
+    const current=all[key],db=v=>v.toFixed(2).replace('-','−');
+    $('move-result').textContent='The named sound changed by '+db(current.median_db)+
+      ' dB at the median. It moved in the requested direction in '+current.right_direction+
+      ' of '+all.pairs+' rooms. '+current.within_2db+' were within 2 dB of the request. The other sounds moved by a median of '+
+      db(current.median_abs_rest_db)+' dB in either direction.';
+    $('move-counts').textContent='Across '+n(totals.source_blocks)+' source blocks, '+
+      n(totals.big)+' used the main model, '+n(totals.small)+' the backup and '+n(totals.raw)+
+      ' the room. '+n(totals.override)+' opened the stereo bypass. There were '+n(totals.held)+
+      ' additional held ticks. '+all.negative_target+' target coefficients were negative. The table uses their magnitudes.';
+    $('move-values').replaceChildren();
+    for(const trial of classes){
+      const score=trial[key];
+      rows('move-values',[trial.label.replaceAll('_',' '),db(score.median_db),db(score.median_abs_rest_db),
+        score.within_2db+' / '+trial.pairs]);
+    }
+  }
+  if(data.faders){
+    $('move').onchange=renderChanges;
+    renderChanges();
+  }else $('faders').hidden=true;
   const {manual:m,absent:a,partner:p}=data.voice_rooms;
   $('voices').hidden=false;
   $('talkers').textContent='With a voice sample, the model accepted '+m.accepted+' of '+m.attempts+' requests. '+m.improved+' improved target SI-SNR. '+

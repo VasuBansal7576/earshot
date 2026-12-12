@@ -75,6 +75,23 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
     await layout('meters');
     await p.click('#meter-method summary');
     console.log('PASS same 700 polls for three shortcut rules and all 60 per-class results.');
+    const faders=require('../docs/evidence/field/faders.json').observed;
+    assert.deepEqual(data.faders,faders);
+    await p.click('#move-details summary');
+    for(const move of ['-6','6']){
+      await p.selectOption('#move',move);
+      const db=v=>v.toFixed(2).replace('-','−');
+      const actual=await p.locator('#move-values tr').evaluateAll(rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent)));
+      assert.deepEqual(actual,faders.classes.map(c=>{
+        const v=c[move];
+        return [c.label.replaceAll('_',' '),db(v.median_db),db(v.median_abs_rest_db),v.within_2db+' / 5'];
+      }));
+      assert.ok((await p.innerText('#move-result')).includes(db(faders.all[move].median_db)+' dB'));
+    }
+    await p.locator('#faders').evaluate(n=>n.scrollIntoView());
+    await layout('faders');
+    await p.click('#move-details summary');
+    console.log('PASS 40 measured gain changes and the rest of the scene.');
     const fits=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/evidence/field/fit_curves.json')));
     assert.deepEqual(data.fitting,fits);
     assert.equal(await p.locator('#fit-band option').count(),6);
@@ -102,7 +119,8 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
     await layout('fit');
     await p.evaluate(()=>window.scrollTo(0,0));
     console.log('PASS 324 per-ear measured responses, all profile and frequency controls.');
-    assert.ok(data.runs.first&&data.runs.qplms&&data.runs.field&&data.runs[data.primary]);
+    assert.ok(data.runs.first&&data.runs.qplms&&data.runs.field&&data.runs.quiet);
+    assert.equal(data.primary,'quiet');
     assert.equal(await p.locator('#runs tr').count(),Object.keys(data.runs).length);
     for(const row of audit){
       const d=p.locator('#target-'+row.id);
@@ -140,6 +158,26 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
     await p.selectOption('#player-run',data.primary);
     await p.locator('#player-test').evaluate(n=>n.scrollIntoView());
     await layout('playback');
+    const reserve=require('../docs/evidence/field/reserve.json');
+    const monitor=require('../docs/evidence/field/monitor.json');
+    const labels=await p.locator('#buffer-case option').evaluateAll(items=>items.map(item=>item.value));
+    assert.equal(labels.length,6);
+    for (const option of labels){
+      await p.selectOption('#buffer-case',option);
+      const actual=await p.locator('#queue-bars small').allTextContents();
+      const [kind,part]=option.split('/');
+      const ms=x=>x.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' ms';
+      assert.equal(actual.length,4);
+      for (const [i,id] of ['adaptive','short','reserve','deep'].entries()){
+        const row=kind==='browser'?monitor.trials[+part][id].at(-1):reserve[kind][part][id];
+        const start=kind==='browser'?row.startup/16:row.startup_ms;
+        const waiting=kind==='browser'?row.gapFrames/16:row.waiting_ms;
+        assert.ok(actual[i].includes(ms(start)+' startup')&&actual[i].includes(ms(waiting)+' waiting'),option);
+      }
+    }
+    await p.locator('#reserve').evaluate(n=>n.scrollIntoView());
+    await layout('queues');
+    console.log('PASS six playback queue comparisons including paired browser arrivals');
     await p.evaluate(()=>window.scrollTo(0,0));
     console.log('PASS balanced scheduling pairs and measured host returns through three listening policies.');
     await layout('results');
@@ -183,6 +221,36 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
       assert.equal(new URL(link).searchParams.get('run'),key);
       assert.ok(+new URL(link).searchParams.get('tick')>0);
       await p.goto(link);await ready();assert.equal(await p.innerText('#readout'),longest);
+      if(run.host_delivery){
+        const example=require('../site/listen/stalls/index.json')[key];
+        assert.equal(example.clock_sha256,run.host_delivery.timing_sha256);
+        const checkClip=async mode=>{
+          const item=example.clips[mode];
+          await p.click('[data-cut="'+mode+'"]');
+          await p.waitForFunction(file=>document.querySelector('#stall-save').href?.endsWith('/'+file)&&
+            !document.querySelector('#stall-play').disabled,item.file);
+          assert.equal(await p.getAttribute('[data-cut="'+mode+'"]','aria-pressed'),'true');
+          assert.equal(await p.isVisible('#stall-key'),item.gaps.length>0);
+          if(mode!=='file')assert.match(await p.innerText('#stall-status'),new RegExp(item.startup_ms+' ms'));
+          await p.click('#stall-near');
+          await p.waitForFunction(()=>document.querySelector('#stall-play').textContent==='Pause'&&
+            Number(document.querySelector('#stall-position').value)>.06);
+          await p.click('#stall-play');
+          assert.equal(await p.innerText('#stall-play'),'Play');
+          assert(Number(await p.inputValue('#stall-position'))>0);
+        };
+        await p.waitForSelector('#stall-play:enabled');
+        assert((await p.innerText('#stall-fact')).includes((example.return_gap_ns/1e6).toFixed(3)));
+        for(const mode of ['adaptive','file','reserve'])await checkClip(mode);
+        await p.fill('#stall-position','5.92');
+        await p.click('#stall-play');
+        await p.waitForFunction(()=>document.querySelector('#stall-play').textContent==='Replay');
+        await p.click('#stall-tick');
+        assert((await p.innerText('#readout')).includes('source '+example.before_seq.toLocaleString('en-US')+' ·'));
+        await p.click('[data-cut="adaptive"]');
+        await p.locator('#stall-title').evaluate(el=>el.scrollIntoView());
+        await layout(key==='field'?'return-clock':null);
+      }else assert(await p.isHidden('#stall'));
       await p.evaluate(()=>window.scrollTo(0,0));
       await layout(key===data.primary?'faults':null);
       for(const a of await p.locator('#downloads a').all()){
@@ -197,6 +265,15 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
     await p.waitForFunction(()=>document.querySelector('#headline').textContent.includes('mismatch'));
     assert.ok(await p.isDisabled('#longest'));
     await p.unroute(deny);
+    const damaged='**/listen/stalls/quiet-adaptive.wav';
+    await p.route(damaged,r=>r.fulfill({body:Buffer.alloc(120)}));
+    await p.goto(origin+'faults.html?run=quiet#stall');await ready();
+    await p.waitForFunction(()=>document.querySelector('#stall-status').textContent.includes('Could not verify'));
+    assert(await p.isDisabled('#stall-play'));
+    await p.unroute(damaged);
+    await p.click('[data-cut="adaptive"]');
+    await p.waitForSelector('#stall-play:enabled');
+    assert.equal(await p.innerText('#stall-play'),'Play');
     await p.goto(origin+'index.html?scene=26');
     assert.equal(await p.inputValue('#scene'),'26');
     await p.click('#remix');

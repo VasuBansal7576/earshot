@@ -1,0 +1,446 @@
+{
+  "trial": {
+    "guest": "QNX 8.0.0 QEMU_virt",
+    "count": 123,
+    "app": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+    "controller": "b959e558255193b1b53371f1ea8cb7f86b72ee9014e5e3521c6cb2a1fb05236d"
+  },
+  "protocol": "2bfe922c9bf0a6b4ac742bae6a9ac5f8a428bf4161519d7d3f0ad0f93155eedd",
+  "records": "c1b681b2b267ae6c18c5368a48404fa36cbfcebc6ecb357f9098428d3e187775",
+  "observed": {
+    "sessions": 300,
+    "totals": {
+      "failed": 0,
+      "late": 69,
+      "held": 10,
+      "zero": 0,
+      "override": 28146,
+      "unstamped": 0,
+      "source_blocks": 249900,
+      "raw": 1507,
+      "big": 248045,
+      "small": 348
+    },
+    "all": {
+      "pairs": 100,
+      "negative_target": 0,
+      "negative_rest": 0,
+      "-6": {
+        "median_db": -2.4392511912374575,
+        "right_direction": 96,
+        "within_2db": 20,
+        "median_abs_rest_db": 0.14220931481435556,
+        "max_abs_rest_db": 3.206964938444137
+      },
+      "6": {
+        "median_db": 3.350103556611031,
+        "right_direction": 98,
+        "within_2db": 34,
+        "median_abs_rest_db": 0.25890672551524296,
+        "max_abs_rest_db": 4.060014960859635
+      }
+    },
+    "classes": [
+      {
+        "label": "alarm_clock",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -5.053114743592964,
+          "right_direction": 5,
+          "within_2db": 3,
+          "median_abs_rest_db": 0.06273350103335626,
+          "max_abs_rest_db": 0.18588034784529597
+        },
+        "6": {
+          "median_db": 5.427229515415317,
+          "right_direction": 5,
+          "within_2db": 3,
+          "median_abs_rest_db": 0.12535679197568395,
+          "max_abs_rest_db": 0.30560264130581016
+        }
+      },
+      {
+        "label": "baby_cry",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -3.5580133093033335,
+          "right_direction": 5,
+          "within_2db": 2,
+          "median_abs_rest_db": 0.5256908868050246,
+          "max_abs_rest_db": 2.3697577936941445
+        },
+        "6": {
+          "median_db": 4.452824911415586,
+          "right_direction": 5,
+          "within_2db": 3,
+          "median_abs_rest_db": 0.9620547728369712,
+          "max_abs_rest_db": 3.2874107818285925
+        }
+      },
+      {
+        "label": "birds_chirping",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -5.023810975863857,
+          "right_direction": 5,
+          "within_2db": 5,
+          "median_abs_rest_db": 0.14540713147675646,
+          "max_abs_rest_db": 0.5756976179075657
+        },
+        "6": {
+          "median_db": 5.435143449199442,
+          "right_direction": 5,
+          "within_2db": 5,
+          "median_abs_rest_db": 0.2889625824060019,
+          "max_abs_rest_db": 1.043675546592041
+        }
+      },
+      {
+        "label": "car_horn",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -4.413135053759344e-05,
+          "right_direction": 3,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.002838276928084777,
+          "max_abs_rest_db": 0.010473111743259813
+        },
+        "6": {
+          "median_db": 0.0008778144944684948,
+          "right_direction": 4,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.0028346378155727275,
+          "max_abs_rest_db": 0.011893527897069782
+        }
+      },
+      {
+        "label": "cat",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -0.5624510674583412,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.046369304301822595,
+          "max_abs_rest_db": 0.09894519132210713
+        },
+        "6": {
+          "median_db": 1.0254559348113923,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.06241366202147342,
+          "max_abs_rest_db": 0.1339208482249894
+        }
+      },
+      {
+        "label": "cock_a_doodle_doo",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -1.7764715838035898,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.04304761855278086,
+          "max_abs_rest_db": 0.05992728091742751
+        },
+        "6": {
+          "median_db": 2.7281322696529076,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.06998837239639623,
+          "max_abs_rest_db": 0.1508215806959701
+        }
+      },
+      {
+        "label": "computer_typing",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -2.978823536966483,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.38596730855108596,
+          "max_abs_rest_db": 2.2938827598150806
+        },
+        "6": {
+          "median_db": 3.7691852855794554,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.721319854134347,
+          "max_abs_rest_db": 3.2166165864757668
+        }
+      },
+      {
+        "label": "cricket",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -5.926253836481989,
+          "right_direction": 5,
+          "within_2db": 5,
+          "median_abs_rest_db": 0.6987579928770793,
+          "max_abs_rest_db": 1.5989273979366383
+        },
+        "6": {
+          "median_db": 5.985798049158472,
+          "right_direction": 5,
+          "within_2db": 5,
+          "median_abs_rest_db": 1.4504400022239214,
+          "max_abs_rest_db": 2.5245872107074363
+        }
+      },
+      {
+        "label": "dog",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -4.282255975762521,
+          "right_direction": 5,
+          "within_2db": 3,
+          "median_abs_rest_db": 0.09313388738658981,
+          "max_abs_rest_db": 0.19579093743662793
+        },
+        "6": {
+          "median_db": 4.043462695293999,
+          "right_direction": 5,
+          "within_2db": 3,
+          "median_abs_rest_db": 0.1379209423795505,
+          "max_abs_rest_db": 0.44279345119715385
+        }
+      },
+      {
+        "label": "door_knock",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -3.1919772727313105,
+          "right_direction": 4,
+          "within_2db": 1,
+          "median_abs_rest_db": 0.011119236881896703,
+          "max_abs_rest_db": 0.28044084616062137
+        },
+        "6": {
+          "median_db": 3.1696163256779175,
+          "right_direction": 4,
+          "within_2db": 1,
+          "median_abs_rest_db": 0.026124096178579505,
+          "max_abs_rest_db": 0.46307099654267986
+        }
+      },
+      {
+        "label": "glass_breaking",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -1.0876012728601432,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.0067183969577840575,
+          "max_abs_rest_db": 0.10170627134465567
+        },
+        "6": {
+          "median_db": 1.83197248770822,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.0074247097849299525,
+          "max_abs_rest_db": 0.18736370069385666
+        }
+      },
+      {
+        "label": "gunshot",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -1.905238634290364,
+          "right_direction": 4,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.10834004560918395,
+          "max_abs_rest_db": 0.32778353905562807
+        },
+        "6": {
+          "median_db": 2.8787200911171813,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.23744453978280608,
+          "max_abs_rest_db": 0.5640752398043442
+        }
+      },
+      {
+        "label": "hammer",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -0.7817365263496,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.0661362788752583,
+          "max_abs_rest_db": 0.09117478528047604
+        },
+        "6": {
+          "median_db": 1.3253085096499342,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.10620514448662574,
+          "max_abs_rest_db": 0.1642326262462576
+        }
+      },
+      {
+        "label": "music",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -3.1562362318163424,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.9308533236740647,
+          "max_abs_rest_db": 2.733030943956873
+        },
+        "6": {
+          "median_db": 4.144064815221194,
+          "right_direction": 5,
+          "within_2db": 3,
+          "median_abs_rest_db": 1.6099809088794894,
+          "max_abs_rest_db": 3.723704955955194
+        }
+      },
+      {
+        "label": "ocean",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -3.349367800551221,
+          "right_direction": 5,
+          "within_2db": 1,
+          "median_abs_rest_db": 0.7847772958871874,
+          "max_abs_rest_db": 3.206964938444137
+        },
+        "6": {
+          "median_db": 4.267520873553689,
+          "right_direction": 5,
+          "within_2db": 3,
+          "median_abs_rest_db": 1.290092020442044,
+          "max_abs_rest_db": 4.060014960859635
+        }
+      },
+      {
+        "label": "singing",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -1.6427308647716454,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.3346932421064859,
+          "max_abs_rest_db": 0.7600225126947455
+        },
+        "6": {
+          "median_db": 2.5470043639678277,
+          "right_direction": 5,
+          "within_2db": 2,
+          "median_abs_rest_db": 0.6036464669113324,
+          "max_abs_rest_db": 1.5322947119178991
+        }
+      },
+      {
+        "label": "siren",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -1.0605216403392743,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.2481308684054084,
+          "max_abs_rest_db": 0.9693780993127404
+        },
+        "6": {
+          "median_db": 1.7930641123202191,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.4515992019257946,
+          "max_abs_rest_db": 1.5047158842629074
+        }
+      },
+      {
+        "label": "speech",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -3.3640476976319595,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.1302128151468691,
+          "max_abs_rest_db": 0.79842796929592
+        },
+        "6": {
+          "median_db": 4.3003386389634795,
+          "right_direction": 5,
+          "within_2db": 3,
+          "median_abs_rest_db": 0.2128984247771359,
+          "max_abs_rest_db": 1.387354748910474
+        }
+      },
+      {
+        "label": "thunderstorm",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -2.7180896739090956,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.8460169731186895,
+          "max_abs_rest_db": 1.7214813395580773
+        },
+        "6": {
+          "median_db": 3.72570968522125,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 1.460258653515423,
+          "max_abs_rest_db": 2.6292167042140226
+        }
+      },
+      {
+        "label": "toilet_flush",
+        "pairs": 5,
+        "negative_target": 0,
+        "negative_rest": 0,
+        "-6": {
+          "median_db": -3.1162259773532957,
+          "right_direction": 5,
+          "within_2db": 0,
+          "median_abs_rest_db": 0.5536253678167093,
+          "max_abs_rest_db": 1.8282020359828202
+        },
+        "6": {
+          "median_db": 4.03854154306276,
+          "right_direction": 5,
+          "within_2db": 3,
+          "median_abs_rest_db": 1.0130925377105002,
+          "max_abs_rest_db": 2.5249115495538623
+        }
+      }
+    ]
+  }
+}

@@ -121,12 +121,13 @@
   };
   function show(){
     stop();halt();
-    const words=location.hash==='#words';
+    const words=location.hash==='#words',presets=location.hash==='#presets';
+    $('presets').hidden=!presets;
     $('questions').hidden=!words||answers.length===6;
     $('answers').hidden=!words||answers.length!==6;
-    $('test').hidden=words||results.length===3;
-    $('summary').hidden=words||results.length!==3;
-    for(const [name,active] of [['words',words],['pairs',!words]]){
+    $('test').hidden=words||presets||results.length===3;
+    $('summary').hidden=words||presets||results.length!==3;
+    for(const [name,active] of [['words',words],['pairs',!words&&!presets],['presets',presets]]){
       const a=$('format-'+name);
       if(active)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
@@ -141,5 +142,6 @@
   }
   window.addEventListener('hashchange',show);
   window.addEventListener('pagehide',show);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)show()});
   draw();show();
 })();

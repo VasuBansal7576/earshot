@@ -40,3 +40,66 @@
   #review a{grid-area:auto}#review article{grid-template-columns:1fr}
 }
 @media(max-width:374px){.formats a,.formats a:hover{padding:9px 10px}#responses{grid-template-columns:1fr}#responses button{min-height:44px}#totals b{font-size:14px;padding:9px 10px}}
+
+/* The six presets share a timeline. Their names are absent until reveal. */
+#presets{row-gap:32px;align-items:center;scroll-margin-top:85px}
+#presets>*{min-width:0}
+#presets h1{line-height:1.02}
+#presets h1 em{display:block}
+#presets button{touch-action:manipulation}
+.spaces,.listen-controls,.responses{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spaces button,.listen-controls button,#reveal,#retry-set{
+  font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:28px;min-height:44px;padding:9px 17px
+}
+.spaces button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#preset-deck{align-self:center}
+#audition-name{color:var(--mint);min-width:0}
+#audition-time{white-space:nowrap}
+#preset-deck button{border-color:#6a838e}
+#preset-deck button:disabled{cursor:default;opacity:.55}
+#preset-deck button[data-slot][aria-pressed=true],#preset-deck #listen-set{
+  background:var(--mint);color:var(--ink);border-color:var(--mint)
+}
+.sample-line{position:relative;height:70px;margin:19px 0}
+.sample-line input,.sample-line canvas{position:absolute;inset:0;width:100%;height:100%;margin:0;display:block}
+.sample-line input{opacity:0;cursor:pointer}
+.sample-line:focus-within{outline:2px solid var(--mint);outline-offset:6px;border-radius:4px}
+.listen-controls label{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:14px;min-height:44px;cursor:pointer}
+#even{accent-color:var(--mint);width:17px;height:17px}
+#preset-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+#preset-choices button{
+  position:relative;min-width:0;padding:15px 7px;background:#294453;border-radius:12px;
+  font-size:17px;font-weight:600;line-height:1.3;min-height:68px
+}
+#preset-choices button.blind{font-size:27px}
+#preset-choices button.heard:after{
+  content:'';position:absolute;top:9px;right:9px;display:block;height:5px;width:5px;
+  border-radius:50%;background:currentColor
+}
+#preset-deck button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#preset-deck button:hover:not([disabled]){box-shadow:inset 0 0 0 1px currentColor}
+#audition-status{font-size:14px;line-height:1.4;color:var(--mint);flex:1 1 9em;text-align:right}
+#recipe,#match-method{grid-column:1/-1}
+#recipe{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-top:1px solid var(--line);padding-top:32px}
+#recipe h2{font-size:clamp(36px,5vw,62px);margin:12px 0}
+#recipe-values{font-variant-numeric:tabular-nums}
+#match-method summary{cursor:pointer;padding-block:8px;font-weight:600}
+@media(max-width:840px){
+  #presets{row-gap:20px}#presets h1{font-size:clamp(44px,10vw,66px);margin:8px 0}
+  #presets h1 em{display:inline}#presets p{font-size:15px}#presets .note{font-size:14px}
+  #preset-choices button{min-height:56px;padding:10px 5px}
+  #recipe{grid-template-columns:1fr;gap:12px;padding-top:22px}
+}
+@media(max-width:510px){
+  .formats{border-radius:24px;align-items:stretch;text-align:center}
+  .formats a,.formats a:hover{display:grid;place-items:center;flex:1 1 0;padding:8px 10px;line-height:1.25;min-width:0}
+  #preset-deck{padding:19px}.sample-line{margin:12px 0;height:54px}
+  #preset-deck button{padding-inline:12px;font-size:14px}
+  #preset-choices button.blind{font-size:22px}
+  #preset-deck .row{gap:8px}
+}
+@media(max-width:395px){
+  #preset-deck button{padding-inline:9px}
+  .listen-controls{gap:6px}.listen-controls label{font-size:13px;gap:2px}
+  #audition-status{font-size:13px}
+}

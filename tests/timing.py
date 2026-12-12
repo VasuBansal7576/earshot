@@ -67,10 +67,20 @@ with TemporaryDirectory() as d:
     report=join(rows,observations,4,5)
     report.update(capture_sha256={'timing.csv':archive.digest(p)},host_delivery=host_delivery(p,4),
                   stream=dict(received=4,seq_errors=0,silent_blocks=0),peak=.25)
-    def lines(name):
+    def lines(name, source):
+        assert source == folder
         return iter(rows if name==archive.OUTPUT else observations)
-    with patch.object(archive,'D',folder),patch.object(archive,'BLOCKS',4),patch.object(archive,'lines',lines):
-        payload=gzip.decompress(archive.pack(report))
+    with patch.object(archive,'BLOCKS',4),patch.object(archive,'lines',lines):
+        payload=gzip.decompress(archive.pack(report,folder))
+        changed=folder/'changed'
+        changed.mkdir()
+        (changed/'timing.csv').write_bytes(p.read_bytes()+b'\n')
+        try:
+            archive.pack(report,changed)
+        except ValueError as exc:
+            assert 'Capture changed: timing.csv' in str(exc)
+        else:
+            raise AssertionError('An altered clock from a different capture was accepted')
         archive.replay(payload,report)
         def reject(b):
             try:
@@ -86,4 +96,4 @@ with TemporaryDirectory() as d:
             reject(bytes(altered))
         report['model_compute']['BIG']['p99_ms']+=.1
         reject(payload)
-print('Verified held ticks and skipped steps in the compact archive. Eleven corrupted inputs rejected.')
+print('Verified held ticks and skipped steps in the compact archive. Twelve corrupted inputs rejected.')

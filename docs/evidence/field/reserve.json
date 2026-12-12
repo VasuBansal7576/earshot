@@ -1,6 +1,12 @@
 {
   "method": "128 frames at 16 kHz, first callback aligned to first return. Stop at last packet, before draining queue. Simulated playback. No device.",
-  "worklet_sha256": "1f171b1f53e74ce7808a8adb47ece753b1e37dace5277c55d2a6297c201d401c",
+  "worklet_sha256": "874bd3c24f4e6578cd1483ca4ee67dd9204e5b93ef9f021ddd3e4603ca99a961",
+  "original_sha256": "f9344b74871f6a5873ff261b9751718c0e7c347e21b25c441cfb82015c42590d",
+  "extra_ms": {
+    "short": 120,
+    "reserve": 480,
+    "deep": 720
+  },
   "reserve_frames": 7680,
   "soak": {
     "clock_sha256": "4cc3eb805d6188284ae7e6c2ff60ba35068897c92151ed795513ea0e11e18f26",
@@ -36,6 +42,40 @@
           478.1875,
           478.1875,
           478.25
+        ],
+        "at_rate_bound_s": 0
+      },
+      "short": {
+        "blocks": 5000,
+        "startup_ms": 120,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 120,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          108.875,
+          115.75,
+          118.1875,
+          118.1875,
+          118.25
+        ],
+        "at_rate_bound_s": 0
+      },
+      "deep": {
+        "blocks": 5000,
+        "startup_ms": 720,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 720,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          708.9375,
+          715.75,
+          718.1875,
+          718.1875,
+          718.1875
         ],
         "at_rate_bound_s": 0
       }
@@ -74,6 +114,40 @@
           480
         ],
         "at_rate_bound_s": 589.696
+      },
+      "short": {
+        "blocks": 1000000,
+        "startup_ms": 120,
+        "interruptions": 7,
+        "waiting_ms": 1144.75,
+        "startup_plus_waiting_ms": 1264.75,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          77.375,
+          115.6875,
+          118.1875,
+          119.1875,
+          120
+        ],
+        "at_rate_bound_s": 335.064
+      },
+      "deep": {
+        "blocks": 1000000,
+        "startup_ms": 720,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 720,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          237.3125,
+          715.25,
+          718.125,
+          719.125,
+          720
+        ],
+        "at_rate_bound_s": 827.648
       }
     }
   },
@@ -113,6 +187,40 @@
           478.1875
         ],
         "at_rate_bound_s": 5.5760000000000005
+      },
+      "short": {
+        "blocks": 5000,
+        "startup_ms": 120,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 120,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          93.6875,
+          114.0625,
+          117.9375,
+          118.125,
+          118.1875
+        ],
+        "at_rate_bound_s": 5.5760000000000005
+      },
+      "deep": {
+        "blocks": 5000,
+        "startup_ms": 720,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 720,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          693.625,
+          713.9375,
+          717.9375,
+          718.125,
+          718.1875
+        ],
+        "at_rate_bound_s": 5.5760000000000005
       }
     },
     "full": {
@@ -149,6 +257,40 @@
           480.5625
         ],
         "at_rate_bound_s": 424.712
+      },
+      "short": {
+        "blocks": 1000000,
+        "startup_ms": 120,
+        "interruptions": 4,
+        "waiting_ms": 526.625,
+        "startup_plus_waiting_ms": 646.625,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          74.1875,
+          114.375,
+          118.0625,
+          118.75,
+          120.5625
+        ],
+        "at_rate_bound_s": 422.784
+      },
+      "deep": {
+        "blocks": 1000000,
+        "startup_ms": 720,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 720,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          182.3125,
+          714.125,
+          718.0625,
+          718.75,
+          720
+        ],
+        "at_rate_bound_s": 677.6800000000001
       }
     }
   }
