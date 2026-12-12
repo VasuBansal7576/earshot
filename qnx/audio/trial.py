@@ -36,7 +36,7 @@ SAMPLES = 96
 MIC = ROOT/'world/out/talk_with_friend/mix_binaural.wav'
 STREET = ROOT/'world/out/street/mix_binaural.wav'
 FIELD = ROOT/'docs/evidence/field'
-MODES = ('wire','graph','faults','warning')
+MODES = ('wire','graph','faults','warning','stall')
 CHALLENGES = [(1.75,'kill_ai'), (3.5,'hang_ai 600000'), (6.0,'loud_attack')]
 
 
@@ -210,7 +210,7 @@ echo off >/dev/earshot/tracks && echo normal >/dev/earshot/fit && echo cafe >/de
                 assert current['g_voice_db']==current['g_rest_db']==-60 and not current['tracks']
         with backend(monitor,folder) as peer, (folder/'driver.log').open('wb') as log:
             arm(peer)
-            owner='wire' if mode=='wire' else 'graph'
+            owner=mode if mode in ('wire','stall') else 'graph'
             command=SSH+[f'cd {where} && ./audio-trial {owner} {PERIODS} {depth}']
             driver=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=log,text=True)
             try:

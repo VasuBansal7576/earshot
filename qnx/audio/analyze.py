@@ -161,6 +161,28 @@ def warning(after, records, capture, playback, lead):
                 settled_rms_delta_db=per_ear.tolist(),settled_correlation=corr)
 
 
+def stall_timing(rows, records):
+    # Stop only the input owner. Do not pause QEMU, either neural worker,
+    # the host listener, the output process or the safety monitor.
+    at=PERIODS//2-1
+    publish=np.asarray([int(r['publish_ns']) for r in rows])
+    tx=np.asarray([int(r['submit_ns']) for r in rows])
+    rx=np.asarray([int(r['capture_ns']) for r in rows])
+    phase=(tx-tx[0])/1e6-np.arange(len(tx))*6
+    base=float(np.median(phase[at-180:at-10]))
+    interval=(publish[at+1]-publish[at])/1e6
+    assert interval>=30 and records[at]['peak']>0
+    # Ten consecutive returns within half a period of the pre-stall clock.
+    normal=abs(phase-base)<=3
+    recovered=next((i for i in range(at+1,len(tx)-10) if normal[i:i+10].all()),None)
+    return dict(pause_after_publish=at,requested_ms=30,observed_interval_ms=float(interval),
+                original_phase_ms=base, phase_change_ms=(phase[at-3:at+61]-base).tolist(),
+                end_phase_change_ms=float(np.median(phase[-100:])-base),
+                recovered_after_periods=None if recovered is None else recovered-at,
+                zero_peak_periods=sum(r['peak']==0 for r in records[at-3:at+61]),
+                max_pending_ms=float(max(tx-rx)/1e6))
+
+
 def verify_records(folder):
     trial=read(folder/'trial.json')
     manifest=read(folder/'records.json')
@@ -243,6 +265,8 @@ def analyze(folder):
             result['disruptions']=disruptions(folder,before,after,records,playback)
         elif mode=='warning':
             result['muted_siren']=warning(after,records,capture,playback,measured_in['lag_frames'])
+        elif mode=='stall':
+            result['interruption']=stall_timing(rows,records)
         assert selected['BIG'] and not np.array_equal(capture,playback)
         result.update(lanes=selected,active_warnings=sum(bool(r['safety']) for r in records),
                       arrival_to_finish=times([r['finish_ns']-r['arrival_ns'] for r in records]),
@@ -254,7 +278,7 @@ def analyze(folder):
     return result
 
 
-SERIES=('wire1','graph2','faults2','warning2','graph1','graph4')
+SERIES=('wire1','graph2','faults2','warning2','graph1','graph4','stall2')
 
 
 def collate(folder, output):

@@ -2,6 +2,7 @@
  * No TCP audio. Direct shared-memory and pulse hand-off to Earshot workers.
  * The host verifies a separate disposable VM before launching this process. */
 #include "virtio_snd.h"
+#include "frame_clock.h"
 #include "../include/runtime.h"
 #include <errno.h>
 #include <inttypes.h>
@@ -116,8 +117,9 @@ static void finish(unsigned n, unsigned peak_depth, unsigned stalls) {
            stalls);
 }
 int main(int argc, char **argv) {
-    if (argc != 4 || (strcmp(argv[1], "wire") && strcmp(argv[1], "graph")))
-        fail("usage: audio-trial wire|graph PERIODS INITIAL_DEPTH");
+    if (argc != 4 ||
+        (strcmp(argv[1], "wire") && strcmp(argv[1], "graph") && strcmp(argv[1], "stall")))
+        fail("usage: audio-trial wire|graph|stall PERIODS INITIAL_DEPTH");
     char *tail;
     unsigned long requested = strtoul(argv[2], &tail, 10);
     if (*tail || requested < 100 || requested > MAX_PERIODS)
@@ -126,7 +128,8 @@ int main(int argc, char **argv) {
     unsigned long depth = strtoul(argv[3], &tail, 10);
     if (*tail || depth < 1 || depth > SND_PERIODS)
         fail("invalid initial depth");
-    int graph = !strcmp(argv[1], "graph");
+    int graph = strcmp(argv[1], "wire") != 0;
+    int stall = !strcmp(argv[1], "stall");
     signal(SIGTERM, halt);
     signal(SIGHUP, halt);
     signal(SIGINT, halt);
@@ -137,7 +140,7 @@ int main(int argc, char **argv) {
     unsigned read = 0, posted = 0, requested_out = 0, done = 0, wrote = 0, peak_depth = 0,
              stalls = 0;
     int empty = 0;
-    uint64_t started = es_now(), next = 0;
+    uint64_t started = es_now(), next = 0, epoch = 0;
     puts("DEVICE_READY");
     fflush(stdout);
     snd_start();
@@ -163,16 +166,23 @@ int main(int argc, char **argv) {
         if (now - started > (uint64_t)n * ES_PERIOD_NS + 5000000000ull)
             fail("device drain timeout");
         if (graph && read >= depth) {
-            if (!next)
-                next = now;
+            if (!epoch)
+                next = epoch = now;
             if (now >= next && requested_out == done) {
                 if (posted > requested_out)
                     release(++requested_out);
-                if (posted < read)
+                if (posted < read) {
                     publish(posted++);
-                next += ES_PERIOD_NS;
-                if (next < now)
-                    next = now + ES_PERIOD_NS;
+                    next = release_at(epoch, posted, marks[posted - 1].published);
+                    if (stall && posted == n / 2) {
+                        /* Controlled scheduling interruption in this test only. */
+                        struct timespec interval = {.tv_nsec = 30000000};
+                        nanosleep(&interval, NULL);
+                    }
+                }
+                /* If capture is late, the previous output has already been
+                 * released. Re-check the ring on the next poll. Do not add
+                 * a full period to every remaining frame. */
             }
             if (requested_out > done && atomic_load(&m.output->head) > done)
                 collect(done++);

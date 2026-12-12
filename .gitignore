@@ -55,3 +55,6 @@ models/qnx_ort/private*/
 !site/listen/kitchen.wav
 !site/listen/markers.wav
 !site/listen/crash/*.wav
+!site/listen/meeting/*.wav
+!site/listen/device/*.wav
+tests/node_modules/

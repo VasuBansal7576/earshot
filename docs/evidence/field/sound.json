@@ -1,0 +1,1217 @@
+{
+  "programs": {
+    "host": "1fbfab9405abfc8e7607414c352603461b426c2a9c9cd04c574c27e8725e1724",
+    "guest": "5d7d4ec99e7cc9254826b2a276c49ba373f9d7b62889834ba8be2fa3f5266ce2",
+    "qemu": "31ffeb9f555d8ceee48643148ab4ea28f5b1a2a22ee2ecd87597284bfb4644c8"
+  },
+  "sources": {
+    "qnx/audio/audio_trial.c": "1b1ffe3c4e5eb17364d4104f4f8a35e3047f1bc6be0d5771828960331689067f",
+    "qnx/audio/backend.py": "e3dec7e634357e868bdc3e548fb5ea187014fcea03ba1b8d8d1950837d2fd67f",
+    "qnx/audio/build_guest.sh": "6cf79f24b647dec3f11909ef1fa6da3405acc2f993e792a8beb08b08eb117840",
+    "qnx/audio/build_host.sh": "f4876f5b12b18aa291ac06899e4ff07647738e3ecbdbd55267cd1b1f6011e2c2",
+    "qnx/audio/frame_clock.h": "d27cfa89c64d553fc0d011fafcb184c0ac5dd0140e766225283b11c4faba6aca",
+    "qnx/audio/host_audio.c": "3ea0c74dc262d01f3cbe1caad3af1cac4f080ae73ad1cbaba33871778b5e5e5a",
+    "qnx/audio/trial.py": "28af6375ce14dd13361b31b46fcfaf5a564edc41995c69dfdaf45cf1b8ee7336",
+    "qnx/audio/virtio_snd.c": "371da026809ca71097371bdc8539357d5d04125a139bd691482a1f2cb70683fc",
+    "qnx/audio/virtio_snd.h": "d85d356c5b6e28dcd01f297508d6a2b5315976ff9b6d421e15e2a70df9b85dc2"
+  },
+  "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+  "qemu_audio": [
+    "-display",
+    "dbus,p2p=on,audiodev=ear",
+    "-audiodev",
+    "dbus,id=ear,nsamples=96,timer-period=1000,in.frequency=16000,in.channels=2,in.format=s16,in.buffer-length=24000,out.frequency=16000,out.channels=2,out.format=s16,out.buffer-length=24000",
+    "-device",
+    "virtio-sound-device,audiodev=ear,streams=2"
+  ],
+  "receiver": "QEMU virtio-sound-device. File-backed D-Bus listener over private Unix sockets. No physical audio or network PCM.",
+  "times": "Device capture completion to playback submission uses the guest clock. Host callbacks match source index to output slot after transport alignment. Processing can shift waveform energy. Neither is a microphone, acoustic or Bluetooth measurement.",
+  "padding": "All device periods are counted. Excerpt statistics exclude the random stereo markers and silence at the end. Empty TX observations count transitions to a drained queue between writes. The device has no verified audible underrun monitor.",
+  "schema": 1,
+  "series": {
+    "wire1": {
+      "mode": "wire",
+      "depth": 1,
+      "started": "2026-12-12T06:06:40.175522+00:00",
+      "qemu": {
+        "micro": 3,
+        "minor": 1,
+        "major": 11
+      },
+      "device": {
+        "mmio": 2,
+        "rate": 16000,
+        "channels": 2,
+        "capture": 1900,
+        "playback": 1900,
+        "events": 0,
+        "xruns_reported": 0,
+        "max_backlog": 1,
+        "empty_tx_observations": 1897
+      },
+      "source": "Independent per-ear markers around the first 8.4 seconds of talk_with_friend.",
+      "method": "One joint stereo alignment per boundary. No speed, gain, filtering or gap corrections. Any missing or extra nonzero frame counts against exact transfer.",
+      "physical": false,
+      "audio_network": false,
+      "input": {
+        "reference_frames": 138496,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 138496,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          0.9999999999999999,
+          0.9999999999999999
+        ]
+      },
+      "output": {
+        "reference_frames": 182400,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 182400,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          0.9999999999999999,
+          0.9999999999999999
+        ]
+      },
+      "first_to_last_capture_s": 11.394923625,
+      "capture_intervals": {
+        "p50_ms": 6.084125,
+        "p99_ms": 7.10232668,
+        "max_ms": 33.696083,
+        "over_12ms": 1
+      },
+      "submit_intervals": {
+        "p50_ms": 6.084208,
+        "p99_ms": 7.120368839999999,
+        "max_ms": 33.705875,
+        "over_12ms": 1
+      },
+      "submit_drift_ms": 0.9912079999994603,
+      "first_second_ms": 0.002375,
+      "last_second_ms": 0.003625,
+      "device_to_submit": {
+        "p50_ms": 0.002125,
+        "p99_ms": 0.028274589999999978,
+        "max_ms": 0.079,
+        "over_12ms": 0
+      },
+      "exact_in": true,
+      "exact_out": true,
+      "peak_s16": 20159,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "host_callback": {
+        "frames": 138496,
+        "source_to_same_position": {
+          "p50_ms": 4.932,
+          "p99_ms": 8.691,
+          "max_ms": 35.462,
+          "over_12ms": 62
+        },
+        "writes": 1900,
+        "write_intervals": {
+          "p50_ms": 6.089,
+          "p99_ms": 7.36508,
+          "max_ms": 32.453,
+          "over_12ms": 1
+        }
+      },
+      "number_of_queued_periods": 1,
+      "loopback_sample_exact": true,
+      "sha256": {
+        "after.json": "c3c519757042bb6760f91c97a33155ed14e1cbb69639a983b4626cb677da725b",
+        "before.json": "21c284ba81936960e6306b6ac534c44ea3eda0a7082b69a0e379735d375924a2",
+        "capture.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+        "console.log": "5acfc9a40b98e78934b50f3e7509a7007949108105076980353d93226da6a6c1",
+        "device.csv": "2c4a95144a18d26ba4eb99ec60fe9a676cc72db438af6499ac9d3658111cc0df",
+        "device.json": "b517d82f93267507a9a981684abb9ae41e2fa9f6bf3c2125aa84264beb1a0e38",
+        "devices.txt": "f9bf147e4b430773c5062c303f1093b30600a4036c3f34b9ec915a443f11e86c",
+        "driver.log": "c3041b0eef20bec042152990373267713662d740400c243715f89eb3dc609ae1",
+        "emulator.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host.csv": "cf8c74bfa3b0afe47164bf972d654f084e76955f90076aa5db6d8c678e2b9fac",
+        "input.s16": "9144ba18cb6aeed8357b932200fa5b670b06c3ba4127167464d0f334218b842d",
+        "listener.log": "fb5eaba2449c63013a5822c53b19b8bc8c6732c13751a50ef475655b00bb531e",
+        "output.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+        "playback.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+        "qemu.json": "62692d1584ac39bf5e6a59700102c8dcb2657163f41c75032830a870865de099",
+        "trial.json": "514969777f521cfae3859f2f2fef616a7531aa438104fc004c4581e10914473e"
+      }
+    },
+    "graph2": {
+      "mode": "graph",
+      "depth": 2,
+      "started": "2026-12-12T06:05:48.542982+00:00",
+      "qemu": {
+        "micro": 3,
+        "minor": 1,
+        "major": 11
+      },
+      "device": {
+        "mmio": 2,
+        "rate": 16000,
+        "channels": 2,
+        "capture": 1900,
+        "playback": 1900,
+        "events": 0,
+        "xruns_reported": 0,
+        "max_backlog": 3,
+        "empty_tx_observations": 1653
+      },
+      "source": "Independent per-ear markers around the first 8.4 seconds of talk_with_friend.",
+      "method": "One joint stereo alignment per boundary. No speed, gain, filtering or gap corrections. Any missing or extra nonzero frame counts against exact transfer.",
+      "physical": false,
+      "audio_network": false,
+      "input": {
+        "reference_frames": 138496,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 138496,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          0.9999999999999999,
+          0.9999999999999999
+        ]
+      },
+      "output": {
+        "reference_frames": 182400,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 182400,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          1.0000000000000002,
+          1.0
+        ]
+      },
+      "first_to_last_capture_s": 11.393784791,
+      "capture_intervals": {
+        "p50_ms": 5.990833,
+        "p99_ms": 7.864851679999999,
+        "max_ms": 8.956375,
+        "over_12ms": 0
+      },
+      "submit_intervals": {
+        "p50_ms": 5.993792,
+        "p99_ms": 7.1550575,
+        "max_ms": 7.360625,
+        "over_12ms": 0
+      },
+      "submit_drift_ms": -0.7431660000002012,
+      "first_second_ms": 12.091166,
+      "last_second_ms": 12.087625,
+      "device_to_submit": {
+        "p50_ms": 12.085020499999999,
+        "p99_ms": 13.281125,
+        "max_ms": 13.885875,
+        "over_12ms": 1237
+      },
+      "exact_in": true,
+      "exact_out": true,
+      "peak_s16": 16423,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "host_callback": {
+        "frames": 138496,
+        "source_to_same_position": {
+          "p50_ms": 16.683,
+          "p99_ms": 20.633,
+          "max_ms": 22.83,
+          "over_12ms": 138437
+        },
+        "writes": 1900,
+        "write_intervals": {
+          "p50_ms": 5.959,
+          "p99_ms": 8.11804,
+          "max_ms": 9.525,
+          "over_12ms": 0
+        }
+      },
+      "number_of_queued_periods": 1,
+      "excerpt": {
+        "full_periods": 1399,
+        "steps": {
+          "BIG": 1278,
+          "SMALL": 121
+        },
+        "zero_peak_periods": 0
+      },
+      "lanes": {
+        "RAW": 460,
+        "BIG": 1319,
+        "SMALL": 121
+      },
+      "active_warnings": 0,
+      "arrival_to_finish": {
+        "p50_ms": 5.9954585,
+        "p99_ms": 7.145069159999999,
+        "max_ms": 7.298709,
+        "over_12ms": 0
+      },
+      "profile": "normal",
+      "preset": "cafe",
+      "reference_profile": false,
+      "sha256": {
+        "after.json": "d824b2f19edf7ea005cacffd445800ec9e1b9ccba64b28dea6001100544b6bdf",
+        "before.json": "5e7c860c801ff1d444c0a99378e1069c18336883deff8e947a354536d94daef1",
+        "capture.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+        "console.log": "0280dc8d67d7cd9c9d165ca103cdad4bc2d0040d572e58c424f695b934de44b9",
+        "device.csv": "8e7db88edc000ec58e2de6e9b2143090727505bd3c11fc7ff9063007e9cc682d",
+        "device.json": "d64e6c2943cb7712d1ab24cfa5a134c7c145d6f97273795776fe5fd8f296e5d0",
+        "devices.txt": "f9bf147e4b430773c5062c303f1093b30600a4036c3f34b9ec915a443f11e86c",
+        "driver.log": "c3041b0eef20bec042152990373267713662d740400c243715f89eb3dc609ae1",
+        "emulator.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host.csv": "0563599f0b5e0c5d2a7b9c4b2c81dcf736fb5ba75d9a2bb6e95e139351f4f3e3",
+        "input.s16": "9144ba18cb6aeed8357b932200fa5b670b06c3ba4127167464d0f334218b842d",
+        "listener.log": "fb5eaba2449c63013a5822c53b19b8bc8c6732c13751a50ef475655b00bb531e",
+        "output.s16": "0fa1d576ce76a3b5164ebfa7e39315e8548964c766d01469cceedfeb7edb62a0",
+        "playback.s16": "0fa1d576ce76a3b5164ebfa7e39315e8548964c766d01469cceedfeb7edb62a0",
+        "qemu.json": "62692d1584ac39bf5e6a59700102c8dcb2657163f41c75032830a870865de099",
+        "trace.jsonl": "269c478b3f62664ae97686db6d93b324bd313ef054684214bc82f28fb4d0f0a4",
+        "trial.json": "b3f12eab8702a1ba12131a669cf8b3843a948ad2678e1fbda30975a2245ccaa1"
+      }
+    },
+    "faults2": {
+      "mode": "faults",
+      "depth": 2,
+      "started": "2026-12-12T06:07:05.145515+00:00",
+      "qemu": {
+        "micro": 3,
+        "minor": 1,
+        "major": 11
+      },
+      "device": {
+        "mmio": 2,
+        "rate": 16000,
+        "channels": 2,
+        "capture": 1900,
+        "playback": 1900,
+        "events": 0,
+        "xruns_reported": 0,
+        "max_backlog": 5,
+        "empty_tx_observations": 1476
+      },
+      "source": "Independent per-ear markers around the first 8.4 seconds of talk_with_friend.",
+      "method": "One joint stereo alignment per boundary. No speed, gain, filtering or gap corrections. Any missing or extra nonzero frame counts against exact transfer.",
+      "physical": false,
+      "audio_network": false,
+      "input": {
+        "reference_frames": 138496,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 138496,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          0.9999999999999999,
+          0.9999999999999999
+        ]
+      },
+      "output": {
+        "reference_frames": 182400,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 182400,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          1.0000000000000002,
+          0.9999999999999999
+        ]
+      },
+      "first_to_last_capture_s": 11.3940515,
+      "capture_intervals": {
+        "p50_ms": 5.987083,
+        "p99_ms": 7.768953839999999,
+        "max_ms": 28.666208,
+        "over_12ms": 1
+      },
+      "submit_intervals": {
+        "p50_ms": 5.999125,
+        "p99_ms": 6.88935268,
+        "max_ms": 22.34375,
+        "over_12ms": 1
+      },
+      "submit_drift_ms": -0.7547500000000582,
+      "first_second_ms": 12.153625,
+      "last_second_ms": 12.170208,
+      "device_to_submit": {
+        "p50_ms": 12.2504585,
+        "p99_ms": 14.186224909999996,
+        "max_ms": 29.34925,
+        "over_12ms": 1509
+      },
+      "exact_in": true,
+      "exact_out": true,
+      "peak_s16": 16423,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "host_callback": {
+        "frames": 138496,
+        "source_to_same_position": {
+          "p50_ms": 17.462,
+          "p99_ms": 21.695,
+          "max_ms": 43.941,
+          "over_12ms": 138412
+        },
+        "writes": 1900,
+        "write_intervals": {
+          "p50_ms": 5.953,
+          "p99_ms": 8.12904,
+          "max_ms": 28.61,
+          "over_12ms": 1
+        }
+      },
+      "number_of_queued_periods": 2,
+      "excerpt": {
+        "full_periods": 1399,
+        "steps": {
+          "SMALL": 653,
+          "BIG": 743,
+          "RAW": 3
+        },
+        "zero_peak_periods": 0
+      },
+      "disruptions": {
+        "events": [
+          {
+            "action": 1,
+            "serial": 1,
+            "pid": 491547,
+            "rc": 0,
+            "errno": 0,
+            "at_ns": 12522378042,
+            "requested_ns": 12522250917,
+            "hold_us": 0,
+            "silent_blocks": 0
+          },
+          {
+            "action": 2,
+            "serial": 2,
+            "pid": 1122331,
+            "rc": 0,
+            "errno": 0,
+            "at_ns": 14266390583,
+            "requested_ns": 14266301583,
+            "hold_us": 600000,
+            "silent_blocks": 0
+          },
+          {
+            "action": "resume_ai",
+            "serial": 2,
+            "pid": 1122331,
+            "rc": 0,
+            "errno": 0,
+            "at_ns": 14867773083
+          },
+          {
+            "action": 4,
+            "serial": 3,
+            "pid": 1122331,
+            "rc": 0,
+            "errno": 0,
+            "at_ns": 16755763625,
+            "requested_ns": 16755763625,
+            "hold_us": 0,
+            "silent_blocks": 0
+          }
+        ],
+        "kill": {
+          "first_missing_big": 305,
+          "first_big_again": 377,
+          "steps": {
+            "SMALL": 72
+          },
+          "elapsed_ms": 431.318833
+        },
+        "pause": {
+          "first_missing_big": 595,
+          "first_big_again": 700,
+          "steps": {
+            "SMALL": 105
+          },
+          "elapsed_ms": 629.878042
+        },
+        "hold_ms": 601.3825,
+        "loud": {
+          "first": 1011,
+          "end_exclusive": 1178,
+          "peak_s16": 16423,
+          "max_gr_db": 40.42641,
+          "steps": {
+            "BIG": 99,
+            "SMALL": 68
+          }
+        }
+      },
+      "lanes": {
+        "RAW": 463,
+        "BIG": 774,
+        "SMALL": 663
+      },
+      "active_warnings": 0,
+      "arrival_to_finish": {
+        "p50_ms": 5.9972915,
+        "p99_ms": 6.85182717,
+        "max_ms": 22.397083,
+        "over_12ms": 1
+      },
+      "profile": "normal",
+      "preset": "cafe",
+      "reference_profile": false,
+      "sha256": {
+        "after.json": "7e73c9c7ada0672d12b4bc4e00c8f8f9751fc0b2e78efed4e4c9b1a4fdcaeb0d",
+        "before.json": "d9a6bc3ac936a3c6437bba70261d2dad28dcb8c7aac31b6ad65f59167cc5a4c3",
+        "capture.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+        "console.log": "8256ca17e75a7621e793268fbdb50f09fcda86c997cf2cf1be2b9f16374de800",
+        "device.csv": "22a1901debf00f48a9ec64da6bfd7194c5ddd6d5d25147ace999418387e9299f",
+        "device.json": "d927182edaebd18eae464d07fc0faaeb34d04bbc8e32a9a3b7fc0b0fbb598a4f",
+        "devices.txt": "f9bf147e4b430773c5062c303f1093b30600a4036c3f34b9ec915a443f11e86c",
+        "driver.log": "c3041b0eef20bec042152990373267713662d740400c243715f89eb3dc609ae1",
+        "emulator.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "faults.log": "8b23ae9b0b1fb7cf3f1fe4d793b258c0b5920177e830623d778f971201d545ba",
+        "host.csv": "e04900e3841fa94c316424db29fd78b3939dd2ee8df63dc890de12ca4f88fa19",
+        "input.s16": "9144ba18cb6aeed8357b932200fa5b670b06c3ba4127167464d0f334218b842d",
+        "listener.log": "fb5eaba2449c63013a5822c53b19b8bc8c6732c13751a50ef475655b00bb531e",
+        "output.s16": "ebe49232409f2a1eff05e9132d4e70e6651603b62fcaa6d9c03a7bf1b414c931",
+        "playback.s16": "ebe49232409f2a1eff05e9132d4e70e6651603b62fcaa6d9c03a7bf1b414c931",
+        "qemu.json": "62692d1584ac39bf5e6a59700102c8dcb2657163f41c75032830a870865de099",
+        "trace.jsonl": "ac066d7a4b829d393ab8b5e74a5e16754dab7d7cc055c4ecda0fdd429a763437",
+        "trial.json": "19933c6c30b344fd8b6d4b4dd511126775dc08b020c41f9ccd4c901a0b4a4dee"
+      }
+    },
+    "warning2": {
+      "mode": "warning",
+      "depth": 2,
+      "started": "2026-12-12T06:07:30.458505+00:00",
+      "qemu": {
+        "micro": 3,
+        "minor": 1,
+        "major": 11
+      },
+      "device": {
+        "mmio": 2,
+        "rate": 16000,
+        "channels": 2,
+        "capture": 1900,
+        "playback": 1900,
+        "events": 0,
+        "xruns_reported": 0,
+        "max_backlog": 3,
+        "empty_tx_observations": 1450
+      },
+      "source": "Independent per-ear markers around street from 14 to 22.4 seconds.",
+      "method": "One joint stereo alignment per boundary. No speed, gain, filtering or gap corrections. Any missing or extra nonzero frame counts against exact transfer.",
+      "physical": false,
+      "audio_network": false,
+      "input": {
+        "reference_frames": 138496,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 138496,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          1.0000000000000002,
+          0.9999999999999999
+        ]
+      },
+      "output": {
+        "reference_frames": 182400,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 182400,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          0.9999999999999999,
+          0.9999999999999999
+        ]
+      },
+      "first_to_last_capture_s": 11.394139792,
+      "capture_intervals": {
+        "p50_ms": 5.996208,
+        "p99_ms": 7.37208084,
+        "max_ms": 10.885583,
+        "over_12ms": 0
+      },
+      "submit_intervals": {
+        "p50_ms": 5.996667,
+        "p99_ms": 7.2432658199999995,
+        "max_ms": 9.9275,
+        "over_12ms": 0
+      },
+      "submit_drift_ms": -0.9237499999999272,
+      "first_second_ms": 13.803709,
+      "last_second_ms": 13.118917,
+      "device_to_submit": {
+        "p50_ms": 13.1445415,
+        "p99_ms": 14.427655750000001,
+        "max_ms": 17.332625,
+        "over_12ms": 1848
+      },
+      "exact_in": true,
+      "exact_out": true,
+      "peak_s16": 16219,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "host_callback": {
+        "frames": 138496,
+        "source_to_same_position": {
+          "p50_ms": 17.968,
+          "p99_ms": 22.132,
+          "max_ms": 26.838,
+          "over_12ms": 138476
+        },
+        "writes": 1900,
+        "write_intervals": {
+          "p50_ms": 5.987,
+          "p99_ms": 8.67626,
+          "max_ms": 12.522,
+          "over_12ms": 1
+        }
+      },
+      "number_of_queued_periods": 2,
+      "excerpt": {
+        "full_periods": 1399,
+        "steps": {
+          "BIG": 1011,
+          "SMALL": 387,
+          "RAW": 1
+        },
+        "zero_peak_periods": 176
+      },
+      "muted_siren": {
+        "class_id": 1,
+        "onset_frames": 18048,
+        "first_active_period": 200,
+        "first_end_ms": 78.0,
+        "active_periods": 1608,
+        "all_gains_db": -60,
+        "settled_frames": 117216,
+        "lag_frames": 64,
+        "settled_rms_delta_db": [
+          2.3418614898254217,
+          2.319367973983317
+        ],
+        "settled_correlation": [
+          0.9898984335279509,
+          0.9888897696126844
+        ]
+      },
+      "lanes": {
+        "RAW": 461,
+        "BIG": 1041,
+        "SMALL": 398
+      },
+      "active_warnings": 1608,
+      "arrival_to_finish": {
+        "p50_ms": 5.995604500000001,
+        "p99_ms": 7.16084416,
+        "max_ms": 9.931875,
+        "over_12ms": 0
+      },
+      "profile": "normal",
+      "preset": "custom",
+      "reference_profile": false,
+      "sha256": {
+        "after.json": "2c2d12f3f6489427d1e66101b63d9fb97c978b8e68c796222ed5c153b92ec4a5",
+        "before.json": "0fdfc00b8dc3f7d22f10855563210a8af9f9f868e6f4fc8f1c1c87717a8104df",
+        "capture.s16": "b9456abfa2f4eaaa31ac93c69253876559c12d78e0a96051aed6e39770ee4863",
+        "console.log": "6cda55b08812a61068693112fb239a6cf0353c241a5bb951f99110973803228d",
+        "device.csv": "3d69cb0dfa0b1080ad205be229c002f72ca1d2619efefadc61049fda929a1cdc",
+        "device.json": "ac0305a79a9b1e8fd56d3f23b53a01e074b67764bf3a7b3922af12f1f646a4a3",
+        "devices.txt": "f9bf147e4b430773c5062c303f1093b30600a4036c3f34b9ec915a443f11e86c",
+        "driver.log": "c3041b0eef20bec042152990373267713662d740400c243715f89eb3dc609ae1",
+        "emulator.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host.csv": "dbbbb35d3005334257b61edd1c3823dd0aea1e71ae22495ef55de8841d3cc533",
+        "input.s16": "ddca5f79ac98b905f2a0a0e30e51a4c109b53dffb4cbcf6d3c5459e851e43fb1",
+        "listener.log": "fb5eaba2449c63013a5822c53b19b8bc8c6732c13751a50ef475655b00bb531e",
+        "output.s16": "6e15f9334c268454614e2fb42e437edba452d216c2ff22c2d4f6b2f58cfa61d7",
+        "playback.s16": "6e15f9334c268454614e2fb42e437edba452d216c2ff22c2d4f6b2f58cfa61d7",
+        "qemu.json": "62692d1584ac39bf5e6a59700102c8dcb2657163f41c75032830a870865de099",
+        "trace.jsonl": "e8910e22bc7f410208e1bd623e916e560ee96077aaeccb332ba677b263095b31",
+        "trial.json": "37d4b9b28b29a2bbb17b001250900a3ccba41493a0f2bf8fd1b28bb6856f5d60"
+      }
+    },
+    "graph1": {
+      "mode": "graph",
+      "depth": 1,
+      "started": "2026-12-12T06:05:22.931691+00:00",
+      "qemu": {
+        "micro": 3,
+        "minor": 1,
+        "major": 11
+      },
+      "device": {
+        "mmio": 2,
+        "rate": 16000,
+        "channels": 2,
+        "capture": 1900,
+        "playback": 1900,
+        "events": 0,
+        "xruns_reported": 0,
+        "max_backlog": 2,
+        "empty_tx_observations": 1681
+      },
+      "source": "Independent per-ear markers around the first 8.4 seconds of talk_with_friend.",
+      "method": "One joint stereo alignment per boundary. No speed, gain, filtering or gap corrections. Any missing or extra nonzero frame counts against exact transfer.",
+      "physical": false,
+      "audio_network": false,
+      "input": {
+        "reference_frames": 138496,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 138496,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          0.9999999999999999,
+          0.9999999999999999
+        ]
+      },
+      "output": {
+        "reference_frames": 182400,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 182400,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          1.0,
+          1.0
+        ]
+      },
+      "first_to_last_capture_s": 11.394069667,
+      "capture_intervals": {
+        "p50_ms": 5.998792,
+        "p99_ms": 7.133687,
+        "max_ms": 12.986875,
+        "over_12ms": 1
+      },
+      "submit_intervals": {
+        "p50_ms": 5.999541,
+        "p99_ms": 7.0826458400000005,
+        "max_ms": 11.13375,
+        "over_12ms": 0
+      },
+      "submit_drift_ms": -0.808999999999287,
+      "first_second_ms": 6.758625,
+      "last_second_ms": 6.192958,
+      "device_to_submit": {
+        "p50_ms": 6.193187,
+        "p99_ms": 7.85665092,
+        "max_ms": 13.069875,
+        "over_12ms": 1
+      },
+      "exact_in": true,
+      "exact_out": true,
+      "peak_s16": 16423,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "host_callback": {
+        "frames": 138496,
+        "source_to_same_position": {
+          "p50_ms": 11.891,
+          "p99_ms": 14.987,
+          "max_ms": 16.539,
+          "over_12ms": 50435
+        },
+        "writes": 1900,
+        "write_intervals": {
+          "p50_ms": 5.992,
+          "p99_ms": 7.6731,
+          "max_ms": 15.651,
+          "over_12ms": 1
+        }
+      },
+      "number_of_queued_periods": 1,
+      "excerpt": {
+        "full_periods": 1399,
+        "steps": {
+          "BIG": 1250,
+          "SMALL": 149
+        },
+        "zero_peak_periods": 0
+      },
+      "lanes": {
+        "RAW": 460,
+        "BIG": 1291,
+        "SMALL": 149
+      },
+      "active_warnings": 0,
+      "arrival_to_finish": {
+        "p50_ms": 5.997604,
+        "p99_ms": 7.0800446699999995,
+        "max_ms": 11.514125,
+        "over_12ms": 0
+      },
+      "profile": "normal",
+      "preset": "cafe",
+      "reference_profile": false,
+      "sha256": {
+        "after.json": "de101f0ba17ef373af27da4fd7d893cc39a476a7f636ffa113488feaa49b2951",
+        "before.json": "6a5962be14d8aa26bd231fa3be67409c338467ced191330a073bf5351a06b35e",
+        "capture.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+        "console.log": "1d025f5d4b2ba12b62195afb54c36532bf125e47075aeceaf7aa5c279bb71bfb",
+        "device.csv": "180906d15e8492b1682dffd1891d5c3ba1a4abafeabf277426f857489fa7d233",
+        "device.json": "1edab44be92bf53e4933f89edb8b1f53705b2f3b68812e35f429a357007dde35",
+        "devices.txt": "f9bf147e4b430773c5062c303f1093b30600a4036c3f34b9ec915a443f11e86c",
+        "driver.log": "c3041b0eef20bec042152990373267713662d740400c243715f89eb3dc609ae1",
+        "emulator.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host.csv": "dedbe5da233b992d971c784c63c293d8b4af0a5b11a69c5d7b759420ff7a8f01",
+        "input.s16": "9144ba18cb6aeed8357b932200fa5b670b06c3ba4127167464d0f334218b842d",
+        "listener.log": "fb5eaba2449c63013a5822c53b19b8bc8c6732c13751a50ef475655b00bb531e",
+        "output.s16": "f165b04fc66d288e97fccb6f57d39c9eff84591bcc04b9f0e05ae6b1f12725f1",
+        "playback.s16": "f165b04fc66d288e97fccb6f57d39c9eff84591bcc04b9f0e05ae6b1f12725f1",
+        "qemu.json": "62692d1584ac39bf5e6a59700102c8dcb2657163f41c75032830a870865de099",
+        "trace.jsonl": "ceb0b138d2d74da2a0c80496cfa413a0afa9c20ac8ad4928626de3e39d8be181",
+        "trial.json": "bb52d4021f20ce12dfcc97790b9a930fda6b3d5607c2b8be08cac0ee89764926"
+      }
+    },
+    "graph4": {
+      "mode": "graph",
+      "depth": 4,
+      "started": "2026-12-12T06:06:14.026723+00:00",
+      "qemu": {
+        "micro": 3,
+        "minor": 1,
+        "major": 11
+      },
+      "device": {
+        "mmio": 2,
+        "rate": 16000,
+        "channels": 2,
+        "capture": 1900,
+        "playback": 1900,
+        "events": 0,
+        "xruns_reported": 0,
+        "max_backlog": 7,
+        "empty_tx_observations": 1524
+      },
+      "source": "Independent per-ear markers around the first 8.4 seconds of talk_with_friend.",
+      "method": "One joint stereo alignment per boundary. No speed, gain, filtering or gap corrections. Any missing or extra nonzero frame counts against exact transfer.",
+      "physical": false,
+      "audio_network": false,
+      "input": {
+        "reference_frames": 138496,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 138496,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          0.9999999999999999,
+          0.9999999999999999
+        ]
+      },
+      "output": {
+        "reference_frames": 182400,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 182400,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          1.0000000000000002,
+          1.0000000000000002
+        ]
+      },
+      "first_to_last_capture_s": 11.395003125,
+      "capture_intervals": {
+        "p50_ms": 5.984791,
+        "p99_ms": 8.921364679999998,
+        "max_ms": 16.504583,
+        "over_12ms": 4
+      },
+      "submit_intervals": {
+        "p50_ms": 5.998167,
+        "p99_ms": 7.908532999999998,
+        "max_ms": 15.596041,
+        "over_12ms": 1
+      },
+      "submit_drift_ms": -0.07316700000046694,
+      "first_second_ms": 24.179625,
+      "last_second_ms": 24.138583,
+      "device_to_submit": {
+        "p50_ms": 24.221417,
+        "p99_ms": 30.680882410000002,
+        "max_ms": 40.440625,
+        "over_12ms": 1900
+      },
+      "exact_in": true,
+      "exact_out": true,
+      "peak_s16": 16423,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "host_callback": {
+        "frames": 138496,
+        "source_to_same_position": {
+          "p50_ms": 29.56,
+          "p99_ms": 39.123,
+          "max_ms": 47.953,
+          "over_12ms": 138496
+        },
+        "writes": 1900,
+        "write_intervals": {
+          "p50_ms": 5.956,
+          "p99_ms": 8.647439999999998,
+          "max_ms": 15.4,
+          "over_12ms": 3
+        }
+      },
+      "number_of_queued_periods": 2,
+      "excerpt": {
+        "full_periods": 1399,
+        "steps": {
+          "SMALL": 484,
+          "BIG": 886,
+          "RAW": 29
+        },
+        "zero_peak_periods": 0
+      },
+      "lanes": {
+        "RAW": 489,
+        "BIG": 915,
+        "SMALL": 496
+      },
+      "active_warnings": 0,
+      "arrival_to_finish": {
+        "p50_ms": 5.997604,
+        "p99_ms": 7.71080684,
+        "max_ms": 15.284291,
+        "over_12ms": 1
+      },
+      "profile": "normal",
+      "preset": "cafe",
+      "reference_profile": false,
+      "sha256": {
+        "after.json": "19f2f31673df0081ad50c5b9e65f89271e5c9b627b65423a27bb8bd97704d2e3",
+        "before.json": "395792e1c880b49178473fc147800336c1dff336d02119851c9d9f3893bf1dbf",
+        "capture.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+        "console.log": "0280dc8d67d7cd9c9d165ca103cdad4bc2d0040d572e58c424f695b934de44b9",
+        "device.csv": "e0020d8a4100a9ea40b0aa8d3fcb8f0cdfb416447fabb8f08f4f50170d15ff8d",
+        "device.json": "fdf51864701b82b44ef03605feaa7b6b02e485a241b0a8198ba2b36859619b9b",
+        "devices.txt": "f9bf147e4b430773c5062c303f1093b30600a4036c3f34b9ec915a443f11e86c",
+        "driver.log": "c3041b0eef20bec042152990373267713662d740400c243715f89eb3dc609ae1",
+        "emulator.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host.csv": "6f03debfb64308d1e37f1247171d4bf54c218b443ca854d46d1b7c75891379d3",
+        "input.s16": "9144ba18cb6aeed8357b932200fa5b670b06c3ba4127167464d0f334218b842d",
+        "listener.log": "fb5eaba2449c63013a5822c53b19b8bc8c6732c13751a50ef475655b00bb531e",
+        "output.s16": "8b2774dc5595473e750af3ee376888a65709c0b91ff6afc281295894c4e314ba",
+        "playback.s16": "8b2774dc5595473e750af3ee376888a65709c0b91ff6afc281295894c4e314ba",
+        "qemu.json": "62692d1584ac39bf5e6a59700102c8dcb2657163f41c75032830a870865de099",
+        "trace.jsonl": "05b08073db36eb6b87730f5ab88a11789673bfa5aa1b10d35f000a76fb04174f",
+        "trial.json": "ddb2152c21bc2b27241bb80a08444bd4863d9946c62683a3b5eed66ed4db07bb"
+      }
+    },
+    "stall2": {
+      "mode": "stall",
+      "depth": 2,
+      "started": "2026-12-12T06:04:57.030767+00:00",
+      "qemu": {
+        "micro": 3,
+        "minor": 1,
+        "major": 11
+      },
+      "device": {
+        "mmio": 2,
+        "rate": 16000,
+        "channels": 2,
+        "capture": 1900,
+        "playback": 1900,
+        "events": 0,
+        "xruns_reported": 0,
+        "max_backlog": 7,
+        "empty_tx_observations": 1562
+      },
+      "source": "Independent per-ear markers around the first 8.4 seconds of talk_with_friend.",
+      "method": "One joint stereo alignment per boundary. No speed, gain, filtering or gap corrections. Any missing or extra nonzero frame counts against exact transfer.",
+      "physical": false,
+      "audio_network": false,
+      "input": {
+        "reference_frames": 138496,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 138496,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          0.9999999999999999,
+          0.9999999999999999
+        ]
+      },
+      "output": {
+        "reference_frames": 182400,
+        "received_frames": 182400,
+        "lag_frames": 0,
+        "per_ear_lag": [
+          0,
+          0
+        ],
+        "overlap_frames": 182400,
+        "discarded_nonzero": 0,
+        "outside_nonzero": 0,
+        "changed_frames": 0,
+        "max_abs_lsb": 0,
+        "rms_error_lsb": 0.0,
+        "cosine": [
+          1.0000000000000002,
+          1.0
+        ]
+      },
+      "first_to_last_capture_s": 11.394013541,
+      "capture_intervals": {
+        "p50_ms": 5.995625,
+        "p99_ms": 8.19344566,
+        "max_ms": 38.987666,
+        "over_12ms": 2
+      },
+      "submit_intervals": {
+        "p50_ms": 5.996542,
+        "p99_ms": 6.842565,
+        "max_ms": 37.6585,
+        "over_12ms": 2
+      },
+      "submit_drift_ms": -0.07158300000082818,
+      "first_second_ms": 12.0955,
+      "last_second_ms": 12.077083,
+      "device_to_submit": {
+        "p50_ms": 12.074021,
+        "p99_ms": 19.169913569999988,
+        "max_ms": 43.811291,
+        "over_12ms": 1153
+      },
+      "exact_in": true,
+      "exact_out": true,
+      "peak_s16": 16423,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "host_callback": {
+        "frames": 138496,
+        "source_to_same_position": {
+          "p50_ms": 16.439,
+          "p99_ms": 30.018,
+          "max_ms": 51.008,
+          "over_12ms": 138267
+        },
+        "writes": 1900,
+        "write_intervals": {
+          "p50_ms": 5.965,
+          "p99_ms": 8.44102,
+          "max_ms": 37.76,
+          "over_12ms": 2
+        }
+      },
+      "number_of_queued_periods": 2,
+      "excerpt": {
+        "full_periods": 1399,
+        "steps": {
+          "SMALL": 244,
+          "BIG": 1153,
+          "RAW": 2
+        },
+        "zero_peak_periods": 0
+      },
+      "interruption": {
+        "pause_after_publish": 949,
+        "requested_ms": 30,
+        "observed_interval_ms": 32.948667,
+        "original_phase_ms": 0.03572950000034325,
+        "phase_change_ms": [
+          -0.01281250000010914,
+          0.008895500000107859,
+          31.667395499999657,
+          27.228729499999645,
+          25.966270500000064,
+          24.96214549999968,
+          23.972687499999665,
+          22.98577049999949,
+          22.000395499999286,
+          21.277187499999854,
+          19.9634374999996,
+          18.94939549999981,
+          18.071270499999628,
+          16.960645499999373,
+          15.962854499999594,
+          15.281687499999862,
+          13.963854499999798,
+          12.998979499999223,
+          12.002854499999557,
+          11.043354499999623,
+          9.977770499999679,
+          8.969187499999862,
+          8.020104499999434,
+          6.966354499999397,
+          6.180770500000108,
+          4.986479499999405,
+          3.9526874999992287,
+          3.11706249999952,
+          1.9620205000001079,
+          0.9708954999996422,
+          0.012854499999775726,
+          0.3037704999997004,
+          -0.012520500000391621,
+          -0.02697950000037963,
+          -0.0051045000000158325,
+          0.10364549999940209,
+          0.017770499999642198,
+          0.016062499999861757,
+          -0.013062500000160071,
+          0.012229500000103144,
+          -0.0256455000007918,
+          0.42439549999926385,
+          0.014270499999838648,
+          -0.01081250000061118,
+          0.005020499999773165,
+          -0.012937500000589353,
+          -0.02522950000002311,
+          -0.027187500000763976,
+          -0.008895500000107859,
+          -0.0027294999999867287,
+          -0.01485450000018318,
+          0.002187499999308784,
+          0.04014550000010786,
+          -0.02627050000046438,
+          -0.0024375000002692104,
+          0.30518750000010186,
+          -0.03168750000077125,
+          0.3624794999996084,
+          -0.020520500000202446,
+          -0.012895500000013271,
+          -0.013479500000357802,
+          -0.02197950000027049,
+          0.21727049999935844,
+          -0.013520500000595348
+        ],
+        "end_phase_change_ms": -0.027167000000190455,
+        "recovered_after_periods": 25,
+        "zero_peak_periods": 0,
+        "max_pending_ms": 43.811291
+      },
+      "lanes": {
+        "RAW": 462,
+        "BIG": 1182,
+        "SMALL": 256
+      },
+      "active_warnings": 0,
+      "arrival_to_finish": {
+        "p50_ms": 5.996396,
+        "p99_ms": 6.8469239900000005,
+        "max_ms": 32.946875,
+        "over_12ms": 2
+      },
+      "profile": "normal",
+      "preset": "cafe",
+      "reference_profile": false,
+      "sha256": {
+        "after.json": "8ade15efbf372d47c3eda20bf69cceffe9ef7a7680b15b31575525eadf87aaa8",
+        "before.json": "395792e1c880b49178473fc147800336c1dff336d02119851c9d9f3893bf1dbf",
+        "capture.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+        "console.log": "4387130be18c990b3695fc536b6e78e338e5751aa2005fcfd4439e3edef2a318",
+        "device.csv": "579d1ad3662c85eef3d4d22cce3670fc1e10c81628e9d72f5566608b24278e5f",
+        "device.json": "d2508c12acbeb5c92bb584dd63be0609c9482962527b22273366c26e6171eb9e",
+        "devices.txt": "f9bf147e4b430773c5062c303f1093b30600a4036c3f34b9ec915a443f11e86c",
+        "driver.log": "c3041b0eef20bec042152990373267713662d740400c243715f89eb3dc609ae1",
+        "emulator.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host.csv": "6005db45f73c4595a9737810ae908e81c815435fa258cdc440482ae1f042f604",
+        "input.s16": "9144ba18cb6aeed8357b932200fa5b670b06c3ba4127167464d0f334218b842d",
+        "listener.log": "fb5eaba2449c63013a5822c53b19b8bc8c6732c13751a50ef475655b00bb531e",
+        "output.s16": "67dbd6ccdfd63dc8aa049a73b5e0c7e6b472a5e81132d692f602021f9e89fdbd",
+        "playback.s16": "67dbd6ccdfd63dc8aa049a73b5e0c7e6b472a5e81132d692f602021f9e89fdbd",
+        "qemu.json": "62692d1584ac39bf5e6a59700102c8dcb2657163f41c75032830a870865de099",
+        "trace.jsonl": "df3eb30c184c1f1201170d870431c99fef038d7b418d70fe351858fba56402be",
+        "trial.json": "26b4e1d908ff5bd4b6547b0cacf92a715f5de49e3950fb15f493b7265d7ab7e3"
+      }
+    }
+  }
+}
