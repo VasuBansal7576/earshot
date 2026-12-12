@@ -39,9 +39,7 @@ async function measure({bed,line,tick,level}){
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',r=>{
       const url=r.request().url();
-      if(url===base+'/kitchen-harness')
-        return r.fulfill({contentType:'text/html',body:'<!doctype html><body data-local="1"></body>'});
-      if(url.startsWith(base+'/listen/'))return r.continue();
+      if(url===base+'/kitchen-harness'||url.startsWith(base+'/listen/'))return r.continue();
       errors.push('Unexpected HTTP request');return r.abort();
     });
     await page.goto(base+'/kitchen-harness');

@@ -170,7 +170,19 @@ async def record():
 
     prepare()
     app = Room()
-    runner = web.AppRunner(app.application(), access_log=None, shutdown_timeout=3)
+    # A synthetic page provided by the automation driver has no loopback
+    # address space. Serve it here so the browser enforces its normal controls.
+    @web.middleware
+    async def harness(request, handler):
+        if request.method == "GET" and request.path == "/kitchen-harness":
+            return web.Response(
+                text='<!doctype html><body data-local="1"></body>', content_type="text/html"
+            )
+        return await handler(request)
+
+    server = app.application()
+    server.middlewares.append(harness)
+    runner = web.AppRunner(server, access_log=None, shutdown_timeout=3)
     await runner.setup()
     try:
         await web.TCPSite(runner, "127.0.0.1", 0).start()
