@@ -45,6 +45,8 @@ CORE_RENAMES += -Dsafety_init=unused_safety_init -Dsafety_process=unused_safety_
 endif
 $(BUILD)/core-adapter.o: src/extended_adapter.c ../core/adapter.c $(wildcard ../core/*.h) $(wildcard include/*.h) | $(BUILD)
 	$(CC) $(CFLAGS) -fno-tree-vectorize $(CORE_RENAMES) -I../core -c $< -o $@
+$(BUILD)/core-fit.o: ../core/fit.c $(wildcard ../core/*.h) | $(BUILD)
+	$(CC) $(CFLAGS) -O3 -ftree-vectorize $(CORE_RENAMES) -I../core -c $< -o $@
 $(BUILD)/core-%.o: ../core/%.c $(wildcard ../core/*.h) | $(BUILD)
 	$(CC) $(CFLAGS) -fno-tree-vectorize $(CORE_RENAMES) -I../core -c $< -o $@
 $(BUILD)/core.a: $(CORE_OBJ)

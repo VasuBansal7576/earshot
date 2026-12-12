@@ -169,12 +169,33 @@ void fit_process(Fit *s, const float *in, float *out) {
     double coeff[3];
     for (int k = 0; k < 3; k++)
         coeff[k] = 1 - exp(-2 * ES_PI * cut[k] / ES_RATE);
+    /* Lay out one continuous history per ear. Each tap updates 96
+     * independent sums in time order, avoiding 42,432 circular indices
+     * per block. Tap order is unchanged. Keep envelopes warm in bypass
+     * so a mid-stream fitting change has the same initial conditions. */
+    double filtered[2][ES_FRAMES]={{0}};
+    for (int e=0; e<2; ++e) {
+        double history[FIT_TAPS-1+ES_FRAMES];
+        unsigned at=(s->pos+1)%FIT_TAPS;
+        unsigned first=FIT_TAPS-1-s->pos;
+        memcpy(history,s->history[e]+at,first*sizeof(double));
+        memcpy(history+first,s->history[e],s->pos*sizeof(double));
+        for (int i=0; i<ES_FRAMES; ++i) {
+            double sample=in[2*i+e];
+            history[FIT_TAPS-1+i]=sample;
+            s->history[e][(s->pos+i)%FIT_TAPS]=sample;
+        }
+        for (int k=0; k<FIT_TAPS; ++k) {
+            const double *src=history+FIT_TAPS-1-k;
+            double tap=s->taps[e][k];
+            for (int i=0; i<ES_FRAMES; ++i)
+                filtered[e][i]+=tap*src[i];
+        }
+    }
+    s->pos=(s->pos+ES_FRAMES)%FIT_TAPS;
     for (int i = 0; i < ES_FRAMES; i++) {
         for (int e = 0; e < 2; e++) {
-            s->history[e][s->pos] = in[2 * i + e];
-            double x = 0;
-            for (int k = 0; k < FIT_TAPS; k++)
-                x += s->taps[e][k] * s->history[e][(s->pos + FIT_TAPS - k) % FIT_TAPS];
+            double x = filtered[e][i];
             if (s->reference && !s->bypass) {
                 out[2*i+e]=(float)reference_compress(s,e,x);
                 continue;
@@ -188,7 +209,6 @@ void fit_process(Fit *s, const float *in, float *out) {
                 energy[e][k] += v[k] * v[k];
             }
         }
-        s->pos = (s->pos + 1) % FIT_TAPS;
     }
     if (s->reference && !s->bypass) return;
     double gains[2][4];
