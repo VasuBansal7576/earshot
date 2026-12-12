@@ -58,6 +58,8 @@ REPLAY = {
     "qnx/build_record.py",
     "qnx/qualification.sh",
     "qnx/hearing_trial.py",
+    "hearing/score_field.py",
+    "hearing/score_qnx.py",
     "qnx/prepare.sh",
     "world/bootstrap.py",
     "world/recipes.py",

@@ -81,8 +81,7 @@ def summary(rows,conditions):
 
 def run(workers):
     capture=E/'profile_captures.json'
-    records=h.read(capture)['records']
-    assert len(records)==81 and [h.validate(*job) for job in h.jobs()]==records
+    h.validate_set(h.read(capture))
     jobs=[(s,'moderate',SHORTS) for s in h.short_set()]
     for scene in sorted(h.DEMOS):
         for i,profile in enumerate(h.PROFILES):

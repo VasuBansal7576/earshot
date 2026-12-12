@@ -251,11 +251,33 @@ def aligned_trial(scene,profile,ai,window=4):
     raise RuntimeError('Unexpected retry count')
 
 
-def validate(scene,profile,ai,window=4):
+def capture_window(captures):
+    """The original records predate the field and always used four packets."""
+    window=captures.get('packet_window',4)
+    assert type(window) is int and window in (4,10)
+    for row in captures['records']+captures['excluded']:
+        assert type(row.get('packet_window',4)) is int and row.get('packet_window',4)==window
+    return window
+
+
+def validate_set(captures):
+    """Re-read all sources, audio and guest logs with the recorded transport."""
+    window=capture_window(captures)
+    records=captures['records']
+    assert len(records)==81 and [validate(*job,window=window) for job in jobs()]==records
+    assert all(row['midstream_repeats']==0 for row in records)
+    assert all(row['midstream_repeats']>0 for row in captures['excluded'])
+
+
+def validate(scene,profile,ai,window=None):
+    if window is None:
+        manifest=E/'profile_captures.json'
+        window=capture_window(read(manifest)) if manifest.is_file() else 4
+    assert type(window) is int and window in (4,10)
     folder,source=paths(scene,profile,ai)
     item=read(folder/'meta.json')
-    assert item.get('packet_window',4)==window
-    assert read(folder/'summary.json').get('packet_window',4)==window
+    for actual in (item,read(folder/'summary.json')):
+        assert type(actual.get('packet_window',4)) is int and actual.get('packet_window',4)==window
     assert item['scene']==scene and item['profile']==profile and item['ai_enabled']==ai
     assert item['build_sha256']==sha((E/'build.json').read_bytes())
     assert item['trace_sha256']==sha((folder/'trace.jsonl').read_bytes())

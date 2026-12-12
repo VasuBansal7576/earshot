@@ -226,6 +226,10 @@ def hearing(folder):
     actual={(r['scene'],r['profile'],r['ai_enabled']) for r in records}
     require(actual==expected and len(actual)==len(records)==81,'Missing or duplicate hearing recordings')
     excluded=captures['excluded']
+    packet_window=captures.get('packet_window',4)
+    require(type(packet_window) is int and packet_window in (4,10) and
+            all(type(r.get('packet_window',4)) is int and r.get('packet_window',4)==packet_window
+                for r in records+excluded),'Hearing packet window changed within the series')
     counts=Counter((r['scene'],r['profile'],r['ai_enabled']) for r in excluded)
     require(not captures['physical_playback'] and captures['guest_delacktime_ms']==1 and
             all(r['midstream_repeats']>0 and r['build_sha256']==build for r in excluded) and
