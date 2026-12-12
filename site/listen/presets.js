@@ -129,6 +129,8 @@
     $('recipe-body').textContent=description[key];
     const link=$('edit-setting');
     link.hidden=!slot;
+    const live=$('live-setting');
+    live.hidden=!slot||document.body.dataset.local!=='1';
     if(!row){
       $('recipe-values').textContent='Original stereo mix. No gain adjustment, alarm override or peak limiting in QNX.';
       return;
@@ -140,6 +142,7 @@
       ' the room. '+row.override+' blocks opened for a warning or missing monitor.';
     const mix=EarshotMix.encode({levels:[...s.gains,s.g_rest_db],profile:0});
     link.href='studio.html?scene='+deck.item.studio_scene+'&mix='+mix;
+    live.querySelector('a').href='live.html#mix='+mix;
   }
   function route(i){
     slot=i;

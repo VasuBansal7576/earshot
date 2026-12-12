@@ -71,6 +71,10 @@
     if(!$('mix-link').hidden)
       $('mix-link').href='studio.html?scene='+scene+'&mix='+encode(pack());
     else $('mix-link').removeAttribute('href');
+    const live=$('live-levels');
+    live.hidden=document.body.dataset.local!=='1'||!channels;
+    if(!live.hidden)live.href='live.html#mix='+encode({...pack(),profile:0});
+    else live.removeAttribute('href');
     ack('');toggle();
     $('info').textContent=solo<0?'Render to apply the warning detector, fitting and limiter in this tab.':
       'Solo is active. Render uses only '+labels[solo]+' plus any warning overrides.';
