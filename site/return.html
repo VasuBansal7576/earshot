@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Switch between real QNX returns. Can a speech model pick up where it left off after a restart? Listen before revealing the method.">
+<title>The next word · Earshot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/return.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+  <nav><a href="kitchen.html">Your voice ↗</a><a href="compute.html">Arm speed test ↗</a></nav>
+</header>
+<main data-proof="b40435d86adbe71288f3c9668c4d6d97ab2c03351cc9631e9c443913f4b469e5">
+  <section id="listen" class="hero">
+    <div>
+      <span class="eyebrow">After the restart / 21 pairs per test</span>
+      <h1>Can it pick up <em>mid-sentence?</em></h1>
+      <p class="lede">When the speech model stopped, the backup kept the sentence going. But what happened to the voice when the main model came back?</p>
+      <p>Two replacements tried to finish the same sentence. One started from scratch. The other could recover the model’s memory of the last few words.</p>
+      <p><b>Try A and B.</b> Switch to <b>No restart</b> to hear how that version sounded without the interruption. Which one stayed closer to its reference?</p>
+      <a class="more" href="#comparison">Go to all twelve readers ↓</a>
+    </div>
+    <div id="deck" aria-busy="true">
+      <div class="top">
+        <label>Reader and restart<select id="line" disabled><option>Opening recordings…</option></select></label>
+        <label>Test<select id="pair" disabled><option value="0">First</option><option value="1">Second</option></select></label>
+      </div>
+      <div class="toggle" id="versions" role="group" aria-label="Version">
+        <button aria-pressed="true">Version A</button><button aria-pressed="false">Version B</button>
+      </div>
+      <div class="toggle" id="conditions" role="group" aria-label="Main worker">
+        <button aria-pressed="true">Restart</button><button aria-pressed="false">No restart</button>
+      </div>
+      <div id="scrubber">
+        <canvas id="wave" height="132" width="900" aria-hidden="true"></canvas>
+        <i id="mark" aria-hidden="true"></i><i id="cursor" aria-hidden="true"></i>
+        <input id="seek" aria-label="Playback position" type="range" min="0" max="6000" value="0" disabled>
+      </div>
+      <div class="clock"><span id="position">0.00 s</span><span id="aim">Requested restart</span><span>6.0 s</span></div>
+      <div class="row">
+        <button id="play" class="primary" disabled>▶ Play</button>
+        <button id="jump" class="underlined" disabled>Replay the change</button>
+        <label><input type="checkbox" id="slow"> Half speed</label>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="attempt">
+        <span>Which stayed closest?</span>
+        <div class="row"><button disabled>A</button><button disabled>B</button><button disabled>Hard to tell</button></div>
+      </div>
+      <div id="reveal" hidden>
+        <p id="choice" role="status"></p><div id="facts"></div>
+        <details>
+          <summary>What counts as a difference?</summary>
+          <p>We compare the original QNX samples for each restart with the matching take from the same boot. Every 6 ms block gets a score from the squared differences across both ears, before matching playback levels. The jump starts just before the block with the largest score.</p>
+          <p>A change can occur before the restart. Other missed deadlines can affect either recording. Even tiny sample differences count here. You may not hear them.</p>
+        </details>
+        <button class="underlined" id="again">Shuffle and try again</button>
+      </div>
+      <p class="legend">Start quietly. Playback levels are matched. Waits between packets are omitted. The question is for you. We save no votes.</p>
+    </div>
+  </section>
+  <section id="comparison">
+    <div class="lead">
+      <div><span class="eyebrow">Two pairs of QNX boots</span>
+      <h2>What changed for <em>each voice?</em></h2></div>
+      <div>
+        <p id="result"></p>
+        <p>Each dot compares the effect of restarting with and without recovery. Farther right means the restart did less harm to the waveform match, or helped more. The score cannot tell us which words a person heard.</p>
+        <details><summary>How to read the dots</summary>
+          <p>We know each voice before mixing in the dishes. SI-SNR in decibels measures how closely the result follows that voice. First we subtract the uninterrupted score from the restarted one, separately in each version. Then we subtract the fresh-start difference from the recovery difference.</p>
+          <p>For a difficult example outside the chart, try <a href="return.html?take=r14-soft-600&amp;test=2#listen">the quieter sentence with a late restart</a>. In one take most of the waveform difference came before the requested restart.</p>
+          <p>The two dots use different boots of the same virtual machine. Every reader in this chart was mixed at equal RMS with the kitchen. The target restart was 2.4 seconds. The examples at three voice levels use one additional reader.</p>
+        </details>
+      </div>
+    </div>
+    <div id="plot" aria-label="Paired change in SI-SNR in decibels">
+      <p class="legend">Select a value to hear its pair. The vertical line marks no change.</p>
+      <div id="plot-head"><span>Reader</span><span>Change in dB</span><span>First</span><span>Second</span></div>
+      <div id="dots"></div>
+    </div>
+  </section>
+  <section id="time">
+    <span class="eyebrow">Guest timing</span>
+    <h2>How long was the <em>backup</em> on?</h2>
+    <p>One block covers six milliseconds of input. Elapsed time runs from the restart signal until the main worker first supplied the mix again. Intervals over 12 ms count across the full 36 takes in each boot.</p>
+    <div id="ledger"></div>
+    <p id="limits"></p>
+    <p class="note">These are measurements in one simulated kitchen on an Apple Silicon Mac with QNX 8 in QEMU. All audio comes from public readers. This test used the optional Arm engine. Live playback and personal recordings use separate settings.</p>
+  </section>
+  <section class="lead" id="inside">
+    <div>
+      <span class="eyebrow">Inside the replacement</span>
+      <h2>Catch up <em>privately.</em></h2>
+    </div>
+    <div>
+      <p>In this experiment the main worker saves a copy of its working memory every eight blocks. Once a new copy is complete, it marks that one ready to use. A crash during the next save leaves a complete copy behind.</p>
+      <p>In the recovery test, a replacement checks that the saved information belongs to the same stream and that every missing input is still available. Then it processes those inputs without playing them again. QNX keeps choosing live audio while the model catches up.</p>
+      <p>This can take more time on the backup. The saved state can also contain voice information. We used it only in a temporary test guest with published recordings.</p>
+      <p class="sources"><a href="../recovery/PROTOCOL.md">Study plan ↗</a><a href="../recovery/RESULTS.md">Full results ↗</a><a href="../docs/evidence/field/recovery/summary.json">Every take ↗</a></p>
+      <details><summary>Get the original guest recordings</summary>
+        <p>The player reads compressed sections of these archives. Each contains raw controls, lossless differences for restarts and the logs. The results guide explains how to extract the original samples.</p>
+        <div id="archives" class="sources"></div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer>
+  <b>Earshot</b><a href="index.html">Listening room ↗</a><a href="../ASSETS.md">Recording credits ↗</a>
+  <p>Research prototype. No clinical, wearable or hearing protection claims.</p>
+</footer>
+<script src="listen/transport.js"></script>
+<script src="listen/return-audio.js"></script>
+<script src="listen/return.js"></script>
+</body>
+</html>
