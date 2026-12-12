@@ -1,0 +1,2057 @@
+{
+  "inputs_sha256": "072776fa41cb4b68bd95f1628fca09ec9cf2cd7d449186b7f22383a2d974e844",
+  "frames_sha256": "5839848c4da1dfc1a20d76c17bca45eb00971484a77aad03125fe22b061d0008",
+  "labels": [
+    "alarm_clock",
+    "baby_cry",
+    "birds_chirping",
+    "car_horn",
+    "cat",
+    "cock_a_doodle_doo",
+    "computer_typing",
+    "cricket",
+    "dog",
+    "door_knock",
+    "glass_breaking",
+    "gunshot",
+    "hammer",
+    "music",
+    "ocean",
+    "singing",
+    "siren",
+    "speech",
+    "thunderstorm",
+    "toilet_flush"
+  ],
+  "rule": "Rank the three strongest estimates above the floor. Hide estimates more than the selected margin below the strongest.",
+  "splits": "100 calibration and 100 evaluation mixtures, repeated mini-corpus clips. Same five foreground counts per split.",
+  "truth": "Label appears anywhere in the five-second foreground recipe. No time annotation. Background alone counts as absent.",
+  "marks": [
+    83,
+    200,
+    317,
+    434,
+    551,
+    668,
+    785
+  ],
+  "floor_dbfs": -63,
+  "margin_db": 3,
+  "objective": "Maximize F0.5 on the first 700 polls. Empty banks make no suggestions.",
+  "calibration": [
+    {
+      "margin": null,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1912,
+      "matched": 765,
+      "precision": 0.40010460251046026,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.36428571428571427,
+      "f_half": 0.39238818219121874,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 17,
+            "tp": 15,
+            "tn": 83
+          },
+          {
+            "present": 15,
+            "proposed": 50,
+            "tp": 15,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 15,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 6,
+            "tp": 6,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 8,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 10,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 53,
+            "tp": 15,
+            "tn": 47
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 11,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 7,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 86,
+            "tp": 15,
+            "tn": 14
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 13,
+            "tn": 55
+          },
+          {
+            "present": 15,
+            "proposed": 64,
+            "tp": 14,
+            "tn": 35
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 47,
+            "tp": 11,
+            "tn": 49
+          },
+          {
+            "present": 15,
+            "proposed": 60,
+            "tp": 15,
+            "tn": 40
+          }
+        ],
+        "proposed": 748,
+        "present": 300,
+        "hits": 240,
+        "precision": 0.32085561497326204,
+        "recall": 0.8,
+        "accuracy": 0.716
+      }
+    },
+    {
+      "margin": 3,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1258,
+      "matched": 603,
+      "precision": 0.4793322734499205,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.28714285714285714,
+      "f_half": 0.4227425687044307,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 15,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 38,
+            "tp": 15,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 29,
+            "tp": 15,
+            "tn": 71
+          },
+          {
+            "present": 15,
+            "proposed": 2,
+            "tp": 2,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 8,
+            "tp": 6,
+            "tn": 83
+          },
+          {
+            "present": 15,
+            "proposed": 20,
+            "tp": 6,
+            "tn": 71
+          },
+          {
+            "present": 15,
+            "proposed": 36,
+            "tp": 13,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 30,
+            "tp": 15,
+            "tn": 70
+          },
+          {
+            "present": 15,
+            "proposed": 26,
+            "tp": 13,
+            "tn": 72
+          },
+          {
+            "present": 15,
+            "proposed": 29,
+            "tp": 11,
+            "tn": 67
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 11,
+            "tn": 81
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 6,
+            "tn": 78
+          },
+          {
+            "present": 15,
+            "proposed": 67,
+            "tp": 15,
+            "tn": 33
+          },
+          {
+            "present": 15,
+            "proposed": 32,
+            "tp": 11,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 56,
+            "tp": 14,
+            "tn": 43
+          },
+          {
+            "present": 15,
+            "proposed": 37,
+            "tp": 9,
+            "tn": 57
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 6,
+            "tn": 60
+          },
+          {
+            "present": 15,
+            "proposed": 36,
+            "tp": 11,
+            "tn": 60
+          },
+          {
+            "present": 15,
+            "proposed": 42,
+            "tp": 15,
+            "tn": 58
+          }
+        ],
+        "proposed": 576,
+        "present": 300,
+        "hits": 218,
+        "precision": 0.3784722222222222,
+        "recall": 0.7266666666666667,
+        "accuracy": 0.78
+      }
+    },
+    {
+      "margin": 6,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1554,
+      "matched": 688,
+      "precision": 0.44272844272844275,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.32761904761904764,
+      "f_half": 0.4136604136604137,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 15,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 40,
+            "tp": 15,
+            "tn": 60
+          },
+          {
+            "present": 15,
+            "proposed": 35,
+            "tp": 15,
+            "tn": 65
+          },
+          {
+            "present": 15,
+            "proposed": 2,
+            "tp": 2,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 11,
+            "tp": 7,
+            "tn": 81
+          },
+          {
+            "present": 15,
+            "proposed": 26,
+            "tp": 8,
+            "tn": 67
+          },
+          {
+            "present": 15,
+            "proposed": 44,
+            "tp": 14,
+            "tn": 55
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 30,
+            "tp": 13,
+            "tn": 68
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 11,
+            "tn": 65
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 11,
+            "tn": 81
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 6,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 76,
+            "tp": 15,
+            "tn": 24
+          },
+          {
+            "present": 15,
+            "proposed": 37,
+            "tp": 13,
+            "tn": 61
+          },
+          {
+            "present": 15,
+            "proposed": 59,
+            "tp": 14,
+            "tn": 40
+          },
+          {
+            "present": 15,
+            "proposed": 39,
+            "tp": 10,
+            "tn": 56
+          },
+          {
+            "present": 15,
+            "proposed": 39,
+            "tp": 8,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 42,
+            "tp": 11,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 51,
+            "tp": 15,
+            "tn": 49
+          }
+        ],
+        "proposed": 651,
+        "present": 300,
+        "hits": 227,
+        "precision": 0.3486943164362519,
+        "recall": 0.7566666666666667,
+        "accuracy": 0.7515
+      }
+    },
+    {
+      "margin": 9,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1722,
+      "matched": 731,
+      "precision": 0.4245063879210221,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.34809523809523807,
+      "f_half": 0.4066533155318202,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 15,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 42,
+            "tp": 15,
+            "tn": 58
+          },
+          {
+            "present": 15,
+            "proposed": 39,
+            "tp": 15,
+            "tn": 61
+          },
+          {
+            "present": 15,
+            "proposed": 5,
+            "tp": 5,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 12,
+            "tp": 7,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 28,
+            "tp": 8,
+            "tn": 65
+          },
+          {
+            "present": 15,
+            "proposed": 48,
+            "tp": 15,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 11,
+            "tn": 81
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 6,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 80,
+            "tp": 15,
+            "tn": 20
+          },
+          {
+            "present": 15,
+            "proposed": 41,
+            "tp": 13,
+            "tn": 57
+          },
+          {
+            "present": 15,
+            "proposed": 63,
+            "tp": 14,
+            "tn": 36
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 42,
+            "tp": 9,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 45,
+            "tp": 11,
+            "tn": 51
+          },
+          {
+            "present": 15,
+            "proposed": 55,
+            "tp": 15,
+            "tn": 45
+          }
+        ],
+        "proposed": 699,
+        "present": 300,
+        "hits": 233,
+        "precision": 0.3333333333333333,
+        "recall": 0.7766666666666666,
+        "accuracy": 0.7335
+      }
+    },
+    {
+      "margin": 12,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1803,
+      "matched": 747,
+      "precision": 0.41430948419301167,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.3557142857142857,
+      "f_half": 0.4010953608247423,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 15,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 15,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 15,
+            "tn": 57
+          },
+          {
+            "present": 15,
+            "proposed": 5,
+            "tp": 5,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 8,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 30,
+            "tp": 9,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 49,
+            "tp": 15,
+            "tn": 51
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 11,
+            "tn": 81
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 7,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 83,
+            "tp": 15,
+            "tn": 17
+          },
+          {
+            "present": 15,
+            "proposed": 41,
+            "tp": 13,
+            "tn": 57
+          },
+          {
+            "present": 15,
+            "proposed": 63,
+            "tp": 14,
+            "tn": 36
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 9,
+            "tn": 51
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 57,
+            "tp": 15,
+            "tn": 43
+          }
+        ],
+        "proposed": 719,
+        "present": 300,
+        "hits": 236,
+        "precision": 0.3282336578581363,
+        "recall": 0.7866666666666666,
+        "accuracy": 0.7265
+      }
+    },
+    {
+      "margin": 15,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1854,
+      "matched": 755,
+      "precision": 0.40722761596548,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.3595238095238095,
+      "f_half": 0.39670029424127784,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 15,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 48,
+            "tp": 15,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 45,
+            "tp": 15,
+            "tn": 55
+          },
+          {
+            "present": 15,
+            "proposed": 6,
+            "tp": 6,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 8,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 10,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 50,
+            "tp": 15,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 11,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 7,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 86,
+            "tp": 15,
+            "tn": 14
+          },
+          {
+            "present": 15,
+            "proposed": 42,
+            "tp": 13,
+            "tn": 56
+          },
+          {
+            "present": 15,
+            "proposed": 63,
+            "tp": 14,
+            "tn": 36
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 45,
+            "tp": 10,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 58,
+            "tp": 15,
+            "tn": 42
+          }
+        ],
+        "proposed": 734,
+        "present": 300,
+        "hits": 239,
+        "precision": 0.32561307901907355,
+        "recall": 0.7966666666666666,
+        "accuracy": 0.722
+      }
+    },
+    {
+      "margin": 18,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1885,
+      "matched": 760,
+      "precision": 0.40318302387267907,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.3619047619047619,
+      "f_half": 0.3941908713692946,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 15,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 49,
+            "tp": 15,
+            "tn": 51
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 15,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 6,
+            "tp": 6,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 8,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 10,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 53,
+            "tp": 15,
+            "tn": 47
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 11,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 7,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 86,
+            "tp": 15,
+            "tn": 14
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 13,
+            "tn": 55
+          },
+          {
+            "present": 15,
+            "proposed": 64,
+            "tp": 14,
+            "tn": 35
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 60,
+            "tp": 15,
+            "tn": 40
+          }
+        ],
+        "proposed": 744,
+        "present": 300,
+        "hits": 240,
+        "precision": 0.3225806451612903,
+        "recall": 0.8,
+        "accuracy": 0.718
+      }
+    },
+    {
+      "margin": 21,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1906,
+      "matched": 765,
+      "precision": 0.40136411332633787,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.36428571428571427,
+      "f_half": 0.39335664335664333,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 15,
+            "tn": 84
+          },
+          {
+            "present": 15,
+            "proposed": 49,
+            "tp": 15,
+            "tn": 51
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 15,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 6,
+            "tp": 6,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 8,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 10,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 53,
+            "tp": 15,
+            "tn": 47
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 11,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 7,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 86,
+            "tp": 15,
+            "tn": 14
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 13,
+            "tn": 55
+          },
+          {
+            "present": 15,
+            "proposed": 64,
+            "tp": 14,
+            "tn": 35
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 47,
+            "tp": 11,
+            "tn": 49
+          },
+          {
+            "present": 15,
+            "proposed": 60,
+            "tp": 15,
+            "tn": 40
+          }
+        ],
+        "proposed": 746,
+        "present": 300,
+        "hits": 240,
+        "precision": 0.32171581769436997,
+        "recall": 0.8,
+        "accuracy": 0.717
+      }
+    },
+    {
+      "margin": 24,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1908,
+      "matched": 765,
+      "precision": 0.4009433962264151,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.36428571428571427,
+      "f_half": 0.3930332922318126,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 15,
+            "tn": 84
+          },
+          {
+            "present": 15,
+            "proposed": 50,
+            "tp": 15,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 15,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 6,
+            "tp": 6,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 8,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 10,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 53,
+            "tp": 15,
+            "tn": 47
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 11,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 7,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 86,
+            "tp": 15,
+            "tn": 14
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 13,
+            "tn": 55
+          },
+          {
+            "present": 15,
+            "proposed": 64,
+            "tp": 14,
+            "tn": 35
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 47,
+            "tp": 11,
+            "tn": 49
+          },
+          {
+            "present": 15,
+            "proposed": 60,
+            "tp": 15,
+            "tn": 40
+          }
+        ],
+        "proposed": 747,
+        "present": 300,
+        "hits": 240,
+        "precision": 0.321285140562249,
+        "recall": 0.8,
+        "accuracy": 0.7165
+      }
+    },
+    {
+      "margin": 27,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1912,
+      "matched": 765,
+      "precision": 0.40010460251046026,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.36428571428571427,
+      "f_half": 0.39238818219121874,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 17,
+            "tp": 15,
+            "tn": 83
+          },
+          {
+            "present": 15,
+            "proposed": 50,
+            "tp": 15,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 15,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 6,
+            "tp": 6,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 8,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 10,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 53,
+            "tp": 15,
+            "tn": 47
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 11,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 7,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 86,
+            "tp": 15,
+            "tn": 14
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 13,
+            "tn": 55
+          },
+          {
+            "present": 15,
+            "proposed": 64,
+            "tp": 14,
+            "tn": 35
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 47,
+            "tp": 11,
+            "tn": 49
+          },
+          {
+            "present": 15,
+            "proposed": 60,
+            "tp": 15,
+            "tn": 40
+          }
+        ],
+        "proposed": 748,
+        "present": 300,
+        "hits": 240,
+        "precision": 0.32085561497326204,
+        "recall": 0.8,
+        "accuracy": 0.716
+      }
+    },
+    {
+      "margin": 30,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1912,
+      "matched": 765,
+      "precision": 0.40010460251046026,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.36428571428571427,
+      "f_half": 0.39238818219121874,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 17,
+            "tp": 15,
+            "tn": 83
+          },
+          {
+            "present": 15,
+            "proposed": 50,
+            "tp": 15,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 15,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 6,
+            "tp": 6,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 8,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 10,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 53,
+            "tp": 15,
+            "tn": 47
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 11,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 7,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 86,
+            "tp": 15,
+            "tn": 14
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 13,
+            "tn": 55
+          },
+          {
+            "present": 15,
+            "proposed": 64,
+            "tp": 14,
+            "tn": 35
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 47,
+            "tp": 11,
+            "tn": 49
+          },
+          {
+            "present": 15,
+            "proposed": 60,
+            "tp": 15,
+            "tn": 40
+          }
+        ],
+        "proposed": 748,
+        "present": 300,
+        "hits": 240,
+        "precision": 0.32085561497326204,
+        "recall": 0.8,
+        "accuracy": 0.716
+      }
+    },
+    {
+      "margin": 36,
+      "scenes": 100,
+      "updates": 700,
+      "empty": 59,
+      "missing_banks": 58,
+      "displayed": 1912,
+      "matched": 765,
+      "precision": 0.40010460251046026,
+      "first_correct": 400,
+      "first_hit_rate": 0.62402496099844,
+      "recall": 0.36428571428571427,
+      "f_half": 0.39238818219121874,
+      "scene": {
+        "classes": [
+          {
+            "present": 15,
+            "proposed": 17,
+            "tp": 15,
+            "tn": 83
+          },
+          {
+            "present": 15,
+            "proposed": 50,
+            "tp": 15,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 15,
+            "tn": 54
+          },
+          {
+            "present": 15,
+            "proposed": 6,
+            "tp": 6,
+            "tn": 85
+          },
+          {
+            "present": 15,
+            "proposed": 13,
+            "tp": 8,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 10,
+            "tn": 64
+          },
+          {
+            "present": 15,
+            "proposed": 53,
+            "tp": 15,
+            "tn": 47
+          },
+          {
+            "present": 15,
+            "proposed": 31,
+            "tp": 15,
+            "tn": 69
+          },
+          {
+            "present": 15,
+            "proposed": 33,
+            "tp": 14,
+            "tn": 66
+          },
+          {
+            "present": 15,
+            "proposed": 34,
+            "tp": 11,
+            "tn": 62
+          },
+          {
+            "present": 15,
+            "proposed": 16,
+            "tp": 11,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 14,
+            "tp": 9,
+            "tn": 80
+          },
+          {
+            "present": 15,
+            "proposed": 15,
+            "tp": 7,
+            "tn": 77
+          },
+          {
+            "present": 15,
+            "proposed": 86,
+            "tp": 15,
+            "tn": 14
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 13,
+            "tn": 55
+          },
+          {
+            "present": 15,
+            "proposed": 64,
+            "tp": 14,
+            "tn": 35
+          },
+          {
+            "present": 15,
+            "proposed": 43,
+            "tp": 10,
+            "tn": 52
+          },
+          {
+            "present": 15,
+            "proposed": 46,
+            "tp": 11,
+            "tn": 50
+          },
+          {
+            "present": 15,
+            "proposed": 47,
+            "tp": 11,
+            "tn": 49
+          },
+          {
+            "present": 15,
+            "proposed": 60,
+            "tp": 15,
+            "tn": 40
+          }
+        ],
+        "proposed": 748,
+        "present": 300,
+        "hits": 240,
+        "precision": 0.32085561497326204,
+        "recall": 0.8,
+        "accuracy": 0.716
+      }
+    }
+  ],
+  "baseline": {
+    "scenes": 100,
+    "updates": 700,
+    "empty": 89,
+    "missing_banks": 89,
+    "displayed": 1821,
+    "matched": 746,
+    "precision": 0.4096650192202087,
+    "first_correct": 369,
+    "first_hit_rate": 0.6039279869067103,
+    "recall": 0.35523809523809524,
+    "f_half": 0.3974850809889173,
+    "scene": {
+      "classes": [
+        {
+          "present": 15,
+          "proposed": 16,
+          "tp": 13,
+          "tn": 82
+        },
+        {
+          "present": 15,
+          "proposed": 53,
+          "tp": 14,
+          "tn": 46
+        },
+        {
+          "present": 15,
+          "proposed": 32,
+          "tp": 15,
+          "tn": 68
+        },
+        {
+          "present": 15,
+          "proposed": 7,
+          "tp": 6,
+          "tn": 84
+        },
+        {
+          "present": 15,
+          "proposed": 17,
+          "tp": 12,
+          "tn": 80
+        },
+        {
+          "present": 15,
+          "proposed": 31,
+          "tp": 6,
+          "tn": 60
+        },
+        {
+          "present": 15,
+          "proposed": 56,
+          "tp": 14,
+          "tn": 43
+        },
+        {
+          "present": 15,
+          "proposed": 31,
+          "tp": 15,
+          "tn": 69
+        },
+        {
+          "present": 15,
+          "proposed": 29,
+          "tp": 13,
+          "tn": 69
+        },
+        {
+          "present": 15,
+          "proposed": 30,
+          "tp": 13,
+          "tn": 68
+        },
+        {
+          "present": 15,
+          "proposed": 9,
+          "tp": 8,
+          "tn": 84
+        },
+        {
+          "present": 15,
+          "proposed": 17,
+          "tp": 10,
+          "tn": 78
+        },
+        {
+          "present": 15,
+          "proposed": 16,
+          "tp": 5,
+          "tn": 74
+        },
+        {
+          "present": 15,
+          "proposed": 89,
+          "tp": 15,
+          "tn": 11
+        },
+        {
+          "present": 15,
+          "proposed": 37,
+          "tp": 13,
+          "tn": 61
+        },
+        {
+          "present": 15,
+          "proposed": 57,
+          "tp": 14,
+          "tn": 42
+        },
+        {
+          "present": 15,
+          "proposed": 41,
+          "tp": 11,
+          "tn": 55
+        },
+        {
+          "present": 15,
+          "proposed": 44,
+          "tp": 8,
+          "tn": 49
+        },
+        {
+          "present": 15,
+          "proposed": 52,
+          "tp": 13,
+          "tn": 46
+        },
+        {
+          "present": 15,
+          "proposed": 57,
+          "tp": 15,
+          "tn": 43
+        }
+      ],
+      "proposed": 721,
+      "present": 300,
+      "hits": 233,
+      "precision": 0.3231622746185853,
+      "recall": 0.7766666666666666,
+      "accuracy": 0.7225
+    }
+  },
+  "evaluation": {
+    "scenes": 100,
+    "updates": 700,
+    "empty": 89,
+    "missing_banks": 89,
+    "displayed": 1184,
+    "matched": 577,
+    "precision": 0.4873310810810811,
+    "first_correct": 369,
+    "first_hit_rate": 0.6039279869067103,
+    "recall": 0.27476190476190476,
+    "f_half": 0.42203042715038036,
+    "scene": {
+      "classes": [
+        {
+          "present": 15,
+          "proposed": 13,
+          "tp": 13,
+          "tn": 85
+        },
+        {
+          "present": 15,
+          "proposed": 32,
+          "tp": 12,
+          "tn": 65
+        },
+        {
+          "present": 15,
+          "proposed": 27,
+          "tp": 15,
+          "tn": 73
+        },
+        {
+          "present": 15,
+          "proposed": 4,
+          "tp": 3,
+          "tn": 84
+        },
+        {
+          "present": 15,
+          "proposed": 8,
+          "tp": 7,
+          "tn": 84
+        },
+        {
+          "present": 15,
+          "proposed": 23,
+          "tp": 6,
+          "tn": 68
+        },
+        {
+          "present": 15,
+          "proposed": 43,
+          "tp": 14,
+          "tn": 56
+        },
+        {
+          "present": 15,
+          "proposed": 26,
+          "tp": 14,
+          "tn": 73
+        },
+        {
+          "present": 15,
+          "proposed": 19,
+          "tp": 12,
+          "tn": 78
+        },
+        {
+          "present": 15,
+          "proposed": 25,
+          "tp": 11,
+          "tn": 71
+        },
+        {
+          "present": 15,
+          "proposed": 8,
+          "tp": 8,
+          "tn": 85
+        },
+        {
+          "present": 15,
+          "proposed": 12,
+          "tp": 8,
+          "tn": 81
+        },
+        {
+          "present": 15,
+          "proposed": 10,
+          "tp": 4,
+          "tn": 79
+        },
+        {
+          "present": 15,
+          "proposed": 66,
+          "tp": 15,
+          "tn": 34
+        },
+        {
+          "present": 15,
+          "proposed": 32,
+          "tp": 13,
+          "tn": 66
+        },
+        {
+          "present": 15,
+          "proposed": 45,
+          "tp": 14,
+          "tn": 54
+        },
+        {
+          "present": 15,
+          "proposed": 31,
+          "tp": 6,
+          "tn": 60
+        },
+        {
+          "present": 15,
+          "proposed": 34,
+          "tp": 6,
+          "tn": 57
+        },
+        {
+          "present": 15,
+          "proposed": 42,
+          "tp": 12,
+          "tn": 55
+        },
+        {
+          "present": 15,
+          "proposed": 41,
+          "tp": 14,
+          "tn": 58
+        }
+      ],
+      "proposed": 541,
+      "present": 300,
+      "hits": 207,
+      "precision": 0.3826247689463956,
+      "recall": 0.69,
+      "accuracy": 0.7865
+    }
+  }
+}

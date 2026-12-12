@@ -18,6 +18,7 @@ import soundfile as sf
 from acceptance import ROOT, SSH, stats
 from build_record import check
 from guest_contract import stream
+from low_delay import audio_network
 from socket_client import ws_connect, ws_recv_json
 
 E = ROOT/'docs/evidence/field'
@@ -74,7 +75,7 @@ def capture(source, pool):
         indexed.append(item)
     details=dict(seed=seed,input_sha256=source['sha256'],output_sha256=sha(result.astype('<f4').tobytes()),
                  build_sha256=sha((E/'build.json').read_bytes()),frames=len(result)*96,
-                 ticks=after['blocks']-before['blocks'],polls=len(polls),
+                 guest_delacktime_ms=1,ticks=after['blocks']-before['blocks'],polls=len(polls),
                  full_polls=sum(x['full'] for x in polls),observations=indexed)
     folder=D/str(seed)
     folder.mkdir(exist_ok=True)
@@ -120,4 +121,6 @@ def run(limit):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit',type=int,default=200)
-    run(parser.parse_args().limit)
+    args=parser.parse_args()
+    with audio_network():
+        run(args.limit)

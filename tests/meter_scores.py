@@ -88,7 +88,9 @@ def evaluate():
             if x is None:
                 continue
             assert mark<=x['block']<min(834,mark+42) and isinstance(x['full'],bool)
-            assert len(x['db'])==20 and all(-180<=n<=100 for n in x['db'])
+            # qnx/src/common.c converts amplitudes just above 1e-12 to −240 dB.
+            # An incomplete bank can contain those values. It never proposes labels.
+            assert len(x['db'])==20 and all(-240<=n<=100 for n in x['db'])
     for split in (rows[:100],rows[100:]):
         assert Counter(len(r['classes']) for r,_ in split)=={i:20 for i in range(1,6)}
         assert Counter(k for r,_ in split for k in r['classes'])=={i:15 for i in range(20)}
