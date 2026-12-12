@@ -58,10 +58,22 @@ const assert=require('assert/strict');
    const dims=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
    console.log('layout',dims);assert.ok(dims[0]<=width+1);
  }
- await p.click('[data-aid=mild]');
- assert.match(await p.textContent('#paired-result'),/6 of 6/);
- await p.click('[data-scene=cafe]');
- assert.match(await p.textContent('#paired-result'),/Moderate -0.118/);
+ const pairs=require('node:fs').readFileSync('docs/evidence/field/profiles.csv','utf8')
+   .trim().split(/\r?\n/).slice(1).map(row=>row.split(','));
+ assert.equal(pairs.length,18);
+ const signed=x=>(x>0?'+':'')+x.toFixed(3);
+ for(const [id,label] of [['mild','Mild'],['moderate','Moderate'],['sloping_hf','High-frequency loss']]){
+   const rows=pairs.filter(row=>row[1]===id);
+   assert.equal(rows.length,6);
+   await p.click('[data-aid='+id+']');
+   const d=rows.map(row=>Number(row[3])-Number(row[2]));
+   assert.equal(await p.textContent('#paired-result'),
+     'Mean change '+signed(d.reduce((s,v)=>s+v,0)/6)+' · Improved in '+d.filter(x=>x>0).length+' of 6 recordings.');
+   for(const [scene,,a,b] of rows){
+     await p.click('#paired [data-scene='+scene+']');
+     assert.ok((await p.textContent('#paired-result')).includes(label+' '+signed(b-a)),id+' '+scene);
+   }
+ }
  await p.click('[data-hear=mix]');
  await p.waitForFunction(()=>document.querySelector('#duet-player').currentTime>.7);
  await p.click('[data-hear=focus-b]');

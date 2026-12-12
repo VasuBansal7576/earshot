@@ -45,6 +45,11 @@
                 <option value="street">Street</option>
                 <option value="home_alone">Home · alarm</option>
               </optgroup>
+              <optgroup label="Face forward · 6 s">
+                <option value="front_near">One voice ahead</option>
+                <option value="front_crowd">Four other voices</option>
+                <option value="front_side">Wrong direction</option>
+              </optgroup>
               <optgroup label="Meeting room · AMI">
                 <option value="meeting_brief">The brief</option>
                 <option value="meeting_finance">Project finances</option>
@@ -75,6 +80,11 @@
               <button data-speaker="auto">Auto</button>
             </div>
             <p>The Mac separated both voices in advance. Auto uses the turn-taking experiment. QNX mixes your choice as you listen.</p>
+          </div>
+          <div id="direction">
+            <label><input type="checkbox" id="forward"> Face forward</label>
+            <a href="front.html">Compare angles ↗</a>
+            <p id="direction-note" hidden>QNX prepares a voice estimate before playback and mixes it as you listen. A speaker to the side may disappear. Use stereo recorded at ear spacing.</p>
           </div>
           <div class="monitor-top">
             <span id="lane">Standby</span>

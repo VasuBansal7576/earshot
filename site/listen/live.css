@@ -146,3 +146,10 @@ dd{margin:0;color:var(--blue);font-size:15px}
 @media(hover:none){.primary:hover,.localbtn:hover{transform:none}}
 .steady{display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:10px;font-size:14px;color:var(--muted)}
 .steady input{accent-color:var(--blue);width:17px;height:17px;margin:0}
+.panel .steady{color:#c7dade;min-height:32px}
+#direction:not([hidden]){display:flex;align-items:center;gap:6px 14px;justify-content:space-between;flex-wrap:wrap;margin:14px 0 0;font-size:15px}
+#direction label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:34px;font-weight:580}
+#direction a{font-size:14px;color:var(--mint)}
+#direction input,.panel .steady input{accent-color:var(--mint)}
+#direction p{font-size:14px;color:#c7dade;margin:0;line-height:1.45}
+#direction:not([hidden])+.monitor-top{margin-top:20px}

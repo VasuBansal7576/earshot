@@ -102,14 +102,17 @@ class Room:
 
     async def stream(self, request):
         name = request.query.get("source")
-        if name not in live.SOURCES:
+        forward = request.query.get("forward", "0")
+        if (name not in live.SOURCES or forward not in ("0", "1") or
+            (forward == "1" and name not in live.STEREO) or
+            any(len(request.query.getall(k)) != 1 or k not in ("source", "forward") for k in request.query)):
             raise web.HTTPBadRequest(text="Unknown source.")
         if self.busy.locked():
             raise web.HTTPConflict()
         async with self.busy:
             await live.ready(self.client)
             try:
-                session = await asyncio.to_thread(live.Stream, name)
+                session = await asyncio.to_thread(live.Stream, name, forward == "1")
             except (ValueError, OSError, RuntimeError) as exc:
                 raise web.HTTPServiceUnavailable(text="Missing sound scene.") from exc
             return await session.run(request)

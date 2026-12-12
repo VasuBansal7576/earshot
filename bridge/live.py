@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import socket
 import struct
+import subprocess
 import time
 
 from aiohttp import ClientError, web, WSMsgType
@@ -18,6 +19,7 @@ import numpy as np
 import soundfile as sf
 
 from earshot_world import HEADER, RATE, FRAMES, PACKET_BYTES
+import spatial
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL = "http://127.0.0.1:7001"
@@ -29,7 +31,8 @@ PEAK = 10 ** (-6 / 20) + 1e-7
 SCENES = ("talk_with_friend", "cafe", "kitchen", "park", "street", "home_alone")
 MEETING = {"meeting_"+name: ROOT / "site/listen/meeting" / (name+"-room.wav")
            for name in ("brief","finance","controls")}
-SOURCES = (*SCENES, *MEETING, "readers", "recording", "microphone")
+SOURCES = (*SCENES, *MEETING, *spatial.DEMOS, "readers", "recording", "microphone")
+STEREO = (*SCENES, *spatial.DEMOS, "recording")
 READER = ROOT / "models/out/voice/demo"
 LANES = ("both", "a", "b", "auto")
 MAX_CLIP_BYTES = RATE * 8 * 30
@@ -148,8 +151,12 @@ async def controller(request, client):
 
 
 class Stream:
-    def __init__(self, source):
+    def __init__(self, source, forward=False):
+        if forward and source not in STEREO:
+            raise ValueError("Face forward requires a stereo scene or recording")
         self.source = source
+        self.forward = forward
+        self.direction = None
         self.mic = asyncio.Queue(maxsize=36)
         self.primed = asyncio.Event()
         self.room = None
@@ -162,6 +169,8 @@ class Stream:
             self.room = audio.astype("<f4", copy=False).tobytes()
         elif source in MEETING:
             self.room = read_pcm(MEETING[source],2).astype("<f4", copy=False).tobytes()
+        elif source in spatial.DEMOS:
+            self.room = check_frames(spatial.example(source), 80 * DATA_SIZE, MAX_CLIP_BYTES)
 
     async def receive(self, ws):
         async for msg in ws:
@@ -187,7 +196,8 @@ class Stream:
                 audio = self.room[at:at + DATA_SIZE]
             else:
                 audio = await asyncio.wait_for(self.mic.get(), 3)
-            voice = self.readers.block(sent) if self.readers else b""
+            estimate = self.readers or self.direction
+            voice = estimate.block(sent) if estimate else b""
             stamp = time.monotonic_ns()
             pending[sent] = (stamp, audio)
             writer.write(HEADER.pack(sent, stamp) + audio + voice)
@@ -217,7 +227,10 @@ class Stream:
             recv += 1
 
     async def run(self, request):
-        ws = web.WebSocketResponse(max_msg_size=MAX_CLIP_BYTES if self.source == "recording" else DATA_SIZE,
+        # The aiohttp 3.14 frame reader rejects an uncompressed payload equal
+        # to its size limit. check_frames also enforces the inclusive PCM cap.
+        cap = MAX_CLIP_BYTES if self.source == "recording" else DATA_SIZE
+        ws = web.WebSocketResponse(max_msg_size=cap + 1,
                                    heartbeat=10, compress=False, timeout=2)
         await ws.prepare(request)
         writer = None
@@ -227,10 +240,22 @@ class Stream:
                 if msg.type != WSMsgType.BINARY:
                     raise ValueError("Choose a recording")
                 self.room = check_frames(msg.data, 80 * DATA_SIZE, MAX_CLIP_BYTES)
-            port = 7002 if self.readers else 7000
+            if self.forward:
+                try:
+                    self.direction = await asyncio.to_thread(spatial.Spatial, self.room)
+                except spatial.NeedsStereo as exc:
+                    await ws.send_json({"error": str(exc)})
+                    return ws
+                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+                    await ws.send_json({"error":"Cannot prepare Face forward on QNX. Run make front-guest or turn it off."})
+                    return ws
+                if ws.closed or not request.transport or request.transport.is_closing():
+                    return ws
+            port = 7002 if self.readers or self.direction else 7000
             reader, writer = await asyncio.wait_for(asyncio.open_connection("127.0.0.1", port), 2)
             writer.get_extra_info("socket").setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             await ws.send_json({"source": self.source, "rate": RATE, "frames": FRAMES,
+                                "forward": self.direction is not None,
                                 "loop_frames": len(self.room) // 8 if self.room else None})
             await first_finished(self.receive(ws), self.pump(ws, reader, writer))
         except (OSError, asyncio.TimeoutError, asyncio.IncompleteReadError, asyncio.QueueFull, ValueError):

@@ -62,6 +62,21 @@ def validation():
         assert mixer.block(2) != mixer.block(2)
         assert mixer.block(2) == mixer.block(1002)
     print("PASS stereo bounds, voice request lengths and alignment")
+    x = np.frombuffer(live.spatial.example('front_near'), '<f4').reshape(-1,2)
+    assert np.array_equal(live.spatial.check_stereo(x.tobytes()), x)
+    for side in (0.,1.,-1.,.4):
+        mono = np.column_stack([x[:,0],x[:,0]*side])
+        try:
+            live.spatial.check_stereo(mono.tobytes())
+        except live.spatial.NeedsStereo:
+            continue
+        raise AssertionError("Accepted one-channel source")
+    with patch.object(live.spatial,'helper'), patch.object(live.spatial,'infer') as infer:
+        infer.return_value = np.arange(2*len(x),dtype='<f4')/len(x)*.1
+        loop = live.spatial.Spatial(x.tobytes())
+        assert loop.block(0)!=loop.block(1000)==loop.block(2000)
+        assert loop.block(999)==infer.return_value[999*96:1000*96].tobytes()
+    print("PASS spatial input, unavailable mono, and continuous loop boundaries")
 
 
 async def checks(guest):
@@ -101,6 +116,9 @@ async def checks(guest):
             else:
                 raise AssertionError("Expected local origin")
         assert (await client.get("/listen?source=unknown", headers=headers)).status == 400
+        for query in ('source=microphone&forward=1','source=readers&forward=1','source=meeting_controls&forward=1',
+                      'source=cafe&forward=true','source=cafe&source=recording','source=cafe&guest=custom'):
+            assert (await client.get('/listen?'+query,headers=headers)).status == 400
         data = live.read_pcm(ROOT/"site/listen/kitchen.wav", 2).astype("<f4").tobytes()
         async with room.busy:
             assert (await client.post("/process", data=data, headers=headers)).status == 409
@@ -120,7 +138,8 @@ async def checks(guest):
                     room_pcm=live.read_pcm(live.MEETING[source],2).astype('<f4').tobytes()
                 async with client.ws_connect("/listen?source=" + source, origin=origin) as ws:
                     if source == "recording":
-                        await ws.send_bytes(data)
+                        assert len(data)*5==live.MAX_CLIP_BYTES
+                        await ws.send_bytes(data*5)
                     start = await ws.receive_json(timeout=2)
                     assert start["source"] == source and start["frames"] == 96 and start["rate"] == 16000
                     def mic_block(i):
@@ -131,7 +150,7 @@ async def checks(guest):
                     peaks = []
                     for seq in range(250):
                         msg = await ws.receive(timeout=3)
-                        assert msg.type == WSMsgType.BINARY and len(msg.data) == 1544
+                        assert msg.type == WSMsgType.BINARY and len(msg.data) == 1544,(source,seq,msg.type,ws.close_code)
                         index, rtt = live.RETURN.unpack_from(msg.data)
                         assert seq == index and 0 < rtt < 2000
                         if source == "microphone":
@@ -148,6 +167,46 @@ async def checks(guest):
                     assert max(peaks) > 0
                     print(f"PASS {source}, 250 verified QNX blocks")
                 await asyncio.sleep(.1)
+        for source,payload in [('recording',data*5+b'x'),('microphone',data[:769])]:
+            before=(await live.guest_stats(room.client))['source_blocks']
+            async with client.ws_connect('/listen?source='+source, origin=origin) as ws:
+                if source=='microphone':
+                    await ws.receive_json(timeout=2)
+                try:
+                    await ws.send_bytes(payload)
+                    msg=await ws.receive(timeout=4)
+                    assert msg.type in (WSMsgType.CLOSE,WSMsgType.CLOSED,WSMsgType.ERROR) or (
+                        msg.type==WSMsgType.TEXT and 'error' in msg.data)
+                except ConnectionError:
+                    # The server can reject a length header before the 3.8 MB body drains.
+                    assert source=='recording'
+            await asyncio.sleep(.1)
+            after=await live.guest_stats(room.client)
+            assert not after['streaming'] and after['source_blocks']==before
+        print('PASS maximum 30-second file and one-byte oversize rejection for file and mic')
+        async with client.ws_connect("/listen?source=recording&forward=1", origin=origin) as ws:
+            await ws.send_bytes(np.zeros(80*192,'<f4').tobytes())
+            assert 'stereo channels' in (await ws.receive_json(timeout=4))['error']
+        await asyncio.sleep(.1)
+        original=live.spatial.example('front_near')
+        for name in ('front_near','recording'):
+            async with client.ws_connect('/listen?source='+name+'&forward=1', origin=origin) as ws:
+                if name=='recording':
+                    await ws.send_bytes(original)
+                assert (await ws.receive_json(timeout=10))['forward']
+                seen=False
+                for seq in range(1020 if name=='front_near' else 250):
+                    msg=await ws.receive(timeout=3)
+                    offset=seq%1000*768
+                    assert msg.type==WSMsgType.BINARY and live.RETURN.unpack_from(msg.data)[0]==seq
+                    assert msg.data[8:776]==original[offset:offset+768]
+                    sound=np.frombuffer(msg.data[776:],'<f4')
+                    assert np.isfinite(sound).all() and max(abs(sound))<.501188
+                    if seq%100==50:
+                        seen|=bool((await live.guest_stats(room.client))['focused'])
+                assert seen
+            await asyncio.sleep(.1)
+        print('PASS Face forward, stereo rejection, original input frame order, live selection and wrap')
         async with client.post("/process", data=data[:768 * 180], headers=headers) as response:
             assert response.status == 200 and response.headers["X-Blocks"] == "180"
             assert len(await response.read()) == 180 * 768

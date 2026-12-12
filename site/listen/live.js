@@ -71,7 +71,7 @@
     const ready = !!last && !!last.ai_ready_pid && !!last.small_ready_pid;
     $('start').disabled = !session && (!ready || !!last?.streaming || mic && !$('headphones').checked || file && !$('file').files.length);
     $('source').disabled = !!session;
-    for (const key of ['file','headphones','remember','adaptive']) $(key).disabled = !!session;
+    for (const key of ['file','headphones','remember','adaptive','forward']) $(key).disabled = !!session;
     $('start').classList.toggle('running', !!session);
     set('start-label', session ? (session.count ? 'Stop' : 'Cancel') : mic ? 'Start microphone' : 'Start listening');
     $('trials').disabled = !session?.count || !sim(session.source) || !!trial || !ready;
@@ -106,11 +106,12 @@
       option.hidden = false;
       profile.value = state.profile;
     }
-    const locked = $('source').value === 'readers';
+    const locked = $('source').value === 'readers'||$('forward').checked;
+    document.querySelector('[data-preset="nature"]').disabled=locked;
     $('multi').checked = !!state.tracks;
     $('multi').disabled = locked;
     $('tracks').hidden = $('show-tracks').hidden = !state.tracks || locked;
-    set('channel-caption', locked ? 'The readers use the voice channel. Individual sound controls are unavailable here.' :
+    set('channel-caption', locked ? 'This mode uses the speech and background controls. Individual sounds are unavailable.' :
       state.tracks ? 'Background resets every non-speech gain. Speech stays independent. Estimates may overlap.' :
       'Turn this on to adjust 20 estimated sound types. The speech model runs separately.');
     if (state.tracks && !locked) {
@@ -130,7 +131,7 @@
       $('warning').hidden = !warning;
       if (warning) set('warning',warning);
       s.missing = state.safety_missing;
-      set('lane', warning ? 'Stereo override' : state.focused ? 'Voice focus' : lanes[state.src] || 'Waiting');
+      set('lane', warning ? 'Stereo override' : state.focused ? (session?.forward ? 'Face forward' : 'Voice focus') : lanes[state.src] || 'Waiting');
       $('lane').dataset.lane = state.src;
       set('gaps', number(state.intervals_over_12ms - s.before.intervals_over_12ms));
       set('restarts', number(state.restarts - s.before.restarts));
@@ -208,7 +209,7 @@
     bars.forEach(b=>b.fill(0));
     if (data) {
       bars[0].set(data.map(x=>x/1000));
-      set('in-level',src === 'readers' ? '6 s preview' : src.startsWith('meeting_') ? '12 s preview' : '30 s preview');
+      set('in-level',src === 'readers'||src.startsWith('front_') ? '6 s preview' : src.startsWith('meeting_') ? '12 s preview' : '30 s preview');
     } else set('in-level','—');
     set('out-level','—');
     set('clock','00:00.0');
@@ -274,6 +275,7 @@
       display(s);
       changeState();
       msg(s.source === 'microphone' ? 'Microphone active. Switch tabs or press Stop to end.' :
+          s.forward ? 'QNX is mixing the forward estimate. Try the background slider, or use Last phrase to compare.' :
           s.source === 'readers' ? 'Switch readers without restarting the sentence. Estimates can be wrong.' :
           'Listening to the QNX return. Last phrase stops the session and lets you compare the last 8 seconds.');
     }
@@ -321,7 +323,7 @@
     if (mic && (!$('headphones').checked || document.hidden)) return;
     erase();
     const s = session = {
-      source, before:last, missing:last.safety_missing, count:0, delay:0, peak:0,
+      source, forward:$('forward').checked, before:last, missing:last.safety_missing, count:0, delay:0, peak:0,
       level:[0,0], under:0, over:0,
       history:(!mic || $('remember').checked) ? new History() : null
     };
@@ -330,7 +332,7 @@
     for (const key of ['count', 'shorts', 'restarts', 'gaps']) set(key, '0');
     set('clock', '00:00.0'); set('peak','—'); set('rtt','—');set('queue','—');set('pause-ms','—');
     changeState();
-    msg(mic ? 'Waiting for microphone permission…' : 'Opening the local audio connection…');
+    msg(mic ? 'Waiting for microphone permission…' : s.forward ? 'Preparing Face forward on QNX…' : 'Opening the local audio connection…');
     try {
       s.ctx = new AudioContext({sampleRate:rate, latencyHint:'interactive'});
       const started = s.ctx.resume();
@@ -340,12 +342,23 @@
       await Promise.all([started,module]);
       if (session !== s) return;
       if (mic) {
+        if (!navigator.mediaDevices?.getUserMedia) throw Error('Microphone unavailable. Open the local app or try a recording.');
+        s.timeout = setTimeout(()=>{
+          if (session === s) stop('No microphone response. Check browser permissions or try a recording.');
+        },30000);
         const media = await navigator.mediaDevices.getUserMedia({audio:{
           channelCount:{ideal:2}, sampleRate:{ideal:rate},
           echoCancellation:false, noiseSuppression:false, autoGainControl:false
         }});
-        if (session !== s || document.hidden) { media.getTracks().forEach(t=>t.stop()); return }
+        clearTimeout(s.timeout);
+        if (session !== s || document.hidden) {
+          media.getTracks().forEach(t=>t.stop());
+          if (session === s) stop('Microphone stopped because this tab was hidden.');
+          return;
+        }
         s.stream = media;
+        changeState();
+        msg('Microphone on. Waiting for the QNX return…');
         s.input = s.ctx.createMediaStreamSource(media);
         media.getTracks().forEach(t=>{ t.onended = () => {
           if (session === s) stop('The microphone disconnected.');
@@ -362,9 +375,9 @@
       s.gain = s.ctx.createGain();
       s.gain.gain.value = gain();
       s.node.connect(s.gain).connect(s.ctx.destination);
-      const ws = s.socket = new WebSocket(addr('/listen?source='+encodeURIComponent(source)));
+      const ws = s.socket = new WebSocket(addr('/listen?source='+encodeURIComponent(source)+(s.forward?'&forward=1':'')));
       ws.binaryType = 'arraybuffer';
-      s.timeout = setTimeout(()=>{ if(session === s) stop('No audio returned. Confirm that the QNX guest is ready.') },10000);
+      s.timeout = setTimeout(()=>{ if(session === s) stop('No audio returned. Confirm that the QNX guest is ready.') },s.forward?30000:10000);
       s.node.port.onmessage = ({data}) => {
         if (session !== s) return;
         if (data instanceof Float32Array) {
@@ -383,7 +396,8 @@
         if (session !== s) return;
         if (typeof data === 'string') {
           const meta = JSON.parse(data);
-          if (meta.error || meta.rate !== rate || meta.frames !== frames || meta.source !== source) {
+          if (meta.error || meta.rate !== rate || meta.frames !== frames || meta.source !== source ||
+              Boolean(meta.forward)!==s.forward) {
             stop(meta.error || 'The guest reported a different stream.');
           } else if (mic) s.input.connect(s.node);
         } else received(s,data);
@@ -395,7 +409,8 @@
     } catch(e) {
       if (session === s) stop(e.name==='NotAllowedError' ?
         'No microphone permission. Pick a scene or a file instead.' :
-        e.name==='NotFoundError' ? 'No microphone detected. Try a recording.' : e.message);
+        e.name==='NotFoundError' ? 'No microphone detected. Try a recording.' :
+        e.name==='NotReadableError' ? 'Cannot open the microphone. Check the device and operating system permissions.' : e.message);
     }
   }
 
@@ -451,12 +466,17 @@
     $('mic-hint').hidden = value !== 'microphone';
     $('file-hint').hidden = value !== 'recording';
     $('speakers').hidden = value !== 'readers';
+    $('direction').hidden = value==='readers'||value==='microphone'||value.startsWith('meeting_');
+    $('forward').checked = value.startsWith('front_');
+    $('direction-note').hidden = !$('forward').checked;
     $('headphones').checked = false;
     $('remember').checked = false;
     if (value !== 'recording') $('file').value = '';
     preview();
     msg(value === 'microphone' ? 'Leave your headphones on. Playback is delayed and can echo.' :
         value === 'readers' ? 'Choose Focus to hear the selected reader more clearly.' :
+        value === 'front_side' ? 'The person you want to hear is to the side. Compare what happens with Face forward off.' :
+        value.startsWith('front_') ? 'A six-second stereo scene from the directional study. Compare Face forward on and off.' :
         value.startsWith('meeting_') ? 'AMI meeting ES2002a. Two table microphones, recorded together. No synthetic noise.' :
         'Start low. Headphones help. No microphone is used for scenes or files.');
     changeState();
@@ -464,6 +484,10 @@
   $('start').onclick = () => session ? stop() : start();
   $('rewind').onclick = () => stop('Stopped for replay. Press Start to open a new session.', true);
   $('source').onchange = sourceChanged;
+  $('forward').onchange = () => {
+    $('direction-note').hidden = !$('forward').checked;
+    if(last)stats(last);
+  };
   $('file').onchange = $('headphones').onchange = changeState;
   $('volume').oninput = () => { muted = false; volume() };
   $('mute').onclick = () => { muted = !muted; volume() };

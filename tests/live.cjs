@@ -1,5 +1,6 @@
 /* Exercise the local desktop and narrow layouts with muted Chrome.
- * The microphone only ever receives the bundled kitchen fixture. */
+ * Supply a real, clocked MediaStream at the permission boundary, sourced
+ * from the bundled kitchen recording. No OS input permission is needed. */
 const {chromium} = require('playwright-core');
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -87,6 +88,58 @@ const fs = require('node:fs');
       await p.click('#forget');
       assert.ok(!await p.isVisible('#replay'));
       console.log('PASS live fallback, acknowledged faults, 1333-block input and output replay, erase');
+      await ready();
+      await p.selectOption('#source','front_near');
+      assert.ok(await p.isChecked('#forward'));
+      await p.click('#start');
+      await count(150);
+      assert.ok(await p.isDisabled('#multi') && await p.isDisabled('#forward'));
+      await p.waitForFunction(()=>document.getElementById('lane').textContent==='Face forward');
+      await shot('live-forward');
+      await p.click('#start');
+      await ready();
+      await p.selectOption('#source','recording');
+      await p.setInputFiles('#file',path.join(folder,'speaker.wav'));
+      await p.check('#forward');
+      await p.click('#start');
+      await p.waitForFunction(()=>document.getElementById('hint').textContent.includes('stereo channels'));
+      await ready();
+      assert.ok(await p.isEnabled('#forward'));
+      console.log('PASS QNX spatial selection and recovery from a mono file');
+      await p.selectOption('#source','microphone');
+      await p.evaluate(async base64=>{
+        const ctx=new AudioContext({sampleRate:16000});
+        const bytes=Uint8Array.from(atob(base64),v=>v.charCodeAt(0));
+        const buffer=await ctx.decodeAudioData(bytes.buffer);
+        window.micTest={ctx,buffer,tracks:[],mode:'denied'};
+        navigator.mediaDevices.getUserMedia=async constraints=>{
+          const t=window.micTest;
+          t.requested=constraints;
+          if(t.mode==='denied')throw new DOMException('Permission denied','NotAllowedError');
+          if(t.mode==='delayed')await new Promise(resolve=>{t.release=resolve});
+          await ctx.resume();
+          const input=ctx.createBufferSource(),dest=ctx.createMediaStreamDestination();
+          input.buffer=buffer;input.loop=true;
+          input.connect(dest);input.start();
+          t.tracks.push(dest.stream.getAudioTracks()[0]);
+          return dest.stream;
+        };
+      },fs.readFileSync(fake).toString('base64'));
+      await p.check('#headphones');
+      await p.click('#start');
+      await p.waitForFunction(()=>document.getElementById('hint').textContent.includes('No microphone permission'));
+      assert.ok(await p.isDisabled('#start'));
+      await p.evaluate(()=>window.micTest.mode='delayed');
+      await p.check('#headphones');
+      await p.click('#start');
+      await p.waitForFunction(()=>!!window.micTest.release);
+      await p.click('#start');
+      await p.evaluate(()=>window.micTest.release());
+      await p.waitForFunction(()=>window.micTest.tracks[0]?.readyState==='ended');
+      assert.ok(!await p.isChecked('#headphones'));
+      assert.equal(await text('count'),'0');
+      await p.evaluate(()=>window.micTest.mode='granted');
+      console.log('PASS denied and cancelled permission. A late MediaStream was stopped.');
       for(const name of ['readers','meeting_brief','meeting_finance','meeting_controls','recording','microphone']) {
         await ready();
         await p.selectOption('#source',name);
@@ -97,15 +150,26 @@ const fs = require('node:fs');
         if(name==='readers'){
           await p.click('[data-speaker="b"]'); await p.click('[data-speaker="auto"]');
           await p.waitForFunction(()=>document.getElementById('lane').textContent==='Voice focus');
-        } else if(name.startsWith('meeting_')){
-          assert.ok(await p.isEnabled('#trials'));
-        } else assert.ok(await p.isDisabled('#trials'));
+        }
+        const disabled=['recording','microphone'].includes(name);
+        assert.equal(await p.locator('#trials').evaluate(x=>x.disabled),disabled,name);
+        assert.deepEqual(await p.locator('#trials button').evaluateAll(list=>list.map(b=>b.matches(':disabled'))),[disabled,disabled],name);
+        for(const button of ['kill_ai','hang_ai'])
+          assert.equal(await p.isDisabled('[data-test="'+button+'"]'),disabled,name);
         if(name==='microphone'){
+          assert.equal(await text('connection'),'Microphone on');
+          assert.match(await text('in-level'),/^-?\d+\.\d dBFS$/i);
+          assert.equal(await p.evaluate(()=>micTest.requested.audio.autoGainControl),false);
           assert.ok(await p.isDisabled('#rewind'));
           await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'))});
           await p.waitForFunction(()=>document.getElementById('hint').textContent.includes('tab was hidden'));
           await p.evaluate(()=>delete document.hidden);
           assert.ok(!await p.isChecked('#headphones'));
+          assert.deepEqual(await p.evaluate(()=>micTest.tracks.map(t=>t.readyState)),['ended','ended']);
+          await p.evaluate(()=>micTest.ctx.close());
+          assert.equal(await text('in-level'),'—');
+          assert.equal(await text('out-level'),'—');
+          assert.ok(!await p.isVisible('#replay'));
         } else await p.click('#start');
         console.log('PASS',name,await text('hint'));
       }
