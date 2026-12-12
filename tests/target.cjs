@@ -89,6 +89,7 @@ async function run(){
     assert(await page.isDisabled('[data-test="kill_ai"]'));
     assert(await page.isDisabled('#inspect'));
     assert(await page.isDisabled('#rewind'));
+    assert(await page.isHidden('#follow-audio'));
     await page.click('#word-start');
     await ready();await guard();
     assert.deepEqual(streams.map(s=>s.inspect),[[],[]]);

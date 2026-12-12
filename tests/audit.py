@@ -31,6 +31,7 @@ CHECKS = [
     ("world/recipes.py", "--check"),
     ("tests/room_inputs.py",),
     ("tests/file_window.py",),
+    ("tests/rejoin.py",),
     ("qnx/window_results.py", "--check"),
     ("qnx/lesson.py",),
     ("qnx/lesson.py", "--take", "pause"),

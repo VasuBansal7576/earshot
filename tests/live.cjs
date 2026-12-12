@@ -222,6 +222,7 @@ const fs = require('node:fs');
           await p.waitForFunction(()=>document.getElementById('lane').textContent==='Voice focus');
         }
         assert.equal(await p.isVisible('#ab'),name!=='microphone',name);
+        assert.equal(await p.isVisible('#follow-audio'),name!=='microphone',name);
         if(name!=='microphone')assert.equal(await p.getAttribute('#ab-qnx','aria-pressed'),'true');
         const disabled=['recording','microphone'].includes(name);
         if(disabled||name==='readers'||name.startsWith('meeting_')||name.startsWith('front_')){

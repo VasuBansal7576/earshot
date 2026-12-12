@@ -398,7 +398,7 @@
   }
 
   function monitor(original) {
-    if (!session?.ab || !session.count) return;
+    if (!session?.ab || !session.count || session.rejoin?.active) return;
     session.ab.original = original;
     $('ab-qnx').setAttribute('aria-pressed',String(!original));
     $('ab-room').setAttribute('aria-pressed',String(original));
@@ -461,6 +461,8 @@
     if (++s.count % 4 === 0) {
       bars.forEach((b,i)=>{ b.copyWithin(0,1); b[b.length-1] = s.level[i] });
     }
+    // History belongs to the audio link. The status channel can be late.
+    if (s.count === 80 && s.history) changeState();
     if (s.count === 1) {
       if (s.ab) { monitor(false); $('ab').hidden = false }
       clearTimeout(s.timeout);
@@ -489,6 +491,7 @@
     s.stream?.getTracks().forEach(t=>t.stop());
     s.socket?.close();
     s.node?.port.postMessage('close');
+    s.rejoin?.close();
     s.node?.disconnect();
     s.input?.disconnect();
     s.ctx?.close().catch(()=>{});
@@ -545,8 +548,10 @@
       const started = s.ctx.resume();
       if (!s.ctx.audioWorklet || s.ctx.sampleRate !== rate) throw Error('Use a browser that supports 16 kHz Web Audio on localhost.');
       const module = s.ctx.audioWorklet.addModule('listen/pcm-worklet.js');
+      const replayModule=!mic&&!pick&&!share?.active&&window.EarshotRejoinControls ?
+        s.ctx.audioWorklet.addModule('listen/rejoin-worklet.js').then(()=>true,()=>false) : false;
       let file = null;
-      await Promise.all([started,module]);
+      const [,,canRepeat]=await Promise.all([started,module,replayModule]);
       if (session !== s) return;
       if (mic) {
         if (!navigator.mediaDevices?.getUserMedia) throw Error('Microphone unavailable. Open the local app or try a recording.');
@@ -583,7 +588,12 @@
       s.node.onprocessorerror = ()=>{ if(session === s) stop('The audio device stopped. Try restarting your browser.') };
       s.gain = s.ctx.createGain();
       s.gain.gain.value = gain();
-      s.node.connect(s.gain).connect(s.ctx.destination);
+      if(canRepeat){
+        s.rejoin=EarshotRejoinControls(s.ctx,s.node,s.gain,()=>{
+          if(session===s)stop('The playback processor stopped. Please start another recording.');
+        });
+      }else s.node.connect(s.gain);
+      s.gain.connect(s.ctx.destination);
       const direction = s.combined?'&forward=speech':s.forward?'&forward=1':'';
       const ws = s.socket = new WebSocket(addr('/listen?source='+encodeURIComponent(source)+direction+(supported()?'&take=1':'')));
       ws.binaryType = 'arraybuffer';

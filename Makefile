@@ -91,6 +91,7 @@ test: contract
 	node tests/focus_mix.cjs
 	node tests/repeat.cjs
 	node tests/ab.cjs
+	$(PY) tests/rejoin.py
 	node tests/restart.cjs
 	node tests/loop_core.cjs
 	bash direction/build.sh host

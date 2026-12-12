@@ -165,6 +165,17 @@
               <button id="ab-room" aria-pressed="false">Original room</button>
             </div>
             <p id="ab-note" role="status"></p>
+            <div id="follow-audio" hidden>
+              <div class="catch-row">
+                <button type="button" id="again-two" disabled aria-describedby="again-help">Repeat 2 s</button>
+                <div class="catch-now">
+                  <span id="again-mode" role="status">Waiting for sound</span>
+                  <span id="again-delay" aria-hidden="true"></span>
+                  <progress id="again-progress" hidden aria-label="Time still to catch up" max="32000" value="0"></progress>
+                </div>
+              </div>
+              <p id="again-help">Hear the last two seconds again while QNX keeps going. Playback then catches up over ten seconds.</p>
+            </div>
           </div>
           <div class="volume">
             <button id="mute" aria-pressed="false" aria-label="Mute playback">
@@ -317,5 +328,6 @@
 <script src="listen/transport.js"></script><script src="listen/take.js"></script>
 <script src="listen/slow.js"></script><script src="listen/repeat.js"></script>
 <script src="listen/mix-link.js"></script><script src="listen/carry.js"></script>
-<script src="listen/pair.js"></script><script src="listen/ab.js"></script><script src="listen/restart.js"></script><script src="listen/live.js"></script>
+<script src="listen/pair.js"></script><script src="listen/ab.js"></script><script src="listen/restart.js"></script><script src="listen/rejoin.js"></script>
+<script src="listen/live.js"></script>
 </body></html>
