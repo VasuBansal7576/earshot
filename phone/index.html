@@ -48,8 +48,9 @@
     font-family: var(--sans);
     font-size: 15px;
     line-height: 1.4;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
+    scroll-padding-block:80px 90px;
     min-height: 100dvh;
   }
 
@@ -183,6 +184,8 @@
     animation: amberPulse 0.9s ease-in-out infinite alternate;
   }
   .safety-banner.active {
+    position:sticky;top:56px;z-index:28;
+    background:#482d0a;
     display: flex;
   }
 
@@ -885,6 +888,57 @@
   .extra output{font-variant-numeric:tabular-nums;color:#2dd4bf}
   .extra button{min-height:42px;padding:7px 10px;margin:3px 0}
   .extra [hidden]{display:none}
+  .app [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--amber-hi);outline-offset:4px}
+  button:disabled,input:disabled{cursor:default;opacity:.48}
+  .pill.neutral{background:var(--card-2);color:var(--ink-2)}
+  #link-info,.explain,#chaos-receipt,.response{font-size:13px;line-height:1.45;color:var(--ink-2);margin:10px 0 12px}
+  #link-info{font-size:12px;line-height:1.45;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--ink-2)}
+  #link-info strong{font-family:var(--mono);color:var(--teal)}
+  #link-info[data-idle="true"] strong{color:var(--ink-2)}
+  .readout{display:grid;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}
+  .readout div{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink-2)}
+  .readout b{color:var(--ink);font-family:var(--mono);text-align:right}
+  .readout [data-flag="true"]{color:var(--amber-hi)}
+  .response,.extra .response{font-size:14px;color:var(--teal);overflow-wrap:anywhere}
+  .response:empty{display:none}
+  #chaos-receipt{background:var(--card);padding:13px;border-left:3px solid var(--teal);border-radius:6px;overflow-wrap:anywhere}
+  #chaos-receipt[data-failed="true"]{border-color:var(--amber-hi)}
+  .extra .small-buttons,.tone-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .extra .small-buttons button,.tone-row button{flex:1 0 auto;font-size:13px;min-height:44px}
+  #tone{font-size:14px;min-width:128px}
+  .tone-row{align-items:center;justify-content:space-between;margin:6px 0}
+  #guided-help,#tone-question{color:var(--ink-2)}
+  #choices table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+  #choices th,#choices td{font-size:13px;border-bottom:1px solid var(--line);padding:6px 2px}
+  #choices th:first-child,#choices td:first-child{text-align:left}
+  #choices input{max-width:65px;min-height:40px;padding:5px 2px;color:var(--ink);background:var(--card-2);border:1px solid var(--line-strong);font-size:16px;border-radius:6px;text-align:center}
+  #progress{height:6px;display:block;background:var(--card-2);border-radius:4px;margin:14px 0}
+  #progress i{height:100%;display:block;background:var(--teal);border-radius:4px}
+  #around{display:flex;gap:6px;flex-wrap:wrap;min-height:24px;color:var(--ink-2);font-size:13px}
+  #around button{color:var(--teal);border-radius:22px;background:var(--teal-dim);border:none;min-height:38px;padding:2px 12px}
+  .stem.missing meter{opacity:.35}
+  .stem input{min-height:36px;touch-action:pan-y}
+  .stem label{font-size:14px}
+  .stem output{font:13px var(--mono)}
+  .stem{margin-top:13px;scroll-margin-top:85px}
+  .stem input:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+  .small-buttons .chip-btn{white-space:normal}
+  .metric-v{overflow-wrap:anywhere}
+  .law-title{line-height:1.25}
+  #audible-choice{margin:8px 0}
+  .card .chip-btn{white-space:normal}
+  #notice{padding:10px 14px;border-radius:10px;background:#412614;color:#ffdfa6;font-size:14px}
+  @media(max-width:380px){
+    .status-cluster{gap:4px}.pill{font-size:10px;padding:5px 7px}.topbar{padding-inline:9px}
+    .brand-sub{font-size:10px}.brand{gap:6px}.section-label,.section-meta{letter-spacing:0}
+    .law-top{gap:6px}.law-title{font-size:17px}.law-badge{font-size:10px;padding:5px}
+    .metric-kv{flex-wrap:wrap}.chart-head,.section-head{flex-wrap:wrap;gap:6px}
+    .meter-box{padding-inline:6px}.meter-box .meter-num{font-size:14px}
+    .meters-grid .meter-num span{display:block}
+    .presets-grid .chip-btn{font-size:13px}
+  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -902,7 +956,7 @@
       </div>
     </div>
     <div class="status-cluster">
-      <span id="hdr-src" class="pill src-BIG">BIG</span>
+      <span id="hdr-src" class="pill neutral">—</span>
       <span id="hdr-conn" class="pill offline"><span class="dot"></span><span id="hdr-conn-txt">SYNC</span></span>
     </div>
   </header>
@@ -913,6 +967,8 @@
   </div>
 
   <main>
+    <div id="link-info" data-idle="true"><span id="link-state">Waiting for QNX…</span><strong id="block-count"></strong></div>
+    <div id="notice" role="status" hidden></div>
     <!-- 1. MIX -->
     <section id="screen-mix" class="screen active" aria-label="Mix">
       <div class="section-head">
@@ -977,24 +1033,40 @@
       <div class="meters-strip">
         <div class="meter-box">
           <div class="meter-lbl">Input</div>
-          <div id="m-in" class="meter-num">−30.1 <span style="font-size:11px;color:var(--muted)">dBFS</span></div>
-          <div class="meter-track"><div id="bar-in" class="meter-fill in" style="width:50%"></div></div>
+          <div id="m-in" class="meter-num">—</div>
+          <div class="meter-track"><div id="bar-in" class="meter-fill in" style="width:0%"></div></div>
         </div>
         <div class="meter-box">
           <div class="meter-lbl">Output</div>
-          <div id="m-out" class="meter-num">−24.0 <span style="font-size:11px;color:var(--muted)">dBFS</span></div>
-          <div class="meter-track"><div id="bar-out" class="meter-fill out" style="width:60%"></div></div>
+          <div id="m-out" class="meter-num">—</div>
+          <div class="meter-track"><div id="bar-out" class="meter-fill out" style="width:0%"></div></div>
         </div>
         <div class="meter-box">
           <div class="meter-lbl">Limiter GR</div>
-          <div id="m-gr" class="meter-num">0.0 <span style="font-size:11px;color:var(--muted)">dB</span></div>
+          <div id="m-gr" class="meter-num">—</div>
           <div class="meter-track"><div id="bar-gr" class="meter-fill gr" style="width:0%"></div></div>
         </div>
       </div>
       <div class="card extra">
         <label><input type="checkbox" id="multitrack"> Mix by sound type · live</label>
         <p id="multi-status" role="status">Waiting for guest</p>
+        <div id="selector" hidden>
+          <div id="around" aria-label="Jump to a sound estimate"></div>
+          <div class="small-buttons">
+            <button id="show-all" class="chip-btn">Adjust 20 sounds</button>
+          </div>
+        </div>
         <div id="stems" hidden></div>
+      </div>
+      <div class="card extra">
+        <strong>My mix</strong>
+        <p>Save the current faders in this browser and bring them back in another scene.</p>
+        <div class="small-buttons">
+          <button class="chip-btn" id="store-mix">Save mix</button>
+          <button class="chip-btn" id="load-mix" hidden>Recall mix</button>
+          <button class="chip-btn" id="forget-mix" hidden>Delete</button>
+        </div>
+        <p id="mix-response" class="response" role="status"></p>
       </div>
       <div class="card extra">
         <label><input type="checkbox" id="horn"> Experimental car horn override</label>
@@ -1005,71 +1077,83 @@
     <!-- 2. LAWS -->
     <section id="screen-laws" class="screen" aria-label="Three Laws">
       <div class="section-head">
-        <span class="section-label">Safety invariants</span>
-        <span class="section-meta">Enforced in C + QNX</span>
+        <span class="section-label">Guest counters</span>
+        <span class="section-meta">Since service start</span>
       </div>
 
       <div id="law-card-1" class="card law-card">
         <div class="law-top">
           <div>
             <div class="law-kicker">Law 1 · Continuity</div>
-            <div class="law-title">Never silent</div>
+            <div class="law-title">Keep audio moving</div>
           </div>
-          <span id="law1-badge" class="law-badge">PASS</span>
+          <span id="law1-badge" class="law-badge">—</span>
         </div>
         <div class="law-metrics">
           <div class="metric-kv">
-            <span class="metric-k">Silent blocks</span>
-            <span id="law1-silent" class="metric-v">0</span>
+            <span class="metric-k">Zero blocks</span>
+            <span id="law1-silent" class="metric-v">—</span>
           </div>
           <div class="metric-kv">
             <span class="metric-k">Active source</span>
-            <span id="law1-src" class="metric-v">BIG</span>
+            <span id="law1-src" class="metric-v">—</span>
           </div>
         </div>
       </div>
 
+      <div class="card extra readout">
+        <div><span>Intervals over 12 ms</span><b id="law-slow">—</b></div>
+        <div><span>Held inputs</span><b id="law-holds">—</b></div>
+        <div><span>Transmission drops</span><b id="law-drops">—</b></div>
+        <p>Quiet input and a deliberate mute also count as zero blocks. The timing test checks the spacing separately.</p>
+      </div>
       <div id="law-card-2" class="card law-card">
         <div class="law-top">
           <div>
             <div class="law-kicker">Law 2 · Danger override</div>
-            <div class="law-title">Never deaf to danger</div>
+            <div class="law-title">Restore the room</div>
           </div>
-          <span id="law2-badge" class="law-badge">ARMED</span>
+          <span id="law2-badge" class="law-badge">—</span>
         </div>
         <div class="law-metrics">
           <div class="metric-kv">
-            <span class="metric-k">Alarms passed</span>
-            <span id="law2-alarms" class="metric-v">0</span>
+            <span class="metric-k">Detector openings</span>
+            <span id="law2-alarms" class="metric-v">—</span>
           </div>
           <div class="metric-kv">
-            <span class="metric-k">Last alarm</span>
-            <span id="law2-last" class="metric-v sm">None yet</span>
+            <span class="metric-k">Last detection</span>
+            <span id="law2-last" class="metric-v sm">—</span>
           </div>
         </div>
       </div>
 
+      <div class="card extra readout">
+        <div><span>Blocks with override</span><b id="law-open">—</b></div>
+        <div><span>Missing monitor result</span><b id="law-missing">—</b></div>
+        <p>Openings include unclassified tones. A missing result restores the stereo room. These counts can’t show how many real warnings went undetected.</p>
+      </div>
       <div id="law-card-3" class="card law-card">
         <div class="law-top">
           <div>
             <div class="law-kicker">Law 3 · Peak ceiling</div>
-            <div class="law-title">Never too loud</div>
+            <div class="law-title">Limit digital peaks</div>
           </div>
-          <span id="law3-badge" class="law-badge">BOUNDED</span>
+          <span id="law3-badge" class="law-badge">—</span>
         </div>
         <div class="law-metrics">
           <div class="metric-kv">
             <span class="metric-k">Peak vs ceiling</span>
-            <span id="law3-peak" class="metric-v sm">−8.2 / −6.0 dBFS</span>
+            <span id="law3-peak" class="metric-v sm">—</span>
           </div>
           <div class="metric-kv">
-            <span class="metric-k">Attacks clamped</span>
-            <span id="law3-clamped" class="metric-v">0</span>
+            <span class="metric-k">Limited blocks</span>
+            <span id="law3-clamped" class="metric-v">—</span>
           </div>
         </div>
+        <p class="explain">The digital ceiling cannot predict the sound level at your ear.</p>
         <div class="ceiling-bar-wrap">
           <div class="ceiling-track">
-            <div id="law3-bar" class="ceiling-fill" style="width:72%"></div>
+            <div id="law3-bar" class="ceiling-fill" style="width:0%"></div>
             <div id="law3-ceil-mark" class="ceiling-marker" style="left:90%"></div>
           </div>
         </div>
@@ -1086,16 +1170,16 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:13px;color:var(--ink-2);font-weight:600;">Active rung</span>
-          <span id="timing-ladder-txt" style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--teal);">BIG · Aurchestra 1.9M</span>
+          <span id="timing-ladder-txt" style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--teal);">—</span>
         </div>
         <div class="ladder-row">
-          <div id="step-BIG" class="ladder-step step-BIG active">
+          <div id="step-BIG" class="ladder-step step-BIG">
             <div class="ladder-name">BIG</div>
-            <div class="ladder-desc">1.9M · ~12.3 dB</div>
+            <div class="ladder-desc">Main model</div>
           </div>
           <div id="step-SMALL" class="ladder-step step-SMALL">
             <div class="ladder-name">SMALL</div>
-            <div class="ladder-desc">0.5M · ~10.8 dB</div>
+            <div class="ladder-desc">Backup model</div>
           </div>
           <div id="step-RAW" class="ladder-step step-RAW">
             <div class="ladder-name">RAW</div>
@@ -1107,12 +1191,13 @@
       <div class="card">
         <div class="spark-stats">
           <div>
-            <div class="section-label" style="margin-bottom:3px;">Per-block slack (last 10 s)</div>
-            <div id="slack-now" class="spark-big">3.42 ms</div>
+            <div class="section-label" style="margin-bottom:3px;">Output work budget left</div>
+            <div id="slack-now" class="spark-big">—</div>
           </div>
-          <div id="slack-min" class="spark-sub">min 2.80 ms</div>
+          <div id="slack-min" class="spark-sub">—</div>
         </div>
-        <svg id="spark-svg" class="chart-svg" viewBox="0 0 340 120" aria-label="Per-block timing slack sparkline">
+        <p class="explain">Latest 20 output blocks. Each value is 6 ms minus time spent in the output stage. Wake-up delay is reported separately.</p>
+        <svg id="spark-svg" class="chart-svg" viewBox="0 0 340 120" aria-label="Last 20 output work budgets">
           <defs>
             <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.32"/>
@@ -1127,20 +1212,28 @@
       </div>
 
       <div class="section-head">
-        <span class="section-label">Deadline misses</span>
-        <span class="section-meta">Guest vs host fault isolation</span>
+        <span class="section-label">Output timing</span>
+        <span class="section-meta">Since service start</span>
       </div>
       <div class="miss-grid">
         <div class="miss-card">
-          <div class="metric-k">AI late</div>
-          <div id="miss-ai" class="miss-num">0</div>
-          <div class="slider-sub">Guest AI overrun</div>
+          <div class="metric-k">Main missed</div>
+          <div id="miss-ai" class="miss-num">—</div>
+          <div class="slider-sub">Main estimate unavailable</div>
         </div>
         <div class="miss-card">
-          <div class="metric-k">Host stalls</div>
-          <div id="miss-host" class="miss-num">0</div>
-          <div class="slider-sub">Mac bridge jitter</div>
+          <div class="metric-k">Input stalls</div>
+          <div id="miss-host" class="miss-num">—</div>
+          <div class="slider-sub">Input unavailable</div>
         </div>
+      </div>
+      <div class="card extra readout">
+        <div><span>Largest output interval</span><b id="largest-gap">—</b></div>
+        <div><span>Intervals over 12 ms</span><b id="miss-periods">—</b></div>
+        <div><span>Blocked output ticks</span><b id="miss-blocked">—</b></div>
+        <div><span>Late timer ticks</span><b id="miss-timer">—</b></div>
+        <div><span>Worker restarts</span><b id="worker-restarts">—</b></div>
+        <p>One audio block is 6 ms. These readings describe the guest. Bluetooth and speaker delay are separate.</p>
       </div>
     </section>
 
@@ -1151,10 +1244,12 @@
         <span class="section-meta">Tap twice to confirm</span>
       </div>
 
+      <p class="explain">Use a generated scene at low volume. Sirens and loudness tests can be startling. A second tap sends a real fault to this QNX guest.</p>
+      <div id="chaos-receipt" role="status">Waiting for a stream.</div>
       <div class="chaos-list">
         <button class="chaos-btn" data-chaos="kill_ai">
           <div>
-            <div class="chaos-name">Kill AI</div>
+            <div class="chaos-name">Restart main AI</div>
             <div class="chaos-hint">SIGKILL guest AI · tests Law 1 &amp; supervisor restart</div>
           </div>
           <span class="chaos-tag">Arm</span>
@@ -1169,8 +1264,18 @@
         <button class="chaos-btn" data-chaos="cpu_storm">
           <div>
             <div class="chaos-name">CPU storm (5 s)</div>
-            <div class="chaos-hint">Contention load · BIG → SMALL step-down</div>
+            <div class="chaos-hint">Compete with both models on three cores</div>
           </div>
+          <span class="chaos-tag">Arm</span>
+        </button>
+        <button class="chaos-btn" data-chaos="starve_ai">
+          <div><div class="chaos-name">Starve both models</div>
+            <div class="chaos-hint">5 s of higher priority load · listen for passthrough</div></div>
+          <span class="chaos-tag">Arm</span>
+        </button>
+        <button class="chaos-btn" data-chaos="kill_small">
+          <div><div class="chaos-name">Restart backup AI</div>
+            <div class="chaos-hint">Stop the small worker and verify its replacement</div></div>
           <span class="chaos-tag">Arm</span>
         </button>
         <button class="chaos-btn" data-chaos="loud_attack">
@@ -1198,7 +1303,7 @@
           <div class="event-row">
             <span class="ev-badge ev-info">READY</span>
             <div>
-              <div class="ev-msg">Connected to Earshot telemetry stream. Tap any fault twice to inject.</div>
+              <div class="ev-msg">No event received yet.</div>
               <div class="ev-ts">--:--:--</div>
             </div>
           </div>
@@ -1245,23 +1350,57 @@
         <svg id="nalr-svg" class="chart-svg" viewBox="0 0 340 118" aria-label="NAL-R gain curve"></svg>
       </div>
 
-      <details class="card extra">
+      <details class="card extra" id="listening-check">
         <summary>Personal listening check</summary>
-        <p>Start at low volume with stereo headphones. Twelve quiet tones, one tap at a time. Choose a small lift where you prefer it. Skip any tone. These are uncalibrated preferences, not hearing thresholds or a diagnosis.</p>
-        <strong id="tone-label"></strong>
-        <p><button class="chip-btn" id="softer" aria-label="Tone down 3 dB">−</button>
-        <button class="chip-btn" id="tone">Play tone</button>
-        <button class="chip-btn" id="louder" aria-label="Tone up 3 dB">+</button> <button class="chip-btn" id="skip">Skip</button></p>
-        <div id="answers"><button class="chip-btn" data-pref="0">No lift</button> <button class="chip-btn" data-pref="20">A little</button> <button class="chip-btn" data-pref="35">More</button></div>
-        <p id="choices"></p>
-        <button class="chip-btn active" id="save-fit" disabled>Apply on QNX</button>
-        <button class="chip-btn" id="reset-fit">Start over</button>
+        <p>Use stereo headphones at a low, fixed volume. Six pitches per ear. Tap to play each tone. Skip any you like. This is an uncalibrated preference exercise, with no diagnostic meaning.</p>
+        <div class="small-buttons" role="group" aria-label="Listening check mode">
+          <button id="manual" class="chip-btn active" aria-pressed="true">Choose a lift</button>
+          <button id="guided" class="chip-btn" aria-pressed="false">Guided tones</button>
+        </div>
+        <p id="guided-help" hidden>Answer after each tone. The next one moves down if you hear it and up if you don’t. Only press Play when ready. A pitch you never hear stays at zero. You can edit everything before applying it.</p>
+        <div id="progress"><i></i></div>
+        <strong id="tone-label" role="status"></strong>
+        <div id="playing-tones">
+          <div class="tone-row">
+            <button class="chip-btn" id="softer" aria-label="Tone down 3 dB">−</button>
+            <button class="chip-btn" id="tone">Play tone</button>
+            <button class="chip-btn" id="louder" aria-label="Tone up 3 dB">+</button>
+          </div>
+          <div class="small-buttons" id="answers">
+            <button class="chip-btn" data-pref="0">No lift</button>
+            <button class="chip-btn" data-pref="20">A little</button>
+            <button class="chip-btn" data-pref="35">More</button>
+          </div>
+          <div id="audible-choice" hidden>
+            <p id="tone-question" role="status">Play the tone first.</p>
+            <div class="small-buttons">
+              <button class="chip-btn" id="yes" disabled>I heard it</button>
+              <button class="chip-btn" id="no" disabled>I didn’t</button>
+            </div>
+          </div>
+        </div>
+        <div id="choices"></div>
+        <div class="small-buttons">
+          <button class="chip-btn" id="back-fit">Back</button>
+          <button class="chip-btn" id="skip">Skip</button>
+          <button class="chip-btn" id="reset-fit">Start over</button>
+        </div>
+        <div class="small-buttons">
+          <button class="chip-btn active" id="save-fit" disabled>Apply on QNX</button>
+          <button class="chip-btn" id="store-fit" disabled>Save on device</button>
+        </div>
+        <div class="small-buttons">
+          <button class="chip-btn" id="read-fit" hidden>Load saved settings</button>
+          <button class="chip-btn" id="forget-fit" hidden>Forget settings</button>
+        </div>
+        <p class="response" role="status" id="fit-response"></p>
+        <p>Only Apply sends these values to QNX. Other connected controllers can see them. Save is optional and stores just the 12 settings in this browser. No microphone is used.</p>
       </details>
       <div class="section-head">
         <span class="section-label">Empathy comparison</span>
         <span class="section-meta">Clarity MSBG</span>
       </div>
-      <p style="font-size:13px;color:var(--muted)">Controls the matching recorded scene in the Mac comparison player. Simulation only.</p>
+      <p style="font-size:13px;color:var(--muted)">Start make compare on the Mac for this recorded comparison. The live mix is unchanged. Simulation only.</p>
       <div class="empathy-grid" role="group" aria-label="Empathy mode">
         <button class="empathy-btn" data-mode="normal">
           <span>Normal hearing</span>
@@ -1375,7 +1514,7 @@
     if (v <= -60) return "−∞" + suffix;
     const rounded = Math.round(v * 10) / 10;
     const sign = rounded > 0 ? "+" : rounded < 0 ? "−" : "";
-    const abs = Math.abs(rounded).toFixed(Number.isInteger(rounded) ? 1 : 1);
+    const abs = Math.abs(rounded).toFixed(1);
     return sign + abs + suffix;
   };
   const fmtSigned = (v) => {
@@ -1394,12 +1533,17 @@
   // Tab navigation
   function setTab(tabName) {
     if (!["mix", "laws", "timing", "chaos", "fit"].includes(tabName)) tabName = "mix";
+    if(state.tab!==tabName){
+      stopTone();clearArmed();
+      if(state.tab)window.scrollTo({top:0,behavior:"auto"});
+    }
     state.tab = tabName;
     document.querySelectorAll(".screen").forEach((el) => {
       el.classList.toggle("active", el.id === "screen-" + tabName);
     });
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === tabName);
+      btn.setAttribute("aria-current",btn.dataset.tab===tabName?"page":"false");
     });
     if (tabName === "fit") {
       renderFitCharts();
@@ -1409,70 +1553,104 @@
   }
 
   document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    btn.addEventListener("click",()=>{
+      setTab(btn.dataset.tab);
+      try{history.replaceState(null,"","#"+btn.dataset.tab)}catch{}
+    });
   });
 
   // WebSocket client
   let ws = null;
   let reconnectTimer = null;
 
+  let lastStats=null, lastUpdate=0, trial=null, pendingMix=null;
+  const mixKey="earshot-faders-v1";
+  const msg=(id,line)=>{const el=$(id);if(el.textContent!==line)el.textContent=line};
+  const disableControls=(disabled)=>{
+    document.querySelectorAll("[data-preset],[data-quick],#slider-voice,#slider-rest,#stems input,#multitrack,#horn,[data-profile],[data-mode],#store-mix,#load-mix").forEach(e=>e.disabled=disabled);
+    if(disabled)$("reference-fit").disabled=true;
+    enableCheck();
+  };
   function setConnStatus(ok) {
-    state.connected = ok;
-    const el = $("hdr-conn");
-    const txt = $("hdr-conn-txt");
-    el.classList.toggle("live", ok);
-    el.classList.toggle("offline", !ok);
-    txt.textContent = ok ? "LIVE" : "RETRY";
+    const old=state.connected;
+    state.connected=ok;
+    $("hdr-conn").classList.toggle("live",ok);
+    $("hdr-conn").classList.toggle("offline",!ok);
+    msg("hdr-conn-txt",ok ? "LINK" : "RETRY");
+    if(old!==ok||!ok)disableControls(!ok);
+    if(ok){$("notice").hidden=true;return}
+    clearArmed();trial=null;lastStats=null;lastReceipt="";
+    if(pendingFit){pendingFit=null;msg("fit-response","Connection lost. The change is unconfirmed.")}
+    if(pendingMix){pendingMix=null;msg("mix-response","Connection lost. Check the faders after reconnecting.")}
+    msg("link-state","Waiting for QNX…");msg("block-count","");
+    $("link-info").dataset.idle="true";
+    msg("hdr-src","—");$("hdr-src").className="pill neutral";
+    $("safety-banner").classList.remove("active");$("tab-btn-laws").classList.remove("alert-dot");
+    for(const id of ["law-card-1","law-card-2","law-card-3"])$(id).classList.remove("safety-flash");
+    for(const id of ["BIG","SMALL","RAW"])$("step-"+id).classList.remove("active");
+    for(const id of ["law1-badge","law1-silent","law1-src","law2-badge","law2-last","law2-alarms",
+                      "law3-badge","law3-peak","law3-clamped","m-in","m-out","m-gr","miss-ai","miss-host",
+                      "law-slow","law-drops","law-holds","law-open","law-missing","miss-blocked","miss-periods",
+                      "largest-gap","miss-timer","worker-restarts","timing-ladder-txt"])msg(id,"—");
+    for(const id of ["bar-in","bar-out","bar-gr","law3-bar"])$(id).style.width="0";
+    $("stems").hidden=$("selector").hidden=true;
+    $("around").replaceChildren();shownSounds="";
+    state.slackHistory=[];renderSparkline();
+    msg("multi-status","Waiting for guest");msg("chaos-receipt","Connection unavailable. No command will be queued.");
+    document.querySelectorAll("[data-chaos]").forEach(b=>b.disabled=true);
   }
-
   function sendMsg(obj) {
-    if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify(obj));
+    if(state.connected && lastStats && ws?.readyState===WebSocket.OPEN && Date.now()-lastUpdate<3200) {
+      ws.send(JSON.stringify(obj));return true;
     }
+    msg("notice","Waiting for QNX. No command sent.");$("notice").hidden=false;
+    return false;
   }
-
   function connectWS() {
-    if (!location.host) return;
-    const proto = location.protocol === "https:" ? "wss:" : "ws:";
-    const url = proto + "//" + location.host + location.pathname.replace(/[^/]*$/, "") + "ws";
-    try {
-      ws = new WebSocket(url);
-    } catch (_) {
-      scheduleReconnect();
-      return;
-    }
-
-    ws.onopen = () => {
-      setConnStatus(true);
-    };
-
-    ws.onmessage = (ev) => {
-      try {
-        const msg = JSON.parse(ev.data);
-        if (msg.t === "stats") {
-          applyStats(msg);
-        } else if (msg.t === "event") {
-          pushEvent(msg);
+    if(!location.host||ws&&ws.readyState<2)return;
+    const proto=location.protocol==="https:"?"wss:":"ws:";
+    const url=proto+"//"+location.host+location.pathname.replace(/[^/]*$/,"")+"ws";
+    let socket;
+    try {socket=ws=new WebSocket(url)}
+    catch {scheduleReconnect();return}
+    lastUpdate=Date.now();
+    socket.onmessage=(ev)=>{
+      if(socket!==ws)return;
+      let packet;
+      try{packet=JSON.parse(ev.data)}catch{return}
+      if(packet.t==="stats"){
+        if(packet.engine!=="onnxruntime"||packet.pipeline!=="core_real"||packet.safety_engine!=="core_real"){
+          if(!packet.mock){
+            setConnStatus(false);msg("notice","Waiting for the full QNX runtime.");$("notice").hidden=false;return;
+          }
         }
-      } catch (_) {}
+        lastUpdate=Date.now();
+        lastStats=packet;
+        if(!state.connected)setConnStatus(true);
+        applyStats(packet);
+      }else if(packet.t==="event"){
+        pushEvent(packet);
+        if(packet.msg?.startsWith("Rejected")){
+          msg("notice","QNX declined that request. Showing the last reported settings.");$("notice").hidden=false;
+          if(trial)finishTrial("QNX did not accept the fault.",true);
+        }
+      }
     };
-
-    ws.onclose = () => {
-      setConnStatus(false);
-      scheduleReconnect();
+    socket.onclose=()=>{
+      if(ws!==socket)return;
+      setConnStatus(false);scheduleReconnect();
     };
-    ws.onerror = () => {
-      try { ws.close(); } catch (_) {}
-    };
+    socket.onerror=()=>socket.close();
   }
-
-  function scheduleReconnect() {
-    if (reconnectTimer) return;
-    reconnectTimer = setTimeout(() => {
-      reconnectTimer = null;
-      connectWS();
-    }, 1200);
+  function scheduleReconnect(){
+    if(reconnectTimer)return;
+    reconnectTimer=setTimeout(()=>{reconnectTimer=null;connectWS()},1500);
   }
+  setInterval(()=>{
+    if(ws&&ws.readyState<2&&Date.now()-lastUpdate>3600){
+      setConnStatus(false);ws.close();
+    }
+  },1000);
 
   const stemLabels = ["Alarm clock","Baby cry","Birds","Car horn","Cat","Rooster","Typing","Crickets","Dog","Door knock","Breaking glass","Gunshot","Hammer","Music","Ocean","Singing","Siren","Speech","Thunderstorm","Toilet flush"];
   const stemRows = stemLabels.map((name,index) => {
@@ -1489,63 +1667,303 @@
         input.value=gain;
         output.textContent=fmtDb(gain);
       }
-      meter.value=level;
+      meter.value=level??-80;
+      meter.setAttribute("aria-valuetext",level===null?"Unavailable":level.toFixed(1)+" dBFS");
+      input.setAttribute("aria-valuetext",output.textContent);
+      box.classList.toggle("missing",level===null);
     };
   });
   for(const [id,t] of [["multitrack","tracks"],["horn","horn"]]){
     $(id).onchange=()=>sendMsg({t,value:$(id).checked?"on":"off"});
   }
-  let choices=[],toneCtx,source,toneLevel=-46;
-  function drawCheck(){
-    const n=choices.length;
-    $("tone-label").textContent=n===12?"Ready to apply":(n<6?"Left":"Right")+" ear · "+NALR_FREQS[n%6]+" Hz · "+(n+1)+"/12";
-    $("tone").disabled=$("skip").disabled=n===12;
-    $("tone").textContent="Play · "+toneLevel+" dBFS";
-    $("louder").disabled=n===12||toneLevel>=-34;
-    $("softer").disabled=n===12||toneLevel<=-70;
-    $("save-fit").disabled=n!==12;
-    $("answers").hidden=n===12;
-    $("choices").textContent=choices.map(x=>x===0?"–":x===20?"+":"++").join("  ");
-  }
-  function choose(x){ if(source)source.stop(); if(choices.length<12)choices.push(x); drawCheck(); }
-  $("softer").onclick=()=>{toneLevel=Math.max(-70,toneLevel-3);drawCheck()};
-  $("louder").onclick=()=>{toneLevel=Math.min(-34,toneLevel+3);drawCheck()};
-  $("tone").onclick=async()=>{
-    if(source)source.stop();
-    toneCtx??=new AudioContext();
-    await toneCtx.resume();
-    const t=toneCtx.currentTime,osc=toneCtx.createOscillator(),g=toneCtx.createGain(),pan=toneCtx.createStereoPanner();
-    osc.frequency.value=NALR_FREQS[choices.length%6];pan.pan.value=choices.length<6?-1:1;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(10**(toneLevel/20),t+.035);
-    g.gain.setValueAtTime(10**(toneLevel/20),t+.39);g.gain.linearRampToValueAtTime(0,t+.44);
-    osc.connect(g).connect(pan).connect(toneCtx.destination);osc.start(t);osc.stop(t+.45);source=osc;
+  let choices=[],responses=[],guided=false,toneCtx,source,toneLevel=-46;
+  let answered=false,attempts=[],toneToken=0,pendingFit=null;
+  const fitKey="earshot-preferences-v1";
+  const getSaved=(key)=>{
+    try{return JSON.parse(localStorage.getItem(key))}catch{return null}
   };
+  const putSaved=(key,data)=>{
+    try{if(data)localStorage.setItem(key,JSON.stringify(data));else localStorage.removeItem(key);return true}
+    catch{return false}
+  };
+  const validBands=a=>Array.isArray(a)&&a.length===12&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=45);
+  function stopTone(){
+    ++toneToken;
+    if(source){source.onended=null;source.stop();source.disconnect();source=null}
+    answered=false;
+    $("yes").disabled=$("no").disabled=true;
+    $("tone-question").textContent="Play a tone to answer.";
+  }
+  function enableCheck(){
+    const ready=validBands(choices);
+    $("save-fit").disabled=!ready||!state.connected||!!pendingFit;
+    $("store-fit").disabled=!ready;
+    $("read-fit").hidden=$("forget-fit").hidden=!validBands(getSaved(fitKey));
+  }
+  function drawCheck(){
+    const n=choices.length,done=n===12;
+    const label=(n<6?"Left":"Right")+" ear · "+NALR_FREQS[n%6]+" Hz · "+(n+1)+"/12";
+    $("tone-label").textContent=done?"Review your settings":label;
+    $("tone").textContent="Play · "+toneLevel+" dBFS";
+    $("playing-tones").hidden=done;
+    $("tone").disabled=$("skip").disabled=done;
+    $("back-fit").disabled=n===0&&!attempts.length;
+    $("louder").disabled=done||toneLevel>=-34;
+    $("softer").disabled=done||toneLevel<=-70;
+    $("softer").hidden=$("louder").hidden=guided;
+    $("answers").hidden=guided;
+    $("audible-choice").hidden=$("guided-help").hidden=!guided;
+    $("progress").firstElementChild.style.width=100*n/12+"%";
+    for(const id of ["manual","guided"]){
+      const on=guided===(id==="guided");
+      $(id).setAttribute("aria-pressed",String(on));$(id).classList.toggle("active",on);
+    }
+    const el=$("choices");
+    el.replaceChildren();
+    if(!done){
+      if(n)el.textContent=n+" of 12 complete";
+      enableCheck();return;
+    }
+    const explanation=document.createElement("p");
+    explanation.textContent=(guided?"Suggestions use the relative levels you heard. Skipped or unanswered bands start at zero. ":"")+
+      "Edit the fitting inputs below, from 0 to 45. Zero asks for no extra emphasis. These are preferences, not measured hearing loss.";
+    el.append(explanation);
+    const table=document.createElement("table");
+    table.innerHTML="<thead><tr><th>Hz</th><th>Left</th><th>Right</th></tr></thead>";
+    const body=table.createTBody();
+    NALR_FREQS.forEach((hz,i)=>{
+      const row=body.insertRow();
+      row.insertCell().textContent=hz;
+      for(const j of [i,i+6]){
+        const input=document.createElement("input");
+        Object.assign(input,{type:"number",inputMode:"numeric",min:0,max:45,step:1,value:choices[j]});
+        input.setAttribute("aria-label",(j<6?"Left":"Right")+" "+hz+" Hz setting");
+        input.oninput=()=>{choices[j]=input.valueAsNumber;enableCheck()};
+        row.insertCell().append(input);
+      }
+    });
+    el.append(table);enableCheck();
+  }
+  function clearCurrent(){
+    stopTone();toneLevel=-46;attempts=[];
+    $("fit-response").textContent="";
+  }
+  function choose(x,level=null){
+    if(choices.length>=12)return;
+    clearCurrent();
+    responses.push(level);
+    choices.push(x);
+    if(guided&&choices.length===12){
+      const heard=responses.filter(Number.isFinite);
+      // An uncalibrated exercise. Compare within this session only. Never map
+      // the phone's volume setting to an audiometric hearing-loss threshold.
+      const baseline=heard.length?Math.min(...heard):0;
+      choices=responses.map(v=>v===null?0:Math.min(24,v-baseline));
+    }
+    drawCheck();
+  }
+  function answer(heard){
+    if(!guided||!answered||choices.length>=12)return;
+    stopTone();
+    attempts.push({level:toneLevel,heard});
+    const audible=attempts.filter(a=>a.heard).map(a=>a.level);
+    const quiet=attempts.filter(a=>!a.heard).map(a=>a.level);
+    const low=Math.max(-76,...quiet),high=Math.min(-28,...audible);
+    if(attempts.length>=5 || high-low<=3 || (!heard&&toneLevel===-34) || (heard&&toneLevel===-70)){
+      choose(0,audible.length?high:null);return;
+    }
+    toneLevel=quiet.length&&audible.length?low+3*Math.floor((high-low)/6):
+      clamp(toneLevel+(heard?-6:6),-70,-34);
+    drawCheck();
+  }
+  $("yes").onclick=()=>answer(true);
+  $("no").onclick=()=>answer(false);
+  $("softer").onclick=()=>{stopTone();toneLevel=Math.max(-70,toneLevel-3);drawCheck()};
+  $("louder").onclick=()=>{stopTone();toneLevel=Math.min(-34,toneLevel+3);drawCheck()};
+  $("tone").onclick=async()=>{
+    if(choices.length>=12||document.hidden)return;
+    stopTone();
+    const token=toneToken;
+    try{
+      toneCtx??=new AudioContext();
+      await toneCtx.resume();
+      if(token!==toneToken||document.hidden||state.tab!=="fit")return;
+      const t=toneCtx.currentTime,osc=toneCtx.createOscillator(),g=toneCtx.createGain(),pan=toneCtx.createStereoPanner();
+      osc.frequency.value=NALR_FREQS[choices.length%6];pan.pan.value=choices.length<6?-1:1;
+      const amplitude=10**(toneLevel/20);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amplitude,t+.035);
+      g.gain.setValueAtTime(amplitude,t+.39);g.gain.linearRampToValueAtTime(0,t+.44);
+      osc.connect(g).connect(pan).connect(toneCtx.destination);
+      $("tone-question").textContent="Playing…";
+      osc.onended=()=>{
+        osc.disconnect();g.disconnect();pan.disconnect();
+        if(token!==toneToken)return;
+        source=null;answered=true;
+        $("yes").disabled=$("no").disabled=false;
+        $("tone-question").textContent="Did you hear it? You can replay it.";
+      };
+      osc.start(t);osc.stop(t+.45);source=osc;
+    }catch{stopTone();$("fit-response").textContent="Audio is unavailable. Use the manual settings instead."}
+  };
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){stopTone();clearArmed()}});
+  $("listening-check").addEventListener("toggle",()=>{if(!$("listening-check").open)stopTone()});
   document.querySelectorAll("[data-pref]").forEach(b=>b.onclick=()=>choose(+b.dataset.pref));
   $("skip").onclick=()=>choose(0);
-  $("reset-fit").onclick=()=>{if(source)source.stop();choices=[];drawCheck()};
-  $("save-fit").onclick=()=>{if(choices.length===12)sendMsg({t:"fit",profile:"personal "+choices.join(" ")})};
+  $("back-fit").onclick=()=>{
+    if(!attempts.length){choices.pop();responses.pop()}
+    clearCurrent();drawCheck();
+  };
+  function startCheck(which){
+    clearCurrent();choices=[];responses=[];guided=which;drawCheck();
+  }
+  $("manual").onclick=()=>{if(guided)startCheck(false)};
+  $("guided").onclick=()=>{if(!guided)startCheck(true)};
+  $("reset-fit").onclick=()=>startCheck(guided);
+  $("store-fit").onclick=()=>{
+    if(!validBands(choices))return;
+    $("fit-response").textContent=putSaved(fitKey,choices)?"Saved on this device.":"Storage is unavailable.";
+    enableCheck();
+  };
+  $("forget-fit").onclick=()=>{
+    $("fit-response").textContent=putSaved(fitKey,null)?"Deleted the saved settings.":"Storage is unavailable.";
+    enableCheck();
+  };
+  $("read-fit").onclick=()=>{
+    const stored=getSaved(fitKey);
+    if(validBands(stored)){
+      clearCurrent();guided=false;choices=stored;responses=Array(12).fill(null);
+      drawCheck();$("fit-response").textContent="Loaded for review. Apply to send to QNX.";
+    }else enableCheck();
+  };
+  $("save-fit").onclick=()=>{
+    if(!validBands(choices)||pendingFit)return;
+    if(sendMsg({t:"fit",profile:"personal "+choices.join(" ")})){
+      pendingFit={bands:choices.slice(),end:Date.now()+3000};
+      $("fit-response").textContent="Waiting for the guest to confirm…";enableCheck();
+    }
+  };
   drawCheck();
   function displayPersonal(bands){
     const left=bands.slice(0,6),right=bands.slice(6);
     const expand=a=>[...a.slice(0,4),(a[3]+a[4])/2,a[4],a[5],a[5]];
-    const curve=a=>a.map((v,i)=>Math.max(0,.05*(a[1]+a[2]+a[3])+.31*v+[-17,-8,1,-1,-2,-2][i]));
+    const curve=a=>!a.some(x=>x>0)?a.map(()=>0):a.map((v,i)=>Math.max(0,.05*(a[1]+a[2]+a[3])+.31*v+[-17,-8,1,-1,-2,-2][i]));
     PROFILES.personal={label:"Personal",left_hl:expand(left),right_hl:expand(right),nalr_l:curve(left),nalr_r:curve(right)};
   }
 
   // Apply stats (~10 Hz)
-  function applyStats(s) {
-    const src = s.src || "BIG";
-    const hdrSrc = $("hdr-src");
-    hdrSrc.textContent = src;
-    hdrSrc.className = "pill src-" + src;
+  function validMix(m){
+    return !!m&&Array.isArray(m.gains)&&m.gains.length===20&&[...m.gains,m.rest].every(x=>Number.isFinite(x)&&x>=-60&&x<=12)
+      &&typeof m.multi==="boolean";
+  }
+  function mixControls(){
+    $("load-mix").hidden=$("forget-mix").hidden=!validMix(getSaved(mixKey));
+  }
+  $("store-mix").onclick=()=>{
+    if(!lastStats)return;
+    const m={multi:!!lastStats.tracks,gains:lastStats.gains.slice(),rest:lastStats.g_rest_db};
+    msg("mix-response",validMix(m)&&putSaved(mixKey,m)?"Saved the latest confirmed levels here.":"Cannot save these settings.");
+    mixControls();
+  };
+  $("forget-mix").onclick=()=>{
+    msg("mix-response",putSaved(mixKey,null)?"Deleted the saved mix.":"Storage is unavailable.");
+    mixControls();
+  };
+  $("load-mix").onclick=()=>{
+    const m=getSaved(mixKey);
+    if(!validMix(m)||!lastStats){mixControls();return}
+    const changed=m.gains.map((v,i)=>i).filter(i=>i!==17&&m.gains[i]!==
+        (lastStats.g_rest_db!==m.rest ? m.rest : lastStats.gains[i]));
+    if(!sendMsg({t:"set",g_voice_db:m.gains[17],g_rest_db:m.rest}))return;
+    for(const i of changed)sendMsg({t:"tracks",value:i+" "+m.gains[i]});
+    sendMsg({t:"tracks",value:m.multi?"on":"off"});
+    pendingMix={...m,end:Date.now()+4200};msg("mix-response","Confirming all 20 levels…");
+  };
+  mixControls();
+  function confirmSettings(s) {
+    if(pendingFit){
+      const ok=s.profile==="personal"&&pendingFit.bands.every((v,i)=>s.bands?.[i]===v);
+      if(ok||Date.now()>pendingFit.end){
+        pendingFit=null;enableCheck();
+        msg("fit-response",ok?"All 12 personal settings confirmed by QNX.":"Settings unconfirmed. Check the connection and try again.");
+      }
+    }
+    if(pendingMix){
+      const ok=s.g_rest_db===pendingMix.rest&&!!s.tracks===pendingMix.multi&&
+        pendingMix.gains.every((v,i)=>s.gains?.[i]===v);
+      if(ok||Date.now()>pendingMix.end){
+        pendingMix=null;
+        msg("mix-response",ok?"Mix confirmed by QNX.":"Mix not fully applied. Check the active faders.");
+      }
+    }
+  }
+  $("show-all").onclick=()=>{
+    state.showAll=!state.showAll;
+    $("stems").hidden=!state.showAll;
+    msg("show-all",state.showAll?"Hide sliders":"Adjust 20 sounds");
+    $("show-all").setAttribute("aria-expanded",String(state.showAll));
+  };
+  let shownSounds="",lastRank=0;
+  function around(s){
+    const now=Date.now();
+    if(now<lastRank+700&&s.streaming&&s.meter_mask)return;
+    lastRank=now;
+    const top=stemLabels.map((name,i)=>({i,name,value:s.meter?.[i]??-120}))
+      .filter(x=>s.streaming&&s.tracks_active&&(s.meter_mask&(1<<x.i))&&x.value>-63)
+      .sort((a,b)=>b.value-a.value).slice(0,3);
+    const signature=top.map(x=>x.i).join(",")||"empty";
+    if(signature===shownSounds||$("around").contains(document.activeElement))return;
+    shownSounds=signature;
+    $("around").replaceChildren();
+    if(!top.length){msg("around","No strong estimates right now");return}
+    for(const {i,name} of top){
+      const b=document.createElement("button");
+      b.textContent=name;
+      b.setAttribute("aria-label","Adjust "+name);
+      b.onclick=()=>{
+        if(!state.showAll)$("show-all").click();
+        $("g"+i).focus({preventScroll:true});
+        $("g"+i).parentNode.scrollIntoView({block:"center"});
+      };
+      $("around").append(b);
+    }
+  }
 
+  function applyStats(s) {
+    confirmSettings(s);
+    const active=!!s.streaming;
+    const src=active ? s.src || "RAW" : "IDLE";
+    msg("hdr-src",src);
+    $("hdr-src").className=active?"pill src-"+src:"pill neutral";
+    msg("hdr-conn-txt",s.mock?"DEMO":active?"LIVE":"LINK");
+    $("link-info").dataset.idle=String(!active);
+    msg("link-state",s.mock?"Simulated data":active?(s.focused?"Voice focus":"Audio flowing"):"Connected · start audio on the Mac");
+    msg("block-count",Number(s.source_blocks??s.blocks??0).toLocaleString("en-US")+" blocks");
     if(s.gains?.length===20&&s.levels?.length===20){
       $("multitrack").checked=!!s.tracks;
       $("horn").checked=!!s.horn;
-      $("stems").hidden=!s.tracks;
-      $("multi-status").textContent=s.focused?"Voice lock · original room feeds the alarm detector":!s.tracks?"Speech and background · turn on for individual controls.":s.tracks_active?"Fast model · more leakage than speech mode. Only active groups show meters. Late results fall back to speech or the room. Background resets other gains.":"Waiting for guided estimates. Backup audio uses the two main sliders.";
-      stemRows.forEach((render,i)=>render(s.gains[i],s.levels[i]));
+      $("selector").hidden=!s.tracks;
+      $("stems").hidden=!s.tracks||!state.showAll;
+      msg("multi-status",s.focused?"Voice focus · the detector hears the original room.":!s.tracks?
+        "Speech and background · enable for individual controls.":!active?"Ready for an audio stream.":s.tracks_active?
+        "Loudest estimates · tap to adjust. Sounds can leak across tracks.":"Waiting for the 20-track model.");
+      if(s.tracks){
+        around(s);
+        const mask=Number(s.meter_mask??0);
+        stemRows.forEach((render,i)=>render(s.gains[i],active&&s.tracks_active&&(mask&(1<<i))?s.meter[i]:null));
+      }
     }
+    updateTrial(s);
+    const counts={
+      "law-slow":s.intervals_over_12ms,"law-holds":s.host_repeats,"law-drops":s.tx_drops,
+      "law-open":s.protected_blocks,"law-missing":s.safety_missing,"miss-periods":s.intervals_over_12ms,
+      "miss-blocked":s.blocked_ticks,"miss-timer":s.late_ticks
+    };
+    for(const [id,value] of Object.entries(counts)){
+      msg(id,Number.isFinite(value)?value.toLocaleString("en-US"):"—");
+      $(id).dataset.flag=String(id!=="law-open"&&value>0);
+    }
+    msg("worker-restarts",(s.restarts??0)+" main · "+(s.small_restarts??0)+" backup");
+    msg("largest-gap",Number.isFinite(s.worst_interval_ms)?s.worst_interval_ms.toFixed(3)+" ms":"—");
     if(s.profile==="personal"&&s.bands?.length===12){
       const key=s.bands.join(",");
       if(state.customKey!==key){displayPersonal(s.bands);state.customKey=key;if(state.profile==="personal")updateFitUI()}
@@ -1568,13 +1986,12 @@
     }
 
     // Live meters
-    const inDb = typeof s.in_dbfs === "number" ? s.in_dbfs : -60;
-    const outDb = typeof s.out_dbfs === "number" ? s.out_dbfs : -60;
-    const grDb = typeof s.gr_db === "number" ? Math.abs(s.gr_db) : 0;
-    $("m-in").innerHTML = fmtSigned(inDb) + ' <span style="font-size:11px;color:var(--muted)">dBFS</span>';
-    $("m-out").innerHTML = fmtSigned(outDb) + ' <span style="font-size:11px;color:var(--muted)">dBFS</span>';
-    $("m-gr").innerHTML = grDb.toFixed(1) + ' <span style="font-size:11px;color:var(--muted)">dB</span>';
-
+    const inDb = active&&typeof s.in_dbfs === "number" ? s.in_dbfs : -60;
+    const outDb = active&&typeof s.out_dbfs === "number" ? s.out_dbfs : -60;
+    const grDb = active&&typeof s.gr_db === "number" ? Math.abs(s.gr_db) : 0;
+    msg("m-in",active?fmtSigned(inDb)+" dBFS":"—");
+    msg("m-out",active?fmtSigned(outDb)+" dBFS":"—");
+    msg("m-gr",active?grDb.toFixed(1)+" dB":"—");
     $("bar-in").style.width = clamp(((inDb + 60) / 60) * 100, 0, 100).toFixed(1) + "%";
     $("bar-out").style.width = clamp(((outDb + 60) / 60) * 100, 0, 100).toFixed(1) + "%";
     $("bar-gr").style.width = clamp((grDb / 24) * 100, 0, 100).toFixed(1) + "%";
@@ -1587,16 +2004,18 @@
     const b1 = $("law1-badge");
     c1.classList.remove("warn", "fail");
     b1.classList.remove("amber", "red");
-    if (silent > 0) {
-      c1.classList.add("fail");
-      b1.classList.add("red");
-      b1.textContent = "FAULT";
+    if(!active){b1.textContent="IDLE"}else if(s.tx_drops>0){
+      c1.classList.add("fail");b1.classList.add("red");b1.textContent="DROPS";
+    }else if(s.intervals_over_12ms>0 || silent>0 || s.host_repeats>0){
+      c1.classList.add("warn");
+      b1.classList.add("amber");
+      b1.textContent=s.intervals_over_12ms>0?"LATE":silent>0?"ZEROS":"HELD";
     } else if (src !== "BIG") {
       c1.classList.add("warn");
       b1.classList.add("amber");
       b1.textContent = "FALLBACK";
     } else {
-      b1.textContent = "PASS";
+      b1.textContent = "FLOWING";
     }
 
     const alarms = s.alarms ?? 0;
@@ -1609,7 +2028,7 @@
       $("law2-last").textContent = "None yet";
     }
 
-    const safetyActive = Boolean(s.safety);
+    const safetyActive = active&&Boolean(s.safety);
     $("safety-banner").classList.toggle("active", safetyActive);
     $("tab-btn-laws").classList.toggle("alert-dot", safetyActive);
     ["law-card-1", "law-card-2", "law-card-3"].forEach((id) => {
@@ -1617,18 +2036,19 @@
     });
     const b2 = $("law2-badge");
     b2.classList.toggle("amber", safetyActive);
-    b2.textContent = safetyActive ? "OVERRIDE" : "ARMED";
+    b2.textContent = !active?"IDLE":safetyActive ? "OPEN" : "LISTENING";
 
     const peak = typeof s.peak_dbfs === "number" ? s.peak_dbfs : -20;
     const ceil = typeof s.ceiling_dbfs === "number" ? s.ceiling_dbfs : -6;
     const clamped = s.clamped ?? 0;
-    $("law3-peak").textContent = fmtSigned(peak) + " / " + fmtSigned(ceil) + " dBFS";
+    $("law3-peak").textContent = (active?fmtSigned(peak):"—") + " / " + fmtSigned(ceil) + " dBFS";
     $("law3-clamped").textContent = String(clamped);
     const b3 = $("law3-badge");
     const clampingNow = grDb > 0.2 || peak >= ceil - 0.3;
     b3.classList.toggle("amber", clampingNow);
-    b3.textContent = clampingNow ? "LIMITING" : "BOUNDED";
-    $("law3-bar").style.width = clamp(((peak + 60) / 60) * 100, 0, 100).toFixed(1) + "%";
+    b3.textContent = !active?"IDLE":peak>ceil+.001?"EXCEEDED":clampingNow ? "LIMITING" : "IN RANGE";
+    b3.classList.toggle("red",active&&peak>ceil+.001);
+    $("law3-bar").style.width = active ? clamp(((peak + 60) / 60) * 100, 0, 100).toFixed(1) + "%" : "0%";
     $("law3-ceil-mark").style.left = clamp(((ceil + 60) / 60) * 100, 0, 99).toFixed(1) + "%";
 
     // Timing screen
@@ -1636,28 +2056,19 @@
       $("step-" + step).classList.toggle("active", src === step);
     });
     $("timing-ladder-txt").textContent =
-      src === "BIG" ? "BIG · Aurchestra 1.9M" :
-      src === "SMALL" ? "SMALL · Aurchestra 0.5M" :
+      !active?"Waiting for audio":s.focused?"Voice focus":s.tracks_active?"20 channels":
+      src === "BIG" ? "BIG · Main" :
+      src === "SMALL" ? "SMALL · Backup" :
       "RAW · Direct passthrough";
     $("timing-ladder-txt").style.color =
-      src === "BIG" ? "var(--teal)" :
+      !active?"var(--ink-2)":src === "BIG" ? "var(--teal)" :
       src === "SMALL" ? "var(--amber-hi)" : "var(--red)";
 
     $("miss-ai").textContent = String(s.miss_ai ?? 0);
     $("miss-host").textContent = String(s.miss_host ?? 0);
 
-    if (Array.isArray(s.slack_ms) && s.slack_ms.length > 0) {
-      if (state.slackHistory.length === 0) {
-        state.slackHistory = s.slack_ms.slice(-100);
-      } else {
-        const latest = s.slack_ms[s.slack_ms.length - 1];
-        state.slackHistory.push(latest);
-        if (state.slackHistory.length > 100) {
-          state.slackHistory = state.slackHistory.slice(-100);
-        }
-      }
-      renderSparkline();
-    }
+    state.slackHistory=active&&Array.isArray(s.slack_ms)?s.slack_ms.slice(-20).filter(Number.isFinite):[];
+    if(state.tab==="timing")renderSparkline();
 
     // Optional Fit & Empathy sync from server
     if (typeof s.profile === "string" && PROFILES[normalizeProfile(s.profile)]) {
@@ -1738,6 +2149,8 @@
     el.addEventListener("touchstart", startDrag, { passive: true });
     window.addEventListener("pointerup", endDrag);
     window.addEventListener("touchend", endDrag);
+    el.addEventListener("pointercancel",endDrag);
+    el.addEventListener("touchcancel",endDrag);
     el.addEventListener("input", () => {
       const v = Number(el.value);
       if (which === "voice") {
@@ -1777,7 +2190,12 @@
 
   // Timing sparkline
   function renderSparkline() {
-    const pts = state.slackHistory.length ? state.slackHistory : [3.4, 3.5, 3.3, 3.4, 3.45, 3.38];
+    const pts = state.slackHistory;
+    if(!pts.length){
+      $("slack-now").textContent="—";$("slack-min").textContent="No active stream";
+      $("spark-line").setAttribute("d","");$("spark-area").setAttribute("d","");
+      return;
+    }
     const latest = pts[pts.length - 1];
     const minVal = Math.min(...pts);
     const nowEl = $("slack-now");
@@ -1801,7 +2219,7 @@
       gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isZero ? "#f87171" : "rgba(148,163,184,0.16)"}" stroke-width="1" ${isZero ? 'stroke-dasharray="4 3"' : ""}/>`;
       gridHtml += `<text x="${padL - 5}" y="${Number(y) + 3}" text-anchor="end" fill="${isZero ? "#f87171" : "#64748b"}" font-size="9" font-family="ui-monospace,monospace">${ms}ms</text>`;
     });
-    gridEl.innerHTML = gridHtml;
+    if(!gridEl.firstElementChild)gridEl.innerHTML = gridHtml;
 
     const coords = pts.map((val, idx) => {
       const x = pts.length === 1 ? padL + plotW : padL + (idx / (pts.length - 1)) * plotW;
@@ -1830,25 +2248,69 @@
     });
   }
 
-  document.querySelectorAll("[data-chaos]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const action = btn.dataset.chaos;
-      if (state.armedChaos === action) {
-        clearArmed();
-        btn.classList.add("fired");
-        btn.querySelector(".chaos-tag").textContent = "Injected";
-        sendMsg({ t: "chaos", action });
-        setTimeout(() => {
-          btn.classList.remove("fired");
-          btn.querySelector(".chaos-tag").textContent = "Arm";
-        }, 1400);
-      } else {
-        clearArmed();
-        state.armedChaos = action;
-        btn.classList.add("armed");
-        btn.querySelector(".chaos-tag").textContent = "Confirm";
-        state.armedTimer = setTimeout(clearArmed, 4000);
+  const ids=["","kill_ai","hang_ai","cpu_storm","loud_attack","inject_siren","starve_ai","kill_small"];
+  const faultNames=["","Main worker","Main pause","CPU storm","Loudness test","Siren","Starvation test","Backup worker"];
+  let previousStream=false, lastReceipt="";
+  function receipt(line,fail=false){
+    lastReceipt=line;
+    msg("chaos-receipt",line);$("chaos-receipt").dataset.failed=String(fail);
+  }
+  function finishTrial(line,fail=false){
+    trial=null;receipt(line,fail);
+    pushEvent({kind:fail?"info":"chaos",msg:line,ts:Date.now()});
+  }
+  function updateTrial(s) {
+    const active=!!s.streaming;
+    if(active!==previousStream||!lastReceipt){
+      clearArmed();previousStream=active;
+      if(!trial)receipt(active?"Choose a fault. Tap again within four seconds to send it.":"Start a generated scene on the Mac first.");
+    }
+    if(trial){
+      const t=trial;
+      const n=t.id;
+      if(Date.now()>t.end)finishTrial("Guest outcome unconfirmed. Check the event log before retrying.",true);
+      else if(s.action_serial>=t.serial){
+        if(s.action_serial!==t.serial||s.action!==n||s.action_rc!==0||s.action_pid!==t.pid)
+          finishTrial("The guest declined or another action ran. No confirmation for this request.",true);
+        else if(n===1||n===7){
+          const pid=n===1?s.ai_pid:s.small_pid;
+          const ready=n===1?s.ai_ready_pid:s.small_ready_pid;
+          if(pid>1&&pid!==t.pid&&pid===ready)
+            finishTrial(faultNames[n]+" restarted · "+t.pid+" → "+pid+". "+Math.max(0,s.source_blocks-t.blocks)+" input blocks since request.");
+          else receipt("QNX confirmed the stop. Waiting for a new worker…");
+        }else if(n===2){
+          if(s.resume_ns>s.action_ns&&!s.stopped_pid){
+            if(s.resume_rc===0&&s.ai_pid===t.pid&&s.resume_ns-s.action_ns>=2e9)
+              finishTrial("Worker "+t.pid+" resumed after "+((s.resume_ns-s.action_ns)/1e9).toFixed(3)+" s.");
+            else finishTrial("Pause ended without the expected worker or duration.",true);
+          }else receipt("Worker "+t.pid+" paused · "+s.src+" selected.");
+        }else finishTrial(faultNames[n]+" request acknowledged by QNX · event "+s.action_serial+".");
       }
+    }
+    document.querySelectorAll("[data-chaos]").forEach(b=>{
+      const small=b.dataset.chaos==="kill_small";
+      const ready=small?s.small_pid>1&&s.small_ready_pid===s.small_pid:s.ai_pid>1&&s.ai_ready_pid===s.ai_pid;
+      b.disabled=!state.connected||!active||!!trial||!ready||!!s.stopped_pid||!!s.mock;
+    });
+  }
+  document.querySelectorAll("[data-chaos]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const action=btn.dataset.chaos;
+      if(!lastStats?.streaming||trial||btn.disabled)return;
+      if(state.armedChaos!==action){
+        clearArmed();state.armedChaos=action;
+        btn.classList.add("armed");
+        btn.querySelector(".chaos-tag").textContent="Confirm";
+        state.armedTimer=setTimeout(clearArmed,4000);
+        return;
+      }
+      clearArmed();
+      const id=ids.indexOf(action);
+      const pid=id===7?lastStats.small_pid:lastStats.ai_pid;
+      if(id<=0||!sendMsg({t:"chaos",action}))return;
+      trial={id,pid,serial:lastStats.action_serial+1,end:Date.now()+10000,blocks:lastStats.source_blocks};
+      receipt("Waiting for the guest to acknowledge "+faultNames[id].toLowerCase()+"…");
+      updateTrial(lastStats);
     });
   });
 
@@ -2020,8 +2482,13 @@
   updateEmpathyUI();
 
   const params = new URLSearchParams(location.search);
-  const initialTab = params.get("tab") || (location.hash ? location.hash.slice(1) : "mix");
+  const initialTab = location.hash.slice(1) || params.get("tab") || "mix";
+  window.addEventListener("hashchange",()=>setTab(location.hash.slice(1)));
   setTab(initialTab);
+  setConnStatus(false);
+  state.showAll=true;
+  msg("show-all","Hide sliders");
+  $("show-all").setAttribute("aria-expanded","true");
   connectWS();
 })();
 </script>

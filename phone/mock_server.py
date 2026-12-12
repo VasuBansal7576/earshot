@@ -188,6 +188,8 @@ class EarshotState:
 
         stats = {
             "t": "stats",
+            "mock": True,
+            "streaming": True,
             "src": self.override_src or self.src,
             "in_dbfs": in_dbfs,
             "out_dbfs": out_dbfs,

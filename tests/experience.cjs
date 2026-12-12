@@ -4,6 +4,8 @@ const path=require('path');
 const assert=require('assert/strict');
 (async()=>{
  const [phone,room]=process.argv.slice(2);
+ assert.match(phone,/^http:\/\/127\.0\.0\.1:\d+\//);
+ assert.match(room,/^http:\/\/127\.0\.0\.1:\d+\//);
  const br=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
  const errors=[];
  try{
@@ -15,11 +17,16 @@ const assert=require('assert/strict');
  await p.waitForFunction(()=>document.querySelector('#multi-status')?.textContent.includes('Speech and'));
  await p.click('button[data-preset=nature]');
  await p.waitForFunction(()=>document.querySelector('#g2').value==='4');
+ await p.click('#store-mix');
  assert.equal(await p.locator('#stems input').count(),20);
  await p.locator('#g2').focus();await p.keyboard.press('ArrowRight');
  await p.waitForTimeout(500);
  const stats=async()=>await (await p.request.get('http://127.0.0.1:7001/stats')).json();
  assert.equal((await stats()).gains[2],5);
+ await p.click('#load-mix');
+ await p.waitForFunction(()=>document.querySelector('#mix-response').textContent.includes('confirmed'));
+ assert.equal((await stats()).gains[2],4);
+ await p.click('#forget-mix');
  await p.click('#horn');await p.waitForTimeout(350);assert.equal((await stats()).horn,1);
  await p.click('#horn');await p.click('#multitrack');await p.click('[data-preset=cafe]');
  await p.click('[data-tab=fit]');
@@ -41,7 +48,10 @@ const assert=require('assert/strict');
  await p.waitForTimeout(400);assert.equal((await stats()).empathy,'loss');
  await p.click('[data-mode=normal]');
  assert.equal((await stats()).tracks,0);
+ await p.waitForFunction(()=>document.querySelector('#fit-profile-meta').textContent==='normal');
+ assert.deepEqual(errors,[]);
  console.log('phone OK');
+ if(process.argv.includes('--phone-only'))return;
  await p.goto(room);
  for (const width of [390,320,1280]){
    await p.setViewportSize({width,height:844});
