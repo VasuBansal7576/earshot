@@ -55,3 +55,30 @@ else:
 with patch.object(endurance,'query_stats',side_effect=[TimeoutError(),{'blocks':96}]):
     assert endurance.stats()=={'blocks':96}
 print("Controller bounds, PID replacement, timeout, duration, exact signal join and duplicate rejection passed.")
+from delivery import late_intervals,host_delivery
+import numpy as np
+from tempfile import TemporaryDirectory
+
+def late(finish,held):
+    ns=np.array([0,6,12,28,34])*1_000_000
+    return late_intervals(ns,np.array(finish)*1000000,np.array(held),
+                          np.ones(5,dtype=int),ns+35000,np.full(5,12),np.arange(5))
+
+# The 16 ms separation between ticks 2 and 3 belongs to outputs 1 and 2.
+rows=late([6.02,12.02,28.03,34.02,40.05],[0]*5)
+assert len(rows)==1 and rows[0]['tick']==2 and rows[0]['trigger_interval_ms']==16
+assert abs(rows[0]['trigger_to_finish_us']-30)<1e-4
+assert late([6.02,12.02,28.03,34.02,40.05],[0,0,0,1,0])[0]['trigger_interval_ms'] is None
+assert late([6.02,12.02,28.03,34.02,50.05],[0]*5)[-1]['trigger_interval_ms'] is None
+with TemporaryDirectory() as d:
+    p=Path(d)/'timing.csv'
+    p.write_text('seq,host_send_ns,host_receive_ns,round_trip_ms\n0,1,24000001,24.0\n1,6000001,56000001,50.0\n')
+    host=host_delivery(p,2)
+    assert host['over_24ms']==1 and host['over_48ms']==0 and host['round_trip_p50_p99_max_ms'][2]==50.0
+    try:
+        host_delivery(p,3)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('short recording accepted')
+print('Matched output pulses to the next input tick and checked both host timing stamps.')

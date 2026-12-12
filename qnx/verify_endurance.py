@@ -3,6 +3,7 @@ from transitions import metrics
 from complete_trials import confirmed as acknowledged
 from fault_session import ACTIONS
 from timeline import publish
+from delivery import late_intervals,host_delivery
 from endurance import D,E,SSH,ROOT,summarize
 import collections,csv,hashlib,json,subprocess
 import numpy as np
@@ -53,6 +54,7 @@ def verify():
     time=np.zeros(n,'i8')
     arrival=np.zeros(n,'i8')
     safety_ns=np.zeros(n,'i8')
+    work_us=np.zeros(n,'f8')
     worker_ns={key:np.zeros(n,'i8') for key in ['BIG','SMALL']}
     step=np.zeros(n,'i1')
     alert=np.zeros(n,'i1')
@@ -71,6 +73,7 @@ def verify():
             assert time[i]==0 or time[i]==x['finish_ns']
             arrival[i]=x['arrival_ns']
             safety_ns[i]=x.get('safety_ready_ns',0)
+            work_us[i]=(6-x['slack_ms'])*1e3
             for key,values in worker_ns.items():
                 values[i]=x.get(key.lower()+'_ready_ns',0)
             time[i],step[i],alert[i],seq[i],repeated[i]=x['finish_ns'],x['ladder'],x['safety'],x['seq'],x['host_repeat']
@@ -80,6 +83,9 @@ def verify():
     transitions=metrics(D/'out.wav', step[~repeated], alert[~repeated], np.flatnonzero(~repeated))
     (E/'transitions.json').write_text(json.dumps(transitions,indent=2)+'\n')
     delta=np.diff(time)/1e6
+    misses=late_intervals(arrival,time,repeated,step,safety_ns,work_us,seq)
+    (E/'late.json').write_text(json.dumps(misses,indent=2)+'\n')
+    result['host_delivery']=host_delivery(D/'timing.csv',len(delivered))
     measures=lambda x:np.percentile(x,[50,99,100]).tolist() if len(x) else []
     # Include every non-held output and report missing stamps explicitly.
     def delay(values,mask):
@@ -173,7 +179,9 @@ def verify():
         guest_action_failures=sum(x.get('rc',0)!=0 for x in signals),
         alarm_active_blocks=int(np.count_nonzero((alert>0)&(alert<6))),monitor_unavailable_blocks=int((alert==6).sum()),
         source_intervals_over_12ms=int((np.diff(arrival[~repeated])>12_000_000).sum()),
-        intervals_over_12ms_after_late_tick=int(((delta>12)&(np.diff(arrival)>12_000_000)).sum()),
+        intervals_over_12ms_after_late_tick=sum((x['trigger_interval_ms'] or 0)>12 for x in misses),
+        intervals_over_12ms_without_tick_stamp=sum(x['trigger_interval_ms'] is None for x in misses),
+        worst_output_work_us=float(np.max(work_us)),
         segments=dict(sorted(checksums.items())))
     with (D/'out.wav').open('rb') as f:
         digest=hashlib.sha256()
