@@ -1,6 +1,7 @@
 """Bound QNX THRUNNING spans by the next dispatch or deschedule on that CPU."""
 import collections, json, re, sys
 from pathlib import Path
+from source_trace import last_session
 root=Path(__file__).resolve().parents[1]
 capture=sys.argv[1] if len(sys.argv)>1 else 'field-timing'
 d=root/'bridge/out'/capture
@@ -50,7 +51,7 @@ if capture in ('field-kill','field-word'):
         events.append(dict(name=label,ph='i',s='g',ts=x+1e6,pid=1,tid=0))
     events.append(dict(name='thread_name',ph='M',pid=2,tid=0,args=dict(name='Earshot output')))
     data=[]
-    lines=[json.loads(line) for line in (d/'output.jsonl').read_text().splitlines()]
+    lines=last_session([json.loads(line) for line in (d/'output.jsonl').read_text().splitlines()],1400)
     for r in lines:
         t=(r['finish_ns']-marker)/1000
         if not -300000<t<900000:continue

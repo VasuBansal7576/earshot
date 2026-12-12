@@ -4,11 +4,14 @@ from shutil import copyfile
 import csv
 import hashlib
 import json
+import sys
 
 import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'qnx'))
+from source_trace import last_session
 LISTEN = ROOT/"site/listen"
 OUT = LISTEN/"crash"
 EVIDENCE = ROOT/"docs/evidence/field"
@@ -50,8 +53,7 @@ def clip(name,take):
     assert x.shape==y.shape==(1400*BLOCK,2)
     assert np.array_equal(x,stereo(ROOT/"world/out/talk_with_friend/mix_binaural.wav")[:len(x)])
     logs=[json.loads(line) for line in (d/"output.jsonl").read_text().splitlines()]
-    session=logs[-1]["session"]
-    logs=[r for r in logs if r["session"]==session]
+    logs=last_session(logs,1400)
     assert all(b["id"]==a["id"]+1 for a,b in zip(logs,logs[1:]))
     rows=[r for r in logs if not r["host_repeat"]]
     assert [r["seq"] for r in rows]==list(range(1400))

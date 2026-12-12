@@ -65,6 +65,7 @@
   }
   async function start(){
     pauseRoom();
+    window.dispatchEvent(new CustomEvent('earshot-playback',{detail:'handoff'}));
     for(const a of [fault,...document.querySelectorAll('audio')])a.pause();
     try{await player.play()}catch{set('played','Tap Play to retry.')}
   }
@@ -169,7 +170,7 @@
   by('block').oninput=()=>go(+by('block').value*.006);
   for(const a of [main,fault])a.addEventListener('play',()=>player.pause());
   document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')player.pause()},true);
-  addEventListener('earshot-playback',()=>player.pause());
+  addEventListener('earshot-playback',e=>{if(e.detail!=='handoff')player.pause()});
   addEventListener('pagehide',e=>{if(e.persisted)player.pause();else player.release()});
   new ResizeObserver(draw).observe(by('roll'));
   const observer=new IntersectionObserver(entries=>{
