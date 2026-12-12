@@ -3,6 +3,8 @@
   if (document.body.dataset.local !== '1') return;
   const $ = id => document.getElementById(id);
   const $$ = selector => [...document.querySelectorAll(selector)];
+  const arm = document.body.dataset.arm === '1';
+  const engine = arm ? 'neon-speech' : 'onnxruntime';
   const {rate, frames, samples, decode, wav, History} = window.EarshotAudio;
   const set = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value };
   const number = n => n.toLocaleString('en-US');
@@ -19,14 +21,54 @@
   };
   let control, reconnect, last, session, trial, pageActive = true;
   let muted = false, replayURLs = [], savedURLs = [], savedSamples = [], replayChoice = 1;
+  const repeat = EarshotRepeat({
+    tracks:()=>savedSamples, second:'Earshot',
+    pause:()=>$('replay').pause(), position:()=>$('replay').currentTime,
+    level:()=>$('replay').muted?0:Math.min(gain(),$('replay').volume)
+  });
+  $('replay').addEventListener('play',()=>repeat.stop());
+  $('replay').addEventListener('volumechange',repeat.gain);
+  const supported = () => !$('forward').checked &&
+    ['talk_with_friend','cafe','kitchen','park','street','home_alone'].includes($('source').value);
+  let inspection;
   const rows = [];
   $('app').hidden = false;
   $('offline').hidden = true;
   set('connection', 'Checking QNX');
+  let trialEnded = false;
+  if (arm) {
+    set('room-type','Private Arm trial');
+    $('arm-session').hidden = false;
+    $$('[data-development]').forEach(group => group.remove());
+    $('offline-note').textContent = 'Waiting for the temporary QNX guest. Keep the trial running on your Mac.';
+    $('end-trial').onclick = async () => {
+      $('end-trial').disabled = true;
+      trialEnded = true;
+      pageActive = false;
+      clearTimeout(reconnect);
+      stop();
+      erase();
+      control?.close();
+      $('app').hidden = true;
+      set('arm-state','Closing the temporary QNX guest…');
+      try {
+        const response = await fetch('/end-trial',{method:'POST', headers:{'X-Earshot-End':'1'}, signal:AbortSignal.timeout(5000)});
+        if (!response.ok) throw Error();
+        set('arm-state','Trial ended. You can close this tab. Your regular QNX guest is unchanged.');
+        $('end-trial').hidden = true;
+        set('connection','Ended');
+      } catch {
+        set('arm-state','Playback stopped. If the trial is still running, press Control-C in its terminal.');
+        set('connection','Stopped');
+      }
+    };
+  }
 
   function send(payload) {
     if (control?.readyState === WebSocket.OPEN) control.send(JSON.stringify(payload));
   }
+
+  const carry=EarshotCarry({names,db,send,refresh:changeState,canSend:()=>control?.readyState===WebSocket.OPEN});
 
   function trackList() {
     for (const i of [17, 2, 13, 1, 3, 9, 16, ...names.map((_,i)=>i).filter(i=>![17,2,13,1,3,9,16].includes(i))]) {
@@ -69,14 +111,27 @@
     const mic = $('source').value === 'microphone';
     const file = $('source').value === 'recording';
     const ready = !!last && !!last.ai_ready_pid && !!last.small_ready_pid;
-    $('start').disabled = !session && (!ready || !!last?.streaming || mic && !$('headphones').checked || file && !$('file').files.length);
+    const reading=!!inspection?.pending;
+    const transferring=carry.update(last,!!session||reading||!ready,
+      $('source').value==='readers'||$('forward').checked);
+    $('start').disabled = reading || transferring || (!session && (!ready || !!last?.streaming || mic && !$('headphones').checked || file && !$('file').files.length));
+    $('inspect-options').hidden=!supported();
+    $('inspect').disabled=!(session?.inspect && session.history?.count>=80) || !!trial;
     $('source').disabled = !!session;
     for (const key of ['file','headphones','remember','adaptive','forward']) $(key).disabled = !!session;
+    $('combined').disabled = !!session || !$('forward').checked;
+    const canBuffer=!mic && $('adaptive').checked;
+    if(!canBuffer) $('reserve').checked=false;
+    $('reserve-control').hidden=!canBuffer;
+    $('reserve').disabled=!!session || !canBuffer;
+    $('reserve-options').hidden=!$('reserve').checked;
+    $('reserve-ms').disabled=!!session||!$('reserve').checked;
+    set('reserve-note','Playback and mix changes trail the meters by about '+$('reserve-ms').value+
+      ' ms. Last phrase saves the latest guest return.');
     $('start').classList.toggle('running', !!session);
     set('start-label', session ? (session.count ? 'Stop' : 'Cancel') : mic ? 'Start microphone' : 'Start listening');
     $('trials').disabled = !session?.count || !sim(session.source) || !!trial || !ready;
-    $('mixer').disabled = !last;
-    $('reset').disabled = !last;
+    $('mixer').disabled = $('reset').disabled = !last || transferring;
     $('rewind').disabled = !(session?.history?.count >= 80);
     $('offline-note').hidden = !!last;
     let label = !last ? 'Offline' : session?.count ? 'QNX live' : last.streaming ? 'Guest busy' : ready ? 'QNX ready' : 'Starting AI';
@@ -86,8 +141,11 @@
   }
 
   function stats(state) {
-    if (state.engine !== 'onnxruntime' || state.pipeline !== 'core_real' ||
+    if (state.engine !== engine || state.pipeline !== 'core_real' ||
         state.safety_engine !== 'core_real' || !state.high_res_timer) {
+      last=null;
+      stop('The guest build changed. Playback stopped.');
+      changeState();
       set('connection','Check build');
       $('offline-note').hidden = false;
       return;
@@ -131,7 +189,8 @@
       $('warning').hidden = !warning;
       if (warning) set('warning',warning);
       s.missing = state.safety_missing;
-      set('lane', warning ? 'Stereo override' : state.focused ? (session?.forward ? 'Face forward' : 'Voice focus') : lanes[state.src] || 'Waiting');
+      const focus=session?.combined?'Speech in front':session?.forward?'Face forward':'Voice focus';
+      set('lane', warning ? 'Stereo override' : state.focused ? focus : lanes[state.src] || 'Waiting');
       $('lane').dataset.lane = state.src;
       set('gaps', number(state.intervals_over_12ms - s.before.intervals_over_12ms));
       set('restarts', number(state.restarts - s.before.restarts));
@@ -164,13 +223,16 @@
     clearTimeout(reconnect);
     const socket = control = new WebSocket(addr('/control'));
     socket.onmessage = e => {
-      if (control !== socket) return;
+      if (control !== socket || trialEnded) return;
       const data = JSON.parse(e.data);
       if (data.t === 'stats') stats(data);
-      else if (data.msg?.startsWith('Rejected')) msg('The guest declined that setting.');
+      else if (data.msg?.startsWith('Rejected')) {
+        carry.reject();
+        msg('The guest declined that setting.');
+      }
     };
     socket.onclose = () => {
-      if (control !== socket) return;
+      if (control !== socket || trialEnded) return;
       last = null;
       if (session) stop('The control connection closed. Playback stopped.');
       changeState();
@@ -179,6 +241,40 @@
   }
 
   trackList();
+  // These five-pair estimates belong to the live phone bank. Studio uses other models.
+  let effects;
+  $('show-effect').onchange=async()=>{
+    const show=$('show-effect');
+    if(show.checked&&!effects){
+      show.disabled=true;
+      try{
+        const response=await fetch('../docs/evidence/field/faders.json');
+        if(!response.ok)throw Error('Missing measurements');
+        const {observed:{classes}}=await response.json();
+        const expected='alarm_clock baby_cry birds_chirping car_horn cat cock_a_doodle_doo computer_typing cricket dog door_knock glass_breaking gunshot hammer music ocean singing siren speech thunderstorm toilet_flush'.split(' ');
+        if(classes.length!==names.length||!classes.every((r,i)=>r.label===expected[i]&&r.pairs===5&&
+           [-6,6].every(k=>Number.isFinite(r[k]?.median_db))))throw Error('Mismatched bank');
+        const delta=x=>Math.abs(x)<.05?'0.0':(x<0?'−':'+')+Math.abs(x).toFixed(1);
+        effects=classes.map((r,i)=>{
+          const hint=document.createElement('small');
+          hint.id='effect-'+i;
+          hint.textContent='−6 → '+delta(r[-6].median_db)+' dB   /   +6 → '+delta(r[6].median_db)+' dB';
+          rows[i].input.parentElement.append(hint);
+          return hint;
+        });
+        set('effect-status','');
+      }catch{
+        show.checked=false;
+        set('effect-status','The measurements did not load. Try again or use the controls without them.');
+      }finally{show.disabled=false}
+    }
+    $('effect-explainer').hidden=!show.checked;
+    effects?.forEach((hint,i)=>{
+      hint.hidden=!show.checked;
+      if(show.checked)rows[i].input.setAttribute('aria-describedby',hint.id);
+      else rows[i].input.removeAttribute('aria-describedby');
+    });
+  };
   bind($('speech'), $('speech-db'), value => send({t:'set', g_voice_db:value}));
   bind($('rest'), $('rest-db'), value => send({t:'set', g_rest_db:value}));
   $('fit').onchange = () => send({t:'fit',profile:$('fit').value});
@@ -238,6 +334,8 @@
       set('clock',clock(s.count*frames/rate));
       set('rtt',s.delay.toFixed(1)+' ms');
       set('queue',s.queued===undefined?'—':(s.queued/32).toFixed(1)+' ms');
+      set('startup',s.startup==null?'Buffering':(s.startup/16).toFixed(1)+' ms');
+      set('discarded',s.discarded===undefined?'—':number(s.discarded));
       set('pause-ms',s.gap===undefined?'—':(s.gap/16).toFixed(1)+' ms');
       set('peak',formatLevel(s.peak));
       set('shorts', number(s.under) + (s.over ? ' · ' + s.over + ' overruns' : ''));
@@ -275,6 +373,7 @@
       display(s);
       changeState();
       msg(s.source === 'microphone' ? 'Microphone active. Switch tabs or press Stop to end.' :
+          s.combined ? 'QNX mixed speech in front with the original room. Use Last phrase to compare.' :
           s.forward ? 'QNX is mixing the forward estimate. Try the background slider, or use Last phrase to compare.' :
           s.source === 'readers' ? 'Switch readers without restarting the sentence. Estimates can be wrong.' :
           'Listening to the QNX return. Last phrase stops the session and lets you compare the last 8 seconds.');
@@ -324,15 +423,17 @@
     erase();
     const s = session = {
       source, forward:$('forward').checked, before:last, missing:last.safety_missing, count:0, delay:0, peak:0,
+      combined:$('forward').checked && $('combined').checked,
       level:[0,0], under:0, over:0,
       history:(!mic || $('remember').checked) ? new History() : null
     };
     set('event', sim(source) ? 'Choose a trial while the scene is running.' : 'Trials are disabled for personal audio.');
     bars.forEach(b=>b.fill(0));
     for (const key of ['count', 'shorts', 'restarts', 'gaps']) set(key, '0');
-    set('clock', '00:00.0'); set('peak','—'); set('rtt','—');set('queue','—');set('pause-ms','—');
+    set('clock','00:00.0');
+    for (const key of ['peak','rtt','queue','startup','pause-ms','discarded']) set(key,'—');
     changeState();
-    msg(mic ? 'Waiting for microphone permission…' : s.forward ? 'Preparing Face forward on QNX…' : 'Opening the local audio connection…');
+    msg(mic ? 'Waiting for microphone permission…' : s.combined ? 'Finding speech in front on QNX. Longer recordings take more time…' : s.forward ? 'Preparing Face forward on QNX…' : 'Opening the local audio connection…');
     try {
       s.ctx = new AudioContext({sampleRate:rate, latencyHint:'interactive'});
       const started = s.ctx.resume();
@@ -369,22 +470,28 @@
         if (session !== s) return;
       }
       s.node = new AudioWorkletNode(s.ctx,'earshot-monitor',{
-        numberOfInputs:mic?1:0, numberOfOutputs:1, outputChannelCount:[2],processorOptions:{mic,adaptive:$('adaptive').checked}
+        numberOfInputs:mic?1:0, numberOfOutputs:1, outputChannelCount:[2],
+        processorOptions:{mic,adaptive:$('adaptive').checked,reserve:!mic && $('reserve').checked,
+          reserveMs:Number($('reserve-ms').value)}
       });
       s.node.onprocessorerror = ()=>{ if(session === s) stop('The audio device stopped. Try restarting your browser.') };
       s.gain = s.ctx.createGain();
       s.gain.gain.value = gain();
       s.node.connect(s.gain).connect(s.ctx.destination);
-      const ws = s.socket = new WebSocket(addr('/listen?source='+encodeURIComponent(source)+(s.forward?'&forward=1':'')));
+      const direction = s.combined?'&forward=speech':s.forward?'&forward=1':'';
+      const ws = s.socket = new WebSocket(addr('/listen?source='+encodeURIComponent(source)+direction+(supported()?'&take=1':'')));
       ws.binaryType = 'arraybuffer';
-      s.timeout = setTimeout(()=>{ if(session === s) stop('No audio returned. Confirm that the QNX guest is ready.') },s.forward?30000:10000);
+      s.timeout = setTimeout(()=>{ if(session === s) stop('No audio returned. Confirm that the QNX guest is ready.') },s.combined?100000:s.forward?30000:10000);
       s.node.port.onmessage = ({data}) => {
         if (session !== s) return;
         if (data instanceof Float32Array) {
           if (ws.readyState !== WebSocket.OPEN) return;
           if (ws.bufferedAmount > 768*32) { stop('The microphone fell behind. Start again.'); return }
           ws.send(data);
-        } else { s.under=data.under; s.over=data.over; s.queued=data.queued; s.gap=data.gapFrames }
+        } else {
+          s.under=data.under; s.over=data.over; s.queued=data.queued; s.gap=data.gapFrames;
+          s.startup=data.startup; s.discarded=data.discarded;
+        }
       };
       ws.onopen = () => {
         if (session !== s) { ws.close(); return }
@@ -397,9 +504,13 @@
         if (typeof data === 'string') {
           const meta = JSON.parse(data);
           if (meta.error || meta.rate !== rate || meta.frames !== frames || meta.source !== source ||
-              Boolean(meta.forward)!==s.forward) {
+              Boolean(meta.forward)!==s.forward || Boolean(meta.combined)!==s.combined) {
             stop(meta.error || 'The guest reported a different stream.');
           } else if (mic) s.input.connect(s.node);
+          else if (supported()) {
+            s.inspect=meta.can_inspect===true;
+            if(!s.inspect)set('inspect-state','Inspecting a take needs the local guest key and decision log.');
+          }
         } else received(s,data);
       };
       ws.onclose = () => { if (session === s) stop('Audio link closed. Check the guest and make sure no other stream is running.') };
@@ -420,12 +531,16 @@
     if (session?.gain) session.gain.gain.setTargetAtTime(g,session.ctx.currentTime,.008);
     $('replay').volume = g;
     $('replay').muted = muted;
+    repeat.gain();
+    inspection?.view?.gain(g);
     set('volume-label',Math.round(g*100)+'%');
     $('mute').setAttribute('aria-pressed',String(muted));
     $('mute').setAttribute('aria-label',muted?'Unmute playback':'Mute playback');
   }
 
   function erase() {
+    repeat.clear();
+    discardTake();
     const audio = $('replay');
     audio.pause();
     audio.removeAttribute('src');
@@ -438,6 +553,7 @@
     replayURLs = []; savedURLs = []; savedSamples = [];
   }
   function playPhrase(i, play) {
+    repeat.stop();
     const audio = $('replay');
     const time = audio.ended || replayChoice === i ? 0 : audio.currentTime;
     replayChoice = i;
@@ -455,6 +571,7 @@
     $('save-in').href = savedURLs[0];
     $('save-out').href = savedURLs[1];
     $('receipt').hidden = false;
+    repeat.set();
     set('receipt-title','Last '+(buffers[0].length/(2*rate)).toFixed(1)+' seconds');
     set('memory-hint','These files stay in this tab until erased or replaced. Downloads keep the original float samples. Playback levels differ.');
     playPhrase(1,true);
@@ -462,12 +579,14 @@
   }
 
   function sourceChanged() {
+    if(!inspection)set('inspect-state','');
     const value = $('source').value;
     $('mic-hint').hidden = value !== 'microphone';
     $('file-hint').hidden = value !== 'recording';
     $('speakers').hidden = value !== 'readers';
-    $('direction').hidden = value==='readers'||value==='microphone'||value.startsWith('meeting_');
+    $('direction').hidden = arm||value==='readers'||value==='microphone'||value.startsWith('meeting_');
     $('forward').checked = value.startsWith('front_');
+    $('combined').checked = false;
     $('direction-note').hidden = !$('forward').checked;
     $('headphones').checked = false;
     $('remember').checked = false;
@@ -482,10 +601,71 @@
     changeState();
   }
   $('start').onclick = () => session ? stop() : start();
+  $('adaptive').onchange=changeState;
+  $('reserve').onchange=changeState;
+  $('reserve-ms').onchange=changeState;
   $('rewind').onclick = () => stop('Stopped for replay. Press Start to open a new session.', true);
+  function discardTake(){
+    const old=inspection;
+    inspection=null;
+    if(old){
+      clearTimeout(old.timeout);
+      old.socket?.close();
+      old.view?.clear();
+      old.buffers.forEach(b=>b.fill(0));
+    }
+    $('take').replaceChildren();
+    $('take-wrap').hidden=true;
+    set('inspect-state','');
+  }
+  $('take-erase').onclick=()=>{
+    discardTake();
+    set('inspect-state','Take erased. Saved files are unchanged.');
+    changeState();
+    $('start').focus();
+  };
+  $('inspect').onclick=()=>{
+    const s=session;
+    if(!supported()||!s?.inspect||s.history?.count<80||trial||s.socket?.readyState!==WebSocket.OPEN)return;
+    const ws=s.socket, count=s.count;
+    const item=inspection={buffers:s.history.read(),socket:ws,pending:true};
+    // Detach this socket before stop(). It can return only the ending
+    // decision log. No incoming audio can reach a stopped processor.
+    s.socket=null;
+    stop('Stopped to inspect the last part of this recording.');
+    $('take-wrap').hidden=false;
+    set('inspect-state','Checking the QNX log against the recording…');
+    function action(result){
+      if(inspection!==item||!item.pending)return;
+      clearTimeout(item.timeout);
+      item.pending=false;
+      ws.close();item.socket=null;
+      try{
+        if(result.scene!==s.source||result.engine!==engine||result.first+result.blocks!==count)
+          throw Error('Guest did not return this take');
+        item.view=window.EarshotTake.display($('take'),result,item.buffers,gain());
+        set('inspect-state','The replay is ready below. Inspect the log or save the take before starting over.');
+        $('take-wrap').scrollIntoView({block:'start'});
+        $('take').querySelector('h2').focus({preventScroll:true});
+      }catch{
+        discardTake();
+        set('inspect-state','Could not verify the entire take. Check the guest log and try a new recording.');
+      }
+      changeState();
+    }
+    ws.onmessage=({data})=>{
+      if(typeof data!=='string')return;
+      try{action(JSON.parse(data).take)}catch{action()}
+    };
+    ws.onclose=ws.onerror=()=>action();
+    item.timeout=setTimeout(()=>action(),11000);
+    try{ws.send('inspect '+count)}catch{action()}
+  };
   $('source').onchange = sourceChanged;
   $('forward').onchange = () => {
     $('direction-note').hidden = !$('forward').checked;
+    if(!$('forward').checked) $('combined').checked=false;
+    changeState();
     if(last)stats(last);
   };
   $('file').onchange = $('headphones').onchange = changeState;
@@ -529,7 +709,7 @@
     clearTimeout(reconnect);
     control?.close();
   });
-  window.addEventListener('pageshow',()=>{ if (!pageActive) { pageActive = true; connect() } });
+  window.addEventListener('pageshow',()=>{ if (!pageActive && !trialEnded) { pageActive = true; connect() } });
   window.addEventListener('resize',()=>{ drawScope(0); drawScope(1) });
   if (Array.from($('source').options).some(o=>o.value===location.hash.slice(1))) {
     $('source').value=location.hash.slice(1);

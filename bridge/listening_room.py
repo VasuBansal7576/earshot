@@ -2,7 +2,6 @@
 import argparse
 import asyncio
 from contextlib import nullcontext
-import re
 import subprocess
 import sys
 import webbrowser
@@ -11,62 +10,42 @@ from aiohttp import web, ClientSession, ClientTimeout
 import numpy as np
 
 import clips
+import gallery
 import follow_clip
 import live
+import phrase_trace
 
 ROOT = live.ROOT
-SITE = ROOT / "site"
-PUBLIC = {"/" + p for p in (
-    "README.md", "BUILD.md", "CREDITS.md", "LIMITS.md", "docs/CODELAB.md", "docs/PLAYBACK.md", "world/ASSETS.md",
-    "qnx/HASPI_CAPTURE_REPORT.md", "qnx/REPORT.md", "qnx/evidence/shipping/summary.json",
-    "qnx/evidence/acceptance-summary.json", "core/REPORT.md", "models/REPORT.md", "hearing/REPORT.md",
-    "docs/evidence/handoff.csv", "docs/evidence/scores.csv", "docs/evidence/summary.json",
-    "docs/evidence/full/gate.jsonl", "qnx/workers.plms", "direction/PROTOCOL.md",
-    "direction/TURNS.md", "infra/hvf/README.md",
-    "docs/evidence/field/loaded/README.md", "docs/evidence/field/stream.ns.gz",
-    "docs/evidence/field/clocks/ticks.json.gz",
-    "docs/TRANSFERS.md", "docs/evidence/field/transfers/results.json", "docs/evidence/field/transfers/times.json.gz",
-    "docs/evidence/field/quiet/returns.ns.gz", "docs/evidence/field/soak/returns.ns.gz",
-)}
 MAX_INPUT = 12 + live.RATE * 4 * 53
 HEADERS = {"Cache-Control": "no-store", "X-Frame-Options": "DENY",
            "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
            "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)"}
 
 
-def evidence_path(url):
-    if url in PUBLIC or re.fullmatch(
-        r"/docs/evidence/(?:full|revision(?:/soak)?|field(?:/(?:soak|quiet|clocks|982451(?:-unity)?))?)/"
-        r"[A-Za-z0-9_-]+\.(?:md|csv|json|jsonl|log)", url
-    ):
-        path = ROOT / url[1:]
-        if path.is_file() and path.resolve() == path:
-            return path
-    return None
-
-
-async def static(request):
+async def static(request, target=live.Guest.NORMAL):
     route = request.path
-    path = evidence_path(route)
-    if path:
-        return web.FileResponse(path)
+    path = gallery.disk_path(route)
+    if path is None:
+        raise web.HTTPNotFound()
     if route == "/":
         route = "/index.html"
-    if not re.fullmatch(r"/(?:[a-z-]+\.html|data\.json|DATA_SCHEMA\.md|(?:listen|audio|screens)/[A-Za-z0-9_./-]+)", route):
-        raise web.HTTPNotFound()
-    path = SITE / route[1:]
-    if not path.is_file() or path.resolve() != path or not path.is_relative_to(SITE):
-        raise web.HTTPNotFound()
-    if path.suffix != ".html" or route == "/offline.html":
+    if path.suffix != ".html" or route in ("/offline.html", "/session.html") or route.startswith(("/listen/words/","/listen/takes/")):
         return web.FileResponse(path)
-    html = path.read_text().replace("<body>", '<body data-local="1">', 1)
+    if target is live.Guest.ARM and route != "/live.html":
+        # This appliance forwards the audio and controller only. In particular
+        # never advertise helper requests that would go to the ordinary guest.
+        return web.FileResponse(path)
+    label = ' data-arm="1"' if target is live.Guest.ARM else ""
+    html = path.read_text().replace("<body>", f'<body data-local="1"{label}>', 1)
     if route == "/index.html":
         html = html.replace("</body>", '<script src="listen/local.js"></script></body>')
     return web.Response(text=html, content_type="text/html")
 
 
 class Room:
-    def __init__(self):
+    def __init__(self, target=live.Guest.NORMAL):
+        self.target = target
+        self.closed = asyncio.Event()
         self.authority = None
         self.busy = asyncio.Lock()
         self.client = None
@@ -95,7 +74,16 @@ class Room:
         return response
 
     async def control(self, request):
-        return await live.controller(request, self.client)
+        return await live.controller(request, self.client, self.target)
+
+    async def page(self, request):
+        return await static(request, self.target)
+
+    async def close_trial(self, request):
+        if request.headers.get("X-Earshot-End") != "1" or request.can_read_body:
+            raise web.HTTPBadRequest()
+        self.closed.set()
+        return web.Response(status=204)
 
     async def model(self, request):
         # Only the two public checkpoints are available, never arbitrary paths.
@@ -110,25 +98,33 @@ class Room:
     async def stream(self, request):
         name = request.query.get("source")
         forward = request.query.get("forward", "0")
-        if (name not in live.SOURCES or forward not in ("0", "1") or
-            (forward == "1" and name not in live.STEREO) or
-            any(len(request.query.getall(k)) != 1 or k not in ("source", "forward") for k in request.query)):
+        take = request.query.get("take", "0")
+        if (name not in live.SOURCES or forward not in ("0", "1", "speech") or
+            take not in ("0","1") or (take == "1" and (name not in live.SCENES or forward != "0")) or
+            (forward != "0" and name not in live.STEREO) or
+            any(len(request.query.getall(k)) != 1 or k not in ("source", "forward", "take") for k in request.query)):
             raise web.HTTPBadRequest(text="Unknown source.")
+        if self.target is live.Guest.ARM and (forward != "0" or name == "readers" or name in live.spatial.DEMOS):
+            raise web.HTTPBadRequest(text="Use the development guest for direction or voice focus.")
         if self.busy.locked():
             raise web.HTTPConflict()
         async with self.busy:
-            await live.ready(self.client)
+            state = await live.ready(self.client, self.target)
             try:
-                session = await asyncio.to_thread(live.Stream, name, forward == "1")
+                session = await asyncio.to_thread(
+                    live.Stream, name, forward != "0", forward == "speech", self.target
+                )
             except (ValueError, OSError, RuntimeError) as exc:
                 raise web.HTTPServiceUnavailable(text="Missing sound scene.") from exc
-            return await session.run(request)
+            if take == "1" and phrase_trace.available():
+                session.take = phrase_trace.Take(state, name, self.target is live.Guest.ARM)
+            return await session.run(request, self.client)
 
     async def status(self, request):
         try:
             if self.busy.locked():
                 return web.json_response({"available": False, "busy": True})
-            state = await live.ready(self.client)
+            state = await live.ready(self.client, self.target)
             return web.json_response({"available": True, "busy": False, "profile": state["profile"],
                                       "preset": state["preset"], "engine": state["engine"]})
         except web.HTTPConflict:
@@ -137,6 +133,8 @@ class Room:
             return web.json_response({"available": False, "busy": False})
 
     async def post(self, request):
+        if self.target is live.Guest.ARM and request.path != "/delay":
+            raise web.HTTPNotFound()
         if request.headers.get("Content-Type") != "application/octet-stream":
             raise web.HTTPUnsupportedMediaType()
         if not request.content_length or request.content_length > MAX_INPUT:
@@ -202,22 +200,26 @@ class Room:
         app.router.add_get("/model/{name:small|big}", self.model)
         for route in ("/process", "/studio", "/focus", "/follow", "/delay"):
             app.router.add_post(route, self.post)
-        app.router.add_get("/{path:.*}", static)
+        if self.target is live.Guest.ARM:
+            app.router.add_post("/end-trial", self.close_trial)
+        app.router.add_get("/{path:.*}", self.page)
         return app
 
 
-async def serve(no_open, go_live):
-    room = Room()
+async def serve(no_open, go_live, target=live.Guest.NORMAL):
+    room = Room(target)
     runner = web.AppRunner(room.application(), access_log=None, shutdown_timeout=3)
     await runner.setup()
     try:
         await web.TCPSite(runner, "127.0.0.1", 0).start()
         room.authority = "127.0.0.1:" + str(runner.addresses[0][1])
         url = "http://" + room.authority + "/"
+        if target is live.Guest.ARM:
+            url += "live.html"
         print("Earshot local room", url, "· Ctrl+C to close", flush=True)
         if not no_open:
-            webbrowser.open(url + ("live.html" if go_live else ""))
-        await asyncio.Event().wait()
+            webbrowser.open(url + ("live.html" if go_live and target is live.Guest.NORMAL else ""))
+        await room.closed.wait()
     finally:
         await runner.cleanup()
 

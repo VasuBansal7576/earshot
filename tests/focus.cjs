@@ -67,6 +67,28 @@ const path=require('node:path'),assert=require('node:assert/strict'),fs=require(
       return;
     }
     await shot('focus-mix');await sizes(true);
+    await p.click('#repeat summary');
+    await p.selectOption('#rp-length','1');
+    await p.selectOption('#rp-speed','.65');
+    await p.locator('#rp-at').press('End');
+    assert.match(await contents('rp-span'),/7\.40 s . 8\.40 s/);
+    await p.locator('#repeat').dispatchEvent('toggle');
+    await p.locator('#rp-at').press('ArrowLeft');
+    assert.match(await contents('rp-span'),/7\.39 s/);
+    await p.click('#rp-play');
+    await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('First · Room'));
+    await p.click('#rp-play');
+    await p.click('#rp-twice');
+    await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('First · My mix'));
+    await p.click('#rp-twice');
+    assert.equal((await info()).digest,initial.digest);
+    for(const width of [320,390,540,800,950,1430]){
+      await p.setViewportSize({width,height:895});
+      await p.locator('#repeat').scrollIntoViewIfNeeded();
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      if(width===390||width===1430)await shot('repeat-'+width);
+    }
+    await p.click('#repeat summary');
     await p.click('#play');
     await p.waitForFunction(()=>+document.querySelector('#scrub').value>80);
     const position=+await p.inputValue('#scrub');
@@ -93,6 +115,29 @@ const path=require('node:path'),assert=require('node:assert/strict'),fs=require(
       await preview();
       assert.equal((await contents('result')).toLowerCase(),label);
     }
+    await p.selectOption('#scene','across');
+    await preview();
+    assert.ok(await p.isChecked('#centered'));
+    await p.click('#separate');await wait();
+    const aimed=await info();
+    assert.match(await contents('proof-details'),/Direction and speech/);
+    assert.ok(aimed.peak>0&&aimed.n===192000);
+    await shot('focus-across');
+    await p.click('#new');await p.uncheck('#centered');
+    await p.click('#separate');await wait();
+    assert.notEqual((await info()).digest,aimed.digest);
+    await p.click('#new');
+    await p.selectOption('#scene','aside');
+    await preview();
+    assert.ok(await p.isChecked('#centered'));
+    await p.setInputFiles('#file',path.join(folder,'speaker.wav'));
+    await preview();
+    await p.check('#centered');
+    const downloaded=calls.length;
+    await p.click('#separate');
+    await p.locator('#issue').waitFor();
+    assert.match(await contents('issue'),/stereo channels/);
+    assert.equal(calls.length,downloaded);
     await p.setInputFiles('#file',localFile);
     await preview();
     assert.equal(await contents('result'),'Your recording');
@@ -109,13 +154,18 @@ const path=require('node:path'),assert=require('node:assert/strict'),fs=require(
     await wait();
     assert.match(await contents('proof-details'),/f31c7401/);
     assert.ok((await info()).peak>0);
+    await p.click('#repeat summary');await p.click('#rp-twice');
+    await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('First · My mix'));
     await p.click('#clear');
+    assert.ok(await p.locator('#repeat').isHidden());
+    assert.equal(await p.locator('#rp-signal').evaluate(c=>c.width),0);
+    assert.equal(await contents('rp-span'),'');
     assert.equal(await p.getAttribute('#export','href'),null);
     assert.equal(await p.inputValue('#file'),'');
     assert(await p.isDisabled('#play'));
     assert(calls.every(([v,s])=>v==='GET'&&s.startsWith(origin)&&!s.includes('fake-mic')));
     assert.deepEqual(errors,[]);
-    console.log('PASS two models, no audio uploads, local checkpoint, rejection, cancellation, clear, A/B, gain reset, 5 sources, exports, 14 sizes');
+    console.log('PASS two models, speech in front, no audio uploads, local checkpoint, rejection, cancellation, clear, A/B, gain reset, 7 sources, exports, 14 sizes');
   }catch(e){
     console.error(await contents('issue'),errors);
     await shot('focus-error');

@@ -6,6 +6,8 @@
   const local=document.body.dataset.local==='1';
   const scenes={
     cafe:['Café','listen/crash/pause-in.wav'],
+    across:['Facing one reader','audio/front/771043-room.flac'],
+    aside:['Facing away','audio/front/771047-room.flac'],
     kitchen:['Kitchen','listen/kitchen.wav'],
     street:['Street','audio/demos/02_street_original.mp3'],
     applause:['Applause','audio/demos/03_applause_original.mp3'],
@@ -24,6 +26,12 @@
   let digest,elapsed,alarms,reduction,paint,renderTimer,saveTimer,rendering=false;
   let urls=[],stems=null,chosen=0,manifest;
   const modeButtons=[...$('modes').querySelectorAll('button')];
+  const repeat=EarshotRepeat({
+    tracks:()=>player.data?.slice(0,2), second:'My mix',
+    pause:()=>player.pause(), position:()=>player.time(),
+    level:()=>player.volume
+  });
+  player.addEventListener('play',()=>repeat.stop());
 
   function error(message='') {
     set('issue',message);
@@ -35,7 +43,7 @@
     return s;
   }
   function ui(){
-    for(const id of ['model','scene','pick','weights'])$(id).disabled=busy;
+    for(const id of ['model','scene','pick','weights','centered'])$(id).disabled=busy;
     $('separate').disabled=busy||!clip;
     $('play').disabled=$('scrub').disabled=!clip;
     $('desk').setAttribute('aria-busy',String(busy||rendering));
@@ -46,7 +54,7 @@
     show('modelset',!finished);
     show('clear',!!clip?.personal);
     show('save',finished&&!rendering&&urls.length===2);
-    set('mode',finished?routes[chosen]+' · '+($('model').value==='big'?'Large':'Small'):'Original room');
+    set('mode',finished?routes[chosen]+($('centered').checked?' · Speech in front':'')+' · '+($('model').value==='big'?'Large':'Small'):'Original room');
     set('duration',clip?seconds(player.duration):'');
     set('play',player.playing?'Ⅱ Pause':finished?'▶ Play':'▶ Play original');
   }
@@ -117,6 +125,7 @@
     $('export').href=urls[0];$('csv').href=urls[1];show('save',true);
   }
   function closeWorker(){
+    repeat.clear();
     worker?.terminate(); worker=null;
     clearTimeout(renderTimer);++request;revoke();
     busy=finished=rendering=false;
@@ -161,6 +170,7 @@
       if(energy(x).peak<.00001)throw Error('There is no usable sound in this file. Try a different recording.');
       clip={x,personal:!!file,name:file?'Your recording':scenes[name][0]};
       $('scene').value=name;
+      $('centered').checked=name==='across'||name==='aside';
       if(file){
         $('personal').hidden=false;
         set('fileinfo',file.name+' · '+seconds(x.length/32000)+' loaded locally.');
@@ -183,6 +193,7 @@
     ready();player.seek(t);error(reason);
   }
   function choose(i) {
+    repeat.stop();
     chosen=i;
     player.select(i);
     modeButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
@@ -199,6 +210,7 @@
       choose(1);
       if(was)player.play().catch(showPlayError);
     }
+    repeat.set();
   }
   function result(data) {
     if(!stems)stems=[clip.x,null,null];
@@ -214,7 +226,7 @@
     const time=seconds(elapsed/1000);
     set('result',clip.name);
     set('proof-details',($('model').value==='big'?'Large':'Small')+' · UW last.pt · SHA-256 '+digest+
-      '. '+alarms.length.toLocaleString('en-US')+' source blocks. Speech inference took '+time+
+      '. '+alarms.length.toLocaleString('en-US')+' source blocks. '+($('centered').checked?'Direction and speech':'Speech')+' inference took '+time+
       ' in a browser worker, excluding download and mixing. '+n+' blocks flagged. Output aligned by '+
       (+$('profile').value?174:64)+' samples. No QNX scheduling is involved.');
     switchData(); ui();paintSoon();
@@ -226,7 +238,7 @@
       case 'verify':set('subtitle','Checking the source file and every assembled model weight…');break;
       case 'ready':{
         digest=data.digest;
-        set('subtitle','Finding the speech in your recording…');
+        set('subtitle',$('centered').checked?'Finding speech in front…':'Finding the speech in your recording…');
         const copy=clip.x.slice();
         worker.postMessage({type:'separate',id:++request,room:copy,settings:settings()},[copy.buffer]);
         break;
@@ -246,6 +258,8 @@
     const job=generation;
     try{
       const file=$('weights').files[0],model=$('model').value;
+      const combined=$('centered').checked;
+      if(combined) SpatialFilter.stereo(clip.x);
       if(file&&file.size>12000000)throw Error('This checkpoint is too large. Select the original last.pt.');
       set('subtitle',file||local?'Reading the local model…':'Getting the model from Hugging Face…');
       const channel=worker=new Worker('listen/focus-worker.js');
@@ -253,11 +267,12 @@
       channel.onerror=()=>{if(channel===worker)cancel('This browser could not start the audio engine. Try a recent version of Chrome or Safari.')};
       const manual=file?await file.arrayBuffer():null;
       if(job!==generation||channel!==worker)return;
-      channel.postMessage({type:'load',model,local,manual},manual?[manual]:[]);
+      channel.postMessage({type:'load',model,local,manual,combined},manual?[manual]:[]);
     }catch(e){if(job===generation)cancel(e.message)}
   }
   function mix(){
     if(!finished)return;
+    repeat.stop();
     clearTimeout(renderTimer);revoke();rendering=true;
     const s=settings(),id=++request;ui();
     renderTimer=setTimeout(()=>worker.postMessage({type:'mix',id,settings:s}),85);
@@ -293,6 +308,7 @@
   $('play').onclick=()=>player.playing?player.pause():player.play().catch(showPlayError);
   $('volume').oninput=()=>{
     player.volume=+$('volume').value/100;
+    repeat.gain();
     player.select(player.channel);set('vol',$('volume').value+'%');
   };
   $('jump').onclick=()=>{player.seek(analysis.hard);player.play().catch(showPlayError)};

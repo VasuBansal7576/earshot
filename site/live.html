@@ -8,6 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="listen/room.css">
 <link rel="stylesheet" href="listen/live.css">
+<link rel="stylesheet" href="listen/repeat.css">
 </head>
 <body>
 <header>
@@ -17,15 +18,21 @@
 <main>
   <div class="intro">
     <div>
-      <span class="eyebrow">Private listening room</span>
+      <span class="eyebrow" id="room-type">Private listening room</span>
       <h1>Listen <em>live.</em></h1>
     </div>
     <div id="connection" class="tag" role="status">Local app required</div>
+  </div>
+  <div id="arm-session" hidden>
+    <p id="arm-state" role="status"><b>Arm speech engine.</b> One CPU per speech model on a temporary QNX guest. Use a scene or your own sound. <a href="compute.html" target="_blank" rel="noopener">See the measurements ↗</a></p>
+    <button id="end-trial" type="button">End trial</button>
   </div>
   <div id="offline">
     <h2>Use your own <em>QNX guest.</em></h2>
     <p>Open <b>Live.command</b> on the Mac running Earshot. You can play a scene, try a recording or listen through headphones. Only the local app can request your microphone.</p>
     <a class="localbtn" href="index.html#listen">Try the recordings</a> <a class="more" href="../BUILD.md">Set up your Mac ↗</a>
+    <p><a href="loop.html">Use a phone to measure device delay ↗</a></p>
+    <p>Inspect a saved restart without a guest. <a href="listen/takes/onnxruntime.html">Standard replay ↗</a> · <a href="listen/takes/neon-speech.html">Arm replay ↗</a></p>
   </div>
   <div id="app" hidden>
     <div id="offline-note" hidden>
@@ -45,7 +52,7 @@
                 <option value="street">Street</option>
                 <option value="home_alone">Home · alarm</option>
               </optgroup>
-              <optgroup label="Face forward · 6 s">
+              <optgroup label="Face forward · 6 s" data-development>
                 <option value="front_near">One voice ahead</option>
                 <option value="front_crowd">Four other voices</option>
                 <option value="front_side">Wrong direction</option>
@@ -55,7 +62,7 @@
                 <option value="meeting_finance">Project finances</option>
                 <option value="meeting_controls">Cross-talk</option>
               </optgroup>
-              <optgroup label="Voice focus"><option value="readers">Two readers</option></optgroup>
+              <optgroup label="Voice focus" data-development><option value="readers">Two readers</option></optgroup>
               <optgroup label="Your sound">
                 <option value="recording">Audio file</option>
                 <option value="microphone">Microphone</option>
@@ -84,7 +91,11 @@
           <div id="direction">
             <label><input type="checkbox" id="forward"> Face forward</label>
             <a href="front.html">Compare angles ↗</a>
-            <p id="direction-note" hidden>QNX prepares a voice estimate before playback and mixes it as you listen. A speaker to the side may disappear. Use stereo recorded at ear spacing.</p>
+            <div id="direction-note" hidden>
+              <p>Use stereo recorded at ear spacing. A speaker to the side may disappear.</p>
+              <label><input type="checkbox" id="combined"> Keep speech in front</label>
+              <p>QNX can also reduce background noise in front of you. This extra pass takes a few seconds before playback.</p>
+            </div>
           </div>
           <div class="monitor-top">
             <span id="lane">Standby</span>
@@ -111,10 +122,23 @@
             <output id="volume-label" for="volume">22%</output>
           </div>
           <label class="steady"><input type="checkbox" id="adaptive" checked> Smooth clock drift during playback</label>
+          <div id="reserve-control">
+            <label class="steady"><input type="checkbox" id="reserve" aria-controls="reserve-options"> Buffer ahead for a steadier recording</label>
+            <div id="reserve-options" hidden>
+              <label for="reserve-ms">Buffer length</label>
+              <select id="reserve-ms" aria-describedby="reserve-note">
+                <option value="120">120 ms · Faster controls</option>
+                <option value="480" selected>480 ms · Half a second</option>
+                <option value="720">720 ms · Longest buffer</option>
+              </select>
+              <p id="reserve-note">Playback and mix changes trail the meters by about half a second. Last phrase saves the latest guest return.</p>
+            </div>
+          </div>
           <div class="receipt" id="receipt" hidden>
             <div class="toprow"><strong id="receipt-title">Last phrase</strong><button id="forget">Erase</button></div>
             <div class="duet-row"><button id="listen-in">Room</button><button id="listen-out" aria-pressed="true">Earshot</button></div>
             <audio id="replay" controls preload="metadata"></audio>
+            <details id="repeat" hidden><summary>Replay a few words</summary></details>
             <div class="downloads"><a id="save-in" download="earshot-room.wav">Save room WAV ↓</a><a id="save-out" download="earshot-output.wav">Save QNX WAV ↓</a></div>
             <p id="memory-hint"></p>
           </div>
@@ -123,6 +147,23 @@
       </div>
       <div class="settings">
         <div class="heading"><h2>Your mix</h2><button class="link" id="reset">Reset</button></div>
+        <a class="more" href="compare.html#presets">Compare all six presets by ear ↗</a>
+        <details id="carry">
+          <summary>Bring a mix from Studio</summary>
+          <p class="note">Copy “Link to this mix” in <a href="studio.html">Studio</a>. Paste it below to check all 21 levels. This uses only the numbers in the link. No recording or hearing profile is transferred.</p>
+          <label for="carry-input">Studio link or settings code</label>
+          <input id="carry-input" type="text" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" maxlength="2048">
+          <div id="carry-details" hidden>
+            <p id="carry-summary"></p>
+            <div id="carry-table"></div>
+            <p class="note">Start quietly. The live models can sound different. Muting can hide warnings. Apply with playback stopped and leave other controllers idle.</p>
+          </div>
+          <div class="carry-buttons">
+            <button id="carry-apply" disabled>Apply levels to QNX</button>
+            <button id="carry-undo" hidden>Undo levels</button>
+          </div>
+          <p class="note" role="status" id="carry-state"></p>
+        </details>
         <fieldset id="mixer" disabled>
           <legend class="sr">Sound controls</legend>
           <div class="presets" role="group" aria-label="Presets">
@@ -152,6 +193,9 @@
     <section id="tracks" hidden>
       <span class="eyebrow">Live estimates</span><h2>Mix the room</h2>
       <p class="note">Speech uses its own model. Other sounds can leak into each other. Changing the background slider resets all non-speech gains. A blank meter means that estimate is unavailable.</p>
+      <label class="toggle"><input id="show-effect" type="checkbox"> Show measured slider effects</label>
+      <p class="note" id="effect-explainer" hidden>We tried each slider in five different mixtures. Under each one you’ll see how far the named sound moved at the median when we asked for −6 and +6 dB. Your room may differ. <a href="results.html#faders">Inspect all the trials ↗</a></p>
+      <span id="effect-status" class="note" role="status"></span>
       <div id="bank"></div>
     </section>
     <section class="underhood">
@@ -164,29 +208,42 @@
           <button data-test="hang_ai">Pause for 2 s</button>
         </fieldset>
         <p id="event" role="status" class="note">Available on a simulated scene. The demo leaves your microphone alone.</p>
+        <div id="inspect-options">
+          <button id="inspect" disabled>Stop and inspect this take</button>
+          <p class="note">Use one of the six 30-second scenes with Face forward off. Inspect the last eight seconds of returned audio, then save an offline replay. This reads the QNX decision log after playback stops.</p>
+        </div>
+        <p id="inspect-state" role="status" class="note"></p>
       </div>
       <div id="metrics">
         <dl>
           <div><dt>Blocks received</dt><dd id="count">0</dd></div>
           <div><dt>Guest round trip</dt><dd id="rtt">—</dd></div>
           <div><dt>Browser queue</dt><dd id="queue">—</dd></div>
-          <div><dt>Time waiting on audio</dt><dd id="pause-ms">—</dd></div>
+          <div><dt>Playback startup</dt><dd id="startup">—</dd></div>
+          <div><dt>Waiting after startup</dt><dd id="pause-ms">—</dd></div>
+          <div><dt>Discarded frames</dt><dd id="discarded">—</dd></div>
           <div><dt>Playback underruns</dt><dd id="shorts">0</dd></div>
           <div><dt>Output gaps over 12 ms</dt><dd id="gaps">—</dd></div>
           <div><dt>Worker restarts</dt><dd id="restarts">—</dd></div>
           <div><dt>Peak after limiting</dt><dd id="peak">—</dd></div>
         </dl>
-        <p class="note">Current session only. Round trip includes queued audio, with four packets in flight for the microphone and ten for prerecorded scenes. It excludes this browser, the sound device and Bluetooth. Playback starts with 30 ms in reserve. Smoothing adjusts speed by up to 0.25% and raises the target to at most 48 ms when the queue runs low. A stall still counts as time waiting. WAVs keep the original samples. A digital level cannot predict earphone loudness.</p>
-        <a href="faults.html">Explore a million-block test ↗</a>
+        <p class="note">Round trip includes four packets in flight for the microphone or ten for recordings. It excludes this browser, the sound device and Bluetooth. Playback startup is measured from the first packet at the audio processor. The usual reserve starts at 30 ms. Smoothing adjusts speed by up to 0.25% and can increase the target to 48 ms. The longer buffers are available only for recordings.</p>
+        <p class="note">Waiting counts missing playback time. An overflow drops old frames and reports the number here. Neither changes the original WAV. The digital peak cannot predict earphone loudness.</p>
+        <a href="faults.html">Explore a million-block test ↗</a> · <a href="results.html#reserve">Compare queues ↗</a>
       </div>
     </section>
+    <div id="take-wrap" hidden>
+      <div class="tk-head"><b>Last take</b><button id="take-erase" class="link">Erase take</button></div>
+      <div id="take"></div>
+    </div>
     <details id="delay">
       <summary>Measure speaker and earbud delay</summary>
       <div class="delay-body">
         <div>
-          <p>Place a separate recorder near the Mac microphone and the output you’re testing. For earbuds, take them out of your ears. Keep levels low and avoid feedback.</p>
-          <p>Use an external player for the markers. Record the direct sound and the return in one WAV for each route. Use the same room and microphone position.</p>
-          <a href="listen/markers.wav" download>Download six quiet markers ↓</a>
+          <p>Leave live listening off. The separate marker test sends six short microphone windows through QNX. Keep volume low and earbuds out of your ears.</p>
+          <p><a href="loop.html?mode=mac" class="more">Mac marker return ↗</a> · <a href="loop.html">Phone test ↗</a></p>
+          <p>Already have files? Choose one recording per route with both the direct sound and its return.</p>
+          <a href="listen/markers.wav" download>Uncoded markers for offline analysis ↓</a>
         </div>
         <div>
           <label>Mac speakers<input type="file" accept="audio/*" id="speaker-file"></label>
@@ -203,5 +260,9 @@
   <a href="trace.html">Kernel trace ↗</a><a href="../LIMITS.md">Limits</a>
   <p>Research prototype. No medical or hearing protection. Warning patterns can be missed or detected late. Simulated scenes use LibriSpeech voices and CIPIC spatial filters. <a href="../world/ASSETS.md">Credits</a></p>
 </footer>
-<script src="listen/audio.js"></script><script src="listen/scene-previews.js"></script><script src="listen/live.js"></script>
+<script src="listen/audio.js"></script><script src="listen/scene-previews.js"></script>
+<script src="listen/transport.js"></script><script src="listen/take.js"></script>
+<script src="listen/slow.js"></script><script src="listen/repeat.js"></script>
+<script src="listen/mix-link.js"></script><script src="listen/carry.js"></script>
+<script src="listen/live.js"></script>
 </body></html>

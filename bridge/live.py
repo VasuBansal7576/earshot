@@ -7,6 +7,7 @@ waiting for the sound to arrive. PCM never goes to an application log or file.
 """
 import asyncio
 from contextlib import suppress
+from enum import Enum
 import json
 from pathlib import Path
 import socket
@@ -22,7 +23,20 @@ from earshot_world import HEADER, RATE, FRAMES, PACKET_BYTES
 import spatial
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTROL = "http://127.0.0.1:7001"
+
+
+class Guest(Enum):
+    """Only the launcher selects a target. Neither URL nor audio can select a port."""
+
+    NORMAL = (7000, "onnxruntime")
+    ARM = (7100, "neon-speech")
+
+    def __init__(self, audio, engine):
+        self.audio = audio
+        self.control = f"http://127.0.0.1:{audio + 1}"
+        self.engine = engine
+
+
 DATA_SIZE = PACKET_BYTES - HEADER.size
 RETURN = struct.Struct("<If")
 MIC_WINDOW = 4
@@ -88,19 +102,19 @@ class ReaderMix:
         return value.astype("<f4", copy=False).tobytes()
 
 
-async def guest_stats(client):
-    async with client.get(CONTROL + "/stats", timeout=2, allow_redirects=False) as response:
+async def guest_stats(client, target=Guest.NORMAL):
+    async with client.get(target.control + "/stats", timeout=2, allow_redirects=False) as response:
         response.raise_for_status()
         state = await response.json()
-    if (state.get("engine") != "onnxruntime" or state.get("pipeline") != "core_real" or
+    if (state.get("engine") != target.engine or state.get("pipeline") != "core_real" or
             state.get("safety_engine") != "core_real" or not state.get("high_res_timer")):
         raise ValueError("Live service requires the real audio build")
     return state
 
 
-async def ready(client):
+async def ready(client, target=Guest.NORMAL):
     try:
-        stats = await guest_stats(client)
+        stats = await guest_stats(client, target)
     except (ClientError, ValueError, OSError, asyncio.TimeoutError) as exc:
         raise web.HTTPServiceUnavailable(text="Start the secure QNX audio service.") from exc
     if stats["streaming"]:
@@ -120,10 +134,10 @@ async def first_finished(*jobs):
         await asyncio.gather(*tasks, return_exceptions=True)
 
 
-async def controller(request, client):
+async def controller(request, client, target=Guest.NORMAL):
     browser = web.WebSocketResponse(max_msg_size=256, heartbeat=15)
     try:
-        async with client.ws_connect(CONTROL + "/ws", max_msg_size=8192) as guest:
+        async with client.ws_connect(target.control + "/ws", max_msg_size=8192) as guest:
             await browser.prepare(request)
 
             async def copy(src, dest):
@@ -151,12 +165,17 @@ async def controller(request, client):
 
 
 class Stream:
-    def __init__(self, source, forward=False):
-        if forward and source not in STEREO:
+    def __init__(self, source, forward=False, combined=False, target=Guest.NORMAL):
+        if target is Guest.ARM and (source == "readers" or forward or source in spatial.DEMOS):
+            raise ValueError("This source requires the development guest")
+        self.target = target
+        if (forward and source not in STEREO) or (combined and not forward):
             raise ValueError("Face forward requires a stereo scene or recording")
         self.source = source
         self.forward = forward
+        self.combined = combined
         self.direction = None
+        self.take = None
         self.mic = asyncio.Queue(maxsize=36)
         self.primed = asyncio.Event()
         self.room = None
@@ -174,6 +193,9 @@ class Stream:
 
     async def receive(self, ws):
         async for msg in ws:
+            if self.take is not None and msg.type == WSMsgType.TEXT:
+                self.take.stop(msg.data)
+                return
             if self.readers and msg.type == WSMsgType.TEXT and msg.data in LANES:
                 self.readers.selected = msg.data
             elif self.source == "microphone" and msg.type == WSMsgType.BINARY:
@@ -217,8 +239,11 @@ class Stream:
                 raise ValueError("PCM order or timestamp mismatch")
             data = packet[HEADER.size:]
             x = np.frombuffer(data, dtype="<f4")
-            if not np.isfinite(x).all() or np.max(abs(x)) > PEAK:
+            peak = np.max(abs(x))
+            if not np.isfinite(x).all() or peak > PEAK:
                 raise ValueError("Guest output outside the digital ceiling")
+            if self.take is not None:
+                self.take.append(recv, peak)
             _, original = pending.pop(recv)
             # Refill before sending to the browser. No dependency on animation timing.
             await send()
@@ -226,45 +251,72 @@ class Stream:
             await asyncio.wait_for(ws.send_bytes(payload), 1)
             recv += 1
 
-    async def run(self, request):
+    async def playback(self, ws):
+        # Keep receive() running during preparation to service heartbeats
+        # and notice a user cancelling before the guest stream opens.
+        if self.forward:
+            cancel = spatial.guest_pair.Preparation()
+            task = asyncio.create_task(
+                asyncio.to_thread(spatial.Spatial, self.room, self.combined, cancel)
+            )
+            try:
+                self.direction = await asyncio.shield(task)
+            except asyncio.CancelledError:
+                cancel.set()
+                await asyncio.gather(task, return_exceptions=True)
+                raise
+            except spatial.NeedsStereo as exc:
+                await ws.send_json({"error": str(exc)})
+                return
+            except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+                action = "conversation-guest" if self.combined else "front-guest"
+                await ws.send_json({"error": f"Could not prepare the recording on QNX. Run make {action} or turn off Face forward."})
+                return
+            if ws.closed:
+                return
+        port = self.target.audio + (2 if self.readers or self.direction else 0)
+        reader, writer = await asyncio.wait_for(asyncio.open_connection("127.0.0.1", port), 2)
+        try:
+            writer.get_extra_info("socket").setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            await ws.send_json({"source": self.source, "rate": RATE, "frames": FRAMES,
+                                "forward": self.direction is not None, "combined": self.combined,
+                                "can_inspect": self.take is not None,
+                                "loop_frames": len(self.room) // 8 if self.room else None})
+            await self.pump(ws, reader, writer)
+        finally:
+            writer.close()
+            with suppress(OSError, asyncio.TimeoutError):
+                await asyncio.wait_for(writer.wait_closed(), 1)
+
+    async def run(self, request, client=None):
         # The aiohttp 3.14 frame reader rejects an uncompressed payload equal
         # to its size limit. check_frames also enforces the inclusive PCM cap.
         cap = MAX_CLIP_BYTES if self.source == "recording" else DATA_SIZE
         ws = web.WebSocketResponse(max_msg_size=cap + 1,
                                    heartbeat=10, compress=False, timeout=2)
         await ws.prepare(request)
-        writer = None
         try:
             if self.source == "recording":
                 msg = await asyncio.wait_for(ws.receive(), 8)
                 if msg.type != WSMsgType.BINARY:
                     raise ValueError("Choose a recording")
                 self.room = check_frames(msg.data, 80 * DATA_SIZE, MAX_CLIP_BYTES)
-            if self.forward:
+            await first_finished(self.receive(ws), self.playback(ws))
+            if self.take is not None and self.take.end is not None and not ws.closed:
+                # Both PCM tasks and the guest connection have stopped. Keep
+                # the original exclusive stream lock until the read finishes.
                 try:
-                    self.direction = await asyncio.to_thread(spatial.Spatial, self.room)
-                except spatial.NeedsStereo as exc:
-                    await ws.send_json({"error": str(exc)})
-                    return ws
-                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
-                    await ws.send_json({"error":"Cannot prepare Face forward on QNX. Run make front-guest or turn it off."})
-                    return ws
-                if ws.closed or not request.transport or request.transport.is_closing():
-                    return ws
-            port = 7002 if self.readers or self.direction else 7000
-            reader, writer = await asyncio.wait_for(asyncio.open_connection("127.0.0.1", port), 2)
-            writer.get_extra_info("socket").setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-            await ws.send_json({"source": self.source, "rate": RATE, "frames": FRAMES,
-                                "forward": self.direction is not None,
-                                "loop_frames": len(self.room) // 8 if self.room else None})
-            await first_finished(self.receive(ws), self.pump(ws, reader, writer))
+                    result = await asyncio.wait_for(
+                        self.take.collect(lambda: guest_stats(client, self.target)), 7
+                    )
+                    await asyncio.wait_for(ws.send_json({"take": result}), 2)
+                except (IndexError, KeyError, TypeError, OverflowError, struct.error, ValueError,
+                        OSError, ClientError, RuntimeError, asyncio.TimeoutError):
+                    if not ws.closed:
+                        await ws.send_json({"error": "Could not verify the complete decision log."})
         except (OSError, asyncio.TimeoutError, asyncio.IncompleteReadError, asyncio.QueueFull, ValueError):
             with suppress(OSError, RuntimeError, ClientError):
                 await ws.send_json({"error": "The audio link stopped. Check the source and QNX service."})
         finally:
-            if writer is not None:
-                writer.close()
-                with suppress(OSError, asyncio.TimeoutError):
-                    await asyncio.wait_for(writer.wait_closed(), 1)
             await ws.close()
         return ws

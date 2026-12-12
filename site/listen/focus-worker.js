@@ -1,16 +1,16 @@
 /* Two stages. Finish fetching and verifying the model before the browser
    hands this worker a recording. Rendering and gain changes are local. */
 'use strict';
-importScripts('separator.js','dsp.js','focus-mix.js');
+importScripts('separator.js','dsp.js','focus-mix.js','front-core.js','conversation-core.js');
 
-let net, dsp, engine, initialized = false;
+let net, dsp, engine, spatial, initialized = false;
 const request = async (url,headers={}) => {
   const response = await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',headers});
   if (!response.ok) throw Error('The model or audio engine could not be loaded.');
   return new Uint8Array(await response.arrayBuffer());
 };
 
-async function open({model,local,manual}) {
+async function open({model,local,manual,combined}) {
   if (initialized || !['small','big'].includes(model)) throw Error('Start a new model session.');
   initialized = true;
   const manifest = JSON.parse(new TextDecoder().decode(await request('models/manifest.json')));
@@ -19,13 +19,17 @@ async function open({model,local,manual}) {
     throw Error('The model URL is invalid.');
   const source = manual ? new Uint8Array(manual) : local ?
       request('/model/'+model,{'X-Earshot-Model':'1'}) : request(meta.url);
-  const [code,checkpoint,layout,constants,processor] = await Promise.all([
+  const [code,checkpoint,layout,constants,processor,direction] = await Promise.all([
     request('voice.wasm'),source,request('models/'+model+'.layout'),
-    request('models/fourier.dft'),request('earshot.wasm')
+    request('models/fourier.dft'),request('earshot.wasm'),combined?request('front.wasm'):null
   ]);
   postMessage({type:'verify'});
   net = await EarshotSeparator.load(model,manifest,code,checkpoint,layout,constants);
   dsp = await EarshotDSP.instantiate(processor);
+  if (direction) {
+    if(await EarshotSeparator.sha(direction)!==SpeechInFront.filterDigest)throw Error('Unexpected spatial filter. Refresh this page.');
+    spatial = await WebAssembly.compile(direction);
+  }
   postMessage({type:'ready',digest:net.sha256});
 }
 
@@ -36,7 +40,9 @@ self.onmessage = async ({data}) => {
     if (!net || !dsp) throw Error('First load a model.');
     if (type==='separate') {
       const start=performance.now();
-      const voice=net.separate(data.room,(done,total)=>postMessage({type:'progress',done,total}));
+      const input=spatial?SpeechInFront.prepare(spatial,data.room):data.room;
+      const voice=net.separate(input,(done,total)=>postMessage({type:'progress',done,total}));
+      if(spatial)input.fill(0);
       const elapsed=performance.now()-start;
       engine = EarshotFocus.mixEngine(dsp,data.room,voice);
       data.room.fill(0);

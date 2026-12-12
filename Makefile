@@ -3,7 +3,7 @@ SHELL := /bin/bash
 PY := world/.venv/bin/python
 CONFIG := PIPELINE=real SAFETY=real AI=ort
 .PHONY: setup build deploy demo phone compare test gate timing endurance load classes voices guest-test
-.PHONY: contract audit qualify evaluation-inputs offline doctor
+.PHONY: contract audit qualify qualify-cached evaluation-inputs offline doctor
 doctor:
 	python3 infra/foundation.py
 offline:
@@ -11,6 +11,8 @@ offline:
 	$(PY) web/offline.py --check
 qualify:
 	python3 qnx/qualify.py --run
+qualify-cached:
+	python3 qnx/qualify.py --cached-inputs --run
 audit:
 	@if test -x $(PY); then $(PY) tests/audit.py; else uv run --no-project --python 3.11 --with numpy==2.4.6 --with soundfile==0.14.0 tests/audit.py; fi
 setup:
@@ -24,11 +26,21 @@ build:
 	python3 models/qnx_ort/prepare_production.py
 	$(MAKE) -C qnx qnx $(CONFIG)
 	$(MAKE) front-guest
+	$(MAKE) conversation-guest
 	$(MAKE) follow-guest
 deploy:
 	$(MAKE) -C qnx deploy $(CONFIG)
 demo:
 	./Live.command
+.PHONY: arm-build arm-demo arm-test
+arm-build:
+	models/.venv/bin/python models/c_infer/export_weights.py
+	bash models/c_infer/accelerate/build.sh guest
+arm-demo:
+	./Arm.command
+arm-test:
+	$(PY) tests/arm_routes.py
+	node tests/arm_session.cjs --guest
 phone:
 	./Phone.command
 .PHONY: empathy compare-long
@@ -52,6 +64,7 @@ contract:
 	cat docs/evidence/field/warnings.log
 test: contract
 	python3 tests/foundation.py
+	python3 -I -S tests/gallery_checks.py
 	$(PY) tests/qualification.py
 	$(PY) tests/lesson_evidence.py
 	clang -O3 tests/confirmation.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/confirm
@@ -65,10 +78,18 @@ test: contract
 	$(PY) tests/deferred_trace.py
 	$(PY) tests/timing.py
 	$(PY) tests/live_room.py
+	$(PY) tests/phrase_trace.py
+	$(PY) tests/arm_routes.py
+	$(PY) world/recordings/second/tests.py
+	$(PY) tests/conversation.py
+	$(PY) web/meeting_lines.py
 	$(PY) bridge/comparison.py --check
 	$(PY) tests/turn_api.py
 	node tests/playout.cjs > core/out/playout.json
+	node tests/reserve.cjs --controls
 	node tests/focus_mix.cjs
+	node tests/repeat.cjs
+	node tests/loop_core.cjs
 	bash direction/build.sh host
 	node tests/front_core.cjs
 	$(PY) tests/meter_scores.py --check
@@ -133,6 +154,9 @@ mixer:
 	$(PY) qnx/mixer_check.py
 trace:
 	$(PY) qnx/low_delay.py $(PY) qnx/kill_trace.py --lesson --word
+.PHONY: word
+word:
+	$(PY) web/word/card.py --selected --open
 .PHONY: lesson
 lesson:
 	python3 qnx/lesson.py
@@ -175,6 +199,18 @@ follow-study: evaluation-inputs front-guest follow-guest follow-check
 	$(PY) tests/turn_evidence.py
 front-guest:
 	bash direction/build.sh guest
+.PHONY: conversation-guest conversation-study
+conversation-guest:
+	bash direction/conversation/build.sh guest
+conversation-study: evaluation-inputs conversation-guest
+	@test ! -e docs/evidence/field/conversation.json || { echo "Existing conversation results preserved. Use a fresh measurement directory."; exit 1; }
+	bash direction/conversation/build.sh host
+	$(PY) direction/conversation/guest_pair.py
+	$(PY) direction/conversation/measure.py angle
+	$(PY) direction/conversation/measure.py capture
+	hearing/.venv/bin/python direction/conversation/score_clips.py
+	$(PY) direction/conversation/results.py --publish
+	$(PY) web/conversation.py --publish
 front:
 	bash direction/build.sh host
 	bash direction/build.sh browser
@@ -188,13 +224,19 @@ front-study: evaluation-inputs front-guest
 	$(PY) web/front.py
 	$(PY) tests/direction_evidence.py
 	$(PY) bridge/scene_previews.py
-.PHONY: browser-deps browser-test browser-guest meters meeting
+.PHONY: browser-deps browser-test browser-guest meters faders meeting
 browser-deps:
 	npm ci --prefix tests --ignore-scripts --no-fund --no-audit
 browser-test: browser-deps
 	$(PY) tests/browser.py
 browser-guest: browser-deps
 	$(PY) tests/browser.py --guest
+.PHONY: accessibility engines
+accessibility: browser-deps
+	$(PY) tests/browser.py --only accessibility
+engines: browser-deps
+	PLAYWRIGHT_BROWSERS_PATH="$(CURDIR)/out/testing-browsers" node tests/node_modules/playwright-core/cli.js install firefox webkit
+	PLAYWRIGHT_BROWSERS_PATH="$(CURDIR)/out/testing-browsers" $(PY) tests/browser.py --only engines
 meters: evaluation-inputs
 	@test ! -e docs/evidence/field/meter_frames.jsonl || { echo "Existing meter measurements preserved. Use a fresh evaluation directory."; exit 1; }
 	models/.venv/bin/python models/meter_set.py
@@ -204,6 +246,13 @@ meters: evaluation-inputs
 	models/.venv/bin/python models/meter_set.py --challenge
 	$(PY) qnx/meter_trial.py --challenge
 	$(PY) tests/shortcut_scores.py
+faders: evaluation-inputs
+	@test ! -e docs/evidence/field/faders.json && test ! -e docs/evidence/field/presets.json || { echo "Use a fresh measurement directory. Existing results preserved."; exit 1; }
+	models/.venv/bin/python models/meter_set.py --faders
+	$(PY) qnx/fader_trial.py --presets
+	$(PY) qnx/fader_trial.py
+	$(PY) qnx/fader_scores.py --publish
+	$(PY) web/preset_examples.py --publish
 meeting:
 	$(PY) world/meeting.py
 	$(PY) qnx/meeting_trial.py

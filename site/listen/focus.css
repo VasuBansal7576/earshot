@@ -7,6 +7,9 @@ select{margin-bottom:16px}
 #manual,#manual p,#weights{font-size:14px;max-width:100%;overflow-wrap:anywhere}
 #manual summary{font-size:14px}
 #modelset p{margin:8px 0;line-height:1.37}
+#modelset .centered{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:40px;grid-column:1/-1}
+#centered{margin:0;width:18px;height:18px;accent-color:var(--blue)}
+#modelset #center-note{margin:0 0 12px}
 #desk{min-height:440px;overflow-wrap:anywhere}
 #mode{font-size:12px}
 #result{font-size:clamp(28px,3.1vw,45px)}

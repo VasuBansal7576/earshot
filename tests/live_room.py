@@ -76,6 +76,13 @@ def validation():
         loop = live.spatial.Spatial(x.tobytes())
         assert loop.block(0)!=loop.block(1000)==loop.block(2000)
         assert loop.block(999)==infer.return_value[999*96:1000*96].tobytes()
+    with patch.object(live.spatial.guest_pair,'helper'), patch.object(live.spatial.guest_pair,'infer') as infer:
+        cleaned = np.arange(2*len(x),dtype='<f4')/len(x)*.1
+        infer.return_value=(np.zeros_like(cleaned),cleaned,{})
+        loop = live.spatial.Spatial(x.tobytes(),combined=True)
+        assert loop.block(0)==cleaned[:96].tobytes()
+        assert loop.block(0)!=loop.block(1000)==loop.block(2000)
+        assert np.array_equal(infer.call_args.args[1],np.tile(x,(2,1)))
     print("PASS spatial input, unavailable mono, and continuous loop boundaries")
 
 
@@ -86,7 +93,8 @@ async def checks(guest):
         origin = "http://" + room.authority
         headers = {"Origin": origin, "Content-Type": "application/octet-stream"}
         for path in ("/", "/studio.html", "/docs/evidence/field/benchmark.json",
-                     "/docs/evidence/field/982451/alarm_route.csv", "/listen/room.js"):
+                     "/docs/evidence/field/982451/alarm_route.csv", "/listen/room.js",
+                     "/docs/RESERVE.md", "/docs/evidence/field/monitor.json", "/docs/evidence/field/reserve.json"):
             async with client.get(path) as response:
                 assert response.status == 200, path
                 if path == "/":
@@ -122,6 +130,8 @@ async def checks(guest):
                 raise AssertionError("Expected local origin")
         assert (await client.get("/listen?source=unknown", headers=headers)).status == 400
         for query in ('source=microphone&forward=1','source=readers&forward=1','source=meeting_controls&forward=1',
+                      'source=microphone&forward=speech','source=readers&forward=speech','source=cafe&forward=speech&forward=1',
+                      'source=meeting_finance&forward=speech',
                       'source=cafe&forward=true','source=cafe&source=recording','source=cafe&guest=custom'):
             assert (await client.get('/listen?'+query,headers=headers)).status == 400
         data = live.read_pcm(ROOT/"site/listen/kitchen.wav", 2).astype("<f4").tobytes()
@@ -131,6 +141,25 @@ async def checks(guest):
         with patch.object(live, "guest_stats", side_effect=ConnectionRefusedError()):
             assert not (await (await client.get("/status")).json())["available"]
             assert (await client.post("/process", data=data, headers=headers)).status == 503
+        # Drop a socket while preparing a file. The controller must stop
+        # this job and make the room available to the next listener.
+        started = asyncio.Event()
+        loop = asyncio.get_running_loop()
+        def delayed(room, combined, stop):
+            import time
+            assert combined
+            loop.call_soon_threadsafe(started.set)
+            expires = time.monotonic() + 2
+            while not stop.is_set() and time.monotonic() < expires:
+                time.sleep(.01)
+            assert stop.is_set()
+            raise InterruptedError("Cancelled")
+        with patch.object(live, "ready"), patch.object(live.spatial, "Spatial", side_effect=delayed):
+            async with client.ws_connect("/listen?source=front_near&forward=speech", origin=origin):
+                await asyncio.wait_for(started.wait(), 1)
+                assert room.busy.locked()
+            await asyncio.wait_for(room.busy.acquire(), 1)
+            room.busy.release()
         print("PASS web files, guest offline and busy states, request validation and origin checks")
         if not guest:
             return
@@ -194,11 +223,12 @@ async def checks(guest):
             assert 'stereo channels' in (await ws.receive_json(timeout=4))['error']
         await asyncio.sleep(.1)
         original=live.spatial.example('front_near')
-        for name in ('front_near','recording'):
-            async with client.ws_connect('/listen?source='+name+'&forward=1', origin=origin) as ws:
+        for name,mode in (('front_near','1'),('recording','1'),('recording','speech')):
+            async with client.ws_connect('/listen?source='+name+'&forward='+mode, origin=origin) as ws:
                 if name=='recording':
                     await ws.send_bytes(original)
-                assert (await ws.receive_json(timeout=10))['forward']
+                report=await ws.receive_json(timeout=30)
+                assert report['forward'] and report['combined']==(mode=='speech')
                 seen=False
                 for seq in range(1020 if name=='front_near' else 250):
                     msg=await ws.receive(timeout=3)

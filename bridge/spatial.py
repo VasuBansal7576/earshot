@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0,str(ROOT))
 from direction.guest import digest,helper,infer
+from direction.conversation import guest_pair
 
 DEMOS={'front_near':771043,'front_crowd':771045,'front_side':771047}
 
@@ -52,10 +53,15 @@ class Spatial:
     Each sample is already aligned by 64 frames in the model. Use the second
     pass at loop boundaries so speech doesn't drop out every time it repeats.
     """
-    def __init__(self,room):
+    def __init__(self,room,combined=False,cancel=None):
         stereo=check_stereo(room)
-        with helper() as program:
-            result=infer(program,np.tile(stereo,(2,1)))
+        repeated=np.tile(stereo,(2,1))
+        if combined:
+            with guest_pair.helper() as program:
+                _,result,_=guest_pair.infer(program,repeated,cancel)
+        else:
+            with helper() as program:
+                result=infer(program,repeated)
         self.blocks=result.reshape(2,-1,96)
         self.periods=self.blocks.shape[1]
 
