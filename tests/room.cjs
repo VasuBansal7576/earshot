@@ -59,17 +59,46 @@ const assert=require('node:assert/strict'),path=require('node:path');
       await p.locator('#meeting-details summary').click();
       assert.ok(await p.isVisible('#meeting-answer'));
       if(name==='controls')await shot('meeting');
+      await p.click('#meeting-words summary');
+      assert.equal(await p.locator('#meeting-lines button').count(),{brief:12,finance:3,controls:9}[name]);
+      const cue={brief:'Designing',finance:'project finance',controls:'four or five'}[name];
+      const line=p.locator('#meeting-lines button').filter({hasText:cue});
+      await line.press('Enter');
+      await p.waitForFunction(()=>document.querySelector('#meeting-go').textContent.includes('Pause'));
+      await p.waitForFunction(cue=>[...document.querySelectorAll('#meeting-lines .speaking')]
+        .some(el=>el.textContent.includes(cue)),cue);
+      assert.equal(await p.getAttribute('#meeting-versions button:nth-child(3)','aria-pressed'),'true');
+      await p.click('#meeting-go');
+      if(name==='controls'){
+        await p.fill('#meeting-seek','532');
+        assert.equal(await p.locator('#meeting-lines .word-now').count(),2);
+        await p.locator('#meeting-versions button').first().click();
+        assert.equal(await p.locator('#meeting-lines .word-now').count(),2);
+        await p.evaluate(()=>document.querySelector('#meeting-lines').dispatchEvent(new WheelEvent('wheel')));
+        assert.ok(!await p.isChecked('#words-follow'));
+        await p.check('#words-follow');
+        await shot('read-along');
+      }
     }
     await p.click('#meeting-go');await p.click('#play');
     await p.waitForFunction(()=>main.playing&&document.querySelector('#meeting-go').textContent.includes('Resume'));
     await p.click('#play');
-    console.log('PASS 3 AMI meetings, paired table input, QNX returns and headset reference on one clock.');
+    console.log('PASS 3 AMI meetings, synchronized lines, simultaneous speakers, QNX and headset reference.');
     await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     for(const width of [320,360,390,540,640,720,840,960,1024,1280]){
       await p.setViewportSize({width,height:950});
       const full=await p.evaluate(()=>document.documentElement.scrollWidth);
       assert.ok(full<=width+1,full+' > '+width);
       if(width===390)await shot('hero-mobile');
+      if(width===320||width===390){
+        await p.locator('#meeting-words').scrollIntoViewIfNeeded();
+        assert.ok(await p.evaluate(()=>{
+          const list=document.querySelector('#meeting-lines');
+          return list.scrollWidth<=list.clientWidth+1;
+        }));
+        if(width===390)await shot('read-along-mobile');
+        await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+      }
     }
     for(let i=0;i<30;i++){
       await p.selectOption('#scene',String(i));await ready();

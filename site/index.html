@@ -31,8 +31,8 @@
 <div>
 <span class="eyebrow">A recorded meeting / Edinburgh</span>
 <h2>Across the <em>table.</em></h2>
-<p>Four people are designing a remote control. Can you follow the conversation when two people speak at once?</p>
-<p class="note">Earshot gets only the two table microphones. The headset mix lets you check what was said up close. These three excerpts have no added noise or simulated hearing loss.</p>
+<p>Four people are starting a design project. Can you follow the conversation when two people speak at once?</p>
+<p class="note">Earshot gets only the two table microphones. Check what you heard against the headsets or select a line in the transcript to listen again. There’s no added noise or simulated hearing loss.</p>
 <p class="note"><a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Consortium · ES2002a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Array channels paired and amplified together. The Earshot version adds QNX processing. Playback levels are matched.</p>
 </div>
 <div class="table-demo">
@@ -41,6 +41,12 @@
 <div class="tabs" id="meeting-versions" role="group" aria-label="Meeting recording"><button>Table</button><button>Earshot</button><button>Headsets</button></div>
 <div class="table-play"><button id="meeting-go">▶ Listen</button><input type="range" min="0" max="1000" value="0" id="meeting-seek" aria-label="Meeting position"><span id="meeting-time"></span></div>
 <p id="meeting-status" role="status">12 seconds · Start quietly.</p>
+<details id="meeting-words">
+<summary>Read along</summary>
+<p id="words-note">Select a line to play from there. Each letter is a speaker. The original AMI transcript has approximate timings.</p>
+<label class="follow-words"><input type="checkbox" id="words-follow" checked> Follow the speakers</label>
+<ol id="meeting-lines" aria-label="Meeting transcript"></ol>
+</details>
 <details id="meeting-details"><summary>Check the answer</summary><p id="meeting-answer"></p></details>
 <div id="meeting-files"><a id="meeting-wav" download>Original WAV ↓</a><a href="../docs/evidence/field/meeting.json">Capture log ↗</a><a id="meeting-live" hidden>Run live ↗</a></div>
 </div></section>
@@ -199,5 +205,5 @@
 <script src="listen/audio.js"></script><script src="listen/transport.js"></script>
 <script src="listen/data.js"></script><script src="listen/phrases.js"></script><script src="listen/waves.js"></script><script src="listen/room.js"></script>
 <script src="listen/handoff.js"></script>
-<script src="listen/meeting.js"></script>
+<script src="listen/meeting-words.js"></script><script src="listen/meeting.js"></script>
 <script src="listen/profile-data.js"></script><script src="listen/profiles.js"></script><script src="listen/voices.js"></script></body></html>

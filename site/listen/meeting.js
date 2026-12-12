@@ -8,12 +8,78 @@
   const keys=['room','earshot','headset'];
   const modes=[...$('meeting-versions').children],go=$('meeting-go'),seek=$('meeting-seek');
   const clock=$('meeting-time'),menu=$('agenda'),status=$('meeting-status');
-  let active=0, token=0, pending=false, path='', cut=null, offset=0;
+  const transcript=$('meeting-words'),list=$('meeting-lines'),follow=$('words-follow');
+  const playable=location.protocol!=='file:' && !!window.AudioContext;
+  let active=0, token=0, pending=false, path='', cut=null, offset=0, cues=[];
+  let shown='';
+  function highlight(t){
+    if(!transcript.open)return;
+    const ms=t*1000;
+    const flags=cues.map(({words})=>words.findIndex(([a,b])=>ms>=a&&ms<b));
+    const key=flags.join(',');
+    if(key===shown)return;
+    shown=key;
+    let first,last;
+    cues.forEach(({line,spans},i)=>{
+      const current=flags[i];
+      line.classList.toggle('speaking',current>=0);
+      spans.forEach((span,j)=>span.classList.toggle('word-now',j===current));
+      if(current>=0){first??=line;last=line}
+    });
+    if(!follow.checked||!first)return;
+    const top=first.offsetTop, bottom=last.offsetTop+last.offsetHeight;
+    if(top<list.scrollTop||bottom>list.scrollTop+list.clientHeight)
+      list.scrollTop=Math.max(0,top-(list.clientHeight-(bottom-top))/2);
+  }
+  function lines(){
+    list.replaceChildren();
+    shown='';
+    const rows=window.EarshotMeetingWords?.[path];
+    transcript.hidden=!rows;
+    if(!rows)return;
+    cues=rows.map(([speaker,words])=>{
+      const item=document.createElement('li'),line=document.createElement('button');
+      const name=document.createElement('b'),body=document.createElement('span');
+      const start=words[0][0];
+      name.textContent=speaker+' · '+(start/1000).toFixed(1);
+      const spans=words.map(([a,b,text],i)=>{
+        const span=document.createElement('span');
+        span.textContent=text;
+        if(i)body.append(' ');
+        body.append(span);
+        return span;
+      });
+      line.append(name,body);
+      line.disabled=!playable;
+      line.setAttribute('aria-label',(playable?'Play from ':'')+(start/1000).toFixed(1)+' seconds. Speaker '+speaker+'. '+body.textContent);
+      line.onclick=()=>{
+        const seconds=Math.max(0,start/1000-.15);
+        offset=seconds/(transport.duration||11.996);
+        if(transport.data)transport.seek(seconds);
+        if(!pending&&!transport.playing)go.click();
+      };
+      item.append(line);list.append(item);
+      return {line,spans,words};
+    });
+    if(!playable){
+      $('words-note').textContent='Each letter is a speaker. The original AMI transcript has approximate timings.';
+      follow.parentElement.hidden=true;
+    }
+  }
+  transcript.ontoggle=follow.onchange=()=>{
+    shown='';
+    highlight(transport.data?transport.time():offset*12);
+  };
+  for(const type of ['wheel','touchmove'])list.addEventListener(type,()=>{follow.checked=false},{passive:true});
+  list.addEventListener('keydown',e=>{
+    if(['Tab','PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key))follow.checked=false;
+  });
   const transport=new EarshotPlayer((t,running)=>{
     if(!pending)go.textContent=running?'Ⅱ Pause':t>0?'▶ Resume':'▶ Listen';
     seek.value=t*1000/(transport.duration||12);
     seek.setAttribute('aria-valuetext',t.toFixed(1)+' seconds');
     clock.textContent=t.toFixed(1)+' s';
+    highlight(t);
   },.37);
   function select(i){
     active=i;
@@ -34,6 +100,8 @@
     $('meeting-question').textContent=script[path][0];
     $('meeting-answer').textContent=script[path][1];
     $('meeting-details').open=false;
+    transcript.open=false;
+    lines();
     $('meeting-live').hidden=!document.body.dataset.local;
     $('meeting-live').href='live.html#meeting_'+path;
     status.textContent='12 seconds · Start quietly. Switch recordings while listening.';
@@ -83,7 +151,7 @@
   seek.oninput=()=>{
     offset=+seek.value/1000;
     if(transport.data)transport.seek(transport.duration*offset);
-    else clock.textContent=(offset*12).toFixed(1)+' s';
+    else{clock.textContent=(offset*12).toFixed(1)+' s';highlight(offset*12)}
   };
   modes.forEach((b,i)=>b.onclick=()=>select(i));
   addEventListener('earshot-playback',cancel);
@@ -92,7 +160,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
   addEventListener('pagehide',e=>{cancel();if(!e.persisted)transport.release()});
   change();
-  if(location.protocol==='file:'||!window.AudioContext){
+  if(!playable){
     go.disabled=true;seek.disabled=true;
     status.textContent='Use the WAV links or open the hosted site to switch recordings as they play.';
   }
