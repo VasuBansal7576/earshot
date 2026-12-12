@@ -1,0 +1,3434 @@
+{
+  "labels": [
+    "alarm_clock",
+    "baby_cry",
+    "birds_chirping",
+    "car_horn",
+    "cat",
+    "cock_a_doodle_doo",
+    "computer_typing",
+    "cricket",
+    "dog",
+    "door_knock",
+    "glass_breaking",
+    "gunshot",
+    "hammer",
+    "music",
+    "ocean",
+    "singing",
+    "siren",
+    "speech",
+    "thunderstorm",
+    "toilet_flush"
+  ],
+  "scenes": [
+    {
+      "seed": 582010,
+      "split": "challenge",
+      "classes": [
+        10
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -38.798
+      ],
+      "gain": 21.5876407623291,
+      "subject": "subject_019.sofa",
+      "paths": [
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "noise_scaper_fmt/test/0/tau-acoustic-sounds_0.wav"
+      ],
+      "indices": [
+        894,
+        945,
+        876
+      ],
+      "sha256": "4c1a2087c8fb5ba1287424bd9ce3df8d1a1ec071e5c51e4c77a5133119a5b7a8"
+    },
+    {
+      "seed": 582011,
+      "split": "challenge",
+      "classes": [
+        6,
+        8,
+        15
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -33.117,
+        -33.465,
+        -33.346
+      ],
+      "gain": 7.364487171173096,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "bg_scaper_fmt/test/Car passing by/fsd50k_336757.wav",
+        "noise_scaper_fmt/test/1004/tau-acoustic-sounds_1004.wav"
+      ],
+      "indices": [
+        1124,
+        808,
+        942,
+        693,
+        932
+      ],
+      "sha256": "4132d3a97c2d18595d0c6917dd360208db7acd5d1c5eb90d5fcbd4a7b9f7b1c6"
+    },
+    {
+      "seed": 582012,
+      "split": "challenge",
+      "classes": [
+        3,
+        7,
+        11
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -43.75,
+        -32.921,
+        -42.309
+      ],
+      "gain": 6.820321083068848,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "bg_scaper_fmt/test/Boom/fsd50k_108640.wav",
+        "bg_scaper_fmt/test/Buzz/fsd50k_133895.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        1107,
+        315,
+        1193,
+        222,
+        246,
+        261,
+        47
+      ],
+      "sha256": "6534952c372f74471e1aa6af31158f3a9d260d4eb9f5791ec645f8d6a419ea5a"
+    },
+    {
+      "seed": 582013,
+      "split": "challenge",
+      "classes": [
+        7
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.183
+      ],
+      "gain": 12.878049850463867,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        46,
+        1122,
+        429
+      ],
+      "sha256": "b00cde8cc53a9cc253a15dc8cddbba526f6294bc3b2db2b51a7ee348e08aa2f6"
+    },
+    {
+      "seed": 582014,
+      "split": "challenge",
+      "classes": [
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.36
+      ],
+      "gain": 13.231951713562012,
+      "subject": "subject_158.sofa",
+      "paths": [
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "bg_scaper_fmt/test/Applause/fsd50k_119023.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        161,
+        795,
+        648
+      ],
+      "sha256": "9bc8becbdfe8dba762b0023071993ea88ce738f614af6726e1fb1c0bbee7db9c"
+    },
+    {
+      "seed": 582015,
+      "split": "challenge",
+      "classes": [
+        11,
+        16
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -39.873,
+        -29.485
+      ],
+      "gain": 7.8604350090026855,
+      "subject": "subject_040.sofa",
+      "paths": [
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "bg_scaper_fmt/test/Applause/fsd50k_119023.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "bg_scaper_fmt/test/Breathing/esc-50_5-213293-A-23.wav",
+        "noise_scaper_fmt/test/0/tau-acoustic-sounds_0.wav"
+      ],
+      "indices": [
+        1218,
+        600,
+        791,
+        645,
+        977,
+        1224
+      ],
+      "sha256": "12b3038615ea2630a7c8d92060ba3f0c15ab6b87f669672b757d5a2cf8f3fd35"
+    },
+    {
+      "seed": 582016,
+      "split": "challenge",
+      "classes": [
+        4,
+        11,
+        15,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -34.499,
+        -39.991,
+        -33.934,
+        -33.582
+      ],
+      "gain": 5.5712761878967285,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "bg_scaper_fmt/test/Boom/fsd50k_108640.wav",
+        "bg_scaper_fmt/test/Car passing by/fsd50k_336757.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        370,
+        385,
+        115,
+        350,
+        719,
+        400,
+        806,
+        30
+      ],
+      "sha256": "8c2f5046e292387682e1bd94f57fa0a64023bfafb8fe6502e0b3b1cef0fad5d2"
+    },
+    {
+      "seed": 582017,
+      "split": "challenge",
+      "classes": [
+        0,
+        2,
+        4,
+        5,
+        9
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -31.922,
+        -38.189,
+        -34.244,
+        -40.879,
+        -46.247
+      ],
+      "gain": 6.1388959884643555,
+      "subject": "subject_165.sofa",
+      "paths": [
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "bg_scaper_fmt/test/Buzz/fsd50k_133895.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        18,
+        89,
+        84,
+        163,
+        157,
+        1082,
+        1070,
+        423
+      ],
+      "sha256": "9e18a9e2aef8959ffd816f04e70138f596cd79f48a6460b32bcb4edb505254ae"
+    },
+    {
+      "seed": 582018,
+      "split": "challenge",
+      "classes": [
+        1,
+        6
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.366,
+        -33.084
+      ],
+      "gain": 8.200390815734863,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "bg_scaper_fmt/test/Camera/fsd50k_115127.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        300,
+        288,
+        124,
+        620,
+        134,
+        116
+      ],
+      "sha256": "5bdfe62735be0a12a6ccaf5f058092d046f8e453fa8b65889084b254e2af9533"
+    },
+    {
+      "seed": 582019,
+      "split": "challenge",
+      "classes": [
+        5,
+        7,
+        8,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -37.812,
+        -27.481,
+        -38.319,
+        -37.435
+      ],
+      "gain": 8.601673126220703,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "bg_scaper_fmt/test/Boom/fsd50k_108640.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        547,
+        888,
+        1160,
+        286,
+        88,
+        821
+      ],
+      "sha256": "6435d5a6ca3d898f18fc732d6cfc369f26a791f35d47fd2a66c3baa4aadfebb9"
+    },
+    {
+      "seed": 582020,
+      "split": "challenge",
+      "classes": [
+        5,
+        8,
+        9,
+        10
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -43.697,
+        -45.301,
+        -47.756,
+        -49.712
+      ],
+      "gain": 6.782951354980469,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        288,
+        1025,
+        1137,
+        276,
+        1009,
+        1084
+      ],
+      "sha256": "492e60acd4d99d52d8df06dadf2001e9fda6c4caebeef30d81f647214356e323"
+    },
+    {
+      "seed": 582021,
+      "split": "challenge",
+      "classes": [
+        0,
+        2,
+        3,
+        4,
+        12
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -37.485,
+        -31.085,
+        -40.918,
+        -31.477,
+        -37.286
+      ],
+      "gain": 5.785117149353027,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "bg_scaper_fmt/test/Camera/fsd50k_115127.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        362,
+        394,
+        696,
+        377,
+        1019,
+        607,
+        1115
+      ],
+      "sha256": "b7bfe22f45a09425aee5176373acb988797ab7bab5824768f6c97ef2c4c409bf"
+    },
+    {
+      "seed": 582022,
+      "split": "challenge",
+      "classes": [
+        1
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.968
+      ],
+      "gain": 12.774983406066895,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "bg_scaper_fmt/test/Buzz/fsd50k_133895.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        94,
+        1193,
+        255,
+        281
+      ],
+      "sha256": "ea71c0fe3b2d854d9b047c49413fab19a0dab83f57ee30154c3adcd13f2c6711"
+    },
+    {
+      "seed": 582023,
+      "split": "challenge",
+      "classes": [
+        1,
+        2,
+        10
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -31.804,
+        -33.987,
+        -39.792
+      ],
+      "gain": 7.807255268096924,
+      "subject": "subject_019.sofa",
+      "paths": [
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "bg_scaper_fmt/test/Cellphone buzz, vibrating alert/fsd50k_117642.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        213,
+        1002,
+        995,
+        616,
+        200,
+        192,
+        412
+      ],
+      "sha256": "63ce8b3b22239edffd3f715764eb25bf1347a9a122476b68d424ad3f5e8b80d5"
+    },
+    {
+      "seed": 582024,
+      "split": "challenge",
+      "classes": [
+        2
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.298
+      ],
+      "gain": 13.633026123046875,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "bg_scaper_fmt/test/Breathing/esc-50_5-213293-A-23.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        5,
+        1045,
+        276,
+        566
+      ],
+      "sha256": "3938ff463b089aaefa2dad953a4b668d2efd8e2b88c9535361ef7d4a0d9f0d20"
+    },
+    {
+      "seed": 582025,
+      "split": "challenge",
+      "classes": [
+        16,
+        17,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -33.313,
+        -37.895,
+        -34.239
+      ],
+      "gain": 8.572815895080566,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "noise_scaper_fmt/test/1004/tau-acoustic-sounds_1004.wav"
+      ],
+      "indices": [
+        271,
+        508,
+        710,
+        591,
+        573,
+        113
+      ],
+      "sha256": "60f5725afdc8e0aa8aee08f788a168269128e610b6cb2534359a022361b4f854"
+    },
+    {
+      "seed": 582026,
+      "split": "challenge",
+      "classes": [
+        4,
+        12,
+        16,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -36.87,
+        -35.702,
+        -36.476,
+        -33.573
+      ],
+      "gain": 9.159929275512695,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "bg_scaper_fmt/test/Buzz/fsd50k_133895.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        697,
+        421,
+        207,
+        234,
+        346,
+        777,
+        999,
+        179
+      ],
+      "sha256": "ed0d3722498f7c0d332943febc0fea7240edf3736a58184980fab839e65ebac1"
+    },
+    {
+      "seed": 582027,
+      "split": "challenge",
+      "classes": [
+        0
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.558
+      ],
+      "gain": 5.193543434143066,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        1063,
+        962,
+        655
+      ],
+      "sha256": "2be12ec86a303e4a13a7ab9900d80f4ef38ec7b245c2bcb115356af0473ce1ae"
+    },
+    {
+      "seed": 582028,
+      "split": "challenge",
+      "classes": [
+        0,
+        2
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.202,
+        -33.177
+      ],
+      "gain": 6.705178737640381,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        427,
+        40,
+        211,
+        963
+      ],
+      "sha256": "0bc10e30f5c3c8b826da8762be2bb50ecd3f535912d1ba97bc9fa74d657d06d0"
+    },
+    {
+      "seed": 582029,
+      "split": "challenge",
+      "classes": [
+        16
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -26.273
+      ],
+      "gain": 13.483116149902344,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "bg_scaper_fmt/test/Buzz/fsd50k_133895.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        577,
+        922,
+        1039,
+        276,
+        761
+      ],
+      "sha256": "8ce9ea7f4da162775fb9b7cb636db6162e597e182907d4848ddb04dc70c1bfeb"
+    },
+    {
+      "seed": 582030,
+      "split": "challenge",
+      "classes": [
+        12,
+        15
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -29.18,
+        -35.116
+      ],
+      "gain": 8.741185188293457,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        87,
+        694,
+        975,
+        1049
+      ],
+      "sha256": "8b1afb1422844cceeb678b6dd243689cfa65fac45281b9a2891a791886bcf6c4"
+    },
+    {
+      "seed": 582031,
+      "split": "challenge",
+      "classes": [
+        5,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -45.596,
+        -35.705
+      ],
+      "gain": 6.553195953369141,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        1042,
+        961,
+        347,
+        939,
+        760
+      ],
+      "sha256": "c5cc2729ab301f497a7c4717af73eb03a726cc226cbe861749c08e83258960cb"
+    },
+    {
+      "seed": 582032,
+      "split": "challenge",
+      "classes": [
+        6,
+        8,
+        9
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.3,
+        -32.634,
+        -37.929
+      ],
+      "gain": 11.137276649475098,
+      "subject": "subject_019.sofa",
+      "paths": [
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "bg_scaper_fmt/test/Boom/fsd50k_108640.wav",
+        "noise_scaper_fmt/test/1003/tau-acoustic-sounds_1003.wav"
+      ],
+      "indices": [
+        494,
+        806,
+        843,
+        398,
+        994,
+        506
+      ],
+      "sha256": "b7804445a4512675187bd8b98047df4c072ff38501c12a6f6b8c5849058f313b"
+    },
+    {
+      "seed": 582033,
+      "split": "challenge",
+      "classes": [
+        1,
+        6,
+        10,
+        13,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -49.289,
+        -44.404,
+        -54.496,
+        -43.832,
+        -52.117
+      ],
+      "gain": 2.9572067260742188,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "noise_scaper_fmt/test/0/tau-acoustic-sounds_0.wav"
+      ],
+      "indices": [
+        77,
+        427,
+        799,
+        797,
+        1201,
+        692,
+        154,
+        980,
+        1105
+      ],
+      "sha256": "e103053af117938e5117055d0c3b22d43513c94c5488709abf6fe4b51b4234a8"
+    },
+    {
+      "seed": 582034,
+      "split": "challenge",
+      "classes": [
+        0,
+        5,
+        7,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.138,
+        -39.529,
+        -29.716,
+        -40.152
+      ],
+      "gain": 8.102925300598145,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "bg_scaper_fmt/test/Applause/fsd50k_119023.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        682,
+        322,
+        444,
+        859,
+        302,
+        579,
+        500
+      ],
+      "sha256": "f4bc1f26a8564d57ff667ae99abf33afb98dd823ffdbae4ff4028af8741bb2e8"
+    },
+    {
+      "seed": 582035,
+      "split": "challenge",
+      "classes": [
+        0,
+        3,
+        11,
+        12,
+        15
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -29.596,
+        -38.487,
+        -37.432,
+        -36.194,
+        -34.971
+      ],
+      "gain": 9.361281394958496,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "bg_scaper_fmt/test/Car passing by/fsd50k_336757.wav",
+        "bg_scaper_fmt/test/Car alarm/fsd50k_360692.wav",
+        "bg_scaper_fmt/test/Boom/fsd50k_108640.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        675,
+        601,
+        929,
+        553,
+        914,
+        949,
+        312,
+        165,
+        1159
+      ],
+      "sha256": "f324a7b4a14a9a74fc6ef71db136246f3347ce1850b97a59b040c3021acd9721"
+    },
+    {
+      "seed": 582036,
+      "split": "challenge",
+      "classes": [
+        2,
+        6,
+        12,
+        13
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -39.083,
+        -32.141,
+        -34.986,
+        -32.461
+      ],
+      "gain": 8.193503379821777,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        823,
+        608,
+        953,
+        679,
+        188,
+        347,
+        73
+      ],
+      "sha256": "fec685518ede7a0a1dd9aeef4a82a598e8dc097501237ea01d74835b5e890022"
+    },
+    {
+      "seed": 582037,
+      "split": "challenge",
+      "classes": [
+        3,
+        14
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -42.913,
+        -31.629
+      ],
+      "gain": 7.93153190612793,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        383,
+        973,
+        945,
+        1201,
+        1149
+      ],
+      "sha256": "e3bf6588df280fef951c269bab07604fd22a3972bf00cf4c352547515828bd9c"
+    },
+    {
+      "seed": 582038,
+      "split": "challenge",
+      "classes": [
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -26.939
+      ],
+      "gain": 15.31964111328125,
+      "subject": "subject_040.sofa",
+      "paths": [
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "noise_scaper_fmt/test/1005/tau-acoustic-sounds_1005.wav"
+      ],
+      "indices": [
+        231,
+        244,
+        452
+      ],
+      "sha256": "5c86470fe0a517e3933ab842b22470c5b7971e27c7e80cbd412ddc3c0d864c42"
+    },
+    {
+      "seed": 582039,
+      "split": "challenge",
+      "classes": [
+        6
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -28.173
+      ],
+      "gain": 29.04813575744629,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "bg_scaper_fmt/test/Cellphone buzz, vibrating alert/fsd50k_117642.wav",
+        "bg_scaper_fmt/test/Boom/fsd50k_108640.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        873,
+        899,
+        557,
+        279
+      ],
+      "sha256": "cc024e87f75a50894cfc0b9c2f4542b7e69fdb6970eceba333eeaa3408fc0c8d"
+    },
+    {
+      "seed": 582040,
+      "split": "challenge",
+      "classes": [
+        5
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.527
+      ],
+      "gain": 32.249996185302734,
+      "subject": "subject_019.sofa",
+      "paths": [
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        405,
+        678,
+        934
+      ],
+      "sha256": "d172033f1e32ec4e3bda9127f356172394ae12a2ecb1d03bd3369744fdfb0adb"
+    },
+    {
+      "seed": 582041,
+      "split": "challenge",
+      "classes": [
+        0,
+        3,
+        7,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -36.255,
+        -37.781,
+        -40.828,
+        -38.234
+      ],
+      "gain": 7.145344257354736,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "bg_scaper_fmt/test/Camera/fsd50k_115127.wav",
+        "noise_scaper_fmt/test/1005/tau-acoustic-sounds_1005.wav"
+      ],
+      "indices": [
+        654,
+        344,
+        714,
+        475,
+        471,
+        756,
+        16
+      ],
+      "sha256": "56b339ec696b69826163edef0f0f4872518683088f4f05d6602f0b63136a777a"
+    },
+    {
+      "seed": 582042,
+      "split": "challenge",
+      "classes": [
+        3,
+        10
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -41.209,
+        -37.417
+      ],
+      "gain": 9.010897636413574,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "noise_scaper_fmt/test/1003/tau-acoustic-sounds_1003.wav"
+      ],
+      "indices": [
+        414,
+        238,
+        393,
+        313
+      ],
+      "sha256": "055f083cc37be2df7eb7c5c0822d301d105d371806fef4d61e9de7071669c4f7"
+    },
+    {
+      "seed": 582043,
+      "split": "challenge",
+      "classes": [
+        9
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -41.442
+      ],
+      "gain": 9.138269424438477,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "bg_scaper_fmt/test/Breathing/esc-50_5-213293-A-23.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        573,
+        622,
+        1027,
+        76
+      ],
+      "sha256": "ed49b43825b4a0b414c5c39583be96df77974e339586cc009dae4bb1f926430c"
+    },
+    {
+      "seed": 582044,
+      "split": "challenge",
+      "classes": [
+        8,
+        14,
+        15,
+        18,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -39.694,
+        -37.81,
+        -41.914,
+        -37.95,
+        -34.978
+      ],
+      "gain": 3.571586847305298,
+      "subject": "subject_165.sofa",
+      "paths": [
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        54,
+        471,
+        216,
+        20,
+        725,
+        182,
+        988,
+        697
+      ],
+      "sha256": "63e82067ae6e6f65525788eedff5dfebf0e072e6836db3b38c1262c0fd6071a5"
+    },
+    {
+      "seed": 582045,
+      "split": "challenge",
+      "classes": [
+        0,
+        13,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.565,
+        -31.597,
+        -34.453
+      ],
+      "gain": 7.4240641593933105,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "bg_scaper_fmt/test/Breathing/esc-50_5-213293-A-23.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        757,
+        583,
+        1215,
+        1122,
+        1151
+      ],
+      "sha256": "9759d4d5fb02701ed07b5b40baa3bae4574a7a8115241974b86a11ce419bf9a6"
+    },
+    {
+      "seed": 582046,
+      "split": "challenge",
+      "classes": [
+        4
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -27.944
+      ],
+      "gain": 12.803267478942871,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        376,
+        573,
+        263,
+        369,
+        55
+      ],
+      "sha256": "015b017d7438b533e87a0645644843a0e4b324dd711e7493a7789d1a1d779360"
+    },
+    {
+      "seed": 582047,
+      "split": "challenge",
+      "classes": [
+        4,
+        8
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -29.592,
+        -36.786
+      ],
+      "gain": 7.882696151733398,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        873,
+        122,
+        387,
+        1157,
+        6,
+        342
+      ],
+      "sha256": "c665f4b893fb7e9ca7ce3026aa16a6fc47341fad37842c0a55d994cb55cb93ae"
+    },
+    {
+      "seed": 582048,
+      "split": "challenge",
+      "classes": [
+        1,
+        2,
+        5,
+        9,
+        16
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -37.115,
+        -46.807,
+        -38.137,
+        -42.409,
+        -33.408
+      ],
+      "gain": 9.335176467895508,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        297,
+        4,
+        1106,
+        1039,
+        749,
+        301,
+        53,
+        635
+      ],
+      "sha256": "7ca0505f015fdba041be06b7744db2f64bd138986f9344955502476478d1ee60"
+    },
+    {
+      "seed": 582049,
+      "split": "challenge",
+      "classes": [
+        1,
+        16,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -34.796,
+        -31.38,
+        -37.456
+      ],
+      "gain": 10.953948974609375,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "bg_scaper_fmt/test/Breathing/esc-50_5-213293-A-23.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        618,
+        505,
+        216,
+        221,
+        620,
+        289
+      ],
+      "sha256": "e8d4ee7afb27ef0c3f040f830063de3d3cce8e3b166a8ea869402ca723b41f9c"
+    },
+    {
+      "seed": 582050,
+      "split": "challenge",
+      "classes": [
+        6,
+        12,
+        13,
+        16
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.072,
+        -37.15,
+        -32.109,
+        -31.7
+      ],
+      "gain": 6.132452964782715,
+      "subject": "subject_019.sofa",
+      "paths": [
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "bg_scaper_fmt/test/Buzz/fsd50k_133895.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        98,
+        286,
+        241,
+        793,
+        86,
+        579,
+        463
+      ],
+      "sha256": "34768dea40710d9cae4ae2226d044a8c8b256d42fa5d5a098f50c1a01e9d4b66"
+    },
+    {
+      "seed": 582051,
+      "split": "challenge",
+      "classes": [
+        10,
+        16
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -36.12,
+        -31.306
+      ],
+      "gain": 10.603312492370605,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        423,
+        357,
+        242,
+        778,
+        1219
+      ],
+      "sha256": "ea669b0fc5d5bacaee7aaabf141f9aaab2b4ea51c87a61f6076a1f7473f2ab26"
+    },
+    {
+      "seed": 582052,
+      "split": "challenge",
+      "classes": [
+        0,
+        7
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -31.488,
+        -39.576
+      ],
+      "gain": 10.091730117797852,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "bg_scaper_fmt/test/Car passing by/fsd50k_336757.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        427,
+        793,
+        229,
+        326,
+        831,
+        671
+      ],
+      "sha256": "7aa03b211457523ecdf12ff0363bdf314e31f905352e39ffb8a356da4679c2a5"
+    },
+    {
+      "seed": 582053,
+      "split": "challenge",
+      "classes": [
+        8
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -52.452
+      ],
+      "gain": 1.4581081867218018,
+      "subject": "subject_158.sofa",
+      "paths": [
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "bg_scaper_fmt/test/Burst, pop/fsd50k_214675.wav",
+        "noise_scaper_fmt/test/1005/tau-acoustic-sounds_1005.wav"
+      ],
+      "indices": [
+        507,
+        766,
+        1071,
+        339
+      ],
+      "sha256": "dca100190796559bf1dedaab769ee5876bcf258c7740fb019bccb519c8f61dda"
+    },
+    {
+      "seed": 582054,
+      "split": "challenge",
+      "classes": [
+        1,
+        9
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.795,
+        -40.128
+      ],
+      "gain": 11.909051895141602,
+      "subject": "subject_165.sofa",
+      "paths": [
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        570,
+        484,
+        827,
+        433,
+        1127
+      ],
+      "sha256": "c602e3db2d5414a7208029dbdc1ea53f56219aa012421d3223a63016e14c8f99"
+    },
+    {
+      "seed": 582055,
+      "split": "challenge",
+      "classes": [
+        3
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.579
+      ],
+      "gain": 20.364717483520508,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "bg_scaper_fmt/test/Car alarm/fsd50k_360692.wav",
+        "noise_scaper_fmt/test/1000/tau-acoustic-sounds_1000.wav"
+      ],
+      "indices": [
+        142,
+        1131,
+        316,
+        1066
+      ],
+      "sha256": "571b2d2fd0612cb6f44d3ecbcbc9c267c27015acf47c75ddcf5e82f92f7eb4df"
+    },
+    {
+      "seed": 582056,
+      "split": "challenge",
+      "classes": [
+        6,
+        8
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -34.239,
+        -38.803
+      ],
+      "gain": 13.32969856262207,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        1051,
+        1011,
+        233,
+        127,
+        377,
+        86
+      ],
+      "sha256": "4d51a65ad2392bbaa467791192e00987599e0c45c70169e0b1459e561c2aa289"
+    },
+    {
+      "seed": 582057,
+      "split": "challenge",
+      "classes": [
+        2,
+        8,
+        9,
+        10
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -31.832,
+        -39.514,
+        -44.602,
+        -42.047
+      ],
+      "gain": 9.692200660705566,
+      "subject": "subject_019.sofa",
+      "paths": [
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        718,
+        606,
+        205,
+        6,
+        6,
+        212,
+        1215
+      ],
+      "sha256": "139563b2101c49c5277b2feae9ac032a58ee914b85a120b2c5a5880c64cb762f"
+    },
+    {
+      "seed": 582058,
+      "split": "challenge",
+      "classes": [
+        7,
+        8,
+        10,
+        13,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -47.276,
+        -43.692,
+        -55.955,
+        -47.245,
+        -46.383
+      ],
+      "gain": 3.0909786224365234,
+      "subject": "subject_040.sofa",
+      "paths": [
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Burst, pop/fsd50k_214675.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "noise_scaper_fmt/test/1000/tau-acoustic-sounds_1000.wav"
+      ],
+      "indices": [
+        1074,
+        650,
+        934,
+        91,
+        597,
+        1178,
+        1047,
+        403,
+        165
+      ],
+      "sha256": "c33d69e705ffaa10fed1ded814b57f0f4c977f9aa92529c99a429ef67cb64f4d"
+    },
+    {
+      "seed": 582059,
+      "split": "challenge",
+      "classes": [
+        1,
+        6,
+        13,
+        16,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -34.751,
+        -34.208,
+        -36.344,
+        -37.153,
+        -41.723
+      ],
+      "gain": 5.606344223022461,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "bg_scaper_fmt/test/Camera/fsd50k_115127.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        644,
+        216,
+        242,
+        1212,
+        52,
+        170,
+        995
+      ],
+      "sha256": "c11b92d527b3bfcc56e660a839ea00721bcdb7c109d958fcb80af6abf2c90a8d"
+    },
+    {
+      "seed": 582060,
+      "split": "challenge",
+      "classes": [
+        6,
+        15,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -31.08,
+        -33.111,
+        -33.771
+      ],
+      "gain": 11.792150497436523,
+      "subject": "subject_158.sofa",
+      "paths": [
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        1238,
+        1044,
+        396,
+        645,
+        1030,
+        532
+      ],
+      "sha256": "14964a9a2ea48a822058f32ce1b21f98928c945d05f13b928b9ff22a078b0394"
+    },
+    {
+      "seed": 582061,
+      "split": "challenge",
+      "classes": [
+        1,
+        10,
+        16
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.929,
+        -43.426,
+        -30.768
+      ],
+      "gain": 9.778841972351074,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "bg_scaper_fmt/test/Boom/fsd50k_108640.wav",
+        "bg_scaper_fmt/test/Camera/fsd50k_115127.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        314,
+        818,
+        980,
+        345,
+        747,
+        649,
+        767
+      ],
+      "sha256": "3fd4551889a46b63e23af5e96fe68b7035eeb94c23995c798adb2d1708e718e3"
+    },
+    {
+      "seed": 582062,
+      "split": "challenge",
+      "classes": [
+        1,
+        4,
+        11,
+        15
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -34.295,
+        -30.989,
+        -38.023,
+        -35.133
+      ],
+      "gain": 6.297596454620361,
+      "subject": "subject_165.sofa",
+      "paths": [
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "bg_scaper_fmt/test/Boom/fsd50k_108640.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        668,
+        1220,
+        446,
+        156,
+        567,
+        281,
+        349,
+        154
+      ],
+      "sha256": "b56ea7b538077669679b9d7b395c2c5cf67e800d2a29faf20a2f08b2fbb98a5e"
+    },
+    {
+      "seed": 582063,
+      "split": "challenge",
+      "classes": [
+        4,
+        12,
+        14
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -31.035,
+        -35.906,
+        -34.376
+      ],
+      "gain": 6.098719120025635,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "bg_scaper_fmt/test/Car alarm/fsd50k_360692.wav",
+        "bg_scaper_fmt/test/Camera/fsd50k_115127.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        876,
+        1090,
+        441,
+        223,
+        859,
+        691,
+        270
+      ],
+      "sha256": "fdc86432ddb7fd0b52f71103a1de70fd47a03d210c904bb68e5235ee729a5a4e"
+    },
+    {
+      "seed": 582064,
+      "split": "challenge",
+      "classes": [
+        0,
+        3,
+        14,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -33.051,
+        -37.856,
+        -30.684,
+        -33.4
+      ],
+      "gain": 6.500450134277344,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "bg_scaper_fmt/test/Cellphone buzz, vibrating alert/fsd50k_117642.wav",
+        "noise_scaper_fmt/test/1003/tau-acoustic-sounds_1003.wav"
+      ],
+      "indices": [
+        713,
+        1035,
+        786,
+        629,
+        473,
+        160,
+        206,
+        170
+      ],
+      "sha256": "0f36a23d80fc314a5efdc4eb30971a52167318b162caaceb924c410b1dfff037"
+    },
+    {
+      "seed": 582065,
+      "split": "challenge",
+      "classes": [
+        15
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -35.983
+      ],
+      "gain": 13.500576972961426,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "noise_scaper_fmt/test/1005/tau-acoustic-sounds_1005.wav"
+      ],
+      "indices": [
+        318,
+        1039,
+        1234,
+        509,
+        1121
+      ],
+      "sha256": "5e240b3d20271f3f84095a7d7eef2e885ddc976116d85eecf1ea914deef9ad34"
+    },
+    {
+      "seed": 582066,
+      "split": "challenge",
+      "classes": [
+        6,
+        7,
+        8,
+        10,
+        13
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -39.074,
+        -34.996,
+        -44.262,
+        -48.601,
+        -38.118
+      ],
+      "gain": 7.060729026794434,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "bg_scaper_fmt/test/Cellphone buzz, vibrating alert/fsd50k_117642.wav",
+        "noise_scaper_fmt/test/1005/tau-acoustic-sounds_1005.wav"
+      ],
+      "indices": [
+        374,
+        275,
+        885,
+        725,
+        341,
+        553,
+        1163,
+        162,
+        1064
+      ],
+      "sha256": "01e95af7b95b42573f0a6aa75dc1ecbd2373072eb62a2d617837fa9da5790c0b"
+    },
+    {
+      "seed": 582067,
+      "split": "challenge",
+      "classes": [
+        2,
+        9,
+        10,
+        13
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.795,
+        -43.026,
+        -44.782,
+        -32.794
+      ],
+      "gain": 5.877622127532959,
+      "subject": "subject_158.sofa",
+      "paths": [
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        186,
+        75,
+        174,
+        684,
+        1169,
+        1004
+      ],
+      "sha256": "3abf27757b974bdd1f0a411fd1b85b32fba911c9baaa1498d302dccb83372f97"
+    },
+    {
+      "seed": 582068,
+      "split": "challenge",
+      "classes": [
+        2,
+        4
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -29.929,
+        -33.621
+      ],
+      "gain": 4.871056079864502,
+      "subject": "subject_019.sofa",
+      "paths": [
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "noise_scaper_fmt/test/1005/tau-acoustic-sounds_1005.wav"
+      ],
+      "indices": [
+        86,
+        115,
+        120,
+        292,
+        1120,
+        15
+      ],
+      "sha256": "6817a403809641ec851bf5748956e01632f1feb9d303f1a26e1fef2bd2a4f468"
+    },
+    {
+      "seed": 582069,
+      "split": "challenge",
+      "classes": [
+        1,
+        11,
+        14,
+        15
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -35.093,
+        -40.073,
+        -31.183,
+        -35.109
+      ],
+      "gain": 10.616307258605957,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Buzz/fsd50k_133895.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        848,
+        878,
+        398,
+        736,
+        293,
+        662,
+        119
+      ],
+      "sha256": "892b56b0c10eb69bb615b8a33c2e5baf3fde1d7690611074d3a8d2e1c7a4707c"
+    },
+    {
+      "seed": 582070,
+      "split": "challenge",
+      "classes": [
+        7,
+        11,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -40.959,
+        -51.64,
+        -41.267
+      ],
+      "gain": 3.1441619396209717,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "noise_scaper_fmt/test/1000/tau-acoustic-sounds_1000.wav"
+      ],
+      "indices": [
+        1163,
+        384,
+        554,
+        1171,
+        731
+      ],
+      "sha256": "0dbe75551b6e06934f9175f48870110b4cc61b7beef462934ce7987f6817e884"
+    },
+    {
+      "seed": 582071,
+      "split": "challenge",
+      "classes": [
+        1,
+        3,
+        14,
+        15
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -37.137,
+        -39.558,
+        -36.683,
+        -38.584
+      ],
+      "gain": 9.0466890335083,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        206,
+        194,
+        816,
+        201,
+        1141,
+        471,
+        174,
+        664
+      ],
+      "sha256": "eb728e89a7493343e8eec88599ca7e6bfebe4c51bc096afa9f674263793dd9a0"
+    },
+    {
+      "seed": 582072,
+      "split": "challenge",
+      "classes": [
+        5,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -33.94,
+        -30.219
+      ],
+      "gain": 10.930746078491211,
+      "subject": "subject_165.sofa",
+      "paths": [
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        907,
+        305,
+        1192,
+        272,
+        603,
+        1236
+      ],
+      "sha256": "3b6d1d5c3263685cae7b02993cf8a6e63cad867143ad378e2f809b27fbc4d045"
+    },
+    {
+      "seed": 582073,
+      "split": "challenge",
+      "classes": [
+        3,
+        11,
+        12,
+        14,
+        15
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -41.973,
+        -38.222,
+        -33.321,
+        -33.426,
+        -32.145
+      ],
+      "gain": 5.036271572113037,
+      "subject": "subject_040.sofa",
+      "paths": [
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "bg_scaper_fmt/test/Breathing/esc-50_5-213293-A-23.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        17,
+        912,
+        1020,
+        555,
+        217,
+        94,
+        995
+      ],
+      "sha256": "48dc3a81cb364accd20c23b65cabc01fc91a5eefa8309292dba11d90b3c50f7e"
+    },
+    {
+      "seed": 582074,
+      "split": "challenge",
+      "classes": [
+        14,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.858,
+        -36.24
+      ],
+      "gain": 12.637317657470703,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "bg_scaper_fmt/test/Applause/fsd50k_119023.wav",
+        "noise_scaper_fmt/test/1004/tau-acoustic-sounds_1004.wav"
+      ],
+      "indices": [
+        1024,
+        320,
+        1032,
+        1230
+      ],
+      "sha256": "fc087d718f6f7a96fcbf291f14eac212868ff9c33b795b3784f85e9f31ca9030"
+    },
+    {
+      "seed": 582075,
+      "split": "challenge",
+      "classes": [
+        1,
+        3,
+        14,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -35.21,
+        -41.681,
+        -30.851,
+        -35.336
+      ],
+      "gain": 7.926727771759033,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "bg_scaper_fmt/test/Applause/fsd50k_119023.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        1029,
+        690,
+        230,
+        755,
+        500,
+        37,
+        95
+      ],
+      "sha256": "08befa4cd914b951373c9d01a78b9af11512c79a0987d994fac0b67ee7e5b2fa"
+    },
+    {
+      "seed": 582076,
+      "split": "challenge",
+      "classes": [
+        2,
+        10,
+        13
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -31.817,
+        -41.717,
+        -30.204
+      ],
+      "gain": 9.050454139709473,
+      "subject": "subject_165.sofa",
+      "paths": [
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        578,
+        738,
+        502,
+        726,
+        911,
+        1100,
+        1067
+      ],
+      "sha256": "838dd2822049b80497f32e1ea18584399f41af1e86796c794be96143e736576a"
+    },
+    {
+      "seed": 582077,
+      "split": "challenge",
+      "classes": [
+        9,
+        12
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -43.013,
+        -35.098
+      ],
+      "gain": 7.581297874450684,
+      "subject": "subject_158.sofa",
+      "paths": [
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Camera/fsd50k_115127.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "noise_scaper_fmt/test/1003/tau-acoustic-sounds_1003.wav"
+      ],
+      "indices": [
+        43,
+        1210,
+        58,
+        186,
+        976,
+        531
+      ],
+      "sha256": "c65bcde38696de9ebd3111785ade178944a435bc804081b7ed9f95e76d4806ad"
+    },
+    {
+      "seed": 582078,
+      "split": "challenge",
+      "classes": [
+        0,
+        2,
+        13
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -36.969,
+        -34.387,
+        -32.52
+      ],
+      "gain": 5.090700626373291,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "bg_scaper_fmt/test/Buzz/fsd50k_133895.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "noise_scaper_fmt/test/1004/tau-acoustic-sounds_1004.wav"
+      ],
+      "indices": [
+        400,
+        321,
+        790,
+        233,
+        253,
+        281,
+        474
+      ],
+      "sha256": "7aeecf9dd674ae9f20027c68eab36e70fbefb77a9241924b32896579837250a3"
+    },
+    {
+      "seed": 582079,
+      "split": "challenge",
+      "classes": [
+        4,
+        5,
+        14
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -40.312,
+        -44.384,
+        -40.46
+      ],
+      "gain": 5.2756853103637695,
+      "subject": "subject_158.sofa",
+      "paths": [
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        946,
+        993,
+        574,
+        49,
+        235
+      ],
+      "sha256": "c961a870812c3f9476dffec3e9136ac996ad7aa47c2471aba7129f6fc2bc30e2"
+    },
+    {
+      "seed": 582080,
+      "split": "challenge",
+      "classes": [
+        13,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -31.582,
+        -36.194
+      ],
+      "gain": 12.773418426513672,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "noise_scaper_fmt/test/1004/tau-acoustic-sounds_1004.wav"
+      ],
+      "indices": [
+        796,
+        1212,
+        324,
+        259,
+        967
+      ],
+      "sha256": "453816606d30e03f235f66fa26a825be7f81ea7ae48a455e8b9954d0060f6bb7"
+    },
+    {
+      "seed": 582081,
+      "split": "challenge",
+      "classes": [
+        0,
+        2,
+        3,
+        4,
+        9
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -38.638,
+        -31.615,
+        -37.974,
+        -33.898,
+        -42.544
+      ],
+      "gain": 5.533479690551758,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        748,
+        1101,
+        709,
+        1043,
+        52,
+        66,
+        303
+      ],
+      "sha256": "9331eb18fdf9348d11f01937597429fcecde8c11f32d9ba6ae84501b0f9a8b3f"
+    },
+    {
+      "seed": 582082,
+      "split": "challenge",
+      "classes": [
+        9,
+        12,
+        14
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -41.368,
+        -35.75,
+        -33.206
+      ],
+      "gain": 15.957448959350586,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "bg_scaper_fmt/test/Car passing by/fsd50k_336757.wav",
+        "noise_scaper_fmt/test/1004/tau-acoustic-sounds_1004.wav"
+      ],
+      "indices": [
+        1029,
+        121,
+        1178,
+        1171,
+        763
+      ],
+      "sha256": "a020a12e905c73fe99f7b599df99cc0e743d1070ceeece5f40edbbd0b3ecdf63"
+    },
+    {
+      "seed": 582083,
+      "split": "challenge",
+      "classes": [
+        0,
+        15,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -31.865,
+        -41.267,
+        -37.226
+      ],
+      "gain": 8.723105430603027,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "bg_scaper_fmt/test/Cellphone buzz, vibrating alert/fsd50k_117642.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        112,
+        678,
+        1205,
+        640,
+        1098,
+        801,
+        1198
+      ],
+      "sha256": "7086454bee3746a417d538db6088c84f53a67d25725d72d92f5fd017c1c38221"
+    },
+    {
+      "seed": 582084,
+      "split": "challenge",
+      "classes": [
+        13,
+        15
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -29.089,
+        -33.666
+      ],
+      "gain": 10.84994125366211,
+      "subject": "subject_040.sofa",
+      "paths": [
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "bg_scaper_fmt/test/Car alarm/fsd50k_360692.wav",
+        "noise_scaper_fmt/test/1003/tau-acoustic-sounds_1003.wav"
+      ],
+      "indices": [
+        727,
+        54,
+        974,
+        568
+      ],
+      "sha256": "45a5c88537e4b685b545c744e65cb1fad224ed6c1b67e4f16551c7a54ecac4d5"
+    },
+    {
+      "seed": 582085,
+      "split": "challenge",
+      "classes": [
+        0,
+        7,
+        17,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -34.237,
+        -39.927,
+        -36.786,
+        -37.492
+      ],
+      "gain": 6.898810863494873,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "bg_scaper_fmt/test/Applause/fsd50k_119023.wav",
+        "noise_scaper_fmt/test/1004/tau-acoustic-sounds_1004.wav"
+      ],
+      "indices": [
+        104,
+        438,
+        1137,
+        682,
+        289,
+        334
+      ],
+      "sha256": "ca6e32cf8e6b2d90a3c3db63a80799f665bb7845437bac2a7e592e56e001b6e0"
+    },
+    {
+      "seed": 582086,
+      "split": "challenge",
+      "classes": [
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.002
+      ],
+      "gain": 14.155461311340332,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "bg_scaper_fmt/test/Car passing by/fsd50k_336757.wav",
+        "noise_scaper_fmt/test/1003/tau-acoustic-sounds_1003.wav"
+      ],
+      "indices": [
+        195,
+        679,
+        895,
+        664,
+        1136
+      ],
+      "sha256": "3567c79ebdb0f19a74aa5d3ffd3391b5f3d45452baa955b94ae5f09a2a99a5d0"
+    },
+    {
+      "seed": 582087,
+      "split": "challenge",
+      "classes": [
+        11
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.438
+      ],
+      "gain": 20.704269409179688,
+      "subject": "subject_019.sofa",
+      "paths": [
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "noise_scaper_fmt/test/1000/tau-acoustic-sounds_1000.wav"
+      ],
+      "indices": [
+        767,
+        978,
+        1135,
+        618
+      ],
+      "sha256": "5fc1e6dba3f3ee7a9b4990d4fc08dd8cdac32dbab5eb1b12f27efce0533a3a83"
+    },
+    {
+      "seed": 582088,
+      "split": "challenge",
+      "classes": [
+        3,
+        4,
+        5
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.013,
+        -33.902,
+        -35.802
+      ],
+      "gain": 8.701214790344238,
+      "subject": "subject_158.sofa",
+      "paths": [
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "bg_scaper_fmt/test/Cellphone buzz, vibrating alert/fsd50k_117642.wav",
+        "bg_scaper_fmt/test/Camera/fsd50k_115127.wav",
+        "bg_scaper_fmt/test/Car alarm/fsd50k_360692.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        974,
+        153,
+        904,
+        956,
+        471,
+        611,
+        1008
+      ],
+      "sha256": "23238cadf44debde853e4df060d5e46b8d797e2cd3d5aeac22268c930995549c"
+    },
+    {
+      "seed": 582089,
+      "split": "challenge",
+      "classes": [
+        1,
+        5,
+        9,
+        16,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -36.481,
+        -37.559,
+        -40.331,
+        -34.724,
+        -36.657
+      ],
+      "gain": 5.698218822479248,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "bg_scaper_fmt/test/Cellphone buzz, vibrating alert/fsd50k_117642.wav",
+        "noise_scaper_fmt/test/0/tau-acoustic-sounds_0.wav"
+      ],
+      "indices": [
+        679,
+        169,
+        43,
+        897,
+        878,
+        621,
+        565
+      ],
+      "sha256": "2356d496cc148cdbef5d28047c0102ef2dd3a2ada83a63f83a21a47f41712e74"
+    },
+    {
+      "seed": 582090,
+      "split": "challenge",
+      "classes": [
+        2,
+        4,
+        5,
+        9,
+        16
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.498,
+        -33.419,
+        -43.42,
+        -41.539,
+        -36.657
+      ],
+      "gain": 5.153441905975342,
+      "subject": "subject_018.sofa",
+      "paths": [
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "bg_scaper_fmt/test/Breathing/esc-50_5-213293-A-23.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        158,
+        1072,
+        559,
+        111,
+        117,
+        997,
+        4,
+        116,
+        1122
+      ],
+      "sha256": "ec641f42417d6aac72e0ef45b6635c4f998ded1aa135f2b2a6373fbc22255281"
+    },
+    {
+      "seed": 582091,
+      "split": "challenge",
+      "classes": [
+        17,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -40.054,
+        -37.065
+      ],
+      "gain": 5.348475933074951,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "noise_scaper_fmt/test/0/tau-acoustic-sounds_0.wav"
+      ],
+      "indices": [
+        121,
+        296,
+        818,
+        965
+      ],
+      "sha256": "807bf661bfd5f0870bf00f10263853f82a12bb8be4fa2535a85714404d0db316"
+    },
+    {
+      "seed": 582092,
+      "split": "challenge",
+      "classes": [
+        1,
+        5,
+        6,
+        16,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -36.54,
+        -41.646,
+        -33.442,
+        -33.363,
+        -36.298
+      ],
+      "gain": 6.08139181137085,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/baby_cry/disco_noises_106043_1.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        170,
+        412,
+        1086,
+        442,
+        318,
+        1153,
+        561,
+        166
+      ],
+      "sha256": "e672e8db35ffb6bea8c3190bf6fcdbd0f06c3d42d7b48b4c52256b4b09f93a63"
+    },
+    {
+      "seed": 582093,
+      "split": "challenge",
+      "classes": [
+        7,
+        8,
+        10,
+        18,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -40.896,
+        -38.797,
+        -42.603,
+        -37.284,
+        -37.296
+      ],
+      "gain": 9.938864707946777,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "bg_scaper_fmt/test/Camera/fsd50k_115127.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        1078,
+        846,
+        10,
+        470,
+        26,
+        807,
+        1014,
+        271
+      ],
+      "sha256": "1421b7fffce7354ca502449067add73a0757e64ca799ea639e58d7600c9aa289"
+    },
+    {
+      "seed": 582094,
+      "split": "challenge",
+      "classes": [
+        7,
+        11
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -30.405,
+        -34.114
+      ],
+      "gain": 19.428979873657227,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "bg_scaper_fmt/test/Car alarm/fsd50k_360692.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        95,
+        301,
+        1153,
+        1095
+      ],
+      "sha256": "832661cfe8433b66524b71b95beaa7376a842dea3d6eb1f49d526d2623a7d62f"
+    },
+    {
+      "seed": 582095,
+      "split": "challenge",
+      "classes": [
+        8,
+        9,
+        12
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -29.903,
+        -36.253,
+        -33.042
+      ],
+      "gain": 15.037166595458984,
+      "subject": "subject_158.sofa",
+      "paths": [
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "bg_scaper_fmt/test/Bathtub (filling or washing)/fsd50k_106020.wav",
+        "bg_scaper_fmt/test/Bleat/fsd50k_110614.wav",
+        "noise_scaper_fmt/test/1/tau-acoustic-sounds_1.wav"
+      ],
+      "indices": [
+        493,
+        632,
+        292,
+        780,
+        448,
+        819,
+        456
+      ],
+      "sha256": "6501e601c72289c06ffa7f02513ae9679495426596c2c97b76aaab3b759d84d0"
+    },
+    {
+      "seed": 582096,
+      "split": "challenge",
+      "classes": [
+        6,
+        12,
+        16,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -35.039,
+        -34.074,
+        -34.123,
+        -31.378
+      ],
+      "gain": 10.736895561218262,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "noise_scaper_fmt/test/1004/tau-acoustic-sounds_1004.wav"
+      ],
+      "indices": [
+        526,
+        954,
+        471,
+        641,
+        268,
+        419,
+        424,
+        497
+      ],
+      "sha256": "c5f322d82210408046acf4b8714cefd53f74900d6f2ae856560bb02413bf2add"
+    },
+    {
+      "seed": 582097,
+      "split": "challenge",
+      "classes": [
+        2,
+        6,
+        9,
+        13
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -39.175,
+        -30.005,
+        -37.373,
+        -30.869
+      ],
+      "gain": 6.29331111907959,
+      "subject": "subject_040.sofa",
+      "paths": [
+        "scaper_fmt/test/door_knock/esc-50_5-218980-A-30.wav",
+        "scaper_fmt/test/birds_chirping/esc-50_5-242490-A-14.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        901,
+        782,
+        980,
+        202,
+        128,
+        10
+      ],
+      "sha256": "7b6249af04ecec11b8d423d61dd49afceacb887b1fbabe0851db61c8f5f2b3e6"
+    },
+    {
+      "seed": 582098,
+      "split": "challenge",
+      "classes": [
+        11,
+        14,
+        15,
+        18,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -40.356,
+        -34.663,
+        -41.561,
+        -36.644,
+        -34.546
+      ],
+      "gain": 7.543895244598389,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "bg_scaper_fmt/test/Car alarm/fsd50k_360692.wav",
+        "bg_scaper_fmt/test/Car passing by/fsd50k_336757.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        530,
+        1,
+        29,
+        511,
+        1024,
+        897,
+        171,
+        1211
+      ],
+      "sha256": "f26eb02dc0944e1a99ee18d210201cd536a417776a117e3f6ac2feb76be5ef90"
+    },
+    {
+      "seed": 582099,
+      "split": "challenge",
+      "classes": [
+        11,
+        12,
+        14,
+        15,
+        18
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -40.692,
+        -37.184,
+        -33.395,
+        -39.884,
+        -36.108
+      ],
+      "gain": 7.527099132537842,
+      "subject": "subject_040.sofa",
+      "paths": [
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/singing/fsd50k_103355.wav",
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "bg_scaper_fmt/test/Burping, eructation/fsd50k_110658.wav",
+        "bg_scaper_fmt/test/Breathing/esc-50_5-213293-A-23.wav",
+        "noise_scaper_fmt/test/1003/tau-acoustic-sounds_1003.wav"
+      ],
+      "indices": [
+        997,
+        95,
+        13,
+        1166,
+        1101,
+        1244,
+        6,
+        359
+      ],
+      "sha256": "ad9db3a9a3f70a9907b7cc773cb0bda53adf8336f51282870fe5502dd07ad586"
+    },
+    {
+      "seed": 582100,
+      "split": "challenge",
+      "classes": [
+        3,
+        5,
+        7
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -36.849,
+        -36.881,
+        -26.65
+      ],
+      "gain": 7.893287658691406,
+      "subject": "subject_165.sofa",
+      "paths": [
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Cattle, bovinae/esc-50_5-194899-A-3.wav",
+        "bg_scaper_fmt/test/Air conditioning/fsd50k_17769.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        473,
+        1181,
+        640,
+        364,
+        840,
+        305,
+        472
+      ],
+      "sha256": "b6ccb47754bc7c03c895e3b6637fab2b6046f02db95ab99e9490929e27357393"
+    },
+    {
+      "seed": 582101,
+      "split": "challenge",
+      "classes": [
+        7,
+        8,
+        14,
+        18,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.221,
+        -42.641,
+        -35.581,
+        -40.046,
+        -34.284
+      ],
+      "gain": 8.49930191040039,
+      "subject": "subject_010.sofa",
+      "paths": [
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "scaper_fmt/test/thunderstorm/esc-50_5-156999-A-19.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "bg_scaper_fmt/test/Boom/fsd50k_108640.wav",
+        "noise_scaper_fmt/test/10/tau-acoustic-sounds_10.wav"
+      ],
+      "indices": [
+        438,
+        947,
+        571,
+        280,
+        56,
+        100,
+        893
+      ],
+      "sha256": "274f12434608c1ef156e4e074c57810626ef34df22146000dc37b06d105dfd44"
+    },
+    {
+      "seed": 582102,
+      "split": "challenge",
+      "classes": [
+        6,
+        7,
+        10,
+        13,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -34.137,
+        -40.756,
+        -40.103,
+        -34.599,
+        -41.855
+      ],
+      "gain": 11.267402648925781,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/cricket/esc-50_5-204352-A-13.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "scaper_fmt/test/computer_typing/esc-50_5-205090-A-32.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "bg_scaper_fmt/test/Car passing by/fsd50k_336757.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Cellphone buzz, vibrating alert/fsd50k_117642.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        1079,
+        812,
+        88,
+        621,
+        100,
+        891,
+        1179,
+        765,
+        2
+      ],
+      "sha256": "b10aa10966aaed83e84cc466d475cf1034d6b3e480382b5ad43472d78755a730"
+    },
+    {
+      "seed": 582103,
+      "split": "challenge",
+      "classes": [
+        0,
+        3,
+        4,
+        11,
+        12
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.156,
+        -46.371,
+        -35.089,
+        -39.697,
+        -37.222
+      ],
+      "gain": 8.341151237487793,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/alarm_clock/esc-50_5-210612-A-37.wav",
+        "scaper_fmt/test/car_horn/esc-50_5-179860-A-43.wav",
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "bg_scaper_fmt/test/Applause/fsd50k_119023.wav",
+        "noise_scaper_fmt/test/1002/tau-acoustic-sounds_1002.wav"
+      ],
+      "indices": [
+        210,
+        170,
+        726,
+        372,
+        875,
+        734,
+        1213,
+        1231
+      ],
+      "sha256": "b39eb746d050f39c87feaf75bc6da46f585590ec76137403b7acb7f893e717d9"
+    },
+    {
+      "seed": 582104,
+      "split": "challenge",
+      "classes": [
+        14
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -25.75
+      ],
+      "gain": 9.322660446166992,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/ocean/esc-50_5-200461-A-11.wav",
+        "bg_scaper_fmt/test/Aircraft/fsd50k_401255.wav",
+        "noise_scaper_fmt/test/1001/tau-acoustic-sounds_1001.wav"
+      ],
+      "indices": [
+        656,
+        270,
+        724
+      ],
+      "sha256": "28a189e4ca5e8e0f5e36b00ca9692a5f914a54527bec1c4f20694b2ece0d805f"
+    },
+    {
+      "seed": 582105,
+      "split": "challenge",
+      "classes": [
+        11,
+        17,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -44.352,
+        -44.094,
+        -38.31
+      ],
+      "gain": 3.462141513824463,
+      "subject": "subject_165.sofa",
+      "paths": [
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "bg_scaper_fmt/test/Bird flight, flapping wings/fsd50k_365485.wav",
+        "bg_scaper_fmt/test/Boiling/fsd50k_142333.wav",
+        "noise_scaper_fmt/test/0/tau-acoustic-sounds_0.wav"
+      ],
+      "indices": [
+        693,
+        1207,
+        359,
+        1161,
+        1091,
+        117
+      ],
+      "sha256": "71443985e375344bf145b9ab5e978eecdf5d032aea961b8a02481dcad55309f6"
+    },
+    {
+      "seed": 582106,
+      "split": "challenge",
+      "classes": [
+        5,
+        8,
+        10,
+        17
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -50.811,
+        -49.977,
+        -54.459,
+        -48.05
+      ],
+      "gain": 1.8232675790786743,
+      "subject": "subject_158.sofa",
+      "paths": [
+        "scaper_fmt/test/speech/fsd50k_102965.wav",
+        "scaper_fmt/test/cock_a_doodle_doo/esc-50_5-194930-A-1.wav",
+        "scaper_fmt/test/dog/esc-50_5-203128-A-0.wav",
+        "scaper_fmt/test/glass_breaking/esc-50_5-221528-A-39.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "bg_scaper_fmt/test/Burst, pop/fsd50k_214675.wav",
+        "bg_scaper_fmt/test/Buzzer/fsd50k_141308.wav",
+        "noise_scaper_fmt/test/1005/tau-acoustic-sounds_1005.wav"
+      ],
+      "indices": [
+        205,
+        1035,
+        335,
+        550,
+        1229,
+        215,
+        646,
+        1202
+      ],
+      "sha256": "5d50878f15117abedd18a3dce3db8f4436300aaaa5dfbc5f829af203ede108c9"
+    },
+    {
+      "seed": 582107,
+      "split": "challenge",
+      "classes": [
+        4,
+        11,
+        16,
+        19
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -32.809,
+        -38.05,
+        -34.9,
+        -32.533
+      ],
+      "gain": 11.521501541137695,
+      "subject": "subject_133.sofa",
+      "paths": [
+        "scaper_fmt/test/siren/esc-50_5-117118-A-42.wav",
+        "scaper_fmt/test/toilet_flush/esc-50_5-156698-A-18.wav",
+        "scaper_fmt/test/cat/esc-50_5-169983-A-5.wav",
+        "scaper_fmt/test/gunshot/fsd50k_105025.wav",
+        "bg_scaper_fmt/test/Bus/fsd50k_253880.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        1058,
+        827,
+        526,
+        406,
+        792,
+        1057
+      ],
+      "sha256": "59b71c14b2158c91c873a3f1695eed52ccd55e4985329120986412c9c9148e36"
+    },
+    {
+      "seed": 582108,
+      "split": "challenge",
+      "classes": [
+        12
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -37.878
+      ],
+      "gain": 6.478240013122559,
+      "subject": "subject_156.sofa",
+      "paths": [
+        "scaper_fmt/test/hammer/fsd50k_127991.wav",
+        "bg_scaper_fmt/test/Burst, pop/fsd50k_214675.wav",
+        "bg_scaper_fmt/test/Blender/disco_noises_111139_1.wav",
+        "bg_scaper_fmt/test/Car alarm/fsd50k_360692.wav",
+        "noise_scaper_fmt/test/0/tau-acoustic-sounds_0.wav"
+      ],
+      "indices": [
+        66,
+        295,
+        264,
+        784,
+        183
+      ],
+      "sha256": "04e75d2d7a48cd1d0b28417fc41bb545e7616f4cd896619b41f91c880aaa0840"
+    },
+    {
+      "seed": 582109,
+      "split": "challenge",
+      "classes": [
+        13
+      ],
+      "samples": 79968,
+      "reference_rms_dbfs": [
+        -27.169
+      ],
+      "gain": 11.88455867767334,
+      "subject": "subject_119.sofa",
+      "paths": [
+        "scaper_fmt/test/music/musdb18_AM Contra - Heart Peripheral.stem.mp4_i_0.wav",
+        "bg_scaper_fmt/test/Car passing by/fsd50k_336757.wav",
+        "noise_scaper_fmt/test/100/tau-acoustic-sounds_100.wav"
+      ],
+      "indices": [
+        600,
+        1048,
+        952
+      ],
+      "sha256": "261463a92a28b8ffccfbd27987cf2621d4c168000b75da4ab20b64b47d767fdd"
+    }
+  ]
+}

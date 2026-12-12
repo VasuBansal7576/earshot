@@ -82,6 +82,7 @@ if __name__=='__main__':
         path=E/'shortcuts.json'
         if args.check:
             assert result==json.loads(path.read_text())
+            assert result['rule']=='learned' and (ROOT/'phone/index.html').read_text().count('const suggest=rankSounds();')==1, 'Unexpected deployed shortcut rule'
         else:
             path.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
         for key in ('original','margin','learned'):
