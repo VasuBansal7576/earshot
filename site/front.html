@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Hear Earshot’s directional voice filter in 180 rooms. Compare the estimate with the target, try a stereo recording privately and hear QNX process the same room.">
+<title>Face forward · Earshot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/front.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+  <nav><a href="#collection">All 180</a><a href="index.html">Listening room</a><a href="results.html">Results ↗</a></nav>
+</header>
+<main>
+  <section id="audition" class="split">
+    <div>
+      <span class="eyebrow">Directional listening / Stereo</span>
+      <h1>Face <em>forward.</em></h1>
+      <p class="lede">Everyone at the table is talking. Can you follow the person across from you?</p>
+      <div class="case-select" id="picker">
+        <label for="place" class="micro">Where are they?</label>
+        <div class="pick">
+          <select id="place" disabled>
+            <option value="head_on">Right in front</option>
+            <option value="slight_turn">A slight turn</option>
+            <option value="diffuse">Four other voices</option>
+            <option value="alone">Speaking alone</option>
+            <option value="off_axis">Off to the side</option>
+            <option value="same_direction">Two voices in front</option>
+          </select>
+          <div class="counter">
+            <button id="back" aria-label="Previous room" disabled>‹</button>
+            <span id="take">01 / 30</span>
+            <button id="next" aria-label="Next room" disabled>›</button>
+          </div>
+        </div>
+      </div>
+      <p id="guide">Start with the volume low. Press Play and switch between Room, Front and Target.</p>
+      <div id="local">
+        <input id="private" type="file" accept="audio/*" class="sr" aria-label="Your stereo recording" disabled>
+        <button id="choose" class="link" disabled>Try your own stereo file ↗</button>
+        <button id="erase" class="link" hidden>Erase and return to the rooms</button>
+        <p class="note" id="privacy">The first 30 seconds stay in this tab. Use two microphones spaced like ears. Mono and most music mixes won’t work well.</p>
+      </div>
+    </div>
+    <div id="console" aria-busy="true">
+      <div class="row micro"><span id="heading">Room 01</span><span id="badge">Stereo filter</span></div>
+      <svg id="plan" viewBox="0 0 446 228" role="img" aria-label="Talker positions relative to your ears">
+        <defs>
+          <linearGradient id="beam" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#a7ffd7" stop-opacity=".45"/><stop offset="1" stop-color="#a7ffd7" stop-opacity=".04"/></linearGradient>
+        </defs>
+        <g class="guide" fill="none" stroke="currentColor">
+          <path d="M41 219 A188 188 0 1 1 405 219 M86 208 A141 141 0 1 1 360 208 M132 196 A94 94 0 1 1 314 196 M178 185 A47 47 0 1 1 268 185"/>
+          <path stroke-dasharray="3 6" d="M25 174H421 M223 10V174 M87 38L223 174 359 38"/>
+        </g>
+        <path id="cone" d="M223 174 176 4Q223 -5 270 4Z" fill="url(#beam)"/>
+        <g id="voices"></g>
+        <g id="ears" transform="translate(223 174)" stroke="#fffef4" stroke-width="2" fill="#132834">
+          <path d="M-24 -5C-32 -10 -33 10 -24 10M24 -5C32 -10 33 10 24 10"/>
+          <path d="M-22 -3Q-21 -17 -6 -19L0 -27 6 -19Q21 -17 22 -3L22 6A22 22 0 0 1 -22 6Z"/>
+        </g>
+        <text class="you" x="223" y="224" fill="#c1d1d7" text-anchor="middle">YOU</text>
+      </svg>
+      <div id="key"><span class="wanted">Target</span><span class="other">Other voices</span><span id="bearing"></span></div>
+      <div class="route" role="group" aria-label="Listening path">
+        <button data-path="room" aria-pressed="true">Room</button>
+        <button data-path="front" aria-pressed="false">Front</button>
+        <button data-path="target" aria-pressed="false">Target</button>
+      </div>
+      <div id="bed" hidden><label for="background">Keep room sound</label><input type="range" id="background" min="0" max="100" value="0" step="5"><output for="background">0%</output></div>
+      <div class="player">
+        <button id="play" disabled aria-label="Play" title="Play"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg></button>
+        <div id="sound"><canvas id="wave" aria-hidden="true"></canvas><input type="range" id="position" min="0" max="1000" value="0" aria-label="Recording position" disabled></div>
+        <span id="clock">0.0 / 6 s</span>
+      </div>
+      <div id="detail"><p id="message" role="status">Preparing the first room…</p><button id="retry" hidden>Retry</button></div>
+      <div class="switch" id="swap" hidden>
+        <button id="qnx" aria-pressed="false">Compare fitted QNX returns ↗</button>
+        <a id="save" download hidden>WAV ↓</a>
+      </div>
+    </div>
+  </section>
+  <div class="under">
+    <span id="provenance">Original simulation · Matched playback levels · Start quietly</span>
+    <a href="live.html#front_near" id="live-link">Use your QNX guest ↗</a>
+  </div>
+  <section id="collection">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Six situations / 180 rooms</span>
+        <h2>Who did it <em>keep?</em></h2>
+      </div>
+      <p>Every square is a six-second room. Pick one to listen. Green means the estimate moved closer to the intended speaker. Orange means it moved further away.</p>
+    </div>
+    <div class="legend row">
+      <div role="group" aria-label="Signal measure"><button data-measure="1" aria-pressed="true">SI-SNR</button><button data-measure="0" aria-pressed="false">SNR</button></div>
+      <span><i class="scale"></i>−12 to +12 dB</span>
+    </div>
+    <div id="matrix"></div>
+    <p class="note" id="figure">The reference is the target’s voice in the simulated room. The comparison uses the average of the two microphones.</p>
+    <div class="finding">
+      <p id="success"></p>
+      <p id="limit"></p>
+    </div>
+  </section>
+  <section id="method">
+    <span class="eyebrow">Inside the experiment</span>
+    <h2>Two ears. <em>One direction.</em></h2>
+    <div class="columns">
+      <div><h3>What it can tell</h3><p>Earshot compares the timing and level at the two ears. A small network learns how much of each frequency to keep. It follows a direction, so two people in front can still overlap.</p>
+      <p>We trained 4,027 parameters on simulated rooms with 35 voices. These 180 rooms use 40 different voices and four different head responses. Some sentences repeat.</p></div>
+      <div><h3>What you hear</h3><p id="scope">The browser processes only the two room microphones. Target is a separate playback reference. Fitting, the warning monitor and the QNX output limiter are absent from this filter preview.</p>
+      <p>Choose a competing-speaker room numbered 1–6 to compare two real QNX returns. Both use the moderate profile, speech at 0 dB and background at −14 dB. QNX prepared the forward estimate before playback. The live graph still chooses the backup and checks the original stereo room for warnings.</p></div>
+      <div><h3>What we measured</h3><p id="timing"></p>
+      <p>These measurements describe a simulation. They cannot establish a hearing benefit. Keep the volume low. Never rely on this experiment to hear an alarm.</p></div>
+    </div>
+    <div class="sources"><a href="../docs/evidence/field/direction.json">Measurements ↗</a><a href="../docs/evidence/field/direction_trials.jsonl">All rooms ↓</a><a href="../docs/evidence/field/direction_times.jsonl">Every call ↓</a><a href="../world/ASSETS.md">Audio credits ↗</a></div>
+  </section>
+</main>
+<footer><a class="brand" href="index.html">Earshot</a><p>Speech from <a href="https://www.openslr.org/12/">LibriSpeech</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Room simulations use CIPIC head responses under their own <a href="../world/ASSETS.md">use notice</a>.</p></footer>
+<script src="listen/audio.js"></script><script src="listen/transport.js"></script>
+<script src="listen/front-core.js"></script><script src="listen/front.js"></script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "earshot-browser-checks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Muted checks on a local Earshot instance using the installed Chrome",
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}
