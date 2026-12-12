@@ -1,5 +1,7 @@
 # Integrated AI/mixer gain-ratchet fix
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../docs/evidence/field/RESULTS.md) and [current commands](../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 **Fixed and reproduced on the Mac with real restored BIG/last PyTorch output.** All five presets × all four fitting profiles passed **10,000 AI-mode blocks each** through the exact public QNX adapter ABI. Maximum block-RMS error against the intended mix/fitting reference: **3.04e-07 dB**, below the requested 3 dB tolerance; gain reduction was **zero throughout every below-ceiling case**. All 20 configurations resumed on the first expected speech block after silence. No commits; changes confined to `core/`; no adapter ABI changes.
 
 ## Reproduction and cause
@@ -58,7 +60,7 @@ A second 10,000-block render uses the real references at their native level with
 - Block 500 output: **-20.717 dBFS**, reduction **0.0 dB**.
 - First / last 1,000-block RMS: **-21.653 / -21.342 dBFS**; no decay toward silence.
 - Stored peak: **0.501187205**, within the -6 dBFS ceiling.
-- Output: [out/big_real_ai_cafe_fixed.wav](out/big_real_ai_cafe_fixed.wav), 60 s float stereo 16 kHz. Native replay statistics: [validation/ai_native_render.json](validation/ai_native_render.json). It repeats the 12 s real model reference five times; it is not new perceptual validation.
+- Output: `out/big_real_ai_cafe_fixed.wav`, 60 s float stereo 16 kHz. Native replay statistics: [validation/ai_native_render.json](validation/ai_native_render.json). It repeats the 12 s real model reference five times; it is not new perceptual validation.
 
 ## Verification and detector freeze
 

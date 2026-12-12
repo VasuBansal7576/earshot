@@ -1,6 +1,8 @@
 # Shipping QNX hearing-outcome captures
 
-Output root: `/Users/vasu/Desktop/Earshot/bridge/out/haspi`. All 78 runs used `--no-play`; no HASPI scoring, held-out detector evaluation, or commits were performed.
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../docs/evidence/field/RESULTS.md) and [current commands](../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
+Output root: `bridge/out/haspi`. All 78 runs used `--no-play`; no HASPI scoring, held-out detector evaluation, or commits were performed.
 
 Six original 30-second demos were each captured at mild, moderate and sloping_hf. The first 30 entries of world/out/eval/index.json were each captured for their original six seconds at moderate, once with both real ORT workers and once with both workers/supervisors stopped. The same real shipping pipeline, fitting, safety and limiter remained active. Full batch audio duration: 900 seconds.
 
@@ -54,6 +56,6 @@ Step-down reasons: {"BIG absent at decision; later completed after deadline": 3,
 
 The observed application-boundary causes are missing publication at output decision and completion after the fixed source deadline. Safety episodes override audible mixer content but **do not select the ladder source**. ai_step wall duration includes preemption and ORT waits; source→ready also includes wake-up, state reset, AGC and publication. These traces do not isolate host vCPU scheduling from guest scheduling or model compute. A quiet snapshot before capture did not guarantee continuously quiet host activity; retain the host CPU fields rather than claim the scorer was the sole cause. No performance fix was attempted.
 
-Plot: `/Users/vasu/Desktop/Earshot/qnx/screens/haspi-timing-diagnostics.png`.
+Plot: `qnx/screens/haspi-timing-diagnostics.png`.
 
 ![Earshot application timing](screens/haspi-timing-diagnostics.png)

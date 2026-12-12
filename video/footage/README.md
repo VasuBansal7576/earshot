@@ -1,5 +1,7 @@
 # Earshot live footage — editor handoff
 
+> **Editing archive.** Capture times and frame exports are preserved. The local recording paths below describe the editing workspace. Raw production takes, telemetry and duplicate WAV files are omitted from the public source archive.
+
 Use the ten MP4s in this directory. Everything was captured from the already-running secure QNX 8.0 guest: real ONNX workers, real DSP and real safety detector. No Mac audio playback was enabled. No guest reboot or Git commit was made.
 
 | Script beat | Footage |

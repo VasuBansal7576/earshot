@@ -1,35 +1,37 @@
 # Earshot World Scene Generator Report
 
+> **Generation log.** The current [complete scene index](../docs/evidence/field/scenes.csv) includes the six demos and all 200 short rooms. See [audio sources](../ASSETS.md) for the later experiments.
+
 ## What Was Built
 
-Inside `/Users/vasu/Desktop/Earshot/world/` using a `uv`-managed Python 3.11 virtual environment ([`world/.venv`](/Users/vasu/Desktop/Earshot/world/.venv)):
+Inside `world/` using a `uv`-managed Python 3.11 virtual environment (`world/.venv`):
 
-1. **[`world/synth.py`](/Users/vasu/Desktop/Earshot/world/synth.py)** — Deterministic synthesizers at 16 kHz:
+1. **[`world/synth.py`](synth.py)** — Deterministic synthesizers at 16 kHz:
    - Original background music (`synthesize_music`): deterministic chord progressions, electric-piano pad, bass, and soft brushed drums (`lofi` and `acoustic` styles).
    - Emergency sirens (`wail`, `yelp`, `hilo`) + `apply_doppler` (physical time-varying propagation delay `r(t)/343.0`, inverse-distance gain, air absorption).
    - UL 217 Temporal-Three (T3) smoke alarm (~3.1 kHz, 0.5 s on/off × 3 + 1.5 s off).
    - UL 2034 Temporal-Four (T4) CO alarm (~3.1 kHz, 4 × 0.1 s on/off + 5.0 s off).
    - Indoor HVAC/appliance hum + wall clock tick (`synthesize_home_hum`).
-2. **[`world/spatial.py`](/Users/vasu/Desktop/Earshot/world/spatial.py)** — 3D binaural rendering with CIPIC HRTFs:
+2. **[`world/spatial.py`](spatial.py)** — 3D binaural rendering with CIPIC HRTFs:
    - Loads CIPIC `.mat` HRIRs (`hrir_021.mat`, `hrir_003.mat`, `hrir_165.mat`), resamples 44.1 kHz → 16 kHz (`resample_poly`), converts listener-centered `(azimuth, elevation)` into CIPIC interaural-polar coordinates with bilinear grid interpolation.
    - `spatialize_static`, `spatialize_diffuse` (4-azimuth decorrelated surround bed), and `spatialize_moving` (20 ms hop Hann OLA for moving Doppler trajectories).
    - `make_room_rir` + `apply_room_reverb`: applies the identical linear stereo room impulse response to every stem and the mix so stems sum to `mix_binaural.wav`.
-3. **[`world/sources.py`](/Users/vasu/Desktop/Earshot/world/sources.py)** — Deterministic accessor for LibriSpeech `test-clean` (2,620 FLAC files across 40 speakers, CC BY 4.0), multi-talker babble builder (`build_babble_voices`, 8–12 non-overlapping speakers), and the 12 verified CC0 Freesound WAVs.
-4. **[`world/scenes.py`](/Users/vasu/Desktop/Earshot/world/scenes.py)** — Seeded scene generator with single-function level calibration (`configure_levels(target_speech_dbfs)` / `--target-speech-dbfs`) supporting 6 recipes. Each scene writes `mix_binaural.wav`, per-source wet binaural stems (`stems/<source>.wav`), the anechoic HRTF-only CEC2 reference (`stems/target_speech_dry.wav`, sample-aligned at lag 0), and `scene.json` (recording `"target_dry_stem"`):
+3. **[`world/sources.py`](sources.py)** — Deterministic accessor for LibriSpeech `test-clean` (2,620 FLAC files across 40 speakers, CC BY 4.0), multi-talker babble builder (`build_babble_voices`, 8–12 non-overlapping speakers), and the 12 verified CC0 Freesound WAVs.
+4. **[`world/scenes.py`](scenes.py)** — Seeded scene generator with single-function level calibration (`configure_levels(target_speech_dbfs)` / `--target-speech-dbfs`) supporting 6 recipes. Each scene writes `mix_binaural.wav`, per-source wet binaural stems (`stems/<source>.wav`), the anechoic HRTF-only CEC2 reference (`stems/target_speech_dry.wav`, sample-aligned at lag 0), and `scene.json` (recording `"target_dry_stem"`):
    - `cafe`: target talker at 0°/1.0 m, 2 other-table talkers, 8–12 voice LibriSpeech diffuse café babble, CC0 dishes, synthesized lo-fi café music, and a Doppler siren passing behind (`t=12.0..21.0 s` in 30 s demo).
    - `talk_with_friend`: target talker in front at 1.0 m, 2 other-table talkers, 8–12 voice LibriSpeech diffuse café babble, CC0 dishes, and a Doppler siren passing behind at a scripted time.
    - `street`: target talker, CC0 street ambience, Doppler passing car, CC0 car horn, Doppler passing siren.
    - `kitchen`: target talker, second talker, CC0 kitchen sink/cooking ambience, CC0 dishes, synthesized acoustic counter music.
    - `park`: target talker, distant passerby speech, CC0 park ambience, elevated CC0 birdsong (+25°..+40°), distant Doppler car.
    - `home_alone`: synthesized home hum/clock, synthesized lo-fi room music, optional speech, UL 217 T3 smoke alarm, UL 2034 T4 CO alarm.
-5. **[`world/ASSETS.md`](/Users/vasu/Desktop/Earshot/world/ASSETS.md)** — Verified source URLs, licences, verbatim CIPIC copyright notice, YouTube-ready LibriSpeech CC BY 4.0 attribution line, and removed-asset log.
+5. **[`world/ASSETS.md`](ASSETS.md)** — Verified source URLs, licences, verbatim CIPIC copyright notice, YouTube-ready LibriSpeech CC BY 4.0 attribution line, and removed-asset log.
 
 ---
 
 ## How to Run
 
 ```bash
-cd /Users/vasu/Desktop/Earshot/world
+cd world
 
 # Generate the 6 x 30 s demos (5 envs + talk_with_friend) and 200 x 6 s eval scenes
 .venv/bin/python scenes.py --demo --eval-count 200 --seed 42 --target-speech-dbfs -21.0
@@ -44,7 +46,7 @@ for s in cafe street kitchen park home_alone talk_with_friend; do
 done
 ```
 
-Programmatic level configuration uses `configure_levels(target_speech_dbfs)` in [`world/scenes.py`](/Users/vasu/Desktop/Earshot/world/scenes.py) (and the `target_speech_dbfs` parameter of `generate_scene(...)`).
+Programmatic level configuration uses `configure_levels(target_speech_dbfs)` in [`world/scenes.py`](scenes.py) (and the `target_speech_dbfs` parameter of `generate_scene(...)`).
 
 ---
 
@@ -52,14 +54,14 @@ Programmatic level configuration uses `configure_levels(target_speech_dbfs)` in 
 
 | Scene | Seed | 16 kHz Binaural Mix WAV | Stems & Ground Truth | 44.1 kHz Stereo MP3 Preview |
 |---|---|---|---|---|
-| `cafe` | `42` | `/Users/vasu/Desktop/Earshot/world/out/cafe/mix_binaural.wav` | `/Users/vasu/Desktop/Earshot/world/out/cafe/stems/` & `scene.json` | `/Users/vasu/Desktop/Earshot/world/out/preview/cafe.mp3` |
-| `street` | `143` | `/Users/vasu/Desktop/Earshot/world/out/street/mix_binaural.wav` | `/Users/vasu/Desktop/Earshot/world/out/street/stems/` & `scene.json` | `/Users/vasu/Desktop/Earshot/world/out/preview/street.mp3` |
-| `kitchen` | `244` | `/Users/vasu/Desktop/Earshot/world/out/kitchen/mix_binaural.wav` | `/Users/vasu/Desktop/Earshot/world/out/kitchen/stems/` & `scene.json` | `/Users/vasu/Desktop/Earshot/world/out/preview/kitchen.mp3` |
-| `park` | `345` | `/Users/vasu/Desktop/Earshot/world/out/park/mix_binaural.wav` | `/Users/vasu/Desktop/Earshot/world/out/park/stems/` & `scene.json` | `/Users/vasu/Desktop/Earshot/world/out/preview/park.mp3` |
-| `home_alone` | `446` | `/Users/vasu/Desktop/Earshot/world/out/home_alone/mix_binaural.wav` | `/Users/vasu/Desktop/Earshot/world/out/home_alone/stems/` & `scene.json` | `/Users/vasu/Desktop/Earshot/world/out/preview/home_alone.mp3` |
-| `talk_with_friend` | `547` | `/Users/vasu/Desktop/Earshot/world/out/talk_with_friend/mix_binaural.wav` | `/Users/vasu/Desktop/Earshot/world/out/talk_with_friend/stems/` & `scene.json` | `/Users/vasu/Desktop/Earshot/world/out/preview/talk_with_friend.mp3` |
+| `cafe` | `42` | `world/out/cafe/mix_binaural.wav` | `world/out/cafe/stems/` & `scene.json` | `world/out/preview/cafe.mp3` |
+| `street` | `143` | `world/out/street/mix_binaural.wav` | `world/out/street/stems/` & `scene.json` | `world/out/preview/street.mp3` |
+| `kitchen` | `244` | `world/out/kitchen/mix_binaural.wav` | `world/out/kitchen/stems/` & `scene.json` | `world/out/preview/kitchen.mp3` |
+| `park` | `345` | `world/out/park/mix_binaural.wav` | `world/out/park/stems/` & `scene.json` | `world/out/preview/park.mp3` |
+| `home_alone` | `446` | `world/out/home_alone/mix_binaural.wav` | `world/out/home_alone/stems/` & `scene.json` | `world/out/preview/home_alone.mp3` |
+| `talk_with_friend` | `547` | `world/out/talk_with_friend/mix_binaural.wav` | `world/out/talk_with_friend/stems/` & `scene.json` | `world/out/preview/talk_with_friend.mp3` |
 
-Evaluation dataset: 200 seeded 6 s scenes in `/Users/vasu/Desktop/Earshot/world/out/eval/` (`index.json`, `34` cafe, `34` street, `33` kitchen, `33` park, `33` home_alone, `33` talk_with_friend; across CIPIC subjects `subject_003` (67), `subject_021` (67), `subject_165` (66)).
+Evaluation dataset: 200 seeded 6 s scenes in `world/out/eval/` (`index.json`, `34` cafe, `34` street, `33` kitchen, `33` park, `33` home_alone, `33` talk_with_friend; across CIPIC subjects `subject_003` (67), `subject_021` (67), `subject_165` (66)).
 
 ---
 

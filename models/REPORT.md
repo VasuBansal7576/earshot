@@ -1,5 +1,7 @@
 # Aurchestra on Apple M4 — measured feasibility
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../docs/evidence/field/RESULTS.md) and [current commands](../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 ## Decision
 
 **GO for a Mac prototype using the large single-output checkpoint; NO-GO for declaring the complete Earshot AI validated.** All four downloaded checkpoints run, export and pass audio parity. Every host p99 fits the 3 ms target, but 5-output/2-thread and both 20-output runs exceed the 6 ms budget at least once. The 20-output speech track fails this scene, and small does not improve its speech SNR. Large single-output at fixed 0.01 input gain gives 3.71 dB improvement over the full 12-second test. This does not establish QNX timing, quality across scenes, binaural output preservation, safe hearing-aid behavior, or suitability of the datasets for unrestricted reuse.
@@ -121,7 +123,7 @@ Full **12-second** confirmation of the promising large-model input-level control
 Every observed failure/workaround is described in `failures.md`, including the failed speech URL, missing standalone licence file, direct export errors, synthesis-state issue and corrected exploratory quality reference. Full tracebacks and logs are retained. The main tests actually ran; commands below recreate the final artifacts:
 
 ```sh
-cd /Users/vasu/Desktop/Earshot/models
+cd models
 # Existing source was cloned here and not modified:
 git clone --depth 1 https://github.com/ooshyun/fine_grained_soundscape_control.git upstream
 git -C upstream fetch --depth 1 origin 135eaeb99834f92ff3afb6e58843f0f564ef2105

@@ -1,27 +1,29 @@
 # Live QNX demo footage
 
+> **Editing archive.** Capture times and frame exports are preserved. The local recording paths below describe the editing workspace. Raw production takes, telemetry and duplicate WAV files are omitted from the public source archive.
+
 All clips show the real secure QNX 8.0 guest, captured silently with `--no-play`. No reboot, commits, mock telemetry, synthesized terminal output, or terminal text edits. Phone is native 780×1688; terminals are 1920×1080. Original casts, exact input/output audio, timing CSV, telemetry and guest proof are retained beside each clip.
 
 | Clip | Seconds | Script beats | Scene | Audio at video start |
 |---|---:|---|---|---:|
-| [terminal_system.mp4](terminal_system.mp4) | 23.17 | qnx, proof | kitchen | 11.296s |
-| [terminal_kills.mp4](terminal_kills.mp4) | 23.17 | law1 | cafe | 11.154s |
-| [terminal_security.mp4](terminal_security.mp4) | 20.10 | qnx | park | 11.360s |
-| [terminal_storm.mp4](terminal_storm.mp4) | 18.17 | law1 | street | 11.313s |
-| [terminal_loud.mp4](terminal_loud.mp4) | 18.13 | law3 | kitchen | 11.297s |
-| [terminal_siren.mp4](terminal_siren.mp4) | 18.13 | law2 | kitchen | 11.332s |
-| [phone_mix.mp4](phone_mix.mp4) | 25.70 | mix, empathy | cafe | -0.168s |
-| [phone_laws_timing.mp4](phone_laws_timing.mp4) | 24.03 | law2, proof | talk_with_friend | -0.162s |
-| [phone_chaos.mp4](phone_chaos.mp4) | 24.00 | law1 | kitchen | -0.154s |
-| [phone_fit.mp4](phone_fit.mp4) | 24.00 | mix, limits | home_alone | -0.152s |
+| `terminal_system.mp4` | 23.17 | qnx, proof | kitchen | 11.296s |
+| `terminal_kills.mp4` | 23.17 | law1 | cafe | 11.154s |
+| `terminal_security.mp4` | 20.10 | qnx | park | 11.360s |
+| `terminal_storm.mp4` | 18.17 | law1 | street | 11.313s |
+| `terminal_loud.mp4` | 18.13 | law3 | kitchen | 11.297s |
+| `terminal_siren.mp4` | 18.13 | law2 | kitchen | 11.332s |
+| `phone_mix.mp4` | 25.70 | mix, empathy | cafe | -0.168s |
+| `phone_laws_timing.mp4` | 24.03 | law2, proof | talk_with_friend | -0.162s |
+| `phone_chaos.mp4` | 24.00 | law1 | kitchen | -0.154s |
+| `phone_fit.mp4` | 24.00 | mix, limits | home_alone | -0.152s |
 
 ## terminal_system
 
 Live QNX identity, process priorities/last CPU, BIG runmask, resource manager and stats
 
-Start UTC: 2026-12-11T19:34:14.377911+00:00. Live proof: [terminal_system/live-proof.txt](terminal_system/live-proof.txt); [telemetry](terminal_system/telemetry.jsonl).
+Start UTC: 2026-12-11T19:34:14.377911+00:00. Live proof: `terminal_system/live-proof.txt`; telemetry (local `terminal_system/telemetry.jsonl`).
 
-Audio: [terminal_system/in.wav](terminal_system/in.wav) → [terminal_system/out.wav](terminal_system/out.wav); 35.004s, unchanged. Audio offset at video start: 11.296s.
+Audio: `terminal_system/in.wav` → `terminal_system/out.wav`; 35.004s, unchanged. Audio offset at video start: 11.296s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 
@@ -37,9 +39,9 @@ Key events (video seconds; detailed controls and all transitions in manifest.jso
 
 Three real BIG AI SIGKILLs, fallback, supervisor replacement and uninterrupted output
 
-Start UTC: 2026-12-11T19:39:06.507379+00:00. Live proof: [terminal_kills/live-proof.txt](terminal_kills/live-proof.txt); [telemetry](terminal_kills/telemetry.jsonl).
+Start UTC: 2026-12-11T19:39:06.507379+00:00. Live proof: `terminal_kills/live-proof.txt`; telemetry (local `terminal_kills/telemetry.jsonl`).
 
-Audio: [terminal_kills/in.wav](terminal_kills/in.wav) → [terminal_kills/out.wav](terminal_kills/out.wav); 35.004s, unchanged. Audio offset at video start: 11.154s.
+Audio: `terminal_kills/in.wav` → `terminal_kills/out.wav`; 35.004s, unchanged. Audio offset at video start: 11.154s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 
@@ -70,9 +72,9 @@ Key events (video seconds; detailed controls and all transitions in manifest.jso
 
 Live earshot_ai_t identity and existing worker startup confinement probes (EPERM/EACCES/socket denial)
 
-Start UTC: 2026-12-11T19:35:37.233643+00:00. Live proof: [terminal_security/live-proof.txt](terminal_security/live-proof.txt); [telemetry](terminal_security/telemetry.jsonl).
+Start UTC: 2026-12-11T19:35:37.233643+00:00. Live proof: `terminal_security/live-proof.txt`; telemetry (local `terminal_security/telemetry.jsonl`).
 
-Audio: [terminal_security/in.wav](terminal_security/in.wav) → [terminal_security/out.wav](terminal_security/out.wav); 32.004s, unchanged. Audio offset at video start: 11.360s.
+Audio: `terminal_security/in.wav` → `terminal_security/out.wav`; 32.004s, unchanged. Audio offset at video start: 11.360s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 
@@ -86,9 +88,9 @@ Key events (video seconds; detailed controls and all transitions in manifest.jso
 
 Real 5s FIFO CPU contention on AI cores; RAW fallback and recovery
 
-Start UTC: 2026-12-11T19:36:11.498192+00:00. Live proof: [terminal_storm/live-proof.txt](terminal_storm/live-proof.txt); [telemetry](terminal_storm/telemetry.jsonl).
+Start UTC: 2026-12-11T19:36:11.498192+00:00. Live proof: `terminal_storm/live-proof.txt`; telemetry (local `terminal_storm/telemetry.jsonl`).
 
-Audio: [terminal_storm/in.wav](terminal_storm/in.wav) → [terminal_storm/out.wav](terminal_storm/out.wav); 30.000s, unchanged. Audio offset at video start: 11.313s.
+Audio: `terminal_storm/in.wav` → `terminal_storm/out.wav`; 30.000s, unchanged. Audio offset at video start: 11.313s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 
@@ -103,9 +105,9 @@ Key events (video seconds; detailed controls and all transitions in manifest.jso
 
 Real +40dB AI candidate attack; output peak limited to -6dBFS
 
-Start UTC: 2026-12-11T19:38:30.675015+00:00. Live proof: [terminal_loud/live-proof.txt](terminal_loud/live-proof.txt); [telemetry](terminal_loud/telemetry.jsonl).
+Start UTC: 2026-12-11T19:38:30.675015+00:00. Live proof: `terminal_loud/live-proof.txt`; telemetry (local `terminal_loud/telemetry.jsonl`).
 
-Audio: [terminal_loud/in.wav](terminal_loud/in.wav) → [terminal_loud/out.wav](terminal_loud/out.wav); 30.000s, unchanged. Audio offset at video start: 11.297s.
+Audio: `terminal_loud/in.wav` → `terminal_loud/out.wav`; 30.000s, unchanged. Audio offset at video start: 11.297s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 
@@ -127,9 +129,9 @@ Key events (video seconds; detailed controls and all transitions in manifest.jso
 
 Real swept siren added to alarm-free kitchen input; detector safety flag appears
 
-Start UTC: 2026-12-11T19:37:19.750593+00:00. Live proof: [terminal_siren/live-proof.txt](terminal_siren/live-proof.txt); [telemetry](terminal_siren/telemetry.jsonl).
+Start UTC: 2026-12-11T19:37:19.750593+00:00. Live proof: `terminal_siren/live-proof.txt`; telemetry (local `terminal_siren/telemetry.jsonl`).
 
-Audio: [terminal_siren/in.wav](terminal_siren/in.wav) → [terminal_siren/out.wav](terminal_siren/out.wav); 30.000s, unchanged. Audio offset at video start: 11.332s.
+Audio: `terminal_siren/in.wav` → `terminal_siren/out.wav`; 30.000s, unchanged. Audio offset at video start: 11.332s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 
@@ -146,9 +148,9 @@ Key events (video seconds; detailed controls and all transitions in manifest.jso
 
 Live café presets and both gain controls, with 30s same-run output audio
 
-Start UTC: 2026-12-11T19:39:46.560000+00:00. Live proof: [phone_mix/live-proof.txt](phone_mix/live-proof.txt); [telemetry](phone_mix/telemetry.jsonl).
+Start UTC: 2026-12-11T19:39:46.560000+00:00. Live proof: `phone_mix/live-proof.txt`; telemetry (local `phone_mix/telemetry.jsonl`).
 
-Audio: [phone_mix/in.wav](phone_mix/in.wav) → [phone_mix/out.wav](phone_mix/out.wav); 30.000s, unchanged. Audio offset at video start: -0.168s.
+Audio: `phone_mix/in.wav` → `phone_mix/out.wav`; 30.000s, unchanged. Audio offset at video start: -0.168s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 
@@ -235,9 +237,9 @@ Key events (video seconds; detailed controls and all transitions in manifest.jso
 
 Live three-law telemetry and timing view while talk_with_friend streams
 
-Start UTC: 2026-12-11T19:40:28.693000+00:00. Live proof: [phone_laws_timing/live-proof.txt](phone_laws_timing/live-proof.txt); [telemetry](phone_laws_timing/telemetry.jsonl).
+Start UTC: 2026-12-11T19:40:28.693000+00:00. Live proof: `phone_laws_timing/live-proof.txt`; telemetry (local `phone_laws_timing/telemetry.jsonl`).
 
-Audio: [phone_laws_timing/in.wav](phone_laws_timing/in.wav) → [phone_laws_timing/out.wav](phone_laws_timing/out.wav); 25.002s, unchanged. Audio offset at video start: -0.162s.
+Audio: `phone_laws_timing/in.wav` → `phone_laws_timing/out.wav`; 25.002s, unchanged. Audio offset at video start: -0.162s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 
@@ -289,9 +291,9 @@ Key events (video seconds; detailed controls and all transitions in manifest.jso
 
 Phone-triggered real AI kill and recovery, live meters and law counters
 
-Start UTC: 2026-12-11T19:41:22.476000+00:00. Live proof: [phone_chaos/live-proof.txt](phone_chaos/live-proof.txt); [telemetry](phone_chaos/telemetry.jsonl).
+Start UTC: 2026-12-11T19:41:22.476000+00:00. Live proof: `phone_chaos/live-proof.txt`; telemetry (local `phone_chaos/telemetry.jsonl`).
 
-Audio: [phone_chaos/in.wav](phone_chaos/in.wav) → [phone_chaos/out.wav](phone_chaos/out.wav); 25.002s, unchanged. Audio offset at video start: -0.154s.
+Audio: `phone_chaos/in.wav` → `phone_chaos/out.wav`; 25.002s, unchanged. Audio offset at video start: -0.154s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 
@@ -318,9 +320,9 @@ Key events (video seconds; detailed controls and all transitions in manifest.jso
 
 Live fitting profile changes and audiogram view
 
-Start UTC: 2026-12-11T19:42:05.662000+00:00. Live proof: [phone_fit/live-proof.txt](phone_fit/live-proof.txt); [telemetry](phone_fit/telemetry.jsonl).
+Start UTC: 2026-12-11T19:42:05.662000+00:00. Live proof: `phone_fit/live-proof.txt`; telemetry (local `phone_fit/telemetry.jsonl`).
 
-Audio: [phone_fit/in.wav](phone_fit/in.wav) → [phone_fit/out.wav](phone_fit/out.wav); 30.000s, unchanged. Audio offset at video start: -0.152s.
+Audio: `phone_fit/in.wav` → `phone_fit/out.wav`; 30.000s, unchanged. Audio offset at video start: -0.152s.
 
 Observed output exact-zero blocks: 0; post-startup near-silent blocks: 0; guest silent_blocks range 0–0; measured whole-run peak -6.00000049dBFS.
 

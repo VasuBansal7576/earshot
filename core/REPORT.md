@@ -1,5 +1,7 @@
 # Safety false-alert reduction: final frozen result
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../docs/evidence/field/RESULTS.md) and [current commands](../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 **The candidate was retained.** It met this bounded task's requested gates: the sole final held-out run detected **500/500**, produced **10 false alert episodes/hour** (previously 19), and the worst observed detector call over **1,000,000 blocks was 28.000 µs**, below 200 µs. Public `safety_engine.h` ABI and adapter signatures are unchanged. The gain-ratchet fix remains in place. No commits were made by this worker; source work stayed in `core/`.
 
 The trade-off must stay visible: held-out siren p99s are **3.074 s wail, 4.267 s yelp and 3.517 s hi-lo**. CO/T4 p99 remains **6.516 s**. The earlier ≤2 s siren tail-latency goals are still not met; yelp tail latency worsened. This result supports the measured false-alert improvement, not an unconditional fast/reliable danger guarantee.

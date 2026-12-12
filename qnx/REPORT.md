@@ -1,5 +1,7 @@
 # Earshot QNX runtime report
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../docs/evidence/field/RESULTS.md) and [current commands](../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 Runtime implementation and bounded validation, 2026-12-11/12. All timing/fault results below measure Earshot's
 application code and transport on this setup, not QNX itself or another OS.
 Research prototype on simulated scenes; no medical/safety validation.
@@ -112,7 +114,7 @@ The single near-silent block in each moderate-fitting capture is the initial blo
 
 ![Shipping detector output RMS and safety episodes](screens/output-rms-shipping.png)
 
-Shipping plot: `/Users/vasu/Desktop/Earshot/qnx/screens/output-rms-shipping.png`.
+Shipping plot: `qnx/screens/output-rms-shipping.png`.
 Green shading marks known source sirens; red shading marks observed safety
 activity. Full one-second RMS values: `qnx/evidence/shipping/rms-levels.csv`.
 Raw captures and traces are in `bridge/out/shipping-siren-isolated/`,
@@ -331,7 +333,7 @@ ALL INTEGRATED RUNS COMPLETED
 
 ![Pre-retune one-second output levels](screens/output-rms-pre-retune.png)
 
-Pre-retune plot: `/Users/vasu/Desktop/Earshot/qnx/screens/output-rms-pre-retune.png`.
+Pre-retune plot: `qnx/screens/output-rms-pre-retune.png`.
 All one-second values: `qnx/evidence/rms-levels.csv`. Levels follow the scene
 and repeat on its second30s pass; there is no cumulative fade toward silence.
 These are waveform RMS measurements, not subjective intelligibility scores.

@@ -1,5 +1,7 @@
 # Earshot QNX runtime report
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../../../docs/evidence/field/RESULTS.md) and [current commands](../../../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 Runtime implementation and bounded validation, 2026-12-11/12. All timing/fault results below measure Earshot's
 application code and transport on this setup, not QNX itself or another OS.
 Research prototype on simulated scenes; no medical/safety validation.
@@ -194,9 +196,9 @@ ALL INTEGRATED RUNS COMPLETED
 
 ### RMS over time
 
-![Actual one-second output levels](screens/output-rms.png)
+![Actual one-second output levels](../../screens/output-rms-pre-retune.png)
 
-Plot: `/Users/vasu/Desktop/Earshot/qnx/screens/output-rms.png`.
+Plot: `qnx/screens/output-rms.png`.
 All one-second values: `qnx/evidence/rms-levels.csv`. Levels follow the scene
 and repeat on its second30s pass; there is no cumulative fade toward silence.
 These are waveform RMS measurements, not subjective intelligibility scores.

@@ -1,12 +1,14 @@
 # Earshot Phone App Verification Report (`phone/REPORT.md`)
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../docs/evidence/field/RESULTS.md) and [current commands](../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 ## 1. Deliverables
 
-- `/Users/vasu/Desktop/Earshot/phone/index.html` — Self-contained HTML/CSS/JS phone app (59,257 bytes, 0 external network requests, inline SVG icons and charts, embedded audiograms from `hearing/profiles.json` and NAL-R insertion gains from `hearing/nalr_gains.json`).
-- `/Users/vasu/Desktop/Earshot/phone/PROTOCOL.md` — HTTP and RFC 6455 JSON WebSocket contract for `earshot-ctl` / `earshot-world`.
-- `/Users/vasu/Desktop/Earshot/phone/mock_server.py` — Python 3 stdlib-only HTTP + RFC 6455 WebSocket server (default port `7001`, configurable via `--port`).
-- `/Users/vasu/Desktop/Earshot/phone/test_ws.py` — Stdlib-only end-to-end HTTP + WebSocket verification client.
-- `/Users/vasu/Desktop/Earshot/phone/screens/{mix,laws,timing,chaos,fit}.png` — Headless Chrome screenshots captured at `390x844` mobile emulation against the live mock server.
+- `phone/index.html` — Self-contained HTML/CSS/JS phone app (59,257 bytes, 0 external network requests, inline SVG icons and charts, embedded audiograms from `hearing/profiles.json` and NAL-R insertion gains from `hearing/nalr_gains.json`).
+- `phone/PROTOCOL.md` — HTTP and RFC 6455 JSON WebSocket contract for `earshot-ctl` / `earshot-world`.
+- `phone/mock_server.py` — Python 3 stdlib-only HTTP + RFC 6455 WebSocket server (default port `7001`, configurable via `--port`).
+- `phone/test_ws.py` — Stdlib-only end-to-end HTTP + WebSocket verification client.
+- `phone/screens/{mix,laws,timing,chaos,fit}.png` — Headless Chrome screenshots captured at `390x844` mobile emulation against the live mock server.
 
 ---
 
@@ -16,11 +18,11 @@
 
 Command run:
 ```bash
-python3 /Users/vasu/Desktop/Earshot/phone/mock_server.py --port 7011 >/tmp/earshot_mock.log 2>&1 &
+python3 phone/mock_server.py --port 7011 >/tmp/earshot_mock.log 2>&1 &
 SRV_PID=$!
 trap "kill $SRV_PID 2>/dev/null || true" EXIT
 sleep 0.5
-python3 /Users/vasu/Desktop/Earshot/phone/test_ws.py 7011
+python3 phone/test_ws.py 7011
 ```
 
 Observed output:
@@ -55,8 +57,8 @@ ALL TESTS PASSED
 
 Captured using `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` (`--headless=new`, CDP `Emulation.setDeviceMetricsOverride` with `width=390, height=844, deviceScaleFactor=1, mobile=True`) against `mock_server.py --port 7011`, confirming `LIVE` WebSocket connection and zero horizontal overflow (`scrollWidth == 390`) on all five tabs:
 
-- `/Users/vasu/Desktop/Earshot/phone/screens/mix.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)
-- `/Users/vasu/Desktop/Earshot/phone/screens/laws.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)
-- `/Users/vasu/Desktop/Earshot/phone/screens/timing.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)
-- `/Users/vasu/Desktop/Earshot/phone/screens/chaos.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)
-- `/Users/vasu/Desktop/Earshot/phone/screens/fit.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)
+- `phone/screens/mix.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)
+- `phone/screens/laws.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)
+- `phone/screens/timing.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)
+- `phone/screens/chaos.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)
+- `phone/screens/fit.png` (`innerWidth: 390, scrollWidth: 390, conn: LIVE`)

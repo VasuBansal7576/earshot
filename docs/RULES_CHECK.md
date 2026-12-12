@@ -1,6 +1,6 @@
 # Earshot — live hackathon rules check
 
-Checked **11 December 2026**, against sources fetched during this research session. Read both [the complete v3 plan](/Users/vasu/Desktop/Earshot/docs/earshot-plan-v3.html) and [README](/Users/vasu/Desktop/Earshot/README.md) in full. This evaluates the proposed submission, not a tested implementation or a completed Devpost entry. No other project file was edited; no commit was made.
+Checked **11 December 2026**, against sources fetched during this research session. Read both [the complete v3 plan](earshot-plan-v3.html) and [README](../README.md) in full. This evaluates the proposed submission, not a tested implementation or a completed Devpost entry. No other project file was edited; no commit was made.
 
 **Verdict:** Earshot's proposed solo, India-based, QNX 8.0/QEMU entry is compatible with the published entry format. AI coding assistance is explicitly accepted in an organizer discussion. Eligibility still depends on the entrant's age, conflicts, rights, and actual completed submission. The most material overlooked issue is the QNX licence: application measurements are permitted, evaluations of QNX-provided software are restricted, and the non-commercial licence has a high-risk-application restriction.
 

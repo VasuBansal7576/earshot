@@ -1,6 +1,6 @@
 # Provenance — Aurchestra feasibility probe
 
-Measured/downloaded on 2026-12-11. All files created under `/Users/vasu/Desktop/Earshot/models/`; no project commit made.
+Measured/downloaded on 2026-12-11. Paths refer to the `models/` working directory.
 
 ## Verified identities
 

@@ -1,5 +1,7 @@
 # Earshot core: faster provisional admission and frozen held-out evaluation
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../../docs/evidence/field/RESULTS.md) and [current commands](../../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 **The new Law 2 acceptance targets are not met. Use the held-out numbers for public claims.** The frozen detector opened on all **500/500 held-out events**, but generated **19 false alert episodes/hour** (limit 10). Held-out siren p99 latency is **2.870–3.225 s** (limit 2 s); hi-lo median is **1.046 s** (limit 1 s). T3 median improved to **1.163 s**. T4 median stayed at **0.719 s**, but its held-out p99 is **6.516 s** because three first cycles were missed. The evidence does not support making a fast, reliable danger guarantee the video centrepiece.
 
 Work stayed in `core/`; no commits. The adapter's exported ABI and configuration behavior are unchanged. All seven C unit tests, full development/held-out measurement runs, ASan/UBSan tests and the 1M-block timing completed. **`make acceptance` deliberately fails** on the unmet targets; a passing runtime/unit test run does not mean Law 2 acceptance passed.
@@ -18,15 +20,15 @@ The final held-out run opened provisionally first for **399 events**. At least o
 
 Development data is the original 500-event seed **20261211** and all 66 alarm-free kitchen/park eval scenes previously used in tuning. Every one of those backgrounds had already been exposed, so none was relabeled held-out.
 
-The detector and harness were frozen at **2026-12-11T18:01:40.876132+00:00**, before fresh held-out generation or measurement. The source/flags/generator hashes and predeclared seed ranges are in [out/detector_freeze.json](out/detector_freeze.json), SHA-256 `5f3ecb051519e2dd39e64d90cbe6add42a154d619c2919957ed04c381b6ae8da`. Evaluation checks every frozen source before and after a held-out run. The exact loaded bridge hash is recorded in both event files; both runs used `4d8789d76c05d4da9636e1fc6a6469fc691f13849b8f1fa02eedcf855ccc5c4c`. No detector threshold or source change was made after observing the held-out results.
+The detector and harness were frozen at **2026-12-11T18:01:40.876132+00:00**, before fresh held-out generation or measurement. The source/flags/generator hashes and predeclared seed ranges are in `out/detector_freeze.json`, SHA-256 `5f3ecb051519e2dd39e64d90cbe6add42a154d619c2919957ed04c381b6ae8da`. Evaluation checks every frozen source before and after a held-out run. The exact loaded bridge hash is recorded in both event files; both runs used `4d8789d76c05d4da9636e1fc6a6469fc691f13849b8f1fa02eedcf855ccc5c4c`. No detector threshold or source change was made after observing the held-out results.
 
 Portable evidence copies are retained under `core/validation/`, including the freeze, both event records, acceptance results and final logs. A fresh checkout can restore the byte-identical freeze with `mkdir -p core/out` followed by `cp core/validation/freeze.json core/out/detector_freeze.json` before running the targets. This restores the existing freeze; it does not create a new one.
 
-[Interactive development/held-out comparison](validation/comparison.html).
+[Interactive development/held-out comparison](comparison.html).
 
 Only after freezing, `tests/make_heldout.py` called the existing `world/scenes.py::generate_scene` API for **66 new 6 s scenes**, alternating kitchen/park, with seeds **900000–900065** and cycling the three existing CIPIC subjects. All output and stems are in `core/out/heldout_scenes/`. This uses the explicit programmatic seed because the world's batch eval CLI fixes its seed range at 10000+i, irrespective of `--seed`. `scene.json` checks confirm none of the fresh scenes contains a siren, alarm, horn or danger source. Scene IDs and WAV SHA-256 hashes have **zero overlap** with development. Scene metadata, source attributions and an index are retained.
 
-Held-out added-event seed is **20360107**. It shares no per-event RNG seed with the development run. Each split has 100 each of Doppler wail, Doppler yelp, Doppler hi-lo, T3 and T4, active-event stereo SNRs evenly spanning -10…+10 dB, random onsets 0.35–0.85 s and random ear delay/level offsets. Events last in a 10 s observation window; the six-second background is randomly offset/tiled. Sirens use the unchanged world's physical time-varying Doppler function. Exact event seeds, backgrounds, offsets, measured SNRs, initial provisional status and confirmation times are in [out/development_safety_events.json](out/development_safety_events.json) and [out/heldout_safety_events.json](out/heldout_safety_events.json).
+Held-out added-event seed is **20360107**. It shares no per-event RNG seed with the development run. Each split has 100 each of Doppler wail, Doppler yelp, Doppler hi-lo, T3 and T4, active-event stereo SNRs evenly spanning -10…+10 dB, random onsets 0.35–0.85 s and random ear delay/level offsets. Events last in a 10 s observation window; the six-second background is randomly offset/tiled. Sirens use the unchanged world's physical time-varying Doppler function. Exact event seeds, backgrounds, offsets, measured SNRs, initial provisional status and confirmation times are in `out/development_safety_events.json` and `out/heldout_safety_events.json`.
 
 This is a **scene/seed holdout**, not an asset/speaker/HRTF/synthesis-family holdout: fresh scenes reuse the existing LibriSpeech recordings, CC0 ambience, HRTFs and alarm/siren synthesizer. It provides a genuine test against untuned scene realizations but does not establish generalization to real emergency recordings or clinical/safety use.
 
@@ -54,7 +56,7 @@ Development: **497/500 (99.4%)**, overall detected-event p50/p99 **0.783/3.465 s
 | T3 | 3.424 / 3.674 | 1.163 / 2.243 |
 | T4 | 0.719 / 0.923 | 0.719 / 6.516 |
 
-The earlier numbers are retained in [out/baseline/REPORT.md](out/baseline/REPORT.md) and its original event file. They are not independent baseline held-out results.
+The earlier numbers are retained in `out/baseline/REPORT.md` and its original event file. They are not independent baseline held-out results.
 
 To expose tails that an interpolated p99 can obscure, the following includes every event in its denominator and also publishes the maximum successful latency:
 
@@ -84,7 +86,7 @@ The T4 median therefore stayed fast while its held-out tail failed badly. This i
 
 ## Acceptance result
 
-The aggregate 99% detection threshold passed in both sets. T3 median passed in both sets. Wail/yelp medians passed in both sets; hi-lo median passed only development. **Every siren p99 failed the 2 s target in both sets. Held-out false alarms failed the ≤10/hour limit.** The T4 held-out tail also regressed. The complete mechanically checked values are in [out/latency_acceptance.json](out/latency_acceptance.json); `make -C core acceptance` exits nonzero on unmet numeric targets. No post-holdout tuning was done to make these failures disappear.
+The aggregate 99% detection threshold passed in both sets. T3 median passed in both sets. Wail/yelp medians passed in both sets; hi-lo median passed only development. **Every siren p99 failed the 2 s target in both sets. Held-out false alarms failed the ≤10/hour limit.** The T4 held-out tail also regressed. The complete mechanically checked values are in `out/latency_acceptance.json`; `make -C core acceptance` exits nonzero on unmet numeric targets. No post-holdout tuning was done to make these failures disappear.
 
 ## Full regression and timing
 
@@ -112,9 +114,9 @@ The six modules and exact QNX singleton adapter remain implemented. `adapter.c/h
 
 Re-running the 10,000 loudness attacks produced peak **0.501187205**, below the -6 dBFS ceiling **0.501187234**, with maximum scalar gain rise **0.100000000 dB/block** and 1,445 injected NaN/Inf fault blocks. Nonfinite blocks become silence with a counter; gain cap and stereo-linked peak limiting remain after fitting. The pipeline's four-block raw-reference positive-gain envelope defaults to 12 dB total gain and 0.1 dB/block rise; zero raw energy suppresses finite AI-only energy. The below-ceiling RAW transparency regression remains exact.
 
-All eight profile/ear analytic NAL-R references and live 16 kHz FIR band responses passed again (worst response error 4.62e-14 dB). All original 44.1 kHz NPZ arrays were read and checked; their C convolution error remains at most 1.49e-08. The independent 4-band demo compressor still has no PyClarity compressor parity claim. Its 20 steady-state I/O points remain in `out/fit_results.json` and [out/compression_curves.png](out/compression_curves.png). FIR group delay when enabled is 6.875 ms; profile changes preserve history without a separately validated profile crossfade.
+All eight profile/ear analytic NAL-R references and live 16 kHz FIR band responses passed again (worst response error 4.62e-14 dB). All original 44.1 kHz NPZ arrays were read and checked; their C convolution error remains at most 1.49e-08. The independent 4-band demo compressor still has no PyClarity compressor parity claim. Its 20 steady-state I/O points remain in `out/fit_results.json` and `out/compression_curves.png`. FIR group delay when enabled is 6.875 ms; profile changes preserve history without a separately validated profile crossfade.
 
-The actual RAW-only scene render was rerun: [out/talk_with_friend_raw_pipeline.wav](out/talk_with_friend_raw_pipeline.wav), 480064 frames, 16 kHz stereo float, peak 0.501187205, faults 0. Its source hash is `8fdc52cb7f322b997b1b9aa2a62e2457fd2968ad8b09fecdb4fcf52c6c1c2b14` and output hash `45549f41f733fd7fab781549ebe5653c45363b2841cb83e3aa4861ede6b8f58b`. Difference from unbounded delayed raw is expected because limiting is active.
+The actual RAW-only scene render was rerun: `out/talk_with_friend_raw_pipeline.wav`, 480064 frames, 16 kHz stereo float, peak 0.501187205, faults 0. Its source hash is `8fdc52cb7f322b997b1b9aa2a62e2457fd2968ad8b09fecdb4fcf52c6c1c2b14` and output hash `45549f41f733fd7fab781549ebe5653c45363b2841cb83e3aa4861ede6b8f58b`. Difference from unbounded delayed raw is expected because limiting is active.
 
 The original physical limits still apply: safety entry fades for one 6 ms block; raw alignment adds 4 ms even on fallback; opposite-phase AI can cancel some raw waveform; fit/compression alter levels; and output cannot simultaneously exceed an above-ceiling input while obeying the ceiling. Law 3 remains authoritative. This implementation does not prove universal post-limiter danger level ≥ input. The optional horn is only clean-tested and disabled in this evaluation/runtime adapter; 520 Hz alarms remain unimplemented. No real emergency corpus, acoustic SPL, subjective listening, medical/safety validation or QNX process/priority/isolation validation was run here.
 

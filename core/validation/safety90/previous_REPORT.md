@@ -1,12 +1,14 @@
 # Integrated AI/mixer gain-ratchet fix
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../../../docs/evidence/field/RESULTS.md) and [current commands](../../../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 **Fixed and reproduced on the Mac with real restored BIG/last PyTorch output.** All five presets × all four fitting profiles passed **10,000 AI-mode blocks each** through the exact public QNX adapter ABI. Maximum block-RMS error against the intended mix/fitting reference: **3.04e-07 dB**, below the requested 3 dB tolerance; gain reduction was **zero throughout every below-ceiling case**. All 20 configurations resumed on the first expected speech block after silence. No commits; changes confined to `core/`; no adapter ABI changes.
 
 ## Reproduction and cause
 
 Read the integration evidence `bridge/out/real-smoke/{in,out}.wav`, its summary and `qnx/logs/real-smoke.log`: BIG, café +6/−20, normal fit, output roughly -147 dBFS with ~118 dB reported reduction in the supplied summary. The host reproduction uses the checked `models/ref_vectors/big-last/input.f32` and timestamp-inverse-AGC-restored `output.f32` (manifest: `models/ref_vectors/big-last/manifest.json`). Stereo planar input is converted to interleaved samples; AI already has its 64-sample delay, and raw is aligned by the live pipeline. Data is repeated for 10,000 blocks with exactly +6/−20 controls. It is reference-output replay, not a new neural inference run or a QNX rerun.
 
-To separate the bug from genuine limiting, both input and AI were scaled by 0.001. Expected peak was only **0.001274587**, far below 0.501187234. Yet the old pipeline's block 500 output was **-157.209 dBFS**, against **-80.717 dBFS** intended, with **76.492 dB** phantom gain reduction. By block 10,000 reported reduction was **1107.878 dB**. Evidence: [validation/ai_ratchet_before.json](validation/ai_ratchet_before.json).
+To separate the bug from genuine limiting, both input and AI were scaled by 0.001. Expected peak was only **0.001274587**, far below 0.501187234. Yet the old pipeline's block 500 output was **-157.209 dBFS**, against **-80.717 dBFS** intended, with **76.492 dB** phantom gain reduction. By block 10,000 reported reduction was **1107.878 dB**. Evidence: [validation/ai_ratchet_before.json](../ai_ratchet_before.json).
 
 The prior RAW-only regression missed the AI/mixer case. `last_total_db` fed a changing fitted/raw peak ratio back into a limiter that also retained its previous attenuation. When the ratio fell, the retained limiter state pulled the next aggregate allowance downward; later increases imposed still more attenuation. This was signal-dependent normalization being mistaken for a gain command. The earlier clamp of negative ratios covered plain RAW but did not fix that feedback loop.
 
@@ -49,7 +51,7 @@ After each case, 100 silent blocks are followed by 20 real-reference blocks with
 | raw | moderate | 1.21e-07 | 0 | 1.11e-07 |
 | raw | sloping_hf | 1.44e-07 | 0 | 2.34e-07 |
 
-The standalone limiter test additionally injects a +40 dB block followed directly by 500 quiet blocks: the **first quiet block is transparent**, with zero reduction; no waiting for a slow release is allowed. It separately checks overload → silence → speech. All 10,000 random ceiling/NaN/Inf attacks and requested-gain slew checks still pass. [validation/ai_gain_regression.json](validation/ai_gain_regression.json) retains complete results and source hashes.
+The standalone limiter test additionally injects a +40 dB block followed directly by 500 quiet blocks: the **first quiet block is transparent**, with zero reduction; no waiting for a slow release is allowed. It separately checks overload → silence → speech. All 10,000 random ceiling/NaN/Inf attacks and requested-gain slew checks still pass. [validation/ai_gain_regression.json](../ai_gain_regression.json) retains complete results and source hashes.
 
 ## Native-level real AI audio
 
@@ -58,7 +60,7 @@ A second 10,000-block render uses the real references at their native level with
 - Block 500 output: **-20.717 dBFS**, reduction **0.0 dB**.
 - First / last 1,000-block RMS: **-21.653 / -21.342 dBFS**; no decay toward silence.
 - Stored peak: **0.501187205**, within the -6 dBFS ceiling.
-- Output: [out/big_real_ai_cafe_fixed.wav](out/big_real_ai_cafe_fixed.wav), 60 s float stereo 16 kHz. Native replay statistics: [validation/ai_native_render.json](validation/ai_native_render.json). It repeats the 12 s real model reference five times; it is not new perceptual validation.
+- Output: `out/big_real_ai_cafe_fixed.wav`, 60 s float stereo 16 kHz. Native replay statistics: [validation/ai_native_render.json](../ai_native_render.json). It repeats the 12 s real model reference five times; it is not new perceptual validation.
 
 ## Verification and detector freeze
 
@@ -112,15 +114,15 @@ The final held-out run opened provisionally first for **399 events**. At least o
 
 Development data is the original 500-event seed **20261211** and all 66 alarm-free kitchen/park eval scenes previously used in tuning. Every one of those backgrounds had already been exposed, so none was relabeled held-out.
 
-The detector and harness were frozen at **2026-12-11T18:01:40.876132+00:00**, before fresh held-out generation or measurement. The source/flags/generator hashes and predeclared seed ranges are in [out/detector_freeze.json](out/detector_freeze.json), SHA-256 `5f3ecb051519e2dd39e64d90cbe6add42a154d619c2919957ed04c381b6ae8da`. Evaluation checks every frozen source before and after a held-out run. The exact loaded bridge hash is recorded in both event files; both runs used `4289e924bbd3d734a4e60d50346ebc1f34b36c5cb1ab3d70155f49961f947487`. No detector threshold or source change was made after observing the held-out results.
+The detector and harness were frozen at **2026-12-11T18:01:40.876132+00:00**, before fresh held-out generation or measurement. The source/flags/generator hashes and predeclared seed ranges are in `out/detector_freeze.json`, SHA-256 `5f3ecb051519e2dd39e64d90cbe6add42a154d619c2919957ed04c381b6ae8da`. Evaluation checks every frozen source before and after a held-out run. The exact loaded bridge hash is recorded in both event files; both runs used `4289e924bbd3d734a4e60d50346ebc1f34b36c5cb1ab3d70155f49961f947487`. No detector threshold or source change was made after observing the held-out results.
 
 Portable evidence copies are retained under `core/validation/`, including the freeze, both event records, acceptance results and final logs. A fresh checkout can restore the byte-identical freeze with `mkdir -p core/out` followed by `cp core/validation/freeze.json core/out/detector_freeze.json` before running the targets. This restores the existing freeze; it does not create a new one.
 
-[Interactive development/held-out comparison](validation/comparison.html).
+[Interactive development/held-out comparison](../comparison.html).
 
 Only after freezing, `tests/make_heldout.py` called the existing `world/scenes.py::generate_scene` API for **66 new 6 s scenes**, alternating kitchen/park, with seeds **900000–900065** and cycling the three existing CIPIC subjects. All output and stems are in `core/out/heldout_scenes/`. This uses the explicit programmatic seed because the world's batch eval CLI fixes its seed range at 10000+i, irrespective of `--seed`. `scene.json` checks confirm none of the fresh scenes contains a siren, alarm, horn or danger source. Scene IDs and WAV SHA-256 hashes have **zero overlap** with development. Scene metadata, source attributions and an index are retained.
 
-Held-out added-event seed is **20360107**. It shares no per-event RNG seed with the development run. Each split has 100 each of Doppler wail, Doppler yelp, Doppler hi-lo, T3 and T4, active-event stereo SNRs evenly spanning -10…+10 dB, random onsets 0.35–0.85 s and random ear delay/level offsets. Events last in a 10 s observation window; the six-second background is randomly offset/tiled. Sirens use the unchanged world's physical time-varying Doppler function. Exact event seeds, backgrounds, offsets, measured SNRs, initial provisional status and confirmation times are in [out/development_safety_events.json](out/development_safety_events.json) and [out/heldout_safety_events.json](out/heldout_safety_events.json).
+Held-out added-event seed is **20360107**. It shares no per-event RNG seed with the development run. Each split has 100 each of Doppler wail, Doppler yelp, Doppler hi-lo, T3 and T4, active-event stereo SNRs evenly spanning -10…+10 dB, random onsets 0.35–0.85 s and random ear delay/level offsets. Events last in a 10 s observation window; the six-second background is randomly offset/tiled. Sirens use the unchanged world's physical time-varying Doppler function. Exact event seeds, backgrounds, offsets, measured SNRs, initial provisional status and confirmation times are in `out/development_safety_events.json` and `out/heldout_safety_events.json`.
 
 This is a **scene/seed holdout**, not an asset/speaker/HRTF/synthesis-family holdout: fresh scenes reuse the existing LibriSpeech recordings, CC0 ambience, HRTFs and alarm/siren synthesizer. It provides a genuine test against untuned scene realizations but does not establish generalization to real emergency recordings or clinical/safety use.
 
@@ -148,7 +150,7 @@ Development: **497/500 (99.4%)**, overall detected-event p50/p99 **0.783/3.465 s
 | T3 | 3.424 / 3.674 | 1.163 / 2.243 |
 | T4 | 0.719 / 0.923 | 0.719 / 6.516 |
 
-The earlier numbers are retained in [out/baseline/REPORT.md](out/baseline/REPORT.md) and its original event file. They are not independent baseline held-out results.
+The earlier numbers are retained in `out/baseline/REPORT.md` and its original event file. They are not independent baseline held-out results.
 
 To expose tails that an interpolated p99 can obscure, the following includes every event in its denominator and also publishes the maximum successful latency:
 
@@ -178,7 +180,7 @@ The T4 median therefore stayed fast while its held-out tail failed badly. This i
 
 ## Acceptance result
 
-The aggregate 99% detection threshold passed in both sets. T3 median passed in both sets. Wail/yelp medians passed in both sets; hi-lo median passed only development. **Every siren p99 failed the 2 s target in both sets. Held-out false alarms failed the ≤10/hour limit.** The T4 held-out tail also regressed. The complete mechanically checked values are in [out/latency_acceptance.json](out/latency_acceptance.json); `make -C core acceptance` exits nonzero on unmet numeric targets. No post-holdout tuning was done to make these failures disappear.
+The aggregate 99% detection threshold passed in both sets. T3 median passed in both sets. Wail/yelp medians passed in both sets; hi-lo median passed only development. **Every siren p99 failed the 2 s target in both sets. Held-out false alarms failed the ≤10/hour limit.** The T4 held-out tail also regressed. The complete mechanically checked values are in `out/latency_acceptance.json`; `make -C core acceptance` exits nonzero on unmet numeric targets. No post-holdout tuning was done to make these failures disappear.
 
 ## Full regression and timing
 
@@ -206,9 +208,9 @@ The six modules and exact QNX singleton adapter remain implemented. `adapter.c/h
 
 Re-running the 10,000 loudness attacks produced peak **0.501187205**, below the -6 dBFS ceiling **0.501187234**, with maximum commanded-gain rise **0.100000000 dB/block** and 1,445 injected NaN/Inf fault blocks. Nonfinite blocks become silence with a counter; gain cap and stereo-linked peak limiting remain after fitting. The former raw-relative gain envelope was removed by the integrated gain-ratchet fix documented above. Current fitted peaks alone drive attenuation; commanded gain is capped/slew-limited separately from immediate peak release. The below-ceiling RAW transparency regression remains exact.
 
-All eight profile/ear analytic NAL-R references and live 16 kHz FIR band responses passed again (worst response error 4.62e-14 dB). All original 44.1 kHz NPZ arrays were read and checked; their C convolution error remains at most 1.49e-08. The independent 4-band demo compressor still has no PyClarity compressor parity claim. Its 20 steady-state I/O points remain in `out/fit_results.json` and [out/compression_curves.png](out/compression_curves.png). FIR group delay when enabled is 6.875 ms; profile changes preserve history without a separately validated profile crossfade.
+All eight profile/ear analytic NAL-R references and live 16 kHz FIR band responses passed again (worst response error 4.62e-14 dB). All original 44.1 kHz NPZ arrays were read and checked; their C convolution error remains at most 1.49e-08. The independent 4-band demo compressor still has no PyClarity compressor parity claim. Its 20 steady-state I/O points remain in `out/fit_results.json` and `out/compression_curves.png`. FIR group delay when enabled is 6.875 ms; profile changes preserve history without a separately validated profile crossfade.
 
-The actual RAW-only scene render was rerun: [out/talk_with_friend_raw_pipeline.wav](out/talk_with_friend_raw_pipeline.wav), 480064 frames, 16 kHz stereo float, peak 0.501187205, faults 0. Its source hash is `8fdc52cb7f322b997b1b9aa2a62e2457fd2968ad8b09fecdb4fcf52c6c1c2b14` and output hash `fe664e40db623034ac39604e090a6dfe967d080a619ed63f3ed1b32c4aa6da85`. Difference from unbounded delayed raw is expected because limiting is active.
+The actual RAW-only scene render was rerun: `out/talk_with_friend_raw_pipeline.wav`, 480064 frames, 16 kHz stereo float, peak 0.501187205, faults 0. Its source hash is `8fdc52cb7f322b997b1b9aa2a62e2457fd2968ad8b09fecdb4fcf52c6c1c2b14` and output hash `fe664e40db623034ac39604e090a6dfe967d080a619ed63f3ed1b32c4aa6da85`. Difference from unbounded delayed raw is expected because limiting is active.
 
 The original physical limits still apply: safety entry fades for one 6 ms block; raw alignment adds 4 ms even on fallback; opposite-phase AI can cancel some raw waveform; fit/compression alter levels; and output cannot simultaneously exceed an above-ceiling input while obeying the ceiling. Law 3 remains authoritative. This implementation does not prove universal post-limiter danger level ≥ input. The optional horn is only clean-tested and disabled in this evaluation/runtime adapter; 520 Hz alarms remain unimplemented. No real emergency corpus, acoustic SPL, subjective listening, medical/safety validation or QNX process/priority/isolation validation was run here.
 

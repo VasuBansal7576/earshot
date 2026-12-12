@@ -1,71 +1,27 @@
-# Build and run
+# Build the QNX application
 
-QNX SDP8.0, `qcc -Vgcc_ntoaarch64le`, little-endian ARM64 target. The tested Mac
-host uses Colima's amd64 compiler container through `infra/env.sh`. No SDK or
-licence files are copied into a public container image.
-
-From `qnx/`:
+Start with the [host and licence guide](../BUILD.md). Use the **repository root** as the working directory. The default application build there uses `PIPELINE=real SAFETY=real AI=ort`. The lower-level makefile also supports diagnostic stubs.
 
 ```sh
-make qnx PIPELINE=real SAFETY=real AI=ort
-make deploy PIPELINE=real SAFETY=real AI=ort
-make demo SCENE=talk_with_friend
-make stop
-make trace-pull
+make setup
+make guest-test
+make trace
 ```
 
-`make deploy` builds, stops only Earshot services, copies the binaries and phone
-HTML, installs `models/qnx_ort/production.tar` under `/data/earshot`, and starts
-`/data/earshot/start.sh`. It never reboots the guest. No runtime dependency on
-`/tmp/models` remains. Generate the model bundle according to the model team's
-`models/qnx_ort/README.md` if it is absent. The bundle's real dependency licences
-are in `models/qnx_ort/PACKAGES.md`; it is not uniformly MIT.
+The target is QNX SDP 8.0, little-endian AArch64, built with `qcc -Vgcc_ntoaarch64le`. The build container mounts the Mac SDK. [Makefile.guest](Makefile.guest) supplies the exact flags. Most core objects disable tree vectorization after a GCC 12 failure in the pipeline. The fitting object uses `-O3 -ftree-vectorize`. The [package manifest](../models/qnx_ort/PACKAGES.md) records the external runtime dependencies.
 
-The defaults are the explicit original stub build. To reproduce that mode:
-`make deploy PIPELINE=stub SAFETY=stub AI=stub`. Independent combinations
-`PIPELINE=real|stub`, `SAFETY=real|stub`, `AI=ort|stub` are supported. A real-AI
-build starts big (FIFO20, cores1–2) and small (FIFO21, core3) with separate rings
-under the two components in `workers.plms` on the secure image. Stub AI defaults to1000us extra compute;
-set `AI_COMPUTE_US=12000 /data/earshot/start.sh` after stopping the stack to force
-misses. Real AI defaults to no artificial occupation. `runtime.conf` records
-the deployed build choices. Header ABIs are in `qnx/include/`.
+## Choose a task
 
-For silent capture and tests, use:
+| Goal | Command | Effect |
+| --- | --- | --- |
+| Rebuild after a source change | `make build` | Exports the runtime package, compiles the guest family and builds the spatial helpers. Leaves running services alone. |
+| Install a changed build on the development guest | `make deploy` | Restarts the Earshot application on the development image. Stop audio and coordinate with anyone sharing the guest first. |
+| Follow one real recovery | `make trace` | Terminates one BIG worker and writes a new private recording. See the [codelab](../docs/CODELAB.md). |
+| Review existing evidence | `make audit` | Verifies published results on the host. |
+| Run the original 18 targets from scratch | `make qualify` | Stages a fresh source tree, builds two images, runs the measurements and keeps its own results. |
 
-```sh
-../world/.venv/bin/python ../bridge/earshot_world.py --scene talk_with_friend --seconds 60 --no-play --capture ../bridge/out/manual
-../world/.venv/bin/python acceptance.py --name manual-kills --seconds 60 --kills 20
-../world/.venv/bin/python run_real_acceptance.py
-```
+The interactive image uses SSH 2222, audio 7000, controls 7001 and the optional speaker estimate on 7002. Qualification has its own development ports 12222 and 17000–17010. Its separate boot and endurance appliance needs exclusive access to ports 2233, 7100 and 7101. All QEMU forwards bind loopback. The [phone relay](../bridge/phone.py) is an explicit opt-in LAN step.
 
-Playback is enabled only in `make demo` / bridge without `--no-play`. It uses the
-Mac's current default CoreAudio device. Connect/select the intended Bluetooth
-earbuds before the on-camera demo. Automated development never played audio.
-`--mic` uses the Mac mono microphone, duplicated to stereo, and explicitly labels
-real-room capture with no ground truth. Microphone permission, acoustic latency
-and Bluetooth playback are not validated by the silent tests.
+QPLMS manages the two independent speech workers in [workers.plms](workers.plms). The [security report](SECURE_STATUS.md) explains what the worker role actually denies. The interactive image retains a privileged development shell. Keep it isolated. Never commit the guest identity, SSH keys, images or licensed SDK.
 
-The standard image initially lacks the multi-CPU cluster needed for mask0x6;
-the runtime logs a temporary core1-only fallback. The tested secure development
-profile defines that cluster and an unprivileged priority ceiling of30:
-
-```sh
-# Building is allowed only while the secure profile is stopped.
-./secure/build.sh
-../infra/boot_qnx.sh --secure
-```
-
-Coordinate before stopping any shared guest. `boot_qnx.sh` adopts an existing
-QEMU instead of starting a second, writes `infra/state/qemu.pid`, and detaches
-new launches from the caller. It refuses to switch a running standard guest
-with `--secure`. QEMU diagnostics and serial output are in `infra/logs/qemu.log`
-and `qemu-console.log`; local recovery sockets are in `infra/state/`. Read
-`SECURE_STATUS.md` for policy scope, actual denials and the historical boot fixes.
-The secure profile deliberately keeps base services permissive; it confines AI,
-it is not a production hardening claim. The default real build deploys QPLMS from the local SDP. Stub and artificial-delay tests keep the custom supervisor. Use `make restart` at the repo root to check transitions.
-
-A QNX GCC12 vectorizer internal compiler error was observed in core/pipeline.c.
-The QNX makefile uses `-fno-tree-vectorize` for core objects only; core source is
-unchanged by that workaround. Portable core sources remain owned by `core/`.
-The QNX application contains no host DSP shortcut: real mode runs both neural
-models and every DSP/output stage in the guest.
+[Wire format](PROTOCOL.md) · [VirtIO experiment](audio/README.md) · [Originally measured build](../docs/evidence/field/build.json) · [Historical integration report](REPORT.md)

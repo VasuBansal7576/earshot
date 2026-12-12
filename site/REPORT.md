@@ -1,5 +1,7 @@
 # Earshot listening room
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../docs/evidence/field/RESULTS.md) and [current commands](../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 [Main page](index.html) · [Playback and trace provenance](../docs/evidence/README.md) · [Run a clip on QNX](../BUILD.md)
 
 The listening room provides all 90 original and processed evaluation tracks, nine optional listening simulations, and one recorded crash replay. It includes a silent terminal video synchronized to the recorded output. The local bridge is an opt-in loopback service. GitHub Pages has no upload endpoint.

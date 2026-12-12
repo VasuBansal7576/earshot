@@ -1,5 +1,7 @@
 # Hearing-science tools: report
 
+> **Earlier experiment.** This report describes the build and measurements at capture time. Use the [current results](../docs/evidence/field/RESULTS.md) and [current commands](../BUILD.md) for this version. Some local working files and superseded scripts are omitted from the release.
+
 Scope: pyclarity-based hearing tools for Earshot. They cover MSBG hearing-loss simulation (audible clips only), HASPI v2 scoring under the CEC2 convention, NAL-R with the CEC2 compressor, and a scene evaluator for the world/ scenes. Nothing was committed to git. Every number below was copied from a run in this session.
 
 ## 0. Status and decisions
@@ -77,7 +79,7 @@ Commands are run from `hearing/` with the venv Python.
 ### 5.1 Environment check
 ```
 $ .venv/bin/python -c "import clarity; print(clarity.__file__)"
-/Users/vasu/Desktop/Earshot/hearing/.venv/lib/python3.11/site-packages/clarity/__init__.py
+hearing/.venv/lib/python3.11/site-packages/clarity/__init__.py
 ```
 
 ### 5.2 NAL-R reference (`nalr_reference.py`)
@@ -180,7 +182,7 @@ A noisy vs clean | moderate: seeds 0-4 -> 0.1147, 0.1145, 0.1147, 0.1150, 0.1147
 ### 5.8 Scene evaluation (`eval_scene.py`), smoke test on `world/out/cafe/`
 Smoke test: "processed" = `mix_binaural.wav` itself. So the first two rows must be identical.
 ```
-$ .venv/bin/python eval_scene.py /Users/vasu/Desktop/Earshot/world/out/cafe /Users/vasu/Desktop/Earshot/world/out/cafe/mix_binaural.wav --json out/eval_cafe_smoke.json
+$ .venv/bin/python eval_scene.py world/out/cafe world/out/cafe/mix_binaural.wav --json out/eval_cafe_smoke.json
   mild         unprocessed_mix  haspi=0.8801  nalr_gain=+9.27 dB  comp_active=0.0000  peak=0.123
   mild         processed        haspi=0.8801  nalr_gain=+9.27 dB  comp_active=0.0000  peak=0.123
   mild         clean_ceiling    haspi=0.9998  nalr_gain=+8.60 dB  comp_active=0.0000  peak=0.131
@@ -190,7 +192,7 @@ $ .venv/bin/python eval_scene.py /Users/vasu/Desktop/Earshot/world/out/cafe /Use
   sloping_hf   unprocessed_mix  haspi=0.7207  nalr_gain=+14.29 dB  comp_active=0.0000  peak=0.226
   sloping_hf   processed        haspi=0.7207  nalr_gain=+14.29 dB  comp_active=0.0000  peak=0.226
   sloping_hf   clean_ceiling    haspi=0.9986  nalr_gain=+14.41 dB  comp_active=0.0000  peak=0.227
-scene: cafe  reference: stems/target_speech.wav  processed: /Users/vasu/Desktop/Earshot/world/out/cafe/mix_binaural.wav
+scene: cafe  reference: stems/target_speech.wav  processed: world/out/cafe/mix_binaural.wav
 calibration: -28.20 dB gain, reference at 65.00 dB SPL, seed 38291044, ears: be
 profile        unprocessed mix   processed   clean ceiling
 mild                    0.8801      0.8801          0.9998
@@ -307,7 +309,7 @@ Earlier versions scored MSBG output in several ways (conventions A, B, B', C in 
 ## 11. Reproduce
 
 ```sh
-cd /Users/vasu/Desktop/Earshot/hearing
+cd hearing
 
 # 1. Environment (uv at ~/.local/bin/uv)
 ~/.local/bin/uv venv --python 3.11 .venv
