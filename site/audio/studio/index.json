@@ -1,1 +1,212 @@
-{"cafe": {"frames": 96000, "scale": 2.7167723601451144e-05}, "street": {"frames": 96000, "scale": 2.7166792278876528e-05}, "kitchen": {"frames": 96000, "scale": 2.0571418644976802e-05}, "park": {"frames": 96000, "scale": 2.7167723601451144e-05}, "home_alone": {"frames": 96000, "scale": 2.7167723601451144e-05}, "talk_with_friend": {"frames": 96000, "scale": 2.7166792278876528e-05}, "cafe_06": {"frames": 96000, "scale": 2.168182618333958e-05}, "street_07": {"frames": 96000, "scale": 2.7166792278876528e-05}, "kitchen_08": {"frames": 96000, "scale": 2.7166792278876528e-05}, "park_09": {"frames": 96000, "scale": 2.7166792278876528e-05}, "home_alone_10": {"frames": 96000, "scale": 1.1213998732273467e-05}, "talk_with_friend_11": {"frames": 96000, "scale": 2.5395916964043863e-05}, "cafe_12": {"frames": 96000, "scale": 2.7167723601451144e-05}, "street_13": {"frames": 96000, "scale": 2.8287044187891297e-05}, "kitchen_14": {"frames": 96000, "scale": 2.7166792278876528e-05}, "park_15": {"frames": 96000, "scale": 1.4614156498282682e-05}, "home_alone_16": {"frames": 96000, "scale": 9.745876013766974e-06}, "talk_with_friend_17": {"frames": 96000, "scale": 2.514905463613104e-05}, "cafe_18": {"frames": 96000, "scale": 2.7167723601451144e-05}, "street_19": {"frames": 96000, "scale": 2.506987402739469e-05}, "kitchen_20": {"frames": 96000, "scale": 2.7166792278876528e-05}, "park_21": {"frames": 96000, "scale": 1.3881957784178667e-05}, "home_alone_22": {"frames": 96000, "scale": 1.0172526344831567e-05}, "talk_with_friend_23": {"frames": 96000, "scale": 2.0479195882217027e-05}, "cafe_24": {"frames": 96000, "scale": 2.7166792278876528e-05}, "street_25": {"frames": 96000, "scale": 2.7166792278876528e-05}, "kitchen_26": {"frames": 96000, "scale": 2.073630275845062e-05}, "park_27": {"frames": 96000, "scale": 1.7102325728046708e-05}, "home_alone_28": {"frames": 96000, "scale": 7.982452189025935e-06}, "talk_with_friend_29": {"frames": 96000, "scale": 2.7166792278876528e-05}}
+{
+  "cafe": {
+    "frames": 96000,
+    "scale": 2.7167723601451144e-05,
+    "pcm": "695e0a549f93a270f2a9e2b9b415b1963117d0aa657089fc279ac68224e50541",
+    "bytes": 1392503,
+    "flac": "d4325bfc7ddc7cc501db8cd211d58bf5c02035ca53ba2d377114d0995b40415d"
+  },
+  "street": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "8487f13a60022e7f1beaaf664c0dd773856c70dc537149b89c2e5cdc7116015b",
+    "bytes": 1215084,
+    "flac": "d598237d80c763e98eee5a68e9d73a9bc87da168ac6ccd211c33738aea3b77b2"
+  },
+  "kitchen": {
+    "frames": 96000,
+    "scale": 2.0571418644976802e-05,
+    "pcm": "22f496a5204e5b3872e1454af4bf613f3f4cf01aaf83b449db9cb73cbd788628",
+    "bytes": 1395671,
+    "flac": "4c090f690c6f993eb6a1a291eb88eb86a0ef042573f25147cd9750ec93640027"
+  },
+  "park": {
+    "frames": 96000,
+    "scale": 2.7167723601451144e-05,
+    "pcm": "8acc2585ab8fa44ea2c9058e5d9d6ac7fd70c3794ce1bb58292833c8991c7f31",
+    "bytes": 1093748,
+    "flac": "dbe12d9845ed85c1a441b7284b340191212c3aca9d92919c8e00e2b0cb69441d"
+  },
+  "home_alone": {
+    "frames": 96000,
+    "scale": 2.7167723601451144e-05,
+    "pcm": "3655a1d3db493d9a0420d328518b8dfbbfd25dfcbfc3c75b52cdb3d0e4f767a3",
+    "bytes": 980444,
+    "flac": "302e3206426624ab7cd50a8590b646192dfcac1e8970c9149903c4c8b4854ad2"
+  },
+  "talk_with_friend": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "1c247c3fe7d40e28504c31a1a52e23b295fe4bd306975807feaa9c4d534a402f",
+    "bytes": 1275738,
+    "flac": "e1076814830b0d26ff62535a6ddd672e5dbee7335faaecbf20647a68406b1aa7"
+  },
+  "cafe_06": {
+    "frames": 96000,
+    "scale": 2.168182618333958e-05,
+    "pcm": "dad5b681638cc30e2e03e2a98889cdb64f105aee449b4548e0831ebd3e12aeae",
+    "bytes": 1437604,
+    "flac": "65a41fb20f94e36281fca6aa289a1a94820da801a3578739bbdcb32f7b1c8814"
+  },
+  "street_07": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "a4ccd5e41fef02f77314578c8fb99f536027b6306daca4414e34b2bfc6a9b52f",
+    "bytes": 1321746,
+    "flac": "86fa91f76ca04ab21d756e25831948fd7a2d8d8976784c25e8fe0f66acb5121a"
+  },
+  "kitchen_08": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "26c1b36c726b20eb6de700b5e48c8436a7550f0d3aabd2fc5d52596460838abc",
+    "bytes": 1254594,
+    "flac": "31a8e361b915b22906bebd285fffac6d95a072e59057bc5c7600940c125e308f"
+  },
+  "park_09": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "dea637ba0158bbf3a8201b223b68acedc6bf7f021a3f67d8fa25699a8e9583ed",
+    "bytes": 1194959,
+    "flac": "617bf14e5853845387b82c5e27fb4a8b72020476f6c3351e213bbcc7196cfa83"
+  },
+  "home_alone_10": {
+    "frames": 96000,
+    "scale": 1.1213998732273467e-05,
+    "pcm": "dc62a792a3f82dfaf57f07d07af8b0a04c6247132f16474030d0347a253f549d",
+    "bytes": 1235292,
+    "flac": "08bfdc2a8d72868a23191fbcf3ff240e49ded39b77aea02f53082639f0725bf4"
+  },
+  "talk_with_friend_11": {
+    "frames": 96000,
+    "scale": 2.5395916964043863e-05,
+    "pcm": "f1f507d8164a6c9344fb485283631c8f98ca1c1c565565644db878ec192c8ac4",
+    "bytes": 1411947,
+    "flac": "8ac325b9c8b91679c58c3f338f89ba923268eb811f272b16d638d8b0f79e8f92"
+  },
+  "cafe_12": {
+    "frames": 96000,
+    "scale": 2.7167723601451144e-05,
+    "pcm": "1cf39e2ed36617acc6c98c2b0e55cc226b81035460b06719a31065617cdd43b0",
+    "bytes": 1411938,
+    "flac": "a0b0646baf8bf2fe1f09b1358dd36d96c226b868c01c1aef0bf5b95e6df27c05"
+  },
+  "street_13": {
+    "frames": 96000,
+    "scale": 2.8287044187891297e-05,
+    "pcm": "d497e0d9f8f517529434f88acea9b3e36f1eefb09bbd9264caf2dae6c2b41d35",
+    "bytes": 1314075,
+    "flac": "a5293c237c0e8b680653a09ec23c612437cd717b181cf4683b56391f020a289b"
+  },
+  "kitchen_14": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "815b387168bcb0fceec74a4da82983eb8de437990ab3fb9abbf31013ca04e513",
+    "bytes": 1079006,
+    "flac": "0b8e97e765e38578d47b7d043ea66eaca290a6913921987f38bf1ff58e3b5b8b"
+  },
+  "park_15": {
+    "frames": 96000,
+    "scale": 1.4614156498282682e-05,
+    "pcm": "2681e4bef9b662ebb82ea469f8074e7fada04035336e348ae5820482b303e477",
+    "bytes": 1292207,
+    "flac": "9642bfdae1cb5e72d2fb58c58b16db9d1778263f403a59fa6ed07cbc3ccbc7ee"
+  },
+  "home_alone_16": {
+    "frames": 96000,
+    "scale": 9.745876013766974e-06,
+    "pcm": "a6070846d47889dcc00b18ff7e257d930dc551be426b7b15eff3d30527afb1ab",
+    "bytes": 1318117,
+    "flac": "f669cc94e750e4bcb17f6727bd1f541d26aa7c8dbbff763ac5e74ee40a0d9294"
+  },
+  "talk_with_friend_17": {
+    "frames": 96000,
+    "scale": 2.514905463613104e-05,
+    "pcm": "f441ebf1fa2bccb7add1c59a6d4ad69b683323d8bbc2f635a20d474742ab9fcf",
+    "bytes": 1438941,
+    "flac": "fcb4afcc8c930b0d8583835c7825ca20d6f575020e51d42f9565049754094344"
+  },
+  "cafe_18": {
+    "frames": 96000,
+    "scale": 2.7167723601451144e-05,
+    "pcm": "3e6feaa0046f917c7ae13e56d937a8d763c57b92465689462dd612536b6ee374",
+    "bytes": 1323773,
+    "flac": "baa3a5626ad450367877b37492e19138e066d05d30eb4928b085ee7014b90a8a"
+  },
+  "street_19": {
+    "frames": 96000,
+    "scale": 2.506987402739469e-05,
+    "pcm": "bd3d1a040734d071a019157bb905d5350002a6f7dcf437669848c7201c8f94bf",
+    "bytes": 1434061,
+    "flac": "05055618fb206f4cd6526bd8cdbfee9bc93de1afce90e5fae1fba1bd89dffebc"
+  },
+  "kitchen_20": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "e66962b1726b147750801700bcfb9bdcc0225f94c3ef8a609a5d383ec3c2d408",
+    "bytes": 1166288,
+    "flac": "2d4804a377e1bfc44ee5c1b54e4842bbda545abb748e9751c0c50a352d57f455"
+  },
+  "park_21": {
+    "frames": 96000,
+    "scale": 1.3881957784178667e-05,
+    "pcm": "e13d94687e3ecfb5c7ef315536789113eccc13ff00067a6bcc709f0da32d9c28",
+    "bytes": 1319303,
+    "flac": "9e65503527de35d287a6a3f1db5aaf19ae89ffeaacd0bc8e3c9f57c3b3f23cb7"
+  },
+  "home_alone_22": {
+    "frames": 96000,
+    "scale": 1.0172526344831567e-05,
+    "pcm": "97f06643bcf2d409098df2c6905f066fcd52a855240e650e414a0fee8c389f55",
+    "bytes": 1291392,
+    "flac": "97507f12374ae268654010267c698b2d2ea385d003255894a0051625a3292886"
+  },
+  "talk_with_friend_23": {
+    "frames": 96000,
+    "scale": 2.0479195882217027e-05,
+    "pcm": "64c07b023f0bd076d223d349a53ae71c879ef1a36d850cdd0526653940ed9e3b",
+    "bytes": 1510333,
+    "flac": "db3c1ea114f802130b4f87b6fc2c456938682d8b538606458ca65223944967fb"
+  },
+  "cafe_24": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "7ab061d8eae00c1d88ebb9e1c9ab1fff64cb3a1aefb83e2ee1678a87fc3f368f",
+    "bytes": 1284171,
+    "flac": "cc83018fb29cc8552d9530ac54676a11d851155185703bb190c13a3af4bedb34"
+  },
+  "street_25": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "9a568fe3cddbffcf4c5f3bd4223b2eeec5a22882812610a2f1ad21685ef9d6f1",
+    "bytes": 1333390,
+    "flac": "6994aa223aae8382bf50ff0e5bba1d76c7005aea6f2c8bff8ba89117561421b8"
+  },
+  "kitchen_26": {
+    "frames": 96000,
+    "scale": 2.073630275845062e-05,
+    "pcm": "81fefbf24461a97f4e1dacdcdd07ad4212e4ffb1976014ec76df466c5fc79c24",
+    "bytes": 1165276,
+    "flac": "a458b4dbc2e6a9b13c1c9245481979de17fc04818abb11440fa4f67071984eb4"
+  },
+  "park_27": {
+    "frames": 96000,
+    "scale": 1.7102325728046708e-05,
+    "pcm": "e67e30c242323d1e2e7927e9d59e67e4357013b4a4145f7d73457262f895b2fd",
+    "bytes": 1331566,
+    "flac": "6126054a2f57520c1ee123004920a6fc64c84c6a7b277e46877cdf4049794ec2"
+  },
+  "home_alone_28": {
+    "frames": 96000,
+    "scale": 7.982452189025935e-06,
+    "pcm": "0013db0afa113e991b88c7fa3e469f87a7e14bd127e0321d5e67e9a81ec2f411",
+    "bytes": 1297072,
+    "flac": "a6f47309d66fac4dd895f2ac9a562b9dbaeda1bbf4baa0d8170a3b2ed4841240"
+  },
+  "talk_with_friend_29": {
+    "frames": 96000,
+    "scale": 2.7166792278876528e-05,
+    "pcm": "24d8709304c07f672994eee84b158fafeaa2632bf20b54ae273fea429838bf92",
+    "bytes": 1381205,
+    "flac": "210ad3538f63b2b9574252dd027128184b6640c679b854a8e28b97e3c9c0b1ce"
+  }
+}

@@ -70,6 +70,7 @@ test: contract
 	$(PY) tests/direction_evidence.py --player
 	$(PY) tests/turn_evidence.py
 	$(PY) tests/site_links.py
+	$(PY) web/studio_pack.py --check
 	$(PY) bridge/loop_delay.py --self-test
 	hearing/.venv/bin/python hearing/verify_reference.py
 gate: test

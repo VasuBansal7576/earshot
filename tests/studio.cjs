@@ -13,7 +13,10 @@ const path=require('node:path'),assert=require('node:assert/strict');
   p.on('request',r=>{if(r.method()!=='GET'||r.url().startsWith('http')&&!r.url().startsWith(origin))errors.push(r.url())});
   const shot=name=>p.screenshot({path:path.join(folder,name+'.png'),animations:'disabled'});
   const ready=async()=>{
-    await p.locator('#play:enabled').waitFor();assert.deepEqual(errors,[]);
+    await p.waitForFunction(()=>!document.getElementById('play').disabled||
+      document.getElementById('message').textContent.includes('Open the listening room'));
+    assert.ok(await p.locator('#play').isEnabled(),await p.textContent('#message'));
+    assert.deepEqual(errors,[]);
   };
   const render=async()=>{
     await p.click('#bounce');
@@ -74,7 +77,38 @@ const path=require('node:path'),assert=require('node:assert/strict');
   await p.goto(origin+'studio.html?scene=3&mix=0'+'z'.repeat(42));await ready();
   assert.equal(await p.inputValue('#ch2'),'0');
   assert.match(await p.locator('#ack').textContent(),/Invalid/);
+  const all=await p.evaluate(async()=>{
+    const start=performance.now();
+    let samples=0;
+    for(const choice of $('room').options){
+      const decoded=await recorded(choice.value,new AbortController().signal);
+      if(decoded.length!==22*96000||!decoded.every(Number.isFinite))throw Error(choice.value);
+      samples+=decoded.length;
+    }
+    return {samples,elapsed:Math.round(performance.now()-start)};
+  });
+  assert.equal(all.samples,30*22*96000);
+  await p.route('**/audio/studio/cafe.flac',r=>r.fulfill({body:'damaged'}));
+  await p.selectOption('#room','cafe');
+  await p.waitForFunction(()=>document.getElementById('message').textContent.includes('damaged'));
+  assert.ok(await p.isDisabled('#play'));
+  assert.equal(await p.getAttribute('#save','href'),null);
+  await p.unroute('**/audio/studio/cafe.flac');
+  await p.evaluate(()=>{
+    const picker=document.getElementById('room');
+    for(const value of ['cafe','street','park','kitchen']){
+      picker.value=value;picker.dispatchEvent(new Event('change'));
+    }
+  });
+  await ready();
+  assert.equal(await p.inputValue('#room'),'kitchen');
+  const exact=await p.evaluate(async()=>{
+    const decoded=await recorded('kitchen',new AbortController().signal);
+    return original.every((v,i)=>v===decoded[(i%2)*n+Math.floor(i/2)]);
+  });
+  assert.equal(exact,true);
   assert.deepEqual(errors,[]);
+  console.log('PASS lossless Studio decode',all,'damage detection and interrupted loads');
   console.log('PASS 11 layouts, scene reconstruction',inOrder,'reproducible stereo WAV link, saved settings, solo and mute, stale/invalid mix rejection');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

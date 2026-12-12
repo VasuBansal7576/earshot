@@ -102,7 +102,39 @@ function prepare(data,len){
  channels.push(rest);setMix('room');$('play').disabled=false;window.dispatchEvent(new Event('studio-ready'));
  $('message').textContent='Start at low volume. The loop previews 20 sounds and a stereo remainder. Solo plays one estimate at its original level.';
 }
+let activeDownload;
+async function digest(bytes){
+ const result=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function recorded(name,signal){
+ const [info,clip]=await Promise.all(['index.json',name+'.flac'].map(f=>fetch('audio/studio/'+f,{signal})));
+ if(!info.ok||!clip.ok)throw Error('The QNX recording is unavailable.');
+ const data=(await info.json())[name],file=await clip.arrayBuffer();
+ if(!data||data.frames!==96000||!(data.scale>0&&data.scale<=.001)||file.byteLength!==data.bytes||
+    await digest(file)!==data.flac)throw Error('Recording damaged or out of date. Please reload.');
+ if(signal.aborted)return;
+ // Packed as 22 consecutive mono channels so the decoder never remixes the stems.
+ const decoded=await new OfflineAudioContext(1,1,16000).decodeAudioData(file);
+ if(signal.aborted)return;
+ if(decoded.numberOfChannels!==1||decoded.sampleRate!==16000||decoded.length!==22*data.frames)
+   throw Error('Incomplete recording.');
+ const x=decoded.getChannelData(0),raw=new Int16Array(x.length);
+ // Browser decoders can map +32767 to either 1 or 32767/32768.
+ // Accept a conversion only when every byte matches the signed source.
+ let matched=false;
+ for(const positive of [32767,32768]){
+   for(let i=0;i<x.length;i++)raw[i]=Math.round(x[i]*(x[i]<0?32768:positive));
+   if(await digest(raw.buffer)===data.pcm){matched=true;break}
+ }
+ if(!matched)throw Error('The decoded samples differ from the QNX recording.');
+ if(signal.aborted)return;
+ for(let i=0;i<x.length;i++)x[i]=raw[i]*data.scale;
+ return x;
+}
 async function load(file){
+ activeDownload?.abort();
+ const job=activeDownload=new AbortController();
  const id=++request;stop();offset=0;buffers=channels=original=null;$('seeker').value=0;
  window.dispatchEvent(new Event('mixchange'));
  $('play').disabled=true;$('elapsed').textContent='0.0 s';
@@ -125,9 +157,9 @@ async function load(file){
    const name=$('room').value;
    $('ab').href='index.html?scene='+$('room').selectedOptions[0].dataset.id+'#listen';
    $('message').textContent='Loading the QNX recording…';
-   const [index,pcm]=await Promise.all([fetch('audio/studio/index.json').then(r=>r.json()),fetch('audio/studio/'+name+'.pcm').then(r=>r.arrayBuffer())]);
+   const pcm=await recorded(name,job.signal);
    if(id!==request)return;
-   prepare(Float32Array.from(new Int16Array(pcm),v=>v*index[name].scale),index[name].frames);
+   prepare(pcm,96000);
   }
  }catch(e){if(id===request)$('message').textContent=e.message+' Open the listening room via Listen.command or the hosted site.'}
 }
