@@ -1,8 +1,9 @@
 """Paced endurance test on the isolated guest. Never signal the development VM."""
-import gzip,hashlib,json,random,subprocess,time,threading,sys
+import gzip,json,random,subprocess,time,threading,sys
 from http.client import HTTPException
 from fault_session import FaultSession
 from complete_trials import finish, confirmed
+from deferred_trace import Deferred, NAMES, persist
 from cold_boot import ROOT,SSH,stats as query_stats
 import soundfile as sf
 import numpy as np
@@ -24,7 +25,7 @@ def log(record):
     with (D/'events.jsonl').open('a') as f:f.write(json.dumps(record)+'\n')
 class TraceArchive:
     """Skip previous-boot rotations and avoid moving an unchanged 24 MiB file every poll."""
-    names=('trace.jsonl','trace.jsonl.workers.jsonl')
+    names=NAMES
 
     def guest(self, script):
         return subprocess.check_output(SSH+['cd /data/earshot && { '+script+'; }'],timeout=40)
@@ -32,7 +33,8 @@ class TraceArchive:
     def identity(self, path):
         return self.guest(f'if test -s {path}; then stat -c "%i-%s-%Y" {path}; fi').strip()
 
-    def __init__(self):
+    def __init__(self, defer=False):
+        self.deferred = Deferred(self.guest,D) if defer else None
         self.seen={name:self.identity(name+'.previous') for name in self.names}
         (D/'prior-rotations.json').write_text(json.dumps({k:v.decode() for k,v in self.seen.items()})+'\n')
 
@@ -45,13 +47,18 @@ class TraceArchive:
                     continue
                 # Read each immutable rotation once. The digest names the uncompressed bytes.
                 # Recheck stat in case a rename landed between the size check and open.
-                raw=self.guest('on -p 5 gzip -1c '+path)
-                data=gzip.decompress(raw)
-                target=D/(name+'-'+hashlib.sha256(data).hexdigest()[:12])
-                if not target.exists():
-                    target.write_bytes(data)
+                staged=False
+                if not final and self.deferred is not None:
+                    try:
+                        staged=self.deferred.stage(path,int(tag.split(b'-')[1]))
+                    except (OSError,ValueError,subprocess.SubprocessError) as exc:
+                        self.deferred.note(action='fallback',name=path,reason=type(exc).__name__)
+                if not staged:
+                    persist(D,name,gzip.decompress(self.guest('on -p 5 gzip -1c '+path)))
                 if suffix and tag==self.identity(path):
                     self.seen[name]=tag
+        if final and self.deferred is not None:
+            self.deferred.flush()
 
 def archive(stop,segments):
     while not stop.wait(160):
@@ -61,7 +68,7 @@ def wait_for(proc,t):
     while clock()<t:
         if proc.poll() is not None:raise RuntimeError('Stream stopped')
         time.sleep(min(.2,max(0,t-clock())))
-def run():
+def run(defer=False):
     D.mkdir(parents=True,exist_ok=False)
     E.mkdir(parents=True,exist_ok=True)
     (D/'events.jsonl').touch()
@@ -77,7 +84,7 @@ def run():
     pauses=[rng.uniform(.1,5) if a=='hang' else 0 for a in schedule]
     gaps=[rng.uniform(.65,2.1) for _ in schedule]
     scale=(5820-sum(pauses))/sum(gaps)
-    segments=TraceArchive()
+    segments=TraceArchive(defer)
     stop=threading.Event()
     thread=threading.Thread(target=archive,args=(stop,segments),daemon=True);thread.start()
     base=clock()
@@ -135,8 +142,20 @@ def summarize():
         trial=TRIAL.name,host_conditions=TRIAL.conditions,wfi_spin_us=TRIAL.spin_us,
         kills=len(kills),hangs=len(hangs),request_to_new_ready_seconds=np.percentile(kills,[50,99,100]).tolist() if kills else [],
         hold_requested_range=[min(hangs),max(hangs)] if hangs else [],archive_errors=sum('archive_error' in x for x in events))
+    journal = D/'rotation-transfers.jsonl'
+    if journal.exists():
+        operations=[json.loads(x) for x in journal.read_text().splitlines()]
+        staged=[x for x in operations if x['action']=='staged']
+        saved=[x for x in operations if x['action']=='saved']
+        if [x['file'] for x in saved]!=[x['file'] for x in staged]:
+            raise ValueError('Some staged rotations have not been saved')
+        result['rotation_transfers']=dict(
+            staged=len(staged),saved=len(saved),compressed_bytes=sum(x['size'] for x in saved),
+            bypassed=sum(x['action']=='direct' for x in operations),
+            fallback=sum(x['action']=='fallback' for x in operations))
     (E/'endurance.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result)
 if __name__=='__main__':
-    if '--summary' in sys.argv:summarize()
-    else:run()
+    if sys.argv[1:]==['--summary']:summarize()
+    elif sys.argv[1:] in ([],['--defer-traces']):run(bool(sys.argv[1:]))
+    else:raise SystemExit('Expected --summary, --defer-traces or no option')
