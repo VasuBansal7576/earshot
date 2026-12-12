@@ -1,5 +1,6 @@
 """Check staging, read-only input protection, exclusive ports and PID ownership. No guest access."""
 
+import hashlib
 import json
 import os
 import socket
@@ -56,8 +57,44 @@ def teardown(folder):
         assert pid_file.read_text() == "101" and monitor.exists()
 
 
+def downloads(folder):
+    import pinned_downloads as c
+
+    expected = c.inventory()
+    assert len(expected) == 120
+    root = Path(folder).resolve() / "downloads"
+    inputs = root / "source"
+    fixture = "models/downloads/big/config.json"
+    p = inputs / fixture
+    p.parent.mkdir(parents=True)
+    p.write_bytes(b"verified test input")
+    extra = inputs / "prior-result"
+    extra.write_bytes(b"private measurement")
+    plan = {fixture: hashlib.sha256(p.read_bytes()).hexdigest()}
+    with patch.object(c, "inventory", return_value=plan):
+        dest = root / "stage"
+        c.seed(inputs, dest, True)
+        receipt = json.loads((dest / c.RECEIPT).read_text())
+        assert c.check(receipt) == {"eligible": 1, "reused": 1, "bytes": p.stat().st_size}
+        assert not (dest / "prior-result").exists()
+        copy = dest / fixture
+        assert not copy.samefile(p) and copy.read_bytes() == p.read_bytes()
+        copy.write_bytes(b"test")
+        assert p.read_bytes() == b"verified test input"
+        reject(ValueError, lambda: c.seed(inputs, dest, True))
+        reject(ValueError, lambda: c.check(receipt | {"cached_bytes": {"other": 12}}))
+        p.write_bytes(b"changed")
+        reject(ValueError, lambda: c.seed(inputs, root / "changed", True))
+        assert p.read_bytes() == b"changed" and not (root / "changed" / fixture).exists()
+        p.unlink()
+        p.symlink_to(extra)
+        reject(ValueError, lambda: c.seed(inputs, root / "linked", True))
+    print("PASS independent pinned download copy, mismatches, redirects and exclusions")
+
+
 def checks():
     with tempfile.TemporaryDirectory() as folder:
+        downloads(folder)
         teardown(folder)
         base = Path(folder).resolve() / "out/recheck-fixture"
         q.stage(base)

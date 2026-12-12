@@ -59,7 +59,22 @@ def main():
         subprocess.run([py, "qnx/verify_endurance.py"], check=True, cwd=ROOT)
         with (TRIAL.evidence / "playout.json").open("xb") as dest:
             subprocess.run(
-                ["node", "tests/playout.cjs", "--timing", TRIAL.captures / "timing.csv", "1000000"],
+                [
+                    "node",
+                    "tests/playout.cjs",
+                    "--timing",
+                    TRIAL.captures / "timing.csv",
+                    "1000000",
+                    "--save",
+                    TRIAL.evidence / "returns.ns.gz",
+                ],
+                stdout=dest,
+                check=True,
+                cwd=ROOT,
+            )
+        with (TRIAL.evidence / "buffers.json").open("xb") as dest:
+            subprocess.run(
+                ["node", "tests/reserve.cjs", "--qualification", TRIAL.captures / "timing.csv"],
                 stdout=dest,
                 check=True,
                 cwd=ROOT,

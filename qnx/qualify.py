@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import pinned_downloads
 from dev_ports import RECHECK
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,10 @@ INPUTS = [
     "direction/*.inc",
     "direction/*.sh",
     "direction/model.json",
+    "direction/conversation/__init__.py",
+    "direction/conversation/guest_pair.py",
+    "direction/conversation/main.c",
+    "direction/conversation/build.sh",
     "direction/talker/*.py",
     "direction/talker/*.c",
     "direction/talker/*.h",
@@ -79,6 +84,7 @@ INPUTS = [
     "tests/*.h",
     "tests/*.c",
     "tests/playout.cjs",
+    "tests/reserve.cjs",
     "tests/return_clock.cjs",
     "world/*.py",
     "world/requirements.txt",
@@ -121,7 +127,7 @@ def idle():
                 raise RuntimeError(f"Port {port} in use. No existing guest will be stopped.") from exc
 
 
-def provision(dest):
+def provision(dest, cached=False):
     for tool in TOOLS:
         if not shutil.which(tool):
             raise FileNotFoundError(tool)
@@ -143,6 +149,7 @@ def provision(dest):
         raise FileNotFoundError("Set up the licensed QNX 8.0 SDK first")
     idle()
     stage(dest)
+    pinned_downloads.seed(ROOT, dest, cached)
     for name in LINKS:
         link = dest / "infra" / name
         link.parent.mkdir(exist_ok=True, parents=True)
@@ -168,23 +175,31 @@ def main():
     parser.add_argument(
         "--run", action="store_true", help="reserve the loopback ports and run all 18 tests"
     )
+    parser.add_argument(
+        "--cached-inputs",
+        action="store_true",
+        help="copy SHA-256 verified public downloads from this checkout",
+    )
     opts = parser.parse_args()
     if not opts.run:
         with tempfile.TemporaryDirectory() as tmp:
-            dest = Path(tmp) / "local"
+            dest = Path(tmp).resolve() / "local"
             stage(dest)
+            pinned_downloads.seed(ROOT, dest, opts.cached_inputs)
             subprocess.run(["bash", "-n", "qnx/qualification.sh"], cwd=dest, check=True)
             print("Offline staging check only. Use make qualify on a provisioned idle host.")
         return
     dest = ROOT / "out" / dt.datetime.now(dt.timezone.utc).strftime("recheck-%Y%m%dT%H%M%SZ")
     if dest.resolve() != dest:
         raise RuntimeError("Expected a private local output directory")
-    provision(dest)
+    provision(dest, opts.cached_inputs)
     env = {**os.environ, "EARSHOT_TRIAL": "local", "EARSHOT_RECHECK": str(dest)}
     for name in ("PYTHONOPTIMIZE", "PYTHONPATH", "PYTHONHOME", "MAKEFLAGS", "MFLAGS", "MAKELEVEL"):
         env.pop(name, None)
     print("New evidence will stay under", dest / FIELD, flush=True)
-    run = subprocess.run(["caffeinate", "-i", "bash", "qnx/qualification.sh"], cwd=dest, env=env, check=False)
+    run = subprocess.run(
+        ["caffeinate", "-i", "bash", "qnx/qualification.sh"], cwd=dest, env=env, check=False
+    )
     raise SystemExit(run.returncode)
 
 
