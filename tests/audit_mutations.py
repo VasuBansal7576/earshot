@@ -73,6 +73,23 @@ def checks(series):
         reject(folder/'profile_captures.json',updated(records=[]),listen)
         reject(folder/'hearing.json',updated(bootstrap={'draws':2,'seed':0}),listen)
         print('Rejected modified listener scores, missing returns and different resampling details.')
+        from direction_evidence import validate_challenge, validate_listening
+        for name in ('direction.json','direction_times.jsonl','direction_trials.jsonl'):
+            shutil.copy2(FIELD/name,folder/name)
+        spatial=lambda:validate_challenge(folder)
+        examples=spatial()
+        reject(folder/'direction_times.jsonl',lambda b:b.split(b'\n',1)[1],spatial)
+        reject(folder/'direction_trials.jsonl',lambda b:b.replace(b'head_on',b'alone',1),spatial)
+        reject(folder/'direction.json',updated(delay=32),spatial)
+        if (FIELD/'direction_hearing.json').is_file():
+            for name in ('direction_hearing.json','direction_captures.json','direction_scores.csv'):
+                shutil.copy2(FIELD/name,folder/name)
+            directional=lambda:validate_listening(examples,folder)
+            directional()
+            reject(folder/'direction_scores.csv',lambda b:b.replace(b'forward',b'speech',1),directional)
+            reject(folder/'direction_captures.json',updated(records=[]),directional)
+            reject(folder/'direction_hearing.json',updated(pairs=[]),directional)
+        print('Rejected altered talker comparisons, timing logs and sample offsets.')
 
 
 if __name__=='__main__':

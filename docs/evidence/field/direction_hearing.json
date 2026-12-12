@@ -1,0 +1,544 @@
+{
+  "scores_sha256": "5e6f5318a19786b86b89885ebef0e8b052647a3c7642c3deb2e7723f3edf1c96",
+  "capture_sha256": "aeaa3f9d5d704123f1d404d0c94ba91fc831ca80b11431afc663dff0109b3db3",
+  "demo_sha256": "147104ff8e4b49c68dd499ba759138cb9848516b798b773febf0d936ae552b1e",
+  "reference_file_sha256": "f8569f87dc740efe350cf861b1b3ec68b33f6b6369942f38d1a8a90089240d45",
+  "measure": "HASPI v2 better ear. Original target at 65 dB SPL under the CEC2 convention. Same trim and seed in each triplet.",
+  "challenge_design": "Moderate simulated loss. Both QNX conditions use speech 0 dB and background \u221214 dB. Six rooms per group.",
+  "demo_design": "Exploratory. Original preset scores are unchanged. Forward uses 0 and \u221214 dB in every scene, so the mix also changes.",
+  "uncertainty": "Paired 95% percentile bootstrap over these simulated scenes. Source utterances can repeat. No listener study.",
+  "resamples": 10000,
+  "bootstrap_seed": 0,
+  "pairs": [
+    {
+      "scene": "771043",
+      "profile": "moderate",
+      "group": "head_on",
+      "unaided": 0.3934959868123924,
+      "speech": 0.2840445419979914,
+      "forward": 0.7821872183983732
+    },
+    {
+      "scene": "771044",
+      "profile": "moderate",
+      "group": "slight_turn",
+      "unaided": 0.22885429130338525,
+      "speech": 0.25011805769590517,
+      "forward": 0.6430065043034902
+    },
+    {
+      "scene": "771045",
+      "profile": "moderate",
+      "group": "diffuse",
+      "unaided": 0.03589667909102902,
+      "speech": 0.16386436421994174,
+      "forward": 0.7287648428235718
+    },
+    {
+      "scene": "771049",
+      "profile": "moderate",
+      "group": "head_on",
+      "unaided": 0.40029366112453696,
+      "speech": 0.5035148261679029,
+      "forward": 0.8774062615513173
+    },
+    {
+      "scene": "771050",
+      "profile": "moderate",
+      "group": "slight_turn",
+      "unaided": 0.07733759640399518,
+      "speech": 0.4920175314035354,
+      "forward": 0.479798775813735
+    },
+    {
+      "scene": "771051",
+      "profile": "moderate",
+      "group": "diffuse",
+      "unaided": 0.5773450048173276,
+      "speech": 0.6934639243880961,
+      "forward": 0.8201213288685005
+    },
+    {
+      "scene": "771055",
+      "profile": "moderate",
+      "group": "head_on",
+      "unaided": 0.6131918268398736,
+      "speech": 0.7975907353154221,
+      "forward": 0.7849073829270514
+    },
+    {
+      "scene": "771056",
+      "profile": "moderate",
+      "group": "slight_turn",
+      "unaided": 0.42459192993641387,
+      "speech": 0.9692506578903579,
+      "forward": 0.9723444917755382
+    },
+    {
+      "scene": "771057",
+      "profile": "moderate",
+      "group": "diffuse",
+      "unaided": 0.027053324501465425,
+      "speech": 0.034891222380216226,
+      "forward": 0.14525324368162176
+    },
+    {
+      "scene": "771061",
+      "profile": "moderate",
+      "group": "head_on",
+      "unaided": 0.041161705789842254,
+      "speech": 0.022641441471410898,
+      "forward": 0.6007310891972143
+    },
+    {
+      "scene": "771062",
+      "profile": "moderate",
+      "group": "slight_turn",
+      "unaided": 0.05069101455951093,
+      "speech": 0.054602558828077484,
+      "forward": 0.39493065239830516
+    },
+    {
+      "scene": "771063",
+      "profile": "moderate",
+      "group": "diffuse",
+      "unaided": 0.41809310258738414,
+      "speech": 0.5403990167313382,
+      "forward": 0.6442737423722931
+    },
+    {
+      "scene": "771067",
+      "profile": "moderate",
+      "group": "head_on",
+      "unaided": 0.28231901233030476,
+      "speech": 0.5936525225531225,
+      "forward": 0.6593710502930844
+    },
+    {
+      "scene": "771068",
+      "profile": "moderate",
+      "group": "slight_turn",
+      "unaided": 0.8161376896470951,
+      "speech": 0.9666136890628045,
+      "forward": 0.9754830310858774
+    },
+    {
+      "scene": "771069",
+      "profile": "moderate",
+      "group": "diffuse",
+      "unaided": 0.03188342431321198,
+      "speech": 0.10651472217489572,
+      "forward": 0.10276699411269655
+    },
+    {
+      "scene": "771073",
+      "profile": "moderate",
+      "group": "head_on",
+      "unaided": 0.26226047695774596,
+      "speech": 0.3376579937906585,
+      "forward": 0.908575122338462
+    },
+    {
+      "scene": "771074",
+      "profile": "moderate",
+      "group": "slight_turn",
+      "unaided": 0.907463753185204,
+      "speech": 0.9579606207618319,
+      "forward": 0.9692946479419574
+    },
+    {
+      "scene": "771075",
+      "profile": "moderate",
+      "group": "diffuse",
+      "unaided": 0.03273145336793607,
+      "speech": 0.02193729973968638,
+      "forward": 0.27191321172755395
+    },
+    {
+      "scene": "cafe",
+      "profile": "mild",
+      "group": "demo",
+      "unaided": 0.8460776788544117,
+      "speech": 0.6605630673516343,
+      "forward": 0.8319447163117187
+    },
+    {
+      "scene": "cafe",
+      "profile": "moderate",
+      "group": "demo",
+      "unaided": 0.8245897943015793,
+      "speech": 0.5567826920211812,
+      "forward": 0.6789408862410132
+    },
+    {
+      "scene": "cafe",
+      "profile": "sloping_hf",
+      "group": "demo",
+      "unaided": 0.804466194664166,
+      "speech": 0.575991209407377,
+      "forward": 0.6788905912398785
+    },
+    {
+      "scene": "street",
+      "profile": "mild",
+      "group": "demo",
+      "unaided": 0.9917209414139345,
+      "speech": 0.9951923962602601,
+      "forward": 0.9940058837110353
+    },
+    {
+      "scene": "street",
+      "profile": "moderate",
+      "group": "demo",
+      "unaided": 0.9379608538144268,
+      "speech": 0.9772206118319136,
+      "forward": 0.9699267219347593
+    },
+    {
+      "scene": "street",
+      "profile": "sloping_hf",
+      "group": "demo",
+      "unaided": 0.9715544463768524,
+      "speech": 0.990512636373339,
+      "forward": 0.986975870482747
+    },
+    {
+      "scene": "kitchen",
+      "profile": "mild",
+      "group": "demo",
+      "unaided": 0.7212782901618905,
+      "speech": 0.7309697409213446,
+      "forward": 0.8903273680206976
+    },
+    {
+      "scene": "kitchen",
+      "profile": "moderate",
+      "group": "demo",
+      "unaided": 0.6064372359098413,
+      "speech": 0.7459225490665834,
+      "forward": 0.8352948220408863
+    },
+    {
+      "scene": "kitchen",
+      "profile": "sloping_hf",
+      "group": "demo",
+      "unaided": 0.5633586917902088,
+      "speech": 0.73517434571235,
+      "forward": 0.8144326816420159
+    },
+    {
+      "scene": "park",
+      "profile": "mild",
+      "group": "demo",
+      "unaided": 0.9527462785551448,
+      "speech": 0.9881414078691245,
+      "forward": 0.9778611784754284
+    },
+    {
+      "scene": "park",
+      "profile": "moderate",
+      "group": "demo",
+      "unaided": 0.7477046967640302,
+      "speech": 0.973491906600108,
+      "forward": 0.9365288392445401
+    },
+    {
+      "scene": "park",
+      "profile": "sloping_hf",
+      "group": "demo",
+      "unaided": 0.7943377652934089,
+      "speech": 0.9625924934163631,
+      "forward": 0.9529950117952141
+    },
+    {
+      "scene": "home_alone",
+      "profile": "mild",
+      "group": "demo",
+      "unaided": 0.9893911242371499,
+      "speech": 0.9325552200438807,
+      "forward": 0.7955012825838177
+    },
+    {
+      "scene": "home_alone",
+      "profile": "moderate",
+      "group": "demo",
+      "unaided": 0.9446668062878687,
+      "speech": 0.7789214472351534,
+      "forward": 0.60344806056417
+    },
+    {
+      "scene": "home_alone",
+      "profile": "sloping_hf",
+      "group": "demo",
+      "unaided": 0.9230567981839627,
+      "speech": 0.7394474627310663,
+      "forward": 0.5732976998871251
+    },
+    {
+      "scene": "talk_with_friend",
+      "profile": "mild",
+      "group": "demo",
+      "unaided": 0.5237770413962878,
+      "speech": 0.8416908507377089,
+      "forward": 0.7627516360116584
+    },
+    {
+      "scene": "talk_with_friend",
+      "profile": "moderate",
+      "group": "demo",
+      "unaided": 0.2743074153212425,
+      "speech": 0.5450846146075699,
+      "forward": 0.4554856945953231
+    },
+    {
+      "scene": "talk_with_friend",
+      "profile": "sloping_hf",
+      "group": "demo",
+      "unaided": 0.3588584477016275,
+      "speech": 0.7346756831016732,
+      "forward": 0.665102922329955
+    }
+  ],
+  "challenge": {
+    "n": 18,
+    "mean": {
+      "unaided": 0.3122667740871475,
+      "speech": 0.4328186514762886,
+      "forward": 0.6533960884228136
+    },
+    "forward_minus": {
+      "unaided": {
+        "change": 0.3411293143356661,
+        "median": 0.36064583790078697,
+        "best": 0.6928681637325428,
+        "worst": 0.06183089475675341,
+        "higher": 18,
+        "lower": 0,
+        "interval": [
+          0.2556236761649486,
+          0.4295895897665137
+        ]
+      },
+      "speech": {
+        "change": 0.2205774369465249,
+        "median": 0.11850971289090498,
+        "best": 0.5780896477258034,
+        "worst": -0.012683352388370706,
+        "higher": 15,
+        "lower": 3,
+        "interval": [
+          0.12347761144803186,
+          0.3260789568232561
+        ]
+      }
+    }
+  },
+  "groups": {
+    "head_on": {
+      "n": 6,
+      "mean": {
+        "unaided": 0.33212044497578264,
+        "speech": 0.4231836768827513,
+        "forward": 0.7688630207842505
+      },
+      "forward_minus": {
+        "unaided": {
+          "change": 0.43674257580846776,
+          "median": 0.4329019160063806,
+          "best": 0.646314645380716,
+          "worst": 0.1717155560871778,
+          "higher": 6,
+          "lower": 0,
+          "interval": [
+            0.3096771834501792,
+            0.5472560792415241
+          ]
+        },
+        "speech": {
+          "change": 0.34567934390149907,
+          "median": 0.4360170558918981,
+          "best": 0.5780896477258034,
+          "worst": -0.012683352388370706,
+          "higher": 5,
+          "lower": 1,
+          "interval": [
+            0.14995043039310765,
+            0.5283412773885018
+          ]
+        }
+      }
+    },
+    "slight_turn": {
+      "n": 6,
+      "mean": {
+        "unaided": 0.4175127125059341,
+        "speech": 0.6150938526070854,
+        "forward": 0.7391430172198171
+      },
+      "forward_minus": {
+        "unaided": {
+          "change": 0.32163030471388315,
+          "median": 0.37335040862426705,
+          "best": 0.5477525618391244,
+          "worst": 0.06183089475675341,
+          "higher": 6,
+          "lower": 0,
+          "interval": [
+            0.18847195801144334,
+            0.44508506115449875
+          ]
+        },
+        "speech": {
+          "change": 0.12404916461273181,
+          "median": 0.010101684601599215,
+          "best": 0.392888446607585,
+          "worst": -0.0122187555898004,
+          "higher": 5,
+          "lower": 1,
+          "interval": [
+            0.0008773914624663481,
+            0.25653280043269683
+          ]
+        }
+      }
+    },
+    "diffuse": {
+      "n": 6,
+      "mean": {
+        "unaided": 0.18716716477972573,
+        "speech": 0.26017842493902904,
+        "forward": 0.4521822272643729
+      },
+      "forward_minus": {
+        "unaided": {
+          "change": 0.2650150624846472,
+          "median": 0.23268119907226342,
+          "best": 0.6928681637325428,
+          "worst": 0.07088356979948457,
+          "higher": 6,
+          "lower": 0,
+          "interval": [
+            0.13486902421630761,
+            0.44433275633932373
+          ]
+        },
+        "speech": {
+          "change": 0.19200380232534386,
+          "median": 0.11850971289090498,
+          "best": 0.56490047860363,
+          "worst": -0.003747728062199168,
+          "higher": 5,
+          "lower": 1,
+          "interval": [
+            0.07179768754647847,
+            0.3457789415420172
+          ]
+        }
+      }
+    }
+  },
+  "demo": {
+    "mild": {
+      "n": 6,
+      "mean": {
+        "unaided": 0.8374985591031366,
+        "speech": 0.8581854471973255,
+        "forward": 0.8753986775190593
+      },
+      "forward_minus": {
+        "unaided": {
+          "change": 0.037900118415922814,
+          "median": 0.01369992110869217,
+          "best": 0.23897459461537063,
+          "worst": -0.19388984165333223,
+          "higher": 4,
+          "lower": 2,
+          "interval": [
+            -0.07074474455779696,
+            0.1484237910498534
+          ]
+        },
+        "speech": {
+          "change": 0.01721323032173383,
+          "median": -0.005733370971460483,
+          "best": 0.17138164896008445,
+          "worst": -0.137053937460063,
+          "higher": 2,
+          "lower": 4,
+          "interval": [
+            -0.07239322157844612,
+            0.10882368586536902
+          ]
+        }
+      }
+    },
+    "moderate": {
+      "n": 6,
+      "mean": {
+        "unaided": 0.722611133733165,
+        "speech": 0.762903970227085,
+        "forward": 0.7466041707701153
+      },
+      "forward_minus": {
+        "unaided": {
+          "change": 0.023993037036950538,
+          "median": 0.10657207369720653,
+          "best": 0.228857586131045,
+          "worst": -0.3412187457236987,
+          "higher": 4,
+          "lower": 2,
+          "interval": [
+            -0.15509334552476428,
+            0.17475126743625383
+          ]
+        },
+        "speech": {
+          "change": -0.016299799456969567,
+          "median": -0.02212847862636108,
+          "best": 0.12215819421983198,
+          "worst": -0.17547338667098344,
+          "higher": 2,
+          "lower": 4,
+          "interval": [
+            -0.09724330096960197,
+            0.0626275253238515
+          ]
+        }
+      }
+    },
+    "sloping_hf": {
+      "n": 6,
+      "mean": {
+        "unaided": 0.7359387240017043,
+        "speech": 0.7897323051236947,
+        "forward": 0.7786157962294893
+      },
+      "forward_minus": {
+        "unaided": {
+          "change": 0.04267707222778488,
+          "median": 0.08703933530384989,
+          "best": 0.30624447462832755,
+          "worst": -0.3497590982968376,
+          "higher": 4,
+          "lower": 2,
+          "interval": [
+            -0.14948140224728937,
+            0.21478593326132814
+          ]
+        },
+        "speech": {
+          "change": -0.011116508894205493,
+          "median": -0.006567123755870485,
+          "best": 0.10289938183250147,
+          "worst": -0.16614976284394123,
+          "higher": 2,
+          "lower": 4,
+          "interval": [
+            -0.08434706325273884,
+            0.05752007871367278
+          ]
+        }
+      }
+    }
+  }
+}

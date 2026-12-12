@@ -88,6 +88,32 @@
     <span id="provenance">Original simulation · Matched playback levels · Start quietly</span>
     <a href="live.html#front_near" id="live-link">Use your QNX guest ↗</a>
   </div>
+  <section id="listening" hidden>
+    <div class="split">
+      <div>
+        <span class="eyebrow">18 listening comparisons / QNX 8</span>
+        <h2>Is the voice <em>clearer?</em></h2>
+        <p id="listening-finding"></p>
+      </div>
+      <div>
+        <p>We put a speaker near the center and other voices to the sides. HASPI estimates how well speech comes through for a simulated hearing profile. It ranges from zero to one. Higher is better.</p>
+        <p class="note">We used the moderate profile. Both QNX paths have the same mix. Select any row to hear the two recordings, including the cases that got worse.</p>
+      </div>
+    </div>
+    <div class="markers"><span>QNX speech</span><span>Forward, higher</span><span>Forward, lower</span></div>
+    <div id="listening-chart"></div>
+    <p class="note" id="listening-interval"></p>
+    <details id="explore"><summary>What happened in the original six scenes?</summary>
+      <p>We also tried the six longer demos across three simulated profiles. These rooms include other sounds and speakers to the side. The original presets vary by scene. Forward kept speech at 0 dB and the room at −14 dB, so the mix changed too.</p>
+      <div id="demo-change"></div>
+      <p class="note">These extra comparisons helped us understand where to offer the option. The regular speech model remains the default.</p>
+    </details>
+    <div class="sources">
+      <a href="../direction/PROTOCOL.md">Evaluation plan ↗</a>
+      <a href="../docs/evidence/field/direction_hearing.json">All comparisons ↓</a>
+      <a href="../docs/evidence/field/direction_scores.csv">Individual scores ↓</a>
+    </div>
+  </section>
   <section id="collection">
     <div class="split">
       <div>

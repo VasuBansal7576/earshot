@@ -152,7 +152,8 @@
     if(session.fitted){
       const mode=i?'forward':'speech';
       const {backup,holds,warnings}=session.row.decisions[mode];
-      msg(backup+' of 1,000 blocks on backup or raw audio · '+holds+' held ticks · '+warnings+' warning blocks');
+      const score=study.hearing.pairs.find(p=>Number(p.scene)===session.row.seed)[mode];
+      msg('HASPI '+score.toFixed(3)+' · '+backup+' of 1,000 blocks on backup or raw audio · '+holds+' held ticks · '+warnings+' warning blocks');
       $('save').href=session.row.files[mode].path;
       $('save').download=session.row.seed+'-'+mode+'.wav';
       $('save').textContent='Original WAV ↓';
@@ -228,6 +229,7 @@
     $('background').value=0;
     document.querySelector('#bed output').textContent='0%';
     for(const b of all('.cells button')){b.setAttribute('aria-current',String(!!row&&Number(b.dataset.id)===i))}
+    for(const b of all('.listening-case'))b.setAttribute('aria-current',String(!!row&&Number(b.dataset.seed)===row.seed));
     label();directions(row);
     msg(privateFile?'Reading your stereo file in this tab…':'Loading room and target…');
     try{
@@ -341,6 +343,67 @@
       ' Both compare with the target in the simulated room. Each row ends with the mean change from the two-microphone average. Color saturates at ±12 dB.';
   }
   for(const b of choices)b.onclick=()=>{if(study){metric=+b.dataset.measure;drawMatrix()}};
+  function listening(){
+    const {challenge,pairs,demo}=study.hearing;
+    const diff=challenge.forward_minus.speech,mean=challenge.mean;
+    const value=x=>x.toFixed(3), signed=x=>(x>0?'+':'')+value(x);
+    const add=(parent,tag,text)=>{
+      const node=document.createElement(tag);
+      node.textContent=text||'';
+      parent.append(node);
+      return node;
+    };
+    $('listening-finding').textContent='Forward scored higher in '+diff.higher+' of '+challenge.n+
+      ' rooms. The mean was '+value(mean.unaided)+' for the original room, '+value(mean.speech)+
+      ' with speech focus and '+value(mean.forward)+' with Forward.';
+    const chart=$('listening-chart');
+    chart.replaceChildren();
+    for(let g=0;g<3;g++){
+      const group=add(chart,'div'),label=$('place').options[g].textContent;
+      add(group,'h3',label);
+      const axis=add(group,'div');
+      axis.className='axis';
+      for(const marker of ['0','0.5','1'])add(axis,'span',marker);
+      for(let j=0;j<6;j++){
+        const i=g+6*j,row=study.rooms[i],p=pairs[3*j+g],delta=p.forward-p.speech;
+        if(+p.scene!==row.seed||!row.files.speech||!row.files.forward)throw Error('Missing listening comparison');
+        const b=add(group,'button');
+        b.className='listening-case'+(delta<0?' lower':'');
+        b.dataset.seed=row.seed;
+        b.title=label+', room '+(j+1)+'. Speech '+value(p.speech)+', Forward '+value(p.forward)+'. Listen to both.';
+        b.setAttribute('aria-label',b.title);
+        add(b,'span',String(j+1).padStart(2,'0'));
+        const scale=add(b,'span');
+        scale.className='comparison-scale';
+        scale.style.setProperty('--a',p.speech*100+'%');
+        scale.style.setProperty('--b',p.forward*100+'%');
+        add(scale,'i');
+        add(b,'b',signed(delta));
+        b.onclick=async()=>{
+          $('audition').scrollIntoView({block:'start'});
+          $('place').focus({preventScroll:true});
+          const pending=load(i),stamp=version;
+          await pending;
+          if(version!==stamp||session?.row!==row)return;
+          await compare();
+          if(version===stamp&&session?.fitted)$('play').focus({preventScroll:true});
+        };
+      }
+    }
+    $('listening-interval').textContent='Each row shows Forward minus speech focus. Mean '+signed(diff.change)+
+      ', paired bootstrap 95% interval '+diff.interval.map(signed).join(' to ')+
+      '. We used the first six rooms per group, chosen before scoring. Sentences can repeat. No human listeners took part.';
+    const original=$('demo-change');
+    original.replaceChildren();
+    for(const [key,name] of [['mild','Mild'],['moderate','Moderate'],['sloping_hf','High-frequency loss']]){
+      const group=demo[key],shift=group.forward_minus.speech;
+      const line=add(original,'p');
+      add(line,'b',name);
+      add(line,'span',signed(shift.change)+' mean change');
+      add(line,'span',shift.higher+' higher · '+shift.lower+' lower');
+    }
+    $('listening').hidden=false;
+  }
   async function start(){
     const id=++clipId;
     try{
@@ -355,7 +418,7 @@
       study=data;module=compiled;
       const requested=Number(new URLSearchParams(location.search).get('room'))-771043;
       chosen=Number.isInteger(requested)&&requested>=0&&requested<180?requested:0;
-      drawMatrix();
+      drawMatrix();listening();
       for(const k of ['choose','place','back','next','private'])$(k).disabled=false;
       const groups=data.groups;
       const better=names.slice(0,3).reduce((s,k)=>s+groups[k].better[1],0);

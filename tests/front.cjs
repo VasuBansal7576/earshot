@@ -41,6 +41,15 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
       if([320,390,841,1366].includes(width))await shot(width.toString());
     }
     assert.equal(await p.locator('.cells button').count(),180);
+    const report=require('../docs/evidence/field/direction_hearing.json');
+    const comparisons=report.pairs.slice(0,18);
+    assert.equal(await p.locator('.listening-case').count(),18);
+    assert.equal(await p.locator('.listening-case.lower').count(),comparisons.filter(p=>p.forward<p.speech).length);
+    for(const row of comparisons){
+      const r=p.locator('[data-seed="'+row.scene+'"]');
+      const d=row.forward-row.speech;
+      assert.equal(await r.locator('b').textContent(),(d>0?'+':'')+d.toFixed(3));
+    }
     assert.equal(await p.locator('#voices g').count(),2);
     assert.ok((await text('limit')).includes('30 of 30'));
     await p.click('#play');
@@ -52,9 +61,26 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
     await p.click('#play');
     await p.click('#qnx');await until(771043);
     assert.equal(await p.getAttribute('#qnx','aria-pressed'),'true');
+    assert.ok((await text('message')).includes(comparisons[0].speech.toFixed(3)));
     await p.click('[data-path=front]');
+    assert.ok((await text('message')).includes(comparisons[0].forward.toFixed(3)));
     assert.ok((await p.getAttribute('#save','href')).endsWith('771043-forward.wav'));
     await shot('qnx');
+    await p.locator('#listening').screenshot({path:path.join(folder,'front-listening.png')});
+    await p.click('#explore summary');
+    assert.equal(await p.locator('#demo-change p').count(),3);
+    await resize(355,780);
+    await p.locator('#listening').screenshot({path:path.join(folder,'front-listening-phone.png')});
+    await resize(1366,900);
+    for(const row of [...comparisons.filter(p=>p.forward<p.speech),comparisons[0]]){
+      await p.click('[data-seed="'+row.scene+'"]');
+      await until(+row.scene);
+      await p.waitForFunction(()=>document.getElementById('qnx').getAttribute('aria-pressed')==='true');
+      assert.ok((await text('message')).includes(row.speech.toFixed(3)));
+      await p.click('[data-path=front]');
+      assert.ok((await text('message')).includes(row.forward.toFixed(3)));
+    }
+    console.log('PASS all 18 paired measurements and every loss linked to its own QNX captures.');
     await p.click('#qnx');await until(771043);
     await p.click('#back');await until(771217);
     assert.ok(await p.isHidden('#swap'));
