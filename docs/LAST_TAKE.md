@@ -6,7 +6,17 @@ Start quietly. Select **Signal** and listen at quarter speed. Each vertical posi
 
 These are recordings of a working controller and two QNX guests. The audio comes from a simulated café. The pictures are drawn from the guest output log. The mark for each command is the first output finish at or after the signal. An estimate can still be ready when the worker stops. A nearby change of route can have other causes.
 
-## Make a new one
+## Try a restart on one word
+
+On a [provisioned Mac](../BUILD.md), open [Live.command](../Live.command) and choose **A friend in a café** with **Face forward** off. Expand **Choose a word for the restart**, pick a word and press **Start and restart**. Only this button schedules a real restart. Opening the page, selecting a word or using the ordinary **Start listening** button leaves the worker alone.
+
+Keep the tab visible and the phone controls idle. Stop before the target to cancel. After the request goes out, stopping playback cannot take it back. In about nine seconds, listen from the chosen word and check the red mark against the shaded syllables. The marker can land outside the selected word. The replay starts up to 288 ms before the word when you press **Listen from**. The rest of the controls below work on the same take.
+
+This uses a [fixed, transcribed recording](../site/listen/crash/index.json). It never listens for your voice. The controller verifies the first 197 packets before it requests a restart, then checks the rest of the 8.4-second sentence against the original stereo samples. A changed source, conflicting command, missing log or unconfirmed replacement prevents a word match. The controller estimates the position from the two output ticks around the signal. Held ticks leave the input position unchanged. The word boundaries are approximate.
+
+The local summary distinguishes the worker change from the mixer selecting the main model again. It counts unique fallback packets until that first return and checks the 12 ms limit on all surrounding ticks, including holds. A completed main estimate can still be ready at the signal. The downloaded replay includes the guest signal and audio, starting 1.182 seconds into the source. Word choice and process IDs stay in the current tab. Use the [separate kernel experiment](WORDS.md) for thread-death timing.
+
+## Record a passage manually
 
 1. Start [Live.command](../Live.command) on a [provisioned Mac](../BUILD.md). To try the separate Arm build, use [Arm.command](../Arm.command). Choose **A friend in a café** or another of the six built-in 30-second scenes. Leave Face forward off.
 2. Start listening. Set the mix, then use **Restart main AI** or **Pause for 2 s**. Watch for confirmation. Record a second or two after the action. No command is required just to inspect a passage.
@@ -26,10 +36,11 @@ A saved replay includes checksums for accidental corruption. A checksum cannot e
 
 ```sh
 world/.venv/bin/python tests/phrase_trace.py
-world/.venv/bin/python tests/browser.py --only inspect_fixture
-world/.venv/bin/python tests/browser.py --guest --only inspect
+node tests/restart.cjs
+world/.venv/bin/python tests/browser.py --only inspect_fixture target_fixture
+world/.venv/bin/python tests/browser.py --guest --only inspect target
 make arm-test
 node tests/saved_takes.cjs --check
 ```
 
-The first two commands use constructed examples. The next two stop and restart a real QNX worker while Chrome is muted. The standard guest test checks the downloaded input and output against every binary packet received by the tab. Both tests reopen the saved file with the server out of the playback path and compare the exported CSV with the original. The test scripts use the [same scene recipe](evidence/field/scenes.csv). They run different control sequences, so these examples cannot compare speed or quality. Use the [four-boot trial](../models/c_infer/accelerate/RESULTS.md) for that question.
+The first three commands check the original sentence and constructed decision logs. The next two stop and restart a real QNX worker while Chrome is muted. The standard guest checks compare saved samples with the packets received by the tab. The word test records all eight offsets, including any misses, in the test folder. The manual and Arm tests also reopen the saved file with the server out of the playback path and compare the exported CSV with the original. The test scripts use the [same scene recipe](evidence/field/scenes.csv). They run different control sequences, so these examples cannot compare speed or quality. Use the [four-boot trial](../models/c_infer/accelerate/RESULTS.md) for that question.

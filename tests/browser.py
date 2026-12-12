@@ -17,8 +17,8 @@ from listening_room import Room
 
 STANDARD=('gallery','room','conversation','blind','questions','studio','carry','focus','guard','warnings','recordings','taps','priority','handoff','words',
           'device','front','turn','results','compute','archive','presets','offline','phone','loop','session')
-GUEST=('live','experience','monitor','loop_guest','inspect')
-EXTRA=('accessibility','engines','inspect_fixture')
+GUEST=('live','experience','monitor','loop_guest','inspect','target')
+EXTRA=('accessibility','engines','inspect_fixture','target_fixture')
 
 
 async def run(args):

@@ -309,7 +309,9 @@ class Stream:
                     result = await asyncio.wait_for(
                         self.take.collect(lambda: guest_stats(client, self.target)), 7
                     )
-                    await asyncio.wait_for(ws.send_json({"take": result}), 2)
+                    await asyncio.wait_for(
+                        ws.send_json({"take": result, "replacement": self.take.replacement}), 2
+                    )
                 except (IndexError, KeyError, TypeError, OverflowError, struct.error, ValueError,
                         OSError, ClientError, RuntimeError, asyncio.TimeoutError):
                     if not ws.closed:

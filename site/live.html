@@ -33,6 +33,7 @@
     <a class="localbtn" href="index.html#listen">Try the recordings</a> <a class="more" href="../BUILD.md">Set up your Mac ↗</a>
     <p><a href="loop.html">Use a phone to measure device delay ↗</a></p>
     <p>Inspect a saved restart without a guest. <a href="listen/takes/onnxruntime.html">Standard replay ↗</a> · <a href="listen/takes/neon-speech.html">Arm replay ↗</a></p>
+    <p><a href="trace.html#choose-word">Choose a recorded word ↗</a> or start <b>Live.command</b> to try a new restart from this page.</p>
   </div>
   <div id="app" hidden>
     <div id="offline-note" hidden>
@@ -97,6 +98,15 @@
               <p>QNX can also reduce background noise in front of you. This extra pass takes a few seconds before playback.</p>
             </div>
           </div>
+          <details id="challenge" hidden>
+            <summary>Choose a word for the restart</summary>
+            <p>Pick a word. Start the sentence and QNX will restart the main speech worker once. After about nine seconds, check where the signal landed. Start quietly.</p>
+            <fieldset id="word-choices">
+              <legend class="sr">Target word</legend>
+            </fieldset>
+            <button id="word-start" disabled>Start and restart on “sail”</button>
+            <p id="word-status" role="status">Keep this tab open. You can stop at any time.</p>
+          </details>
           <div class="monitor-top">
             <span id="lane">Standby</span>
             <span id="clock">00:00.0</span>
@@ -241,6 +251,7 @@
     </section>
     <div id="take-wrap" hidden>
       <div class="tk-head"><b>Last take</b><button id="take-erase" class="link">Erase take</button></div>
+      <div id="target-result" hidden></div>
       <div id="take"></div>
     </div>
     <details id="delay">
@@ -271,5 +282,5 @@
 <script src="listen/transport.js"></script><script src="listen/take.js"></script>
 <script src="listen/slow.js"></script><script src="listen/repeat.js"></script>
 <script src="listen/mix-link.js"></script><script src="listen/carry.js"></script>
-<script src="listen/ab.js"></script><script src="listen/live.js"></script>
+<script src="listen/ab.js"></script><script src="listen/restart.js"></script><script src="listen/live.js"></script>
 </body></html>

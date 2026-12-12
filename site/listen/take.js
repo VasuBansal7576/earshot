@@ -330,7 +330,13 @@ ${style}</style></head>
   }
   function display(root,info,buffers,level){
     const blocks=verify(info,buffers);
-    const view=mount(root,window.EarshotPlayer,info,buffers,blocks,level,false);
+    // Keep a handle for the word cue in the local UI. The standalone
+    // document uses the base player and contains no trial state or IDs.
+    let transport;
+    class LocalPlayer extends window.EarshotPlayer {
+      constructor(...args){ super(...args);transport=this }
+    }
+    const view=mount(root,LocalPlayer,info,buffers,blocks,level,false);
     const sheet=document.createElement('style');sheet.textContent=style;root.append(sheet);
     const link=root.querySelector('.tk-export a');
     let gone=false,url;
@@ -343,7 +349,12 @@ ${style}</style></head>
       link.parentNode.hidden=false;
       link.parentNode.textContent='Could not prepare the standalone file. The CSV is still available below.';
     });
-    return {gain:view.gain,clear(){
+    return {gain:view.gain,async playFrom(block){
+      if(gone||!Number.isInteger(block)||block<0||block>=blocks.length)return;
+      transport.pause();
+      transport.seek(block*.006);
+      await transport.play();
+    },clear(){
       gone=true;if(url)URL.revokeObjectURL(url);view.clear();
     }};
   }

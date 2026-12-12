@@ -86,6 +86,19 @@ def serialize(ticks):
 
 
 def controls():
+    start = dict(ai_pid=107, ai_ready_pid=107, action_serial=6, restarts=2)
+    end = dict(ai_pid=321, ai_ready_pid=321, action_serial=7, action_pid=107, action_ns=400, restarts=3)
+    killed = {"kind": "kill", "ns": 250}
+    assert pt.replacement(start, end, end, killed) == {"serial": 7, "old": 107, "new": 321}
+    assert pt.replacement(start, end, end, None) is None
+    assert pt.replacement(start, end, end, dict(killed, kind="pause")) is None
+    for field in end:
+        newer = dict(end, **{field: end[field] + 1})
+        assert pt.replacement(start, end, newer, killed) is None
+        if field != "action_ns":
+            assert pt.replacement(start, newer, newer, killed) is None
+    old = dict(end, ai_pid=107, ai_ready_pid=107)
+    assert pt.replacement(start, old, old, killed) is None
     assert pt.command(False)[pt.command(False).index("-p") + 1] == "2222"
     assert pt.command(True)[pt.command(True).index("-p") + 1] == "2233"
     refuse(pt.command, "2222")
@@ -214,6 +227,7 @@ async def routes():
                     payload = await ws.receive_json(timeout=3)
                     if cmd == "inspect 143":
                         assert payload["take"]["blocks"] == 143
+                        assert payload["replacement"] is None
                     else:
                         assert "error" in payload
                 await asyncio.wait_for(room.busy.acquire(), 1)

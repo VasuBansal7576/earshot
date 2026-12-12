@@ -89,6 +89,8 @@ test: contract
 	node tests/reserve.cjs --controls
 	node tests/focus_mix.cjs
 	node tests/repeat.cjs
+	node tests/ab.cjs
+	node tests/restart.cjs
 	node tests/loop_core.cjs
 	bash direction/build.sh host
 	node tests/front_core.cjs

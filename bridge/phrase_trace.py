@@ -119,6 +119,24 @@ def last_action(before, after, first, last):
     return result
 
 
+def replacement(before, after, newest, event):
+    """Attribute a single successful replacement. Keep process IDs out of the saved take."""
+    if not event or event["kind"] != "kill":
+        return None
+    fields = ("action_serial", "action_pid", "action_ns", "ai_pid", "ai_ready_pid", "restarts")
+    if any(number(after, key) != number(newest, key) for key in fields):
+        return None
+    old, new = number(before, "ai_pid"), number(after, "ai_pid")
+    if (
+        old <= 1 or old != number(before, "ai_ready_pid") or old != after["action_pid"]
+        or new <= 1 or new == old or new != after["ai_ready_pid"]
+        or after["action_serial"] != number(before, "action_serial") + 1
+        or after["restarts"] != number(before, "restarts") + 1
+    ):
+        return None
+    return {"serial": after["action_serial"], "old": old, "new": new}
+
+
 def notices():
     terms = (ROOT / "world/ASSETS.md").read_text()
     begin = terms.index("## 1. Speech")
@@ -134,6 +152,7 @@ class Take:
         self.peaks = deque(maxlen=CAPACITY + LAG)
         self.seen = 0
         self.end = None
+        self.replacement = None
 
     def append(self, seq, peak):
         check(seq == self.seen)
@@ -225,4 +244,6 @@ class Take:
         check(not newest["streaming"])
         for field in ("source_sessions", "blocks", "source_blocks", "trace_lost"):
             check(number(after, field) == number(newest, field))
-        return self.parse(after, lines)
+        result = self.parse(after, lines)
+        self.replacement = replacement(self.before, after, newest, result["event"])
+        return result

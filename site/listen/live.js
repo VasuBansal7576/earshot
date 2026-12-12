@@ -31,6 +31,30 @@
   const supported = () => !$('forward').checked &&
     ['talk_with_friend','cafe','kitchen','park','street','home_alone'].includes($('source').value);
   let inspection;
+  const aim = window.EarshotRestart;
+  let targetWord='sail';
+  for(const [word] of aim.words){
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=word;
+    b.setAttribute('aria-pressed',String(word===targetWord));
+    b.onclick=()=>{
+      if(session)return;
+      targetWord=word;
+      for(const item of $$('#word-choices button'))item.setAttribute('aria-pressed',String(item===b));
+      set('word-status','Keep this tab open. You can stop at any time.');
+      changeState();
+    };
+    $('word-choices').append(b);
+  }
+  if(location.hash==='#challenge')$('challenge').open=true;
+  const wordScene=()=>$('source').value===aim.source&&!$('forward').checked;
+  $('word-start').onclick=()=>{
+    if(session?.pick){stop('Word trial stopped.');return}
+    if(!wordScene()||session||document.hidden||$('start').disabled||!last)return;
+    const plan=aim.make(targetWord,last);
+    if(plan)start(plan);
+    else set('word-status','Wait for both workers to be ready, then try again.');
+  };
   const rows = [];
   $('app').hidden = false;
   $('offline').hidden = true;
@@ -116,7 +140,13 @@
       $('source').value==='readers'||$('forward').checked);
     $('start').disabled = reading || transferring || (!session && (!ready || !!last?.streaming || mic && !$('headphones').checked || file && !$('file').files.length));
     $('inspect-options').hidden=!supported();
-    $('inspect').disabled=!(session?.inspect && session.history?.count>=80) || !!trial;
+    const picking=!!session?.pick;
+    $('challenge').hidden=!wordScene()||!!session&&!picking;
+    $('word-start').disabled=!picking&&($('start').disabled||!window.crypto?.subtle);
+    $('word-choices').disabled=picking||reading;
+    $('word-start').classList.toggle('running',picking);
+    set('word-start',picking?'Stop this take':'Start and restart on “'+targetWord+'”');
+    $('inspect').disabled=picking||!(session?.inspect && session.history?.count>=80) || !!trial;
     $('source').disabled = !!session;
     for (const key of ['file','headphones','remember','adaptive','forward']) $(key).disabled = !!session;
     $('combined').disabled = !!session || !$('forward').checked;
@@ -130,9 +160,9 @@
       ' ms. Last phrase saves the latest guest return.');
     $('start').classList.toggle('running', !!session);
     set('start-label', session ? (session.count ? 'Stop' : 'Cancel') : mic ? 'Start microphone' : 'Start listening');
-    $('trials').disabled = !session?.count || !sim(session.source) || !!trial || !ready;
+    $('trials').disabled = picking || !session?.count || !sim(session.source) || !!trial || !ready;
     $('mixer').disabled = $('reset').disabled = !last || transferring;
-    $('rewind').disabled = !(session?.history?.count >= 80);
+    $('rewind').disabled = picking || !(session?.history?.count >= 80);
     $('offline-note').hidden = !!last;
     let label = !last ? 'Offline' : session?.count ? 'QNX live' : last.streaming ? 'Guest busy' : ready ? 'QNX ready' : 'Starting AI';
     if (session?.source === 'microphone' && session.stream) label = 'Microphone on';
@@ -209,6 +239,10 @@
       return;
     }
     if (t.kill && state.ai_ready_pid > 1 && state.ai_pid !== t.pid && state.ai_ready_pid === state.ai_pid) {
+      if(session?.pick && t.next===session.pick.serial && t.pid===session.pick.pid){
+        session.pick.confirmed=state.ai_pid;
+        set('word-status','Worker restarted. Finishing the sentence…');
+      }
       set('event','Confirmed restart · Worker ' + t.pid + ' → ' + state.ai_pid + '. ' +
         (state.src === 'BIG' ? 'Main model in use.' : 'Waiting for the main model to be selected.'));
       trial = null;
@@ -285,16 +319,19 @@
     send({t:'fit',profile:'normal'});
     send({t:'preset',name:'cafe'});
   };
-  for (const btn of $$('[data-test]')) btn.onclick = () => {
+  function requestFault(action) {
     if (!session?.count || !sim(session.source) || trial || !last.ai_ready_pid) return;
-    const t = trial = {next:last.action_serial+1, pid:last.ai_pid, kill:btn.dataset.test === 'kill_ai'};
-    send({t:'chaos',action:btn.dataset.test});
+    const t = trial = {next:last.action_serial+1, pid:last.ai_pid, kill:action === 'kill_ai'};
+    send({t:'chaos',action});
     set('event','Waiting for the guest…');
     clearTimeout(session.actionTimeout);
     session.actionTimeout = setTimeout(()=>{
       if (trial === t) { trial = null; set('event','No confirmed result. Check QNX.'); changeState() }
     }, 8000);
     changeState();
+  }
+  for (const btn of $$('[data-test]')) btn.onclick=()=>{
+    if(!session?.pick)requestFault(btn.dataset.test);
   };
 
   const bars = [new Float32Array(144),new Float32Array(144)];
@@ -360,6 +397,37 @@
   $('ab-qnx').onclick=()=>monitor(false);
   $('ab-room').onclick=()=>monitor(true);
 
+  function onWordBlock(s) {
+    const plan=s.pick;
+    if(document.hidden || !s.inspect || s.source!==aim.source || s.forward){
+      stop('Word trial needs the original scene and a working QNX decision log.');
+      return;
+    }
+    if(s.count===aim.prefix){
+      aim.matches(s.history.read()[0],0).then(ok=>{
+        if(session!==s)return;
+        if(!ok)stop('Different sentence. No restart was requested.');
+        else plan.checked=true;
+      }).catch(()=>{if(session===s)stop('Could not verify the first words.')});
+    }
+    if(s.count===plan.trigger){
+      if(trial||control?.readyState!==WebSocket.OPEN||!aim.authorize(plan,last)){
+        stop('Source or QNX state changed. No restart was requested.');
+        return;
+      }
+      requestFault('kill_ai');
+      set('word-status','Restart requested. Waiting for confirmation from QNX…');
+    }
+    if(s.count===aim.end){
+      if(trial||!plan.confirmed){
+        stop('Restart not confirmed in time. Check QNX before trying again.');
+        return;
+      }
+      inspectTake();
+      if(session===s)stop('Could not inspect the word. Check the connection.');
+    }
+  }
+
   function received(s, buffer) {
     if (buffer.byteLength !== 8 + 2*samples*4 ||
         new DataView(buffer).getUint32(0,true) !== s.count) {
@@ -386,18 +454,22 @@
       clearTimeout(s.timeout);
       display(s);
       changeState();
-      msg(s.source === 'microphone' ? 'Microphone active. Switch tabs or press Stop to end.' :
+      msg(s.pick ? 'One restart is scheduled for this take. Stop before the chosen word to cancel it.' :
+          s.source === 'microphone' ? 'Microphone active. Switch tabs or press Stop to end.' :
           s.combined ? 'QNX mixed speech in front with the original room. Use Last phrase to compare.' :
           s.forward ? 'QNX is mixing the forward estimate. Try the background slider, or use Last phrase to compare.' :
           s.source === 'readers' ? 'Switch readers without restarting the sentence. Estimates can be wrong.' :
           'Listening to the QNX return. Last phrase stops the session and lets you compare the last 8 seconds.');
     }
+    if(s.pick)onWordBlock(s);
   }
 
   function stop(reason, save=false) {
     const s = session;
     if (!s) return;
     session = trial = null;
+    if(s.pick)set('word-status',inspection?.pending?'Verifying the returned audio…':
+      (reason||'Take stopped.')+(s.pick.sent?' The restart request had already been sent.':''));
     clearTimeout(s.timeout);
     clearTimeout(s.limit);
     clearTimeout(s.actionTimeout);
@@ -432,20 +504,24 @@
     changeState();
   }
 
-  async function start() {
+  async function start(pick=null) {
     if (session || !last || $('start').disabled) return;
     const source = $('source').value;
+    if(pick&&(!wordScene()||document.hidden))return;
     const mic = source === 'microphone';
     if (mic && (!$('headphones').checked || document.hidden)) return;
     erase();
     const s = session = {
-      source, forward:$('forward').checked, before:last, missing:last.safety_missing, count:0, delay:0, peak:0,
+      source, pick, forward:$('forward').checked, before:last, missing:last.safety_missing, count:0, delay:0, peak:0,
       combined:$('forward').checked && $('combined').checked,
       level:[0,0], under:0, over:0,
       ab:mic ? null : new EarshotAB(),
       history:(!mic || $('remember').checked) ? new History() : null
     };
     set('event', sim(source) ? 'Choose a trial while the scene is running.' : 'Trials are disabled for personal audio.');
+    set('word-status',pick?'Aiming for “'+pick.label+'” in the café recording…':
+      'Keep this tab open. You can stop at any time.');
+    if(pick)set('event','This take will request one restart. Keep the phone controls idle.');
     bars.forEach(b=>b.fill(0));
     for (const key of ['count', 'shorts', 'restarts', 'gaps']) set(key, '0');
     set('clock','00:00.0');
@@ -633,6 +709,9 @@
       old.buffers.forEach(b=>b.fill(0));
     }
     $('take').replaceChildren();
+    $('target-result').replaceChildren();
+    $('target-result').hidden=true;
+    set('word-status','Keep this tab open. You can stop at any time.');
     $('take-wrap').hidden=true;
     set('inspect-state','');
   }
@@ -642,7 +721,50 @@
     changeState();
     $('start').focus();
   };
-  $('inspect').onclick=()=>{
+  async function describeRestart(item,plan,result,receipt){
+    const box=$('target-result');
+    let match;
+    try{
+      const sentence=item.buffers[0].subarray(0,(aim.line-aim.prefix)*samples);
+      if(await aim.matches(sentence,1))match=aim.measure(plan,result,receipt);
+    }catch{}
+    if(inspection!==item)return;
+    box.hidden=false;
+    box.classList.toggle('active-miss',!match?.inside);
+    if(!match){
+      box.textContent='The take is available. The source or restart did not match, so we cannot place it on a word.';
+      set('word-status','Take ready without a verified word match.');
+      return;
+    }
+    const copy=aim.description(plan,match);
+    const title=document.createElement('h2');
+    title.textContent=copy.window;title.tabIndex=-1;
+    const notes=document.createElement('details'),summary=document.createElement('summary');
+    summary.textContent='Check the timing and worker IDs';
+    const routes=document.createElement('p'),detail=document.createElement('p');
+    routes.textContent=copy.routes;
+    detail.textContent=copy.change+' '+copy.caveat;
+    notes.append(summary,detail);
+    const listen=document.createElement('button');
+    listen.type='button';
+    listen.textContent='Listen from “'+plan.label+'”';
+    listen.onclick=()=>{
+      if(inspection!==item)return;
+      const play=$('take').querySelector('.tk-play');
+      item.view.playFrom(Math.max(0,Math.floor(plan.start/6)-result.first-48)).catch(()=>{
+        if(inspection===item)set('inspect-state','Playback stopped. Check audio access and use Play below.');
+      });
+      play.scrollIntoView({block:'center'});
+      play.focus({preventScroll:true});
+    };
+    box.append(title);
+    aim.chart(box,plan,match,item.buffers[0],copy.span);
+    box.append(routes,listen,notes);
+    if(document.activeElement===$('take').querySelector('h2'))title.focus({preventScroll:true});
+    set('word-status',copy.window);
+  }
+  $('inspect').onclick=()=>{if(!session?.pick)inspectTake()};
+  function inspectTake(){
     const s=session;
     if(!supported()||!s?.inspect||s.history?.count<80||trial||s.socket?.readyState!==WebSocket.OPEN)return;
     const ws=s.socket, count=s.count;
@@ -653,7 +775,7 @@
     stop('Stopped to inspect the last part of this recording.');
     $('take-wrap').hidden=false;
     set('inspect-state','Checking the QNX log against the recording…');
-    function action(result){
+    function action(result,receipt){
       if(inspection!==item||!item.pending)return;
       clearTimeout(item.timeout);
       item.pending=false;
@@ -662,23 +784,25 @@
         if(result.scene!==s.source||result.engine!==engine||result.first+result.blocks!==count)
           throw Error('Guest did not return this take');
         item.view=window.EarshotTake.display($('take'),result,item.buffers,gain());
+        if(s.pick)describeRestart(item,s.pick,result,receipt);
         set('inspect-state','The replay is ready below. Inspect the log or save the take before starting over.');
         $('take-wrap').scrollIntoView({block:'start'});
         $('take').querySelector('h2').focus({preventScroll:true});
       }catch{
         discardTake();
+        if(s.pick)set('word-status','Could not verify the take. Check the QNX log.');
         set('inspect-state','Could not verify the entire take. Check the guest log and try a new recording.');
       }
       changeState();
     }
     ws.onmessage=({data})=>{
       if(typeof data!=='string')return;
-      try{action(JSON.parse(data).take)}catch{action()}
+      try{const report=JSON.parse(data);action(report.take,report.replacement)}catch{action()}
     };
     ws.onclose=ws.onerror=()=>action();
     item.timeout=setTimeout(()=>action(),11000);
     try{ws.send('inspect '+count)}catch{action()}
-  };
+  }
   $('source').onchange = sourceChanged;
   $('forward').onchange = () => {
     $('direction-note').hidden = !$('forward').checked;
@@ -719,6 +843,7 @@
 
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden && session?.source === 'microphone') stop('Microphone stopped because this tab was hidden.');
+    if (document.hidden && session?.pick) stop('Word trial stopped because the tab was hidden.');
   });
   window.addEventListener('pagehide',()=>{
     pageActive = false;
