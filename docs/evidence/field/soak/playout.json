@@ -1,0 +1,25 @@
+{
+  "method": "128 frames at 16 kHz, simulated AudioWorklet clock, one callback every 8 ms, no browser or hardware delay",
+  "full_recording": true,
+  "input_sha256": "4cc3eb805d6188284ae7e6c2ff60ba35068897c92151ed795513ea0e11e18f26",
+  "recorded": {
+    "exact": {
+      "blocks": 1000000,
+      "under": 95,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 34,
+      "rebuffer_ms": 2936,
+      "discarded_frames": 0
+    },
+    "adaptive": {
+      "blocks": 1000000,
+      "under": 34,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 57.75,
+      "rebuffer_ms": 1801.875,
+      "discarded_frames": 0
+    }
+  }
+}

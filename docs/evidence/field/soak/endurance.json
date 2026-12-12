@@ -1,0 +1,142 @@
+{
+  "blocks": 1000000,
+  "seq_errors": 0,
+  "peak": 0.5011872053146362,
+  "nonfinite": 0,
+  "zero_pcm": 0,
+  "counters": {
+    "restarts": 1000,
+    "silent_blocks": 0,
+    "tx_drops": 0,
+    "trace_lost": 0,
+    "miss_host": 152,
+    "miss_ai": 18206,
+    "late_ticks": 148,
+    "alarms": 230,
+    "safety_missing": 0,
+    "invalid_input": 0,
+    "source_blocks": 1000000,
+    "blocked_ticks": 0,
+    "protected_blocks": 403381,
+    "intervals_over_12ms": 152
+  },
+  "trial": "field",
+  "host_conditions": "Mixed use. Development, builds and browser checks on the Mac.",
+  "wfi_spin_us": 250,
+  "kills": 1000,
+  "hangs": 1000,
+  "request_to_new_ready_seconds": [
+    0.16580445796716958,
+    2.4747684735478797,
+    4.268350957892835
+  ],
+  "hold_requested_range": [
+    0.10506366693296998,
+    4.997483793798924
+  ],
+  "archive_errors": 0,
+  "host_delivery": {
+    "blocks": 1000000,
+    "timing_sha256": "4cc3eb805d6188284ae7e6c2ff60ba35068897c92151ed795513ea0e11e18f26",
+    "return_interval_p50_p99_max_ms": [
+      5.999416,
+      6.230042,
+      361.469042
+    ],
+    "over_12ms": 336,
+    "over_24ms": 41,
+    "over_48ms": 3,
+    "round_trip_p50_p99_max_ms": [
+      23.967459,
+      24.20775,
+      379.380417
+    ],
+    "sent_first_to_last_return_s": 6002.963954917,
+    "physical_playback": false
+  },
+  "malformed_guest_action_lines": 0,
+  "guest_action_log_sha256": "9d6711b09448aa1773bb723bfa2e47b70c09be1284f1de7eef69d33c28a0f07e",
+  "siren_requests": 60,
+  "preexisting_sirens": 23,
+  "siren_windows_active": 60,
+  "original_kills": 1000,
+  "original_hangs": 1000,
+  "retries": 0,
+  "verified_pauses": 1000,
+  "pause_seconds_p50_p99_max": [
+    2.4400485005,
+    4.94519619809,
+    4.997998625
+  ],
+  "guest_action_count": 3200,
+  "verified_actions": 2200,
+  "guest_kills_confirmed": 1000,
+  "interrupted_pauses": 0,
+  "unconfirmed_restart_polls": 0,
+  "trace_rows": 1000151,
+  "host_repeats": 151,
+  "ladder": {
+    "RAW": 18206,
+    "SMALL": 432886,
+    "BIG": 548908
+  },
+  "finish_interval_ms_p50_p99_max": [
+    5.999917,
+    6.187333,
+    47.679084
+  ],
+  "intervals_over_12ms": 152,
+  "kill_window_maxima_ms_p50_p99_max": [
+    6.0744375,
+    15.422239159999998,
+    27.143
+  ],
+  "kill_windows_over_12ms": 29,
+  "max_output_gap_blocks": 3,
+  "max_any_gap_blocks": 6,
+  "kill_pid_matches": 1000,
+  "actions": {
+    "kill": 1000,
+    "hang": 1000,
+    "loud_attack": 120,
+    "inject_siren": 60,
+    "cpu_storm": 20
+  },
+  "guest_action_failures": 0,
+  "alarm_active_blocks": 403381,
+  "monitor_unavailable_blocks": 0,
+  "source_intervals_over_12ms": 181,
+  "intervals_over_12ms_after_late_tick": 142,
+  "intervals_over_12ms_without_tick_stamp": 5,
+  "worst_output_work_us": 14574.625,
+  "segments": {
+    "trace.jsonl-19ce9cd55a14": "19ce9cd55a1462d9a21ffec9a5ec6bc9a2d2a155a19432a1757e985685b507c6",
+    "trace.jsonl-1af1d395fb7f": "1af1d395fb7f95afd012c38f061e48e06ee18c5ef46c01a04f534d09fe727f2e",
+    "trace.jsonl-27eb834308c3": "27eb834308c316caf5080066acabdda3d2b70c8c52e8e284babbaed1fddbff62",
+    "trace.jsonl-6228ab739f5e": "6228ab739f5eb29e24e021699a7668b4eefca81a4bec9514230d02f80a59b729",
+    "trace.jsonl-6cb2631be343": "6cb2631be343006f2390f67e836bdacfc903d71cb28f9d6fdf009dcf3f113ffa",
+    "trace.jsonl-7e32c2a1d958": "7e32c2a1d95839e3eeaff9396930143139c02239dae206e6aee9df4c4116cf8b",
+    "trace.jsonl-b5ec74374480": "b5ec74374480a0c26794aca05234ddfe04d93efe452a71a269520214fd8274f9",
+    "trace.jsonl-cc52781c9dca": "cc52781c9dca47a7a89178de1782c8ed2b09fdd8aa972e6ca689ac153f01ef4c",
+    "trace.jsonl-d95eff6413bc": "d95eff6413bc4ca567699288222e45959bb13a765e760ee5d8813172e8ba5e07",
+    "trace.jsonl-e73832dd67bd": "e73832dd67bd690cab8464a4de2c3d07e151da6a5a6ee3d53f7337c7488b8658",
+    "trace.jsonl-ea1d5e999f8f": "ea1d5e999f8fecd36e9a0a667628e7b991ee7c2a152d6952609811748dda8e62",
+    "trace.jsonl-ef61aca781f3": "ef61aca781f370af2110ecd5b209f8a226656b354627fdbd15b75f8115a0e15e",
+    "trace.jsonl-f5ac4a7867ec": "f5ac4a7867ecb5d5e3fad6ce1f3ab4e9ea2adc4421353e6793f736581fdf4447",
+    "trace.jsonl-fcca34e52dc2": "fcca34e52dc29e3c0c0cd838e2ae24007f798b68df79d162aa9737dbba37d5be"
+  },
+  "pcm": {
+    "reference": "talk_with_friend",
+    "source_loops": 200,
+    "reference_pcm_sha256": "dd3fd419f600042b4030cfde3e95ee149aafb80d1e045b0b8307ccd4696e4341",
+    "sent_pcm_sha256": "4956c13191827149805a1bf59d6acc321377856bbca65061e63c8fd03988840e",
+    "returned_pcm_sha256": "2ab8a3a8ab00cc03f108f0b43b39187197824e21ebd3804328e155c146f14b98",
+    "frames": 96000000,
+    "identical_input": true,
+    "all_zero": 0,
+    "unexpected_zero": 0,
+    "near_silence": 0,
+    "definition": "Input RMS above -60 dBFS and output RMS below -100 dBFS, per stereo block."
+  },
+  "wav_sha256": "3064e7665a878f892c3e2914d00d9641d3570a395f034f748e1df2d5e7aeba65"
+}
