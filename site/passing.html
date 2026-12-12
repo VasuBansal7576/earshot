@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Listen to the same conversations with and without a passing siren. Inspect what QNX actually played and compare 57 paired rooms.">
+<title>When the siren passes · Earshot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/passing.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+  <nav><a href="#pairs">All 57 pairs</a><a href="front.html#conversation">Speech in front ↗</a></nav>
+</header>
+<main>
+  <section class="hero" id="listen">
+    <div>
+      <span class="eyebrow">One room / Two recordings</span>
+      <h1>When the <em>siren</em> passes.</h1>
+      <p class="lede">Can you still follow the speaker when a siren goes by?</p>
+      <p>Switch recordings mid-sentence. In the second one we took out just the siren, then ran the same room through QNX again.</p>
+      <p class="note">Start quietly. The voices, room and microphone positions are the same in each pair. Recorded simulations only.</p>
+    </div>
+    <div id="deck" aria-busy="true">
+      <label class="micro" for="scene">Conversation</label>
+      <select id="scene" disabled><option>Preparing recordings…</option></select>
+      <div id="streets" role="group" aria-label="Passing siren">
+        <button data-scene="with" aria-pressed="true">With siren</button>
+        <button data-scene="without" aria-pressed="false">Without siren</button>
+      </div>
+      <div id="versions" role="group" aria-label="Processing">
+        <button data-mode="room" aria-pressed="false">Room</button>
+        <button data-mode="fit" aria-pressed="false">Fit</button>
+        <button data-mode="speech" aria-pressed="true">Speech</button>
+        <button data-mode="front" aria-pressed="false">Front</button>
+        <button data-mode="combined" aria-pressed="false">Both</button>
+      </div>
+      <p id="guide">Choose Speech, then try both filters together.</p>
+      <div id="routes">
+        <div class="route"><span>With</span><span id="with-strip" aria-hidden="true"></span><span id="with-span"></span></div>
+        <div class="route"><span>Without</span><span id="without-strip" aria-hidden="true"></span><span id="without-span"></span></div>
+      </div>
+      <p id="position">Orange marks where QNX brought back the room.</p>
+      <div id="actions">
+        <button class="primary" id="play" disabled>▶ Play</button>
+        <input type="range" id="seek" value="0" min="0" max="1000" aria-label="Playback position" disabled>
+        <span id="time">0.0 s</span>
+      </div>
+      <div class="row tail">
+        <label><input type="checkbox" id="compare">Alternate on repeat</label>
+        <a id="download" download>FLAC ↓</a>
+      </div>
+      <p id="error" role="status"></p>
+      <details>
+        <summary>Compare this pair’s scores and gains</summary>
+        <div id="values"></div>
+        <p>First number is HASPI with a moderate simulated loss. Then the gain for matched playback. Scoring used the original levels.</p>
+      </details>
+    </div>
+  </section>
+  <div class="under"><span>Each orange segment comes from that recording’s QNX log.</span><a href="recordings.html?clip=378257">Hear the ambulance the detector missed ↗</a></div>
+
+  <section id="pairs">
+    <div class="intro">
+      <span class="eyebrow">57 rooms / 570 scores</span>
+      <h2>When do two filters help?</h2>
+      <p>We compared speech alone with a forward filter followed by the same speech model. Each point shows one room. A positive difference means the selected filter earned a higher model score than speech alone.</p>
+    </div>
+    <div class="filters">
+      <label>Compare with speech
+        <select id="method"><option value="combined">Both filters</option><option value="front">Front alone</option></select>
+      </label>
+      <label>Rooms
+        <select id="group"><option value="all">All 57</option><option value="cafe">Café</option><option value="talk_with_friend">Friends</option></select>
+      </label>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="row key"><span>Without siren ↑</span><span>With siren →</span></div>
+        <svg id="plot" role="img" aria-label="Paired score differences" viewBox="0 0 410 350"></svg>
+        <div class="row choice">
+          <label for="point">Inspect a point</label>
+          <select id="point" disabled></select>
+        </div>
+        <div class="row" id="focus">
+          <p id="readout"></p>
+          <a href="#listen" id="hear" hidden>Listen ↑</a>
+        </div>
+      </div>
+      <div id="finding">
+        <p id="result"></p>
+        <div id="counts"></div>
+        <p id="delta"></p>
+        <p class="note" id="share"></p>
+      </div>
+    </div>
+    <details>
+      <summary>See all scores in this selection</summary>
+      <div id="table"></div>
+    </details>
+  </section>
+
+  <section id="opening" aria-labelledby="why-open">
+    <span class="eyebrow">Listen to a mistake</span>
+    <h2 id="why-open">What set it off?</h2>
+    <div class="grid">
+      <div>
+        <p id="open-question">A room can still trigger the warning path after the added siren is gone.</p>
+        <p>Remove a sound. Add it back. Can you find a smaller combination that the detector still calls a siren?</p>
+        <p class="note">The switches rerun the detector in your browser. The guest heard the full mix. The test keeps the same gains and leaves the small rounding error from subtracting the siren.</p>
+        <details id="open-answer" hidden>
+          <summary>Reveal what triggered it</summary>
+          <p id="open-result"></p>
+          <p class="note">These are six sources from one room. <a href="recordings.html#books">Try readings from 80 people ↗</a></p>
+        </details>
+        <p><a href="../direction/OPENINGS.md">Method ↗</a> · <a href="listen/openings.json" download>All combinations ↓</a></p>
+      </div>
+      <div id="open-lab">
+        <button id="open-get" class="primary" disabled>Load the separate sounds</button>
+        <div id="open-ready" hidden>
+          <div id="open-sources" role="group" aria-label="Keep these sounds"></div>
+          <div class="tools">
+            <button id="open-reset">All sounds</button><button id="open-clear">None</button>
+            <button id="open-few">Try a smallest set</button>
+          </div>
+          <div id="open-strip"><div id="open-bars"></div><input type="range" id="open-seek" min="0" max="6000" value="0" aria-label="Selected sounds playback time" disabled></div>
+          <div class="tools">
+            <button id="open-play" class="primary" disabled>▶ Play</button>
+            <label><input id="open-mute" type="checkbox"> Mute except warnings</label>
+          </div>
+        </div>
+        <p id="open-message" role="status">Six seconds · Start quietly.</p>
+        <p id="open-info"></p>
+      </div>
+    </div>
+  </section>
+  <section id="method-note">
+    <h2>What stayed the same?</h2>
+    <div class="grid">
+      <div>
+        <h3>The test</h3>
+        <p>Every café and conversation in our <a href="front.html#conversation">170-room study</a> had a generated passing siren. We subtracted its stereo recording and checked that adding it back restored every original sample. The QNX detector stayed on in both runs.</p>
+        <p>Room is the unprocessed mix. Fit uses the hearing profile without the speech estimates. The three filtering choices share the same hearing profile and gains.</p>
+      </div>
+      <div>
+        <h3>The limits</h3>
+        <p>Changing the recording affects both the detector and the filters. The two runs can also take different fallback paths. This comparison cannot isolate the effect of the detector.</p>
+        <p>The first café, first conversation and the best and worst changes for both filters without a siren supply the audio here. All ten recordings in a set have matched stereo RMS. The scores are estimates for a simulated listener.</p>
+      </div>
+    </div>
+    <div id="sources">
+      <a href="../direction/WITHOUT_SIREN_RESULTS.md">Findings ↗</a>
+      <a href="../direction/WITHOUT_SIREN.md">Protocol ↗</a>
+      <a href="../docs/evidence/field/without-siren/summary.json">Measurements ↗</a>
+      <a href="../docs/evidence/field/without-siren/paired.csv" download>57 pairs ↓</a>
+      <a href="../docs/evidence/field/without-siren/traces.zip" download>Playback logs ↓</a>
+      <a href="../docs/evidence/field/without-siren/captures.jsonl" download>228 new captures ↓</a>
+      <a href="../docs/evidence/field/without-siren/scores.csv" download>285 new scores ↓</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="index.html">Earshot</a>
+  <p>Readings from <a href="https://www.openslr.org/12/">LibriSpeech</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../world/ASSETS.md">All source credits ↗</a></p>
+</footer>
+<script src="listen/audio.js"></script>
+<script src="listen/transport.js"></script>
+<script src="listen/passing.js"></script>
+<script src="listen/openings.js"></script>
+</body>
+</html>

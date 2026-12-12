@@ -1,0 +1,2963 @@
+{
+  "frames": 95826,
+  "source": "f9866a89632be047ad4d0f33c3344ab4b6fa76cc78da66ce31848b82fd940204",
+  "traces": "364bbdf408ec669788cdefdf488f270765cffd8b734cdcc16509a543b9fcfb94",
+  "rooms": [
+    {
+      "scene": "scene_0030_cafe",
+      "id": 30,
+      "recipe": "cafe",
+      "why": [
+        "first"
+      ],
+      "with": {
+        "scores": {
+          "room": 0.7706830666723026,
+          "fit": 0.20445024102230422,
+          "speech": 0.30854941197521785,
+          "front": 0.37477477422700894,
+          "combined": 0.3707811435856327
+        },
+        "restored": {
+          "fit": 673,
+          "speech": 673,
+          "front": 673,
+          "combined": 673
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.9606190360603644,
+          "fit": 0.7660613948670768,
+          "speech": 0.8869878207021588,
+          "front": 0.9167159437449653,
+          "combined": 0.9297239522562197
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0035_talk_with_friend",
+      "id": 35,
+      "recipe": "talk_with_friend",
+      "why": [
+        "first"
+      ],
+      "with": {
+        "scores": {
+          "room": 0.37404311233367055,
+          "fit": 0.127140962111089,
+          "speech": 0.2630467148544079,
+          "front": 0.3317961197541136,
+          "combined": 0.2820834630156619
+        },
+        "restored": {
+          "fit": 702,
+          "speech": 702,
+          "front": 702,
+          "combined": 702
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.7077335628883706,
+          "fit": 0.6323495098508652,
+          "speech": 0.9321994972303799,
+          "front": 0.9092404851487839,
+          "combined": 0.8945951576196908
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0036_cafe",
+      "id": 36,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.11975628807838179,
+          "fit": 0.07411304149639177,
+          "speech": 0.35209725123656693,
+          "front": 0.34864941702262103,
+          "combined": 0.44510876223812307
+        },
+        "restored": {
+          "fit": 662,
+          "speech": 662,
+          "front": 662,
+          "combined": 662
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.45904970359513253,
+          "fit": 0.13667492341944829,
+          "speech": 0.6483179694275999,
+          "front": 0.6675155187376797,
+          "combined": 0.7077693705964914
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0041_talk_with_friend",
+      "id": 41,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.044002309234828764,
+          "fit": 0.03517357029011917,
+          "speech": 0.11435434013973104,
+          "front": 0.09558804004716823,
+          "combined": 0.07363675648839833
+        },
+        "restored": {
+          "fit": 717,
+          "speech": 717,
+          "front": 717,
+          "combined": 717
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.1470729016387765,
+          "fit": 0.12219832530504225,
+          "speech": 0.9181708033607723,
+          "front": 0.8370822359565605,
+          "combined": 0.8566631543279646
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0042_cafe",
+      "id": 42,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.29617039432522985,
+          "fit": 0.2829877706999678,
+          "speech": 0.3977419340920066,
+          "front": 0.47339245253532614,
+          "combined": 0.3721487173265393
+        },
+        "restored": {
+          "fit": 677,
+          "speech": 677,
+          "front": 677,
+          "combined": 677
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.9318066434319914,
+          "fit": 0.9199395982220145,
+          "speech": 0.9872489596333809,
+          "front": 0.9850025969458905,
+          "combined": 0.9846667235423843
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0047_talk_with_friend",
+      "id": 47,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.42716515514385395,
+          "fit": 0.3223535621976353,
+          "speech": 0.46165834540746475,
+          "front": 0.44028511837088424,
+          "combined": 0.40332033456888877
+        },
+        "restored": {
+          "fit": 738,
+          "speech": 738,
+          "front": 738,
+          "combined": 738
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.2332954743079877,
+          "fit": 0.08782553839194764,
+          "speech": 0.9123574766083458,
+          "front": 0.7295255572104989,
+          "combined": 0.8241152949398183
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0048_cafe",
+      "id": 48,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.03176898872065002,
+          "fit": 0.012428879849946645,
+          "speech": 0.012010621728447208,
+          "front": 0.014689848707836323,
+          "combined": 0.014558215497804325
+        },
+        "restored": {
+          "fit": 730,
+          "speech": 730,
+          "front": 730,
+          "combined": 730
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5707649728674136,
+          "fit": 0.10847959432926736,
+          "speech": 0.8065204804143099,
+          "front": 0.9265381845775642,
+          "combined": 0.9307761612122971
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0053_talk_with_friend",
+      "id": 53,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.6243002833266152,
+          "fit": 0.5254140327491897,
+          "speech": 0.5753114591778842,
+          "front": 0.6032978026634529,
+          "combined": 0.6145330343322142
+        },
+        "restored": {
+          "fit": 717,
+          "speech": 717,
+          "front": 717,
+          "combined": 717
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.749139364828899,
+          "fit": 0.734916754968748,
+          "speech": 0.9497730517436196,
+          "front": 0.946438713583372,
+          "combined": 0.9577576419843048
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0054_cafe",
+      "id": 54,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.3609424011163379,
+          "fit": 0.2542658204851193,
+          "speech": 0.23021049867127547,
+          "front": 0.20384749914533173,
+          "combined": 0.21200151018638425
+        },
+        "restored": {
+          "fit": 785,
+          "speech": 785,
+          "front": 785,
+          "combined": 785
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.8680568956366878,
+          "fit": 0.35596396928535046,
+          "speech": 0.9268768837550112,
+          "front": 0.9320362318651313,
+          "combined": 0.9178927630488155
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0059_talk_with_friend",
+      "id": 59,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.042628718784423564,
+          "fit": 0.034763387693054607,
+          "speech": 0.045085140108724976,
+          "front": 0.047195005114384334,
+          "combined": 0.03255599254290623
+        },
+        "restored": {
+          "fit": 708,
+          "speech": 708,
+          "front": 708,
+          "combined": 708
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.4852298327273463,
+          "fit": 0.5589550319787118,
+          "speech": 0.9564876655546507,
+          "front": 0.9538569805806432,
+          "combined": 0.9572747961386112
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0060_cafe",
+      "id": 60,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.15180654626228363,
+          "fit": 0.08016959350429007,
+          "speech": 0.1102451478858748,
+          "front": 0.08985209880655373,
+          "combined": 0.09024120488622968
+        },
+        "restored": {
+          "fit": 778,
+          "speech": 778,
+          "front": 778,
+          "combined": 778
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5524879143593491,
+          "fit": 0.49627102937662376,
+          "speech": 0.9547707562114177,
+          "front": 0.9279418853529563,
+          "combined": 0.9287628470725215
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0065_talk_with_friend",
+      "id": 65,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.18829600390095733,
+          "fit": 0.07726161683521342,
+          "speech": 0.11948634080215235,
+          "front": 0.0948077403247492,
+          "combined": 0.08642144464018595
+        },
+        "restored": {
+          "fit": 745,
+          "speech": 745,
+          "front": 745,
+          "combined": 745
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5647933557652278,
+          "fit": 0.387413555576863,
+          "speech": 0.9263560947712546,
+          "front": 0.9424300786547714,
+          "combined": 0.942649155335642
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0066_cafe",
+      "id": 66,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.0650493939829304,
+          "fit": 0.07512782123145219,
+          "speech": 0.46577810194600355,
+          "front": 0.6275575628767676,
+          "combined": 0.45689898387727285
+        },
+        "restored": {
+          "fit": 617,
+          "speech": 617,
+          "front": 617,
+          "combined": 617
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.10799354463923183,
+          "fit": 0.09470501052310384,
+          "speech": 0.6298494109024043,
+          "front": 0.5901593427601464,
+          "combined": 0.5620138345658151
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0071_talk_with_friend",
+      "id": 71,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.18858590708498713,
+          "fit": 0.09765235686149198,
+          "speech": 0.16061578402405488,
+          "front": 0.09225290447836915,
+          "combined": 0.14126341640520323
+        },
+        "restored": {
+          "fit": 831,
+          "speech": 831,
+          "front": 831,
+          "combined": 831
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.795963733058899,
+          "fit": 0.7762770965845568,
+          "speech": 0.944777178130035,
+          "front": 0.9332665332282171,
+          "combined": 0.9475805298859548
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0072_cafe",
+      "id": 72,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.12754860683635766,
+          "fit": 0.1056344036791167,
+          "speech": 0.19429023863548625,
+          "front": 0.18105861603374504,
+          "combined": 0.18490276457173252
+        },
+        "restored": {
+          "fit": 681,
+          "speech": 681,
+          "front": 681,
+          "combined": 681
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.7754101459483727,
+          "fit": 0.46928458321668576,
+          "speech": 0.9023372151670518,
+          "front": 0.8522314898048932,
+          "combined": 0.8037907436370818
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0077_talk_with_friend",
+      "id": 77,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.5657445239576154,
+          "fit": 0.4403443786129976,
+          "speech": 0.5477489299869186,
+          "front": 0.5767851447633957,
+          "combined": 0.5189227739026492
+        },
+        "restored": {
+          "fit": 701,
+          "speech": 701,
+          "front": 701,
+          "combined": 701
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6731386736490006,
+          "fit": 0.6773208064159865,
+          "speech": 0.8920195443635635,
+          "front": 0.9268291877165578,
+          "combined": 0.9152122259185541
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0078_cafe",
+      "id": 78,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.04795219560119848,
+          "fit": 0.04835731077044547,
+          "speech": 0.04348524676350701,
+          "front": 0.044799520445558336,
+          "combined": 0.04322298663979778
+        },
+        "restored": {
+          "fit": 894,
+          "speech": 894,
+          "front": 894,
+          "combined": 894
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.12503548771292913,
+          "fit": 0.3440682129818093,
+          "speech": 0.8396945152487778,
+          "front": 0.8556514084443154,
+          "combined": 0.810193171202814
+        },
+        "restored": {
+          "fit": 340,
+          "speech": 340,
+          "front": 340,
+          "combined": 340
+        }
+      }
+    },
+    {
+      "scene": "scene_0083_talk_with_friend",
+      "id": 83,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.09535508961447221,
+          "fit": 0.08347551413956993,
+          "speech": 0.1283445744890862,
+          "front": 0.10557007096950861,
+          "combined": 0.12232177164941281
+        },
+        "restored": {
+          "fit": 749,
+          "speech": 749,
+          "front": 749,
+          "combined": 749
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5310997162700949,
+          "fit": 0.48088986014157553,
+          "speech": 0.7161008391762668,
+          "front": 0.6685079711891742,
+          "combined": 0.7345482755037628
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0084_cafe",
+      "id": 84,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.4100614181621753,
+          "fit": 0.16680126399665607,
+          "speech": 0.22418701047599782,
+          "front": 0.22504822921433895,
+          "combined": 0.1785894353887704
+        },
+        "restored": {
+          "fit": 724,
+          "speech": 724,
+          "front": 724,
+          "combined": 724
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.8495409824546057,
+          "fit": 0.8197440684978952,
+          "speech": 0.9578408571552206,
+          "front": 0.9558761733958926,
+          "combined": 0.9420261712370717
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0089_talk_with_friend",
+      "id": 89,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.3314394719270635,
+          "fit": 0.24196597946536766,
+          "speech": 0.3748820642041219,
+          "front": 0.4757884340419264,
+          "combined": 0.3391182450220706
+        },
+        "restored": {
+          "fit": 781,
+          "speech": 781,
+          "front": 781,
+          "combined": 781
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5344144506243711,
+          "fit": 0.6136289479892928,
+          "speech": 0.736384012661062,
+          "front": 0.899296234984196,
+          "combined": 0.8271978322516554
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0090_cafe",
+      "id": 90,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.5139077548432287,
+          "fit": 0.37535503537115555,
+          "speech": 0.3904113486674665,
+          "front": 0.4252378265289941,
+          "combined": 0.4044030837077719
+        },
+        "restored": {
+          "fit": 766,
+          "speech": 766,
+          "front": 766,
+          "combined": 766
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.37743402834640366,
+          "fit": 0.3768597176312868,
+          "speech": 0.9005579703119695,
+          "front": 0.8066077541966299,
+          "combined": 0.9030523644440187
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0095_talk_with_friend",
+      "id": 95,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.32505444815691026,
+          "fit": 0.07955523986033927,
+          "speech": 0.21181826979954843,
+          "front": 0.22857326096269387,
+          "combined": 0.19929028652997166
+        },
+        "restored": {
+          "fit": 765,
+          "speech": 765,
+          "front": 765,
+          "combined": 765
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6587340444392678,
+          "fit": 0.24909872475102549,
+          "speech": 0.8015211182399318,
+          "front": 0.730848174291675,
+          "combined": 0.8250348126385008
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0096_cafe",
+      "id": 96,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.24147234097441117,
+          "fit": 0.18183384104824157,
+          "speech": 0.32249468420042476,
+          "front": 0.29993217585865634,
+          "combined": 0.3219530097063854
+        },
+        "restored": {
+          "fit": 701,
+          "speech": 701,
+          "front": 701,
+          "combined": 701
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.7470772869955565,
+          "fit": 0.6401340022138785,
+          "speech": 0.9369887806253879,
+          "front": 0.9159170636228082,
+          "combined": 0.9413803326111845
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0101_talk_with_friend",
+      "id": 101,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.19239461619872886,
+          "fit": 0.16682544176453906,
+          "speech": 0.14903785664674601,
+          "front": 0.16731389951387207,
+          "combined": 0.15183699370170364
+        },
+        "restored": {
+          "fit": 657,
+          "speech": 657,
+          "front": 657,
+          "combined": 657
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.36083628876354557,
+          "fit": 0.5465584024137208,
+          "speech": 0.6306479645527742,
+          "front": 0.6210461546806294,
+          "combined": 0.5887947526885289
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0102_cafe",
+      "id": 102,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.0866032079745855,
+          "fit": 0.06809514625509393,
+          "speech": 0.13109925398079575,
+          "front": 0.13438605071764262,
+          "combined": 0.11021085376100187
+        },
+        "restored": {
+          "fit": 670,
+          "speech": 670,
+          "front": 670,
+          "combined": 670
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6468935538172484,
+          "fit": 0.35115960852035843,
+          "speech": 0.9716783970569033,
+          "front": 0.9593640179975301,
+          "combined": 0.9447901870625917
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0107_talk_with_friend",
+      "id": 107,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.29183336648180386,
+          "fit": 0.16316218380500894,
+          "speech": 0.2891702388463246,
+          "front": 0.27242654955386164,
+          "combined": 0.29772715612719836
+        },
+        "restored": {
+          "fit": 733,
+          "speech": 733,
+          "front": 733,
+          "combined": 733
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.9153963202340996,
+          "fit": 0.8719172409778961,
+          "speech": 0.9803741645000561,
+          "front": 0.9787286948407671,
+          "combined": 0.9792426414769396
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0108_cafe",
+      "id": 108,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.3998685091323391,
+          "fit": 0.1735328054532922,
+          "speech": 0.21144400630192306,
+          "front": 0.1897657118773604,
+          "combined": 0.19654090425534756
+        },
+        "restored": {
+          "fit": 669,
+          "speech": 669,
+          "front": 669,
+          "combined": 669
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.8322721860135569,
+          "fit": 0.5988353265684028,
+          "speech": 0.9551103507275446,
+          "front": 0.9779976770628627,
+          "combined": 0.9714097177916675
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0113_talk_with_friend",
+      "id": 113,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.38474501420805945,
+          "fit": 0.2721351620374656,
+          "speech": 0.33330593603072123,
+          "front": 0.4446967231440123,
+          "combined": 0.43180794379980464
+        },
+        "restored": {
+          "fit": 741,
+          "speech": 741,
+          "front": 741,
+          "combined": 741
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6194285643883688,
+          "fit": 0.43185433540702245,
+          "speech": 0.836362771662197,
+          "front": 0.8285661523626872,
+          "combined": 0.8152252780964921
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0114_cafe",
+      "id": 114,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.5635342512647685,
+          "fit": 0.4951758053492412,
+          "speech": 0.6772328164591798,
+          "front": 0.7268896653482183,
+          "combined": 0.6706428063565575
+        },
+        "restored": {
+          "fit": 645,
+          "speech": 645,
+          "front": 645,
+          "combined": 645
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.7402651137141717,
+          "fit": 0.7271041923737098,
+          "speech": 0.9772142804455307,
+          "front": 0.9547756727044572,
+          "combined": 0.9557929846501307
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0119_talk_with_friend",
+      "id": 119,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.26941114325733595,
+          "fit": 0.07644368540959594,
+          "speech": 0.0661399072153706,
+          "front": 0.10799803379621457,
+          "combined": 0.06995939049868544
+        },
+        "restored": {
+          "fit": 777,
+          "speech": 777,
+          "front": 777,
+          "combined": 777
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6314237649340885,
+          "fit": 0.571586616572244,
+          "speech": 0.7027711447300161,
+          "front": 0.764049098391228,
+          "combined": 0.7268610601317
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0120_cafe",
+      "id": 120,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.40207215082321524,
+          "fit": 0.1946507675869084,
+          "speech": 0.35399963790345745,
+          "front": 0.34866840083613254,
+          "combined": 0.3025892531436648
+        },
+        "restored": {
+          "fit": 721,
+          "speech": 721,
+          "front": 721,
+          "combined": 721
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5228138345208445,
+          "fit": 0.5556295629620055,
+          "speech": 0.7268727942573238,
+          "front": 0.7229273658493728,
+          "combined": 0.7223847870070853
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0125_talk_with_friend",
+      "id": 125,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.348934996150664,
+          "fit": 0.20523688664340536,
+          "speech": 0.37201676490739377,
+          "front": 0.331180810790059,
+          "combined": 0.335042978512746
+        },
+        "restored": {
+          "fit": 705,
+          "speech": 705,
+          "front": 705,
+          "combined": 705
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6969327625776837,
+          "fit": 0.7004030981870045,
+          "speech": 0.9043120898191948,
+          "front": 0.9125739011141698,
+          "combined": 0.9134487303173698
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0126_cafe",
+      "id": 126,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.15555116173673253,
+          "fit": 0.13824128197668803,
+          "speech": 0.1890999357161939,
+          "front": 0.15525972559559556,
+          "combined": 0.1523665175925003
+        },
+        "restored": {
+          "fit": 805,
+          "speech": 805,
+          "front": 805,
+          "combined": 805
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.4445612508360324,
+          "fit": 0.3361891605911653,
+          "speech": 0.7970960367955792,
+          "front": 0.8379596886012062,
+          "combined": 0.7904462215214917
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0131_talk_with_friend",
+      "id": 131,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.020798611699129436,
+          "fit": 0.01409564942160111,
+          "speech": 0.020920033773855852,
+          "front": 0.014502605156706021,
+          "combined": 0.019722023291413565
+        },
+        "restored": {
+          "fit": 787,
+          "speech": 787,
+          "front": 787,
+          "combined": 787
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.1323414205477569,
+          "fit": 0.09512419820946999,
+          "speech": 0.36882926412425404,
+          "front": 0.2096099195503012,
+          "combined": 0.3811145260312437
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0132_cafe",
+      "id": 132,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.040324173256061406,
+          "fit": 0.02786890660745265,
+          "speech": 0.03846302572331693,
+          "front": 0.03774497891156775,
+          "combined": 0.03211499982728534
+        },
+        "restored": {
+          "fit": 769,
+          "speech": 769,
+          "front": 769,
+          "combined": 769
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.23727994399406635,
+          "fit": 0.1683232905394986,
+          "speech": 0.8444847127703579,
+          "front": 0.7039772055826248,
+          "combined": 0.7386591373344099
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0137_talk_with_friend",
+      "id": 137,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.4725117578343342,
+          "fit": 0.49592835874427627,
+          "speech": 0.4795170253394821,
+          "front": 0.4914577904699235,
+          "combined": 0.4710354889594135
+        },
+        "restored": {
+          "fit": 725,
+          "speech": 725,
+          "front": 725,
+          "combined": 725
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6396153453602287,
+          "fit": 0.6454185699787448,
+          "speech": 0.779031474425468,
+          "front": 0.7594896233974407,
+          "combined": 0.782523659038686
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0138_cafe",
+      "id": 138,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.6207018471561514,
+          "fit": 0.46234970851894414,
+          "speech": 0.42460014460843803,
+          "front": 0.5089580143563637,
+          "combined": 0.47367979540418387
+        },
+        "restored": {
+          "fit": 743,
+          "speech": 743,
+          "front": 743,
+          "combined": 743
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.7231768556463029,
+          "fit": 0.7050936626622633,
+          "speech": 0.906964182256804,
+          "front": 0.9401905968019156,
+          "combined": 0.9546235807432036
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0143_talk_with_friend",
+      "id": 143,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.05456494183815961,
+          "fit": 0.03018426105729135,
+          "speech": 0.028314098525043917,
+          "front": 0.028846012354936966,
+          "combined": 0.030207642783349895
+        },
+        "restored": {
+          "fit": 799,
+          "speech": 799,
+          "front": 799,
+          "combined": 799
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.45015078863040037,
+          "fit": 0.4315280850889034,
+          "speech": 0.6078371642719349,
+          "front": 0.6713829355907641,
+          "combined": 0.6447149420427903
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0144_cafe",
+      "id": 144,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.11670683681800412,
+          "fit": 0.05678547691789428,
+          "speech": 0.2352273317456127,
+          "front": 0.21774628358295464,
+          "combined": 0.2111258801982929
+        },
+        "restored": {
+          "fit": 661,
+          "speech": 661,
+          "front": 661,
+          "combined": 661
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.8948617882089978,
+          "fit": 0.8071421937531493,
+          "speech": 0.997146511980417,
+          "front": 0.9942654419951399,
+          "combined": 0.9950841641151362
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0149_talk_with_friend",
+      "id": 149,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.7103822505357332,
+          "fit": 0.6401578424863265,
+          "speech": 0.6542625826740334,
+          "front": 0.6339593224295939,
+          "combined": 0.6365715290578393
+        },
+        "restored": {
+          "fit": 717,
+          "speech": 717,
+          "front": 717,
+          "combined": 717
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.8613370958160427,
+          "fit": 0.7916450685909595,
+          "speech": 0.976034225095479,
+          "front": 0.9710169522813109,
+          "combined": 0.9758863262420651
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0150_cafe",
+      "id": 150,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.2198750429400027,
+          "fit": 0.07729846741554898,
+          "speech": 0.1118539081150486,
+          "front": 0.1471789286343576,
+          "combined": 0.1311278247514016
+        },
+        "restored": {
+          "fit": 772,
+          "speech": 772,
+          "front": 772,
+          "combined": 772
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.817173369314303,
+          "fit": 0.8428643971712856,
+          "speech": 0.9477657028991227,
+          "front": 0.9863987891537229,
+          "combined": 0.9791578846607978
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0155_talk_with_friend",
+      "id": 155,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.3441949681595767,
+          "fit": 0.16021614090182043,
+          "speech": 0.26191190588926105,
+          "front": 0.22407219436894296,
+          "combined": 0.22647433837398762
+        },
+        "restored": {
+          "fit": 785,
+          "speech": 785,
+          "front": 785,
+          "combined": 785
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6372502295591664,
+          "fit": 0.5786722007244977,
+          "speech": 0.963605832917884,
+          "front": 0.9580202250577586,
+          "combined": 0.970281750099267
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0156_cafe",
+      "id": 156,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.1881390998233341,
+          "fit": 0.06701237778925241,
+          "speech": 0.13598982487931802,
+          "front": 0.06773610521627244,
+          "combined": 0.14232201527015825
+        },
+        "restored": {
+          "fit": 705,
+          "speech": 705,
+          "front": 705,
+          "combined": 705
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.4113290169983677,
+          "fit": 0.20512847479783136,
+          "speech": 0.8126061176526249,
+          "front": 0.7046518730909525,
+          "combined": 0.8139995145044043
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0161_talk_with_friend",
+      "id": 161,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.08625104297634753,
+          "fit": 0.14098740090398731,
+          "speech": 0.06382294858276562,
+          "front": 0.09159189798258537,
+          "combined": 0.09129597827231266
+        },
+        "restored": {
+          "fit": 753,
+          "speech": 753,
+          "front": 753,
+          "combined": 753
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.47430745460645246,
+          "fit": 0.45374088253754785,
+          "speech": 0.8094089573884519,
+          "front": 0.8323709335855659,
+          "combined": 0.8551787845047844
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0162_cafe",
+      "id": 162,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.09579857024727816,
+          "fit": 0.11117512528863852,
+          "speech": 0.2446238229208891,
+          "front": 0.26067912542714267,
+          "combined": 0.30075423457372313
+        },
+        "restored": {
+          "fit": 670,
+          "speech": 670,
+          "front": 670,
+          "combined": 670
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5586197903135695,
+          "fit": 0.5432050966590366,
+          "speech": 0.9324817242908848,
+          "front": 0.7972070467936984,
+          "combined": 0.8810929671112725
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0167_talk_with_friend",
+      "id": 167,
+      "recipe": "talk_with_friend",
+      "why": [
+        "lowest"
+      ],
+      "with": {
+        "scores": {
+          "room": 0.04930896599818837,
+          "fit": 0.029921725943036957,
+          "speech": 0.0395168228333219,
+          "front": 0.036084640230399305,
+          "combined": 0.04001715922988309
+        },
+        "restored": {
+          "fit": 721,
+          "speech": 721,
+          "front": 721,
+          "combined": 721
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.18089474808167955,
+          "fit": 0.17271568297934212,
+          "speech": 0.47619894187111195,
+          "front": 0.2660399464996886,
+          "combined": 0.32016755678144965
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0168_cafe",
+      "id": 168,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.038243823658066216,
+          "fit": 0.029764704155412217,
+          "speech": 0.022852586911305987,
+          "front": 0.03379122581072379,
+          "combined": 0.03370172964818663
+        },
+        "restored": {
+          "fit": 696,
+          "speech": 696,
+          "front": 696,
+          "combined": 696
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.17479205587449123,
+          "fit": 0.28118769369799324,
+          "speech": 0.6315689005323346,
+          "front": 0.7327963601145192,
+          "combined": 0.6967938827873977
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0173_talk_with_friend",
+      "id": 173,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.19529336573935552,
+          "fit": 0.09723853216248797,
+          "speech": 0.09487430029868478,
+          "front": 0.11649272305160412,
+          "combined": 0.0837991116040894
+        },
+        "restored": {
+          "fit": 777,
+          "speech": 777,
+          "front": 777,
+          "combined": 777
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6999381428961696,
+          "fit": 0.5461122287296721,
+          "speech": 0.9704187601042029,
+          "front": 0.9646246899826026,
+          "combined": 0.9550472636612531
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0174_cafe",
+      "id": 174,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.6462532377457952,
+          "fit": 0.554157537192488,
+          "speech": 0.6140807558009945,
+          "front": 0.6208774628826053,
+          "combined": 0.5761645900144744
+        },
+        "restored": {
+          "fit": 698,
+          "speech": 698,
+          "front": 698,
+          "combined": 698
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.8926054970323728,
+          "fit": 0.8163311495332289,
+          "speech": 0.9025359549490038,
+          "front": 0.9200162078666855,
+          "combined": 0.9116642613891353
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0179_talk_with_friend",
+      "id": 179,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.4178942472716622,
+          "fit": 0.4546975127558785,
+          "speech": 0.5114346021174881,
+          "front": 0.4584616038839711,
+          "combined": 0.4884104664626828
+        },
+        "restored": {
+          "fit": 776,
+          "speech": 776,
+          "front": 776,
+          "combined": 776
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5506629836444901,
+          "fit": 0.5315267452794014,
+          "speech": 0.7505865833385399,
+          "front": 0.816925982707085,
+          "combined": 0.8514840321753373
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0180_cafe",
+      "id": 180,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.22514050514283548,
+          "fit": 0.22751812211251776,
+          "speech": 0.21300333915467967,
+          "front": 0.2532961722834596,
+          "combined": 0.24218282953807396
+        },
+        "restored": {
+          "fit": 797,
+          "speech": 797,
+          "front": 797,
+          "combined": 797
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.6634184144249984,
+          "fit": 0.535417003708348,
+          "speech": 0.773919564970173,
+          "front": 0.7472358318227609,
+          "combined": 0.8518186464175308
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0185_talk_with_friend",
+      "id": 185,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.21125161653654806,
+          "fit": 0.11641197433246261,
+          "speech": 0.16200450206557018,
+          "front": 0.11650704621429671,
+          "combined": 0.14035265099375133
+        },
+        "restored": {
+          "fit": 741,
+          "speech": 741,
+          "front": 741,
+          "combined": 741
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.31310889759766974,
+          "fit": 0.17189016664364962,
+          "speech": 0.9338534022329646,
+          "front": 0.7749264602239598,
+          "combined": 0.8192556288389228
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0186_cafe",
+      "id": 186,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.11645085271715559,
+          "fit": 0.06998627066730606,
+          "speech": 0.11982366404947978,
+          "front": 0.07423310225554379,
+          "combined": 0.09865141153854932
+        },
+        "restored": {
+          "fit": 788,
+          "speech": 788,
+          "front": 788,
+          "combined": 788
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5844335584439617,
+          "fit": 0.5992337550950538,
+          "speech": 0.8021542388001855,
+          "front": 0.7732652422871191,
+          "combined": 0.7833743930787128
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0191_talk_with_friend",
+      "id": 191,
+      "recipe": "talk_with_friend",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.33866822175681394,
+          "fit": 0.2394865139031882,
+          "speech": 0.3085908578340895,
+          "front": 0.4650658967103233,
+          "combined": 0.3834368447906417
+        },
+        "restored": {
+          "fit": 669,
+          "speech": 669,
+          "front": 669,
+          "combined": 669
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.44053735885818446,
+          "fit": 0.4434641630325042,
+          "speech": 0.8504764122399368,
+          "front": 0.801326382419767,
+          "combined": 0.7982768254025016
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0192_cafe",
+      "id": 192,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.4890497987932499,
+          "fit": 0.559882226454553,
+          "speech": 0.36676458495024006,
+          "front": 0.5494057230329535,
+          "combined": 0.4271051757046358
+        },
+        "restored": {
+          "fit": 817,
+          "speech": 817,
+          "front": 817,
+          "combined": 817
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.9173025008441924,
+          "fit": 0.6552592434057286,
+          "speech": 0.9829110739378394,
+          "front": 0.9778493053596707,
+          "combined": 0.964425382677796
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0197_talk_with_friend",
+      "id": 197,
+      "recipe": "talk_with_friend",
+      "why": [
+        "highest"
+      ],
+      "with": {
+        "scores": {
+          "room": 0.19459960030789514,
+          "fit": 0.12960899954533972,
+          "speech": 0.12713531687220705,
+          "front": 0.14969061105858195,
+          "combined": 0.14601864168258444
+        },
+        "restored": {
+          "fit": 757,
+          "speech": 757,
+          "front": 757,
+          "combined": 757
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5073291611946524,
+          "fit": 0.7214855091513619,
+          "speech": 0.6840795894576687,
+          "front": 0.8311451748241925,
+          "combined": 0.834417652134001
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    },
+    {
+      "scene": "scene_0198_cafe",
+      "id": 198,
+      "recipe": "cafe",
+      "why": [],
+      "with": {
+        "scores": {
+          "room": 0.29634020318361504,
+          "fit": 0.17347918485269698,
+          "speech": 0.23548210451358756,
+          "front": 0.2396850606599298,
+          "combined": 0.2699322425811276
+        },
+        "restored": {
+          "fit": 776,
+          "speech": 776,
+          "front": 776,
+          "combined": 776
+        }
+      },
+      "without": {
+        "scores": {
+          "room": 0.5926425868164539,
+          "fit": 0.6315171093508827,
+          "speech": 0.7135618163880654,
+          "front": 0.7910996707709469,
+          "combined": 0.744507728449818
+        },
+        "restored": {
+          "fit": 0,
+          "speech": 0,
+          "front": 0,
+          "combined": 0
+        }
+      }
+    }
+  ],
+  "groups": {
+    "all": {
+      "with": {
+        "combined": {
+          "mean": -0.00032040639382335595,
+          "median": -0.006590010102622279,
+          "ci95": [
+            -0.008824014966467016,
+            0.008835016959891006
+          ],
+          "higher": 23,
+          "lower": 34,
+          "tied": 0,
+          "min": -0.05833801083857598,
+          "max": 0.09850200776908341,
+          "lowest": "scene_0047_talk_with_friend",
+          "highest": "scene_0113_talk_with_friend"
+        },
+        "front": {
+          "mean": 0.013613330834612325,
+          "median": 0.0021098650056593574,
+          "ci95": [
+            0.0006812132906037528,
+            0.02755013008111447
+          ],
+          "higher": 32,
+          "lower": 25,
+          "tied": 0,
+          "min": -0.06836287954568573,
+          "max": 0.18264113808271348,
+          "lowest": "scene_0071_talk_with_friend",
+          "highest": "scene_0192_cafe"
+        }
+      },
+      "without": {
+        "combined": {
+          "mean": -0.000147646349128288,
+          "median": 0.001393396851779416,
+          "ci95": [
+            -0.014630908385365321,
+            0.014219597412885462
+          ],
+          "higher": 30,
+          "lower": 27,
+          "tied": 0,
+          "min": -0.1560313850896623,
+          "max": 0.15033806267633232,
+          "lowest": "scene_0167_talk_with_friend",
+          "highest": "scene_0197_talk_with_friend"
+        },
+        "front": {
+          "mean": -0.011784263815420611,
+          "median": -0.005017272814168083,
+          "ci95": [
+            -0.030917990100357735,
+            0.006846733614778177
+          ],
+          "higher": 21,
+          "lower": 36,
+          "tied": 0,
+          "min": -0.21015899537142335,
+          "max": 0.16291222232313396,
+          "lowest": "scene_0167_talk_with_friend",
+          "highest": "scene_0089_talk_with_friend"
+        }
+      },
+      "changes": {
+        "combined": {
+          "mean": 0.00017276004469506817,
+          "median": 0.009224867778695522,
+          "ci95": [
+            -0.015192981700007418,
+            0.015695951429458743
+          ],
+          "higher": 31,
+          "lower": 26,
+          "tied": 0,
+          "min": -0.1565317214862235,
+          "max": 0.13145473786595493,
+          "lowest": "scene_0167_talk_with_friend",
+          "highest": "scene_0197_talk_with_friend"
+        },
+        "front": {
+          "mean": -0.025397594650032936,
+          "median": -0.0048069732027057055,
+          "ci95": [
+            -0.04678722307282632,
+            -0.003916817349203846
+          ],
+          "higher": 26,
+          "lower": 31,
+          "tied": 0,
+          "min": -0.20672681276850075,
+          "max": 0.12451029118014892,
+          "lowest": "scene_0167_talk_with_friend",
+          "highest": "scene_0197_talk_with_friend"
+        }
+      }
+    },
+    "cafe": {
+      "with": {
+        "combined": {
+          "mean": 0.003064849715823219,
+          "median": -0.006348025896031589,
+          "ci95": [
+            -0.008957291469257445,
+            0.016339240530832938
+          ],
+          "higher": 12,
+          "lower": 17,
+          "tied": 0,
+          "min": -0.05141038475979265,
+          "max": 0.09301151100155614,
+          "lowest": "scene_0120_cafe",
+          "highest": "scene_0036_cafe"
+        },
+        "front": {
+          "mean": 0.01717239720064919,
+          "median": 0.0026792269793891148,
+          "ci95": [
+            -0.001106784243569604,
+            0.03794445178468173
+          ],
+          "higher": 17,
+          "lower": 12,
+          "tied": 0,
+          "min": -0.06825371966304558,
+          "max": 0.18264113808271348,
+          "lowest": "scene_0156_cafe",
+          "highest": "scene_0192_cafe"
+        }
+      },
+      "without": {
+        "combined": {
+          "mean": 0.00027620332634180583,
+          "median": -0.0025822360909966147,
+          "ci95": [
+            -0.017287482539600597,
+            0.018272967828535578
+          ],
+          "higher": 13,
+          "lower": 16,
+          "tied": 0,
+          "min": -0.10582557543594795,
+          "max": 0.12425568079798721,
+          "lowest": "scene_0132_cafe",
+          "highest": "scene_0048_cafe"
+        },
+        "front": {
+          "mean": -0.006892841136597467,
+          "median": -0.0028810699852771515,
+          "ci95": [
+            -0.029305120763650817,
+            0.014158868588454648
+          ],
+          "higher": 12,
+          "lower": 17,
+          "tied": 0,
+          "min": -0.14050750718773308,
+          "max": 0.1200177041632543,
+          "lowest": "scene_0132_cafe",
+          "highest": "scene_0048_cafe"
+        }
+      },
+      "changes": {
+        "combined": {
+          "mean": -0.002788646389481413,
+          "median": -0.0014202523093461705,
+          "ci95": [
+            -0.020863321613654517,
+            0.015057135571159366
+          ],
+          "higher": 14,
+          "lower": 15,
+          "tied": 0,
+          "min": -0.10751916883244636,
+          "max": 0.12170808702863009,
+          "lowest": "scene_0162_cafe",
+          "highest": "scene_0048_cafe"
+        },
+        "front": {
+          "mean": -0.024065238337246657,
+          "median": -0.002825902497669147,
+          "ci95": [
+            -0.05302503149426533,
+            0.0034748505641449745
+          ],
+          "higher": 14,
+          "lower": 15,
+          "tied": 0,
+          "min": -0.20146952907302196,
+          "max": 0.11733847718386518,
+          "lowest": "scene_0066_cafe",
+          "highest": "scene_0048_cafe"
+        }
+      }
+    },
+    "talk_with_friend": {
+      "with": {
+        "combined": {
+          "mean": -0.00382656450738588,
+          "median": -0.00977836253733199,
+          "ci95": [
+            -0.01534774158755781,
+            0.009285291348608388
+          ],
+          "higher": 11,
+          "lower": 17,
+          "tied": 0,
+          "min": -0.05833801083857598,
+          "max": 0.09850200776908341,
+          "lowest": "scene_0047_talk_with_friend",
+          "highest": "scene_0113_talk_with_friend"
+        },
+        "front": {
+          "mean": 0.009927154955502717,
+          "median": 0.001320889417776203,
+          "ci95": [
+            -0.007588117379699932,
+            0.029265649219551017
+          ],
+          "higher": 15,
+          "lower": 13,
+          "tied": 0,
+          "min": -0.06836287954568573,
+          "max": 0.15647503887623376,
+          "lowest": "scene_0071_talk_with_friend",
+          "highest": "scene_0191_talk_with_friend"
+        }
+      },
+      "without": {
+        "combined": {
+          "mean": -0.000586633513008028,
+          "median": 0.005084050897300463,
+          "ci95": [
+            -0.02339035885805703,
+            0.021906667179521024
+          ],
+          "higher": 17,
+          "lower": 11,
+          "tied": 0,
+          "min": -0.1560313850896623,
+          "max": 0.15033806267633232,
+          "lowest": "scene_0167_talk_with_friend",
+          "highest": "scene_0197_talk_with_friend"
+        },
+        "front": {
+          "mean": -0.01685038016134458,
+          "median": -0.005689838990862839,
+          "ci95": [
+            -0.04856275333076616,
+            0.013788549279381444
+          ],
+          "higher": 9,
+          "lower": 19,
+          "tied": 0,
+          "min": -0.21015899537142335,
+          "max": 0.16291222232313396,
+          "lowest": "scene_0167_talk_with_friend",
+          "highest": "scene_0089_talk_with_friend"
+        }
+      },
+      "changes": {
+        "combined": {
+          "mean": 0.003239930994377852,
+          "median": 0.015513213576106025,
+          "ci95": [
+            -0.02211286715576807,
+            0.028478759821855347
+          ],
+          "higher": 17,
+          "lower": 11,
+          "tied": 0,
+          "min": -0.1565317214862235,
+          "max": 0.13145473786595493,
+          "lowest": "scene_0167_talk_with_friend",
+          "highest": "scene_0197_talk_with_friend"
+        },
+        "front": {
+          "mean": -0.0267775351168473,
+          "median": -0.014812668835110364,
+          "ci95": [
+            -0.05963597289557681,
+            0.004785071602155562
+          ],
+          "higher": 12,
+          "lower": 16,
+          "tied": 0,
+          "min": -0.20672681276850075,
+          "max": 0.12451029118014892,
+          "lowest": "scene_0167_talk_with_friend",
+          "highest": "scene_0197_talk_with_friend"
+        }
+      }
+    }
+  },
+  "clips": {
+    "30": {
+      "rms": 0.02715200256396019,
+      "tracks": {
+        "with": {
+          "room": {
+            "path": "audio/conversation/0030-room.flac",
+            "sha256": "661917883beaf3fbc0fed03fb3620be427d1588d3f50722d1a29213d6147f6d8",
+            "bytes": 425250,
+            "gain": 0.274381854339093,
+            "pcm": "e08081763c55094a56011dc7e9fe8a0ac7408b69915d5728a019db59ded5a47f"
+          },
+          "fit": {
+            "path": "audio/conversation/0030-fit.flac",
+            "sha256": "57d56794211c72e8d5e1e1beeeceb5fa26ae746605214e93d3151b449111ba8d",
+            "bytes": 437329,
+            "gain": 0.19254611904612778,
+            "pcm": "bfeff519ec9a225f6a57b716c47932bcdedc5140a93ac544879943eda62c4afb"
+          },
+          "speech": {
+            "path": "audio/conversation/0030-speech.flac",
+            "sha256": "857bb819d940dfa4c70bf136a534b22a28da2899ff1d68138a57d2c8347a14b9",
+            "bytes": 421819,
+            "gain": 0.20376922766371652,
+            "pcm": "4b1a0708eb9ef9b226c0ba424041ce937583b22e6eda58db39af92bd12210c2b"
+          },
+          "front": {
+            "path": "audio/conversation/0030-front.flac",
+            "sha256": "be064b8ffedca4b98de5605fe3d617427464f7c79e06ff2602945473dedf3a77",
+            "bytes": 425873,
+            "gain": 0.19790692722612915,
+            "pcm": "b96cb56e8440aa6e8eae6f20cfb50239bf473bd92127589d67fd496b2032e377"
+          },
+          "combined": {
+            "path": "audio/conversation/0030-combined.flac",
+            "sha256": "1600bd1603cdacd9b60017eb95acdb457c20fe4427363de7516f254747d9e0cc",
+            "bytes": 422710,
+            "gain": 0.19933066740775937,
+            "pcm": "c11ec2b98946345cc6c2ba71af4b81cd0f7be5e53f3b4b3b9be7c7afeb202e1a"
+          }
+        },
+        "without": {
+          "room": {
+            "path": "audio/passing/0030-without-room.flac",
+            "sha256": "5cec2fd0dc7ac37b29b3c058cf8bcca1c69909912e79b3d1b472152a39759b41",
+            "bytes": 433846,
+            "gain": 0.4893104954853034,
+            "pcm": "ba3d4c0c50edc256943fe499410027301d65d29c636c49a1537e8166b2029e85"
+          },
+          "fit": {
+            "path": "audio/passing/0030-without-fit.flac",
+            "sha256": "8e4ce7940c6538087ff83e2b416c8f9304ecd64bc2a275b77f1ec95aa99f6597",
+            "bytes": 455301,
+            "gain": 0.23876727921306837,
+            "pcm": "72553e0108565f3d47da0e90d09747b2f4d12e7ae1051752562c879eca629e21"
+          },
+          "speech": {
+            "path": "audio/passing/0030-without-speech.flac",
+            "sha256": "daf6b53d99302e5c1fe79ae1137d4aed7cfac1c85262d2afd38ef4d2126b6702",
+            "bytes": 419238,
+            "gain": 0.38286863117797776,
+            "pcm": "896fb3af239436d315fb2873af70a6673784cc2df1a0857ea0e61d960c3b430a"
+          },
+          "front": {
+            "path": "audio/passing/0030-without-front.flac",
+            "sha256": "4049d8c9a26d5326f6bcdc33b899e1822623ce9918a416a8320a3d209f054bb1",
+            "bytes": 422419,
+            "gain": 0.2834204290681534,
+            "pcm": "49e8d930b01f73a0a5f35c0a8a7e3d9dca4e4fcbf8d6854c5d761eb5c788d0c7"
+          },
+          "combined": {
+            "path": "audio/passing/0030-without-combined.flac",
+            "sha256": "35b18d0302cc53387d7888824e1b659ac446e49440baced4107fb018491e0e50",
+            "bytes": 416118,
+            "gain": 0.30907149045807625,
+            "pcm": "218d15198662a07ddb2a323f1401a3b1d69bdcd8a554d2d6a59889bfd0ace6e2"
+          }
+        }
+      }
+    },
+    "35": {
+      "rms": 0.03173525123969829,
+      "tracks": {
+        "with": {
+          "room": {
+            "path": "audio/conversation/0035-room.flac",
+            "sha256": "b36e9ff9db36dec98c75bf516e158ca4032eb5a7cb56d4ca20c4f61ff1138b4a",
+            "bytes": 414249,
+            "gain": 0.3896845997997063,
+            "pcm": "e9972e0c05a9ed4a6518167fe5d2d0331540c3dc4c01aa2467439c858e807a9c"
+          },
+          "fit": {
+            "path": "audio/conversation/0035-fit.flac",
+            "sha256": "8b26a05320bd829de7faf2667837da8b6355d32a5da9d53eea0457046f28e042",
+            "bytes": 428310,
+            "gain": 0.2724221061661413,
+            "pcm": "791ef2933ed34769fa44453aeecf330fc1706a2c89f18788e698cdfddd76f437"
+          },
+          "speech": {
+            "path": "audio/conversation/0035-speech.flac",
+            "sha256": "1cd5317ac4447ad5cb05f32ffbc4c73738e23ce97c3877d22f21200b47fdb794",
+            "bytes": 412842,
+            "gain": 0.27861815914261606,
+            "pcm": "4bb89ef44629dfe54b2cb10db11d1f44f32773dacf30ea78e0271f83a4c3d8da"
+          },
+          "front": {
+            "path": "audio/conversation/0035-front.flac",
+            "sha256": "ef43014c3088dd5fbe87e372005ae849da81cbddbde311b4ff12bfb63d299af6",
+            "bytes": 417745,
+            "gain": 0.27677006346894345,
+            "pcm": "577a473337868df305617d9ff7ccaab33cf263acc7ec5c8a0ddc55761f418f4c"
+          },
+          "combined": {
+            "path": "audio/conversation/0035-combined.flac",
+            "sha256": "66577196ad6e00599906e2376c260ff792ac49d12f8f43ae34d8cc3760721be5",
+            "bytes": 412675,
+            "gain": 0.27822339771581106,
+            "pcm": "c2331811e6efa0eb47e7770a6b4d6ddb253d6bcf0e4289744aeb82220dd3d7bf"
+          }
+        },
+        "without": {
+          "room": {
+            "path": "audio/passing/0035-without-room.flac",
+            "sha256": "7633830e2baa2542277c547cb0107edeb0d4076ef4594a98a955201d72559f28",
+            "bytes": 423774,
+            "gain": 0.7645911973966375,
+            "pcm": "99201f5de2cb4dd7476c29935c2b2a20e410dbed319abe8d00ed201026aa5d20"
+          },
+          "fit": {
+            "path": "audio/passing/0035-without-fit.flac",
+            "sha256": "07ea9a8e5b6746d610aeae65c10a76fd79bbf1f050c51fbad3de8667c30ba2c8",
+            "bytes": 452214,
+            "gain": 0.34707362245629403,
+            "pcm": "0f836c44d92f6e3997131a507968097471f1aa2eca226b7754c8afcafd897fef"
+          },
+          "speech": {
+            "path": "audio/passing/0035-without-speech.flac",
+            "sha256": "44a6cf2aaa3f43fb24df88fa21de47a40691f79da2a725bf6ef8df79149d2c74",
+            "bytes": 405687,
+            "gain": 0.3509821669231889,
+            "pcm": "90594c54700ba3c03ac5e92736ca65bc3e1364cdb0430e77648a5dd8dd9b1cef"
+          },
+          "front": {
+            "path": "audio/passing/0035-without-front.flac",
+            "sha256": "1c544455ea4b5210ab01dd4a0943a467f50129128fc5c559d2a674be83684f46",
+            "bytes": 415070,
+            "gain": 0.3423827328588834,
+            "pcm": "18acd1bb82fb8be24c4c172762aa4a26da5afcdb78e17becb64fc1425f90788f"
+          },
+          "combined": {
+            "path": "audio/passing/0035-without-combined.flac",
+            "sha256": "21773ce897e0fd5683746cd1791f74180ea7648a7ebab3dbb7e7716fb8fb36e8",
+            "bytes": 407981,
+            "gain": 0.34582767533196546,
+            "pcm": "496f2ab1f0aab2c8ed49301cd5a5a92491ae2035454e27863ecb83d1591eb94e"
+          }
+        }
+      }
+    },
+    "167": {
+      "rms": 0.03788118792031519,
+      "tracks": {
+        "with": {
+          "room": {
+            "path": "audio/passing/0167-with-room.flac",
+            "sha256": "763403e42090c529beadfd8889a7859385348efead16fc306c613660836bd280",
+            "bytes": 432499,
+            "gain": 0.44629693774850887,
+            "pcm": "7e4a8aa290b6f8a98ed83a4420bd636a6684146bc5c88d38e6d6261ccaf4276e"
+          },
+          "fit": {
+            "path": "audio/passing/0167-with-fit.flac",
+            "sha256": "61bfb2d367fe72c8f5a7a4565d7e30c29a67153325ba7853758c132e8ff9f893",
+            "bytes": 446398,
+            "gain": 0.3189622725343087,
+            "pcm": "98e4e3baaa0310dda436fe0895838443fa8c1a9a32f31ae075d9e328f57eb311"
+          },
+          "speech": {
+            "path": "audio/passing/0167-with-speech.flac",
+            "sha256": "31d4a9d6586637c37c92f92eb65ea2194bb8f5e79d2ef2dd47484919d001e834",
+            "bytes": 433521,
+            "gain": 0.32761080913501844,
+            "pcm": "d35a07ffd6a06b3e0e4d068abe6124cab058619ca379f15bf9d5b40b4d9caa65"
+          },
+          "front": {
+            "path": "audio/passing/0167-with-front.flac",
+            "sha256": "8dddb73806d6639d81feeadb50f620858e529958434dd95e558863450f910cd5",
+            "bytes": 435895,
+            "gain": 0.3186170253347653,
+            "pcm": "d4e83a360570fa29caa724213e4f69f191aaceb51f8ab803fc536f22cbcc2ec7"
+          },
+          "combined": {
+            "path": "audio/passing/0167-with-combined.flac",
+            "sha256": "0be2ea3a8600a92386db6f3129ad102500abe523e32f5a59c1ac8f6a62b20391",
+            "bytes": 432670,
+            "gain": 0.3270212654323113,
+            "pcm": "398f2964902341e71b976301a867864f51fc6aefddfb8324b193fee02e5540c9"
+          }
+        },
+        "without": {
+          "room": {
+            "path": "audio/passing/0167-without-room.flac",
+            "sha256": "8e70346fa5e1764609a588eeed40549850b905328c824560ffbb892230f53df3",
+            "bytes": 430857,
+            "gain": 0.5833570701932859,
+            "pcm": "a9decef42e55666ab47838a00ce10df609336049ed3102363c63cb8c2177f647"
+          },
+          "fit": {
+            "path": "audio/passing/0167-without-fit.flac",
+            "sha256": "490d9805f97d688586fee89d8126dd839781756a8497f2ceed6919cfcdd1f936",
+            "bytes": 453355,
+            "gain": 0.3472734697597168,
+            "pcm": "00aac2e0e0040664189c310420bba2f0590e36eda25b1b2f16e1fb4fd90f2a33"
+          },
+          "speech": {
+            "path": "audio/passing/0167-without-speech.flac",
+            "sha256": "1ada959591e73ecb4ab621a8e1122782ab9bf4ee5b5187227a5f105b6386bc69",
+            "bytes": 408573,
+            "gain": 0.36999045972659134,
+            "pcm": "d0451f20531cd141f780b7966abc35d9e3c3814ba9e8d546e9517f5e0f0da89d"
+          },
+          "front": {
+            "path": "audio/passing/0167-without-front.flac",
+            "sha256": "96442acb4ba65d654d40cdae5ee99a72de4f7cb90b9c95ad1ada2bf25d1f0de2",
+            "bytes": 414742,
+            "gain": 0.3499200218949058,
+            "pcm": "05e73d68210fa8a394ec7f7345541bed3724716a0df57f761a1ed4ded91e2210"
+          },
+          "combined": {
+            "path": "audio/passing/0167-without-combined.flac",
+            "sha256": "1b09c0040f6cb7c1bc9aba3443f6259b14aaf94b065729dbdaed5e864e794f83",
+            "bytes": 410222,
+            "gain": 0.36680298880269674,
+            "pcm": "fa1c6afcf91f8388d8ddb9c29313798ab97ebb9a95f37bcd38240b0f4d0b66d5"
+          }
+        }
+      }
+    },
+    "197": {
+      "rms": 0.04141894625481024,
+      "tracks": {
+        "with": {
+          "room": {
+            "path": "audio/passing/0197-with-room.flac",
+            "sha256": "0aa2d0571b6265fcde1e927cf04d0abab0de7f6638fcc6d5abb17787955c98e4",
+            "bytes": 432992,
+            "gain": 0.41297388399234547,
+            "pcm": "a882c263e0bfcc274b00e760245bfd3ea31d51d33766934eae8a2e9af2052b09"
+          },
+          "fit": {
+            "path": "audio/passing/0197-with-fit.flac",
+            "sha256": "1d9c602c402701881b10be24f94358e58a29b198e8df13eec877d858ca162fcb",
+            "bytes": 444007,
+            "gain": 0.2990150414661077,
+            "pcm": "a84dac84e82726886b38f1cbf69ffea1ab8539bcad0cac07fe21653b98785195"
+          },
+          "speech": {
+            "path": "audio/passing/0197-with-speech.flac",
+            "sha256": "18e7fe555c2be79f368840c30f8d03395cecc651635e938cb2ed9fc490d50c7d",
+            "bytes": 433737,
+            "gain": 0.30302834213853486,
+            "pcm": "e4fb3850b1c907c470b2bc9383f044881110c74cbdba96651bbe178e67f0cb74"
+          },
+          "front": {
+            "path": "audio/passing/0197-with-front.flac",
+            "sha256": "a5e9eb82b5e1805a3355e36077f63027cfe3ff33437bd62ac34c518e984c1a9c",
+            "bytes": 434649,
+            "gain": 0.29871452506286017,
+            "pcm": "f82a8be9664292cecc9bb4091b8c9140035d821ac286e42ecd4adf2b8458c569"
+          },
+          "combined": {
+            "path": "audio/passing/0197-with-combined.flac",
+            "sha256": "6486d97c3954501fdf3437404805e8a0bdd6f2b539fe5a9780c45b4d1a63ffb3",
+            "bytes": 431647,
+            "gain": 0.2992050853161606,
+            "pcm": "da19f24f622f2ec889d75f4eac152d8b0a6cff6d44ac4683e095996519731f7a"
+          }
+        },
+        "without": {
+          "room": {
+            "path": "audio/passing/0197-without-room.flac",
+            "sha256": "627d75cbf1a1c8fcc55abe877eeb43639255b4228b21cb5a3182bee39fed2c5c",
+            "bytes": 442175,
+            "gain": 0.8272189592993303,
+            "pcm": "e26b3a233b62415b690484d564425c9d41def8b8e4636c67199f8b11b85230ab"
+          },
+          "fit": {
+            "path": "audio/passing/0197-without-fit.flac",
+            "sha256": "7a11a11136d4c7d239d979e07ec6de3ec04701b6b22069305af2e7c8f9a8453c",
+            "bytes": 468930,
+            "gain": 0.39945263917697615,
+            "pcm": "131d2fed52b31d7493c005578bb4695538f066a320e521dc3c84307b2aa079db"
+          },
+          "speech": {
+            "path": "audio/passing/0197-without-speech.flac",
+            "sha256": "e375c8633b9aa8bac6dfea596a5d8f1bfdd7aa05d3f6fa79a607484b102b3db8",
+            "bytes": 427123,
+            "gain": 0.4461183099571643,
+            "pcm": "c4cb803ebc82876234b5a2609c48cdc901fabdbd392aa7813ed0f7772e44d92f"
+          },
+          "front": {
+            "path": "audio/passing/0197-without-front.flac",
+            "sha256": "e689eb016e74c217cbc3576caa108396fa15c10403fb6dd75e94170a733eb470",
+            "bytes": 433685,
+            "gain": 0.4091357715230502,
+            "pcm": "67ceee128896a5525a85cfb6070e1736feb75c132444c9f7f5d0e877719e5b15"
+          },
+          "combined": {
+            "path": "audio/passing/0197-without-combined.flac",
+            "sha256": "5123203c2c5a2db7aecc2880067579c4f5ce8384f855551096081efd8b33007c",
+            "bytes": 430439,
+            "gain": 0.41085315373334125,
+            "pcm": "9e618cb5c2e2b14b55a58c8534696c9e9de9e49b3f485a23cb46f114384a1a8f"
+          }
+        }
+      }
+    }
+  },
+  "timing": {
+    "30": {
+      "with": {
+        "fit": [
+          [
+            31218,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "speech": [
+          [
+            31218,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "front": [
+          [
+            31218,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "combined": [
+          [
+            31218,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ]
+      },
+      "without": {
+        "fit": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "speech": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "front": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "combined": [
+          [
+            95826,
+            0
+          ]
+        ]
+      }
+    },
+    "35": {
+      "with": {
+        "fit": [
+          [
+            28434,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "speech": [
+          [
+            28434,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "front": [
+          [
+            28434,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "combined": [
+          [
+            28434,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ]
+      },
+      "without": {
+        "fit": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "speech": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "front": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "combined": [
+          [
+            95826,
+            0
+          ]
+        ]
+      }
+    },
+    "167": {
+      "with": {
+        "fit": [
+          [
+            26610,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "speech": [
+          [
+            26610,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "front": [
+          [
+            26610,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "combined": [
+          [
+            26610,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ]
+      },
+      "without": {
+        "fit": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "speech": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "front": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "combined": [
+          [
+            95826,
+            0
+          ]
+        ]
+      }
+    },
+    "197": {
+      "with": {
+        "fit": [
+          [
+            23154,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "speech": [
+          [
+            23154,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "front": [
+          [
+            23154,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ],
+        "combined": [
+          [
+            23154,
+            0
+          ],
+          [
+            95826,
+            1
+          ]
+        ]
+      },
+      "without": {
+        "fit": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "speech": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "front": [
+          [
+            95826,
+            0
+          ]
+        ],
+        "combined": [
+          [
+            95826,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

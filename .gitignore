@@ -62,6 +62,12 @@ models/qnx_ort/private*/
 !site/listen/controller/*.wav
 !site/audio/front/*.flac
 !site/audio/conversation/*.flac
+!site/audio/passing/*.flac
+!site/audio/lookup/*.flac
+!site/audio/kitchen/bed.wav
+!site/audio/kitchen/line-14.wav
+!site/audio/kitchen/r14-*.wav
+!site/audio/openings/scene_*/*.wav
 !site/audio/studio/*.flac
 !site/audio/presets/*.flac
 !site/audio/front/*.wav
