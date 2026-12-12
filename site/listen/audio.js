@@ -4,12 +4,58 @@ window.EarshotAudio = (() => {
   const rate = 16000, frames = 96, channels = 2, samples = frames * channels;
   const clamp = x => Number.isFinite(x) ? Math.min(1, Math.max(-1, x)) : 0;
 
+  // Browser decoders differ by up to one PCM step when converting a signed
+  // 16-bit WAV. Match the QNX input reader exactly for native-rate clips.
+  // Other sample rates and codecs still use the browser's resampler.
+  function nativeWave(buffer, limit) {
+    const v = new DataView(buffer);
+    if (buffer.byteLength < 44 || v.getUint32(0) !== 0x52494646 || v.getUint32(8) !== 0x57415645) return;
+    const end = v.getUint32(4, true) + 8;
+    const invalid = () => Error('This WAV recording is damaged or incomplete.');
+    if (end > buffer.byteLength || end < 44) throw invalid();
+    let format, count, stride, start, size;
+    for (let p = 12; p + 8 <= end;) {
+      const kind = v.getUint32(p), length = v.getUint32(p+4, true);
+      p += 8;
+      if (p + length > end) throw invalid();
+      if (kind === 0x666d7420) { // fmt
+        if (format || length < 16) throw invalid();
+        format = v.getUint16(p, true);
+        count = v.getUint16(p+2, true);
+        const bits = v.getUint16(p+14, true);
+        if (v.getUint32(p+4, true) !== rate || ![1,2].includes(count) ||
+            !((format===1 && bits===16) || (format===3 && bits===32))) return;
+        stride = count * (bits/8);
+        if (v.getUint16(p+12, true) !== stride || v.getUint32(p+8, true) !== rate*stride) throw invalid();
+      } else if (kind === 0x64617461) { // data
+        if (start) throw invalid();
+        start = p;
+        size = length;
+      }
+      p += length + (length%2);
+    }
+    if (!start || !format || !size || size%stride) throw invalid();
+    const frames = Math.min(Math.floor(limit), size/stride);
+    const planes = Array.from({length:count}, () => new Float32Array(frames));
+    let offset = start;
+    for (let i = 0; i < frames; ++i) for (let ch = 0; ch < count; ++ch) {
+      const sample = format===1 ? v.getInt16(offset,true)/32768 : v.getFloat32(offset,true);
+      if (!Number.isFinite(sample)) throw invalid();
+      planes[ch][i] = sample;
+      offset += stride/count;
+    }
+    return {length:frames,numberOfChannels:count,getChannelData:channel=>planes[channel]};
+  }
+
   async function decode(file, seconds, stereo=true, minimum=.5) {
     if (!file || !file.size || file.size > 25000000) throw Error('Choose an audio file under 25 MB.');
-    const ctx = new OfflineAudioContext(2, 1, rate);
-    let source;
-    try { source = await ctx.decodeAudioData(await file.arrayBuffer()) }
-    catch { throw Error('Cannot decode that recording. Try a WAV file.') }
+    const buffer = await file.arrayBuffer();
+    let source = nativeWave(buffer, seconds*rate);
+    if (!source) {
+      const ctx = new OfflineAudioContext(2,1,rate);
+      try { source = await ctx.decodeAudioData(buffer) }
+      catch { throw Error('Cannot decode that recording. Try a WAV file.') }
+    }
     const multiple = stereo ? frames : 1;
     const n = Math.floor(Math.min(source.length, rate * seconds) / multiple) * multiple;
     if (n < Math.floor(rate * minimum / multiple) * multiple) {

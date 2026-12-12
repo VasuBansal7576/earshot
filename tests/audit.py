@@ -73,6 +73,7 @@ def main():
     subprocess.run(["node", "tests/loop_core.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/saved_takes.cjs", "--check"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/repeat.cjs"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tests/wave.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/ab.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/restart.cjs"], cwd=ROOT, check=True)
     print("Published outcomes reproduced, including each failed target.")
