@@ -1,0 +1,26 @@
+#repeat{color:#f7f5ee;margin:12px 0 0;padding:0;border-top:1px solid #56737e;font-size:15px;max-width:100%}
+#repeat summary{color:var(--mint);padding:11px 0;cursor:pointer;font-size:16px;font-weight:600}
+#repeat summary:focus-visible,#repeat :is(button,select):focus-visible,#repeat .rp-wave:focus-within{outline:2px solid var(--orange);outline-offset:3px}
+#repeat .rp-row{display:flex;justify-content:flex-start;align-items:center;gap:6px 12px;flex-wrap:wrap;min-width:0;margin:.6rem 0}
+#repeat .rp-row label{display:flex;gap:8px;align-items:center;flex:1 1 auto;font-size:14px}
+#repeat .rp-row label[for=rp-at]{flex:0}
+#repeat .rp-row select{padding:8px;min-height:40px;color:white;border:1px solid #75979c;border-radius:10px;min-width:0;font-size:15px;width:auto;margin:0;background:#25404d;flex:1;color-scheme:dark}
+#repeat .rp-row button{min-height:42px;font-size:15px;font-weight:600;padding:7px 14px;border-radius:28px;color:var(--mint);border:1px solid #87a1a6;flex:1 1 auto}
+#repeat .rp-row button.rp-primary{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+#repeat .rp-row #rp-here{font-size:14px;border:0;flex:none;padding:0;text-decoration:underline;text-underline-offset:4px;margin-left:auto}
+#rp-span{font:13px ui-monospace,monospace}
+#repeat .rp-wave{height:68px;position:relative;background:#0d202b;border-radius:9px;overflow:hidden}
+#rp-window{position:absolute;inset-block:0;border-inline:2px solid var(--mint);background:#95ffd824;box-shadow:0 0 0 2000px #0d202ba3}
+#repeat #rp-signal{display:block;width:100%;height:100%;margin:0}
+#rp-mark{position:absolute;inset-block:0;width:2px;background:var(--orange)}
+#repeat #rp-at{position:absolute;inset:0;margin:0;height:100%;width:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#repeat #rp-at:disabled{cursor:default}
+#repeat p{font-size:14px;color:#d0dfdf;margin:6px 0;line-height:1.44}
+#repeat p#rp-state{font-weight:600;color:var(--mint);min-height:1.5em}
+@media(forced-colors:active){#rp-window{border-color:Highlight}#repeat #rp-at{opacity:1}}
+.table-demo #repeat{color:var(--ink);border-top:1px solid #b3c8c0;margin:0}
+.table-demo #repeat summary{font-size:15px;color:var(--ink)}
+.table-demo #repeat[open]{margin:0 -12px 14px;padding:0 12px 14px;border-color:var(--ink);border-radius:14px;background:var(--ink);color:var(--paper)}
+.table-demo #repeat[open] summary{color:var(--mint)}
+.table-demo #repeat:not([open]) summary:focus-visible{outline-color:var(--blue)}
+.table-demo #repeat:not([open]) summary:hover{text-decoration:underline}

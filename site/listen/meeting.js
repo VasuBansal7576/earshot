@@ -53,6 +53,7 @@
       line.disabled=!playable;
       line.setAttribute('aria-label',(playable?'Play from ':'')+(start/1000).toFixed(1)+' seconds. Speaker '+speaker+'. '+body.textContent);
       line.onclick=()=>{
+        if(repeat.cue(start/1000,words.at(-1)[1]/1000))return;
         const seconds=Math.max(0,start/1000-.15);
         offset=seconds/(transport.duration||11.996);
         if(transport.data)transport.seek(seconds);
@@ -81,7 +82,19 @@
     clock.textContent=t.toFixed(1)+' s';
     highlight(t);
   },.37);
+  const repeat=EarshotRepeat({
+    tracks:()=>transport.data?.slice(0,2),first:'Table',second:'Earshot',
+    level:()=>transport.volume,position:()=>transport.time(),pause:()=>transport.pause(),
+    beforePlay:()=>{pauseRoom();stopOther()},follow:highlight
+  });
+  const initialNote=$('words-note').textContent;
+  $('repeat').addEventListener('toggle',()=>{
+    if(!playable)return;
+    $('words-note').textContent=$('repeat').open?
+      'Select a line to compare up to four seconds from the table and Earshot. Word timings are approximate.':initialNote;
+  });
   function select(i){
+    repeat.stop();
     active=i;
     transport.select(i);
     modes.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
@@ -89,12 +102,14 @@
     $('meeting-wav').textContent=modes[i].textContent+' WAV ↓';
   }
   function cancel(){
+    repeat.stop();
     token++;
     if(pending)status.textContent='Stopped. Press Listen to retry.';
     pending=false;transport.pause();
     if(!transport.data)go.textContent='▶ Listen';
   }
   function change(){
+    repeat.clear();
     cancel();transport.clear();offset=0;path=menu.value;cut=null;
     select(0);seek.value=0;clock.textContent='0.0 s';
     $('meeting-question').textContent=script[path][0];
@@ -127,6 +142,7 @@
     if(id!==token)return;
     cut=info;
     transport.set(tracks,active);
+    repeat.set();
     transport.seek(transport.duration*offset);
   }
   go.onclick=async()=>{
@@ -149,6 +165,7 @@
   };
   menu.onchange=change;
   seek.oninput=()=>{
+    repeat.stop();
     offset=+seek.value/1000;
     if(transport.data)transport.seek(transport.duration*offset);
     else{clock.textContent=(offset*12).toFixed(1)+' s';highlight(offset*12)}
