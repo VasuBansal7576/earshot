@@ -39,3 +39,51 @@ invalid(rows,[dict(workers[0],arrival_ns=2),*workers[1:]])
 invalid(rows,[{'observer_overrun':True},*workers])
 invalid(rows,[dict(workers[0],id=2),*workers[1:]])
 print('Joined per-source worker records to output across holds. Duplicate, partial and mismatched traces rejected.')
+
+import csv
+import gzip
+import struct
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import numpy as np
+import soundfile as sf
+
+import timing_archive as archive
+from delivery import host_delivery
+
+with TemporaryDirectory() as d:
+    folder=Path(d)
+    p=folder/'timing.csv'
+    with p.open('w',newline='') as f:
+        writer=csv.writer(f)
+        writer.writerow(['seq','host_send_ns','host_receive_ns','round_trip_ms'])
+        for i in range(4):
+            send=339990123456+i*6000000
+            writer.writerow([i,send,send+24000123,'24.000123'])
+    sf.write(folder/'out.wav',np.full((384,2),.25,'<f4'),16000,subtype='FLOAT')
+    # One skipped result is represented by three negative sentinels.
+    observations=workers[1:]
+    report=join(rows,observations,4,5)
+    report.update(capture_sha256={'timing.csv':archive.digest(p)},host_delivery=host_delivery(p,4),
+                  stream=dict(received=4,seq_errors=0,silent_blocks=0),peak=.25)
+    def lines(name):
+        return iter(rows if name==archive.OUTPUT else observations)
+    with patch.object(archive,'D',folder),patch.object(archive,'BLOCKS',4),patch.object(archive,'lines',lines):
+        payload=gzip.decompress(archive.pack(report))
+        archive.replay(payload,report)
+        def reject(b):
+            try:
+                archive.replay(b,report)
+            except ValueError:
+                return
+            raise AssertionError("Corrupt timing replay accepted")
+        reject(payload[:-4])
+        start=payload.index(b'\n')+1
+        for pos,value in [(1,5),(6,-2),(12,-2),(16,-1),(21,7),(25,0),(29,0),(49,13),(60,0)]:
+            altered=bytearray(payload)
+            struct.pack_into('<i',altered,start+4*pos,value)
+            reject(bytes(altered))
+        report['model_compute']['BIG']['p99_ms']+=.1
+        reject(payload)
+print('Verified held ticks and skipped steps in the compact archive. Eleven corrupted inputs rejected.')

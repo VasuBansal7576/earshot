@@ -18,6 +18,18 @@ Score a host interval by the time of its second packet. Assign QNX output interv
 
 Use deferred logging for the next endurance test only if neither total increases and at least one falls against B. Keep the immediate route on a tie, incomplete data or a failed integrity check. This small experiment informs the setting for a run on one Mac. It does not establish that SSH causes previous stalls.
 
+## Result
+
+The [18 windows](evidence/field/transfers/results.json) included 6 immediate downloads and 6 staged copies of the same 25,167,802-byte rotation. Every copy passed the length and digest checks. The next test keeps **immediate downloads**. Both transfer conditions had one late host interval, while staging added one late guest interval in this small sample.
+
+| Action | Host gaps over 12 ms | QNX gaps over 12 ms | Longest host gap | Longest QNX gap |
+| --- | ---: | ---: | ---: | ---: |
+| File size only | 1 | 2 | 22.122 ms | 17.625 ms |
+| Download immediately | 1 | 0 | 15.125 ms | 10.107 ms |
+| Stage until the end | 1 | 1 | 23.497 ms | 17.216 ms |
+
+Use [the two series of timestamps](evidence/field/transfers/times.json.gz) to recompute the assignment. Run `world/.venv/bin/python qnx/archive_compare.py --check` without a guest.
+
 ## Retention and recovery
 
 [The collector](../qnx/deferred_trace.py) accepts closed log names only. It checks the declared size, caps total staging at 128 MiB including room for the next fragment, and falls back to direct transfer if needed. Active fragments always transfer directly after the recording. It checks byte count, gzip CRC, decompressed length and on-disk identity before removing each named temporary object. Transfers are logged in the private run directory. The [endurance checker](../qnx/verify_endurance.py) still demands a complete, ordered sequence and matches faults to guest records.

@@ -15,10 +15,16 @@ CHECKS = [
     ("tests/direction_evidence.py", "--player"),
     ("tests/turn_evidence.py",),
     ("tests/site_links.py",),
+    ("tests/fader_controls.py",),
     ("web/studio_pack.py", "--check"),
     ("world/recipes.py", "--check"),
     ("qnx/lesson.py",),
     ("qnx/lesson.py", "--take", "pause"),
+    ("qnx/timing_archive.py", "--check"),
+    ("tests/timing.py",),
+    ("tests/deferred_trace.py",),
+    ("qnx/archive_compare.py", "--check"),
+    ("qnx/schedule_results.py", "--check"),
     ("tests/lesson_evidence.py",),
     ("bridge/comparison.py", "--check"),
     ("tests/audit_mutations.py",),
@@ -34,6 +40,14 @@ def main():
     for script, *options in CHECKS:
         print("Checking", script, flush=True)
         subprocess.run([sys.executable, "-B", script, *options], cwd=ROOT, check=True)
+    for trial in ("soak", "quiet"):
+        folder = ROOT / "docs/evidence/field" / trial
+        if trial == "quiet" and not (folder / "endurance.json").exists():
+            continue
+        subprocess.run(
+            ["node", "tests/playout.cjs", "--archive", folder / "returns.ns.gz", "--check"],
+            cwd=ROOT, check=True,
+        )
     print("Published outcomes reproduced, including each failed target.")
 
 

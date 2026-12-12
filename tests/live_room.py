@@ -91,7 +91,12 @@ async def checks(guest):
                 assert response.status == 200, path
                 if path == "/":
                     assert 'data-local="1"' in await response.text()
-        for path in ("/.env", "/docs/evidence/", "/listen/", "/infra/state", "/qnx/src/ai.c"):
+        for name in ("loaded/README.md", "stream.ns.gz", "clocks/ticks.json.gz"):
+            path = "/docs/evidence/field/"+name
+            async with client.get(path) as response:
+                assert response.status == 200 and await response.read() == (ROOT/path[1:]).read_bytes(), path
+        for path in ("/.env", "/docs/evidence/", "/listen/", "/infra/state", "/qnx/src/ai.c",
+                     "/docs/evidence/field/unlisted.gz", "/bridge/out/field-timing/trace.jsonl.gz"):
             assert (await client.get(path)).status == 404
         assert (await client.get("/model/small")).status == 403
         outside = {"X-Earshot-Model":"1"}

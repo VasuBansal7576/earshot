@@ -35,6 +35,30 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
     assert.match(await p.locator('#speech-pairs').textContent(),new RegExp(data.speech_pairs.better+' scenes'));
     assert.equal(await p.locator('#delay tr').count(),3);
     assert.equal(await p.locator('#model-time tr').count(),2);
+    const stream=require('../docs/evidence/field/timing.json');
+    const alone=require('../docs/evidence/field/benchmark.json');
+    assert.match(await p.innerText('#model-budget'),new RegExp(stream.model_compute.BIG.p99_ms.toFixed(3)));
+    for(const mode of ['isolated','model_compute_all','model_compute']){
+      await p.selectOption('#stream-window',mode);
+      const rows=await p.locator('#model-time tr').evaluateAll(nodes=>nodes.map(n=>Array.from(n.querySelectorAll('td'),c=>c.textContent).slice(1)));
+      assert.deepEqual(rows,['BIG','SMALL'].map(k=>{
+        const r=mode==='isolated'?alone[k.toLowerCase()]:stream[mode][k];
+        return [r.p50_ms??r.median_ms,r.p99_ms,r.max_ms].map(x=>x.toFixed(3));
+      }));
+    }
+    const gaps=[...stream.late].sort((a,b)=>b.interval_ms-a.interval_ms);
+    assert.equal(await p.locator('#gap-index option').count(),gaps.length);
+    for(const [i,r] of gaps.entries()){
+      await p.selectOption('#gap-index',String(i));
+      assert.deepEqual(await p.locator('#gap-pair span').allTextContents(),
+        [r.trigger_interval_ms,r.interval_ms].map(x=>x==null?'Unknown':x.toFixed(3)+' ms'));
+      const text=await p.innerText('#gap-story');
+      assert.ok(text.includes(r.seq.toLocaleString('en-US'))&&text.includes(r.work_us.toFixed(1)+' µs'));
+    }
+    if(gaps.length)await p.selectOption('#gap-index','0');
+    await p.locator('#stream-report').evaluate(n=>n.scrollIntoView());
+    await layout('stream');
+    console.log('PASS model windows, isolated model steps and every late output against its release tick.');
     assert.equal(await p.locator('#costs i').count(),2);
     const shortcuts=require('../docs/evidence/field/shortcuts.json');
     assert.equal(await p.locator('#suggestions tr').count(),3);
@@ -87,6 +111,37 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
       if(row.result!=='PASS')assert.ok(await d.locator('p').isVisible());
     }
     await p.evaluate(()=>document.querySelectorAll('details').forEach(el=>el.open=true));
+    const schedule=require('../docs/evidence/field/clocks/results.json').aggregate;
+    assert.deepEqual(data.scheduling,schedule);
+    const tableText=selector=>p.locator(selector+' tr').evaluateAll(nodes=>nodes.map(n=>Array.from(n.cells,c=>c.textContent)));
+    for(const choice of ['BA','DC']){
+      await p.selectOption('#schedule-pair',choice);
+      const opts=[...choice].reverse().map(k=>schedule.profiles[k]);
+      const t=await tableText('#schedule-data');
+      assert.deepEqual(t[0].slice(1),opts.map(v=>String(v.late)));
+      assert.deepEqual(t[1].slice(1),opts.map(v=>v.late_by_round.join(' / ')));
+      assert.deepEqual(t[5].slice(1),opts.map(v=>v.cpu_cores.toFixed(2)));
+    }
+    await p.locator('#host-study').evaluate(n=>n.scrollIntoView());
+    await layout('host');
+    assert.equal(await p.inputValue('#player-run'),data.primary);
+    for(const [key,r] of Object.entries(data.runs)){
+      if(!r.playout)continue;
+      await p.selectOption('#player-run',key);
+      const results=JSON.parse(fs.readFileSync(path.resolve(__dirname,'..',r.folder,'playout.json')));
+      const t=await tableText('#player-rows');
+      for(const [i,label] of ['exact','earlier','adaptive'].entries()){
+        const row=results.recorded[label];
+        assert.deepEqual(t[i].slice(1),[row.under.toLocaleString('en-US'),row.rebuffer_ms.toFixed(1),
+          row.queue_p01_p50_p95_p99_max_ms[1].toFixed(1)]);
+      }
+      assert.equal(await p.getAttribute('#return-clock','href'),'../'+r.folder+'/returns.ns.gz');
+    }
+    await p.selectOption('#player-run',data.primary);
+    await p.locator('#player-test').evaluate(n=>n.scrollIntoView());
+    await layout('playback');
+    await p.evaluate(()=>window.scrollTo(0,0));
+    console.log('PASS balanced scheduling pairs and measured host returns through three listening policies.');
     await layout('results');
     assert.match(await p.innerText('#soak'),/1,000,000/);
     assert.match(await p.innerText('#talkers'),/200/);

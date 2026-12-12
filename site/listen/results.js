@@ -58,18 +58,58 @@
   $('times').textContent='Excludes '+n(main.host_repeats)+' held ticks. The guest also stamps the monitor and model workers. In the same recording, the Mac measured a median round trip of '+
     main.host_delivery.round_trip_p50_p99_max_ms[0].toFixed(2)+' ms with up to four packets in flight.';
   $('clocks').href='../'+main.folder+'/timing.json';
-  for(const [key,label] of [['big','Main AI'],['small','Backup AI']]){
-    const r=data.benchmark[key];
-    times('model-time',label,[r.p50_ms,r.p99_ms,r.max_ms]);
+  const {benchmark:b,stream:s}=data;
+  const live99=s.model_compute.BIG.p99_ms;
+  $('model-budget').textContent='The main model targets 3 ms at the 99th percentile. On its own it took '+
+    b.big.p99_ms.toFixed(3)+' ms. With both models processing a paced recording, that rose to '+
+    live99.toFixed(3)+' ms across the first 100,000 completed steps, '+(live99>4.5?'over':'within')+
+    ' the 4.5 ms limit. Target 4 scores the isolated test.';
+  function renderSteps(){
+    const mode=$('stream-window').value,solo=mode==='isolated';
+    const details=[];
+    $('model-time').replaceChildren();
+    for(const [key,label] of [['BIG','Main AI'],['SMALL','Backup AI']]){
+      const r=solo?b[key.toLowerCase()]:s[mode][key];
+      times('model-time',label,[solo?r.p50_ms:r.median_ms,r.p99_ms,r.max_ms]);
+      details.push(label+' took longer than 6 ms on '+n(r.over_6ms)+' of '+n(solo?r.blocks:r.n)+' steps.');
+    }
+    details.push(solo?'One model at a time, without the paced audio stream.':
+      'The counts exclude warm-up and skipped inputs. Of '+n(s.stream.received)+' blocks, '+
+      n(s.without_worker_result.BIG)+' had no main result and '+n(s.without_worker_result.SMALL)+' had no backup result.');
+    $('bench').textContent=details.join(' ');
   }
-  const b=data.benchmark;
-  $('bench').textContent='In '+n(b.big.blocks)+' separate steps per model, the main model took more than 6 ms '+b.big.over_6ms+
-    ' times. The backup model did so '+b.small.over_6ms+' times. These measurements exclude the rest of the system.';
-  const {exact,adaptive}=main.playout;
-  $('listening').textContent='With a fixed monitor, the queue ran dry '+exact.under+' times. With adaptive playback, it ran dry '+adaptive.under+
-    ' times. Total rebuffering time changed from '+exact.rebuffer_ms.toFixed(1)+' to '+adaptive.rebuffer_ms.toFixed(1)+
-    ' ms. Playback started at '+adaptive.first_ms+' ms after the first return in the adaptive test.';
-  $('playout').href='../'+main.folder+'/playout.json';
+  $('stream-window').onchange=renderSteps;
+  renderSteps();
+  const gaps=[...s.late].sort((a,b)=>b.interval_ms-a.interval_ms);
+  const lateTicks=gaps.filter(r=>r.trigger_interval_ms>12).length;
+  $('gap-intro').textContent='Across '+n(s.finish_interval.n)+' intervals in the same stream, '+gaps.length+
+    ' were longer than 12 ms. In '+lateTicks+' cases the clock ticks were already more than 12 ms apart. The Mac recorded '+
+    s.host_delivery.over_12ms+' long gaps between returns. The two clocks are measured separately.';
+  $('gap-picker').hidden=!gaps.length;
+  for(const [i,r] of gaps.entries()){
+    $('gap-index').add(new Option('Tick '+n(r.tick)+' · '+r.interval_ms.toFixed(3)+' ms',i));
+  }
+  const gapScale=Math.max(12,...gaps.flatMap(r=>[r.interval_ms,r.trigger_interval_ms||0]));
+  function inspectGap(){
+    const r=gaps[$('gap-index').selectedIndex];
+    if(!r)return;
+    const known=r.trigger_interval_ms!=null;
+    $('gap-pair').replaceChildren();
+    for(const [label,value] of [['Clock ticks',r.trigger_interval_ms],['Outputs',r.interval_ms]]){
+      const bar=document.createElement('i'),amount=document.createElement('span');
+      bar.style.width=(value||0)/gapScale*100+'%';
+      bar.classList.toggle('miss',value>12);
+      amount.textContent=value==null?'Unknown':value.toFixed(3)+' ms';
+      $('gap-pair').append(document.createTextNode(label),bar,amount);
+    }
+    const who=r.held?'a held block':{RAW:'the room feed',BIG:'the main model',SMALL:'the backup'}[r.lane];
+    $('gap-story').textContent='The mixer used '+who+' for input '+n(r.seq)+'. '+
+      (known?'The output finished '+r.trigger_to_finish_us.toFixed(1)+' µs after its release tick. ':
+      'There is no complete pair of release timestamps for this gap. ')+
+      'Output work took '+r.work_us.toFixed(1)+' µs.';
+  }
+  $('gap-index').onchange=inspectGap;
+  inspectGap();
   for(const [i,mode] of ['Speech only','Studio','Live controls'].entries()){
     $('modescore').insertAdjacentHTML('beforeend','<tr><td>'+mode+'</td>'+data.speech[i].map(cell).join('')+'</tr>');
   }
@@ -96,6 +136,57 @@
     }
     $(target).append(tr);
   };
+  function scheduling(){
+    const [change,base]=$('schedule-pair').value;
+    const {profiles,differences}=data.scheduling;
+    const opts=[profiles[base],profiles[change]];
+    const labels={A:'250 µs',B:'1,000 µs',C:'Normal',D:'Requested'};
+    $('host-intro').textContent=change==='D'?
+      'Same emulator build and 160 µs wait setting. In the second case, the Mac was asked to reserve time for the virtual CPU that runs the output.':
+      'Same stock emulator. The virtual CPU can keep running longer while it waits for the next interrupt. This can cost more processor time.';
+    const header=document.createElement('tr');
+    for(const label of ['Measure',labels[base],labels[change]]){
+      const th=document.createElement('th');
+      th.scope='col';th.textContent=label;header.append(th);
+    }
+    $('schedule-head').replaceChildren(header);
+    $('schedule-data').replaceChildren();
+    const row=(label,fn,marked=false)=>rows('schedule-data',[label,...opts.map(fn)],marked);
+    row('Gaps over 12 ms',r=>r.late,true);
+    row('By round',r=>r.late_by_round.join(' / '));
+    row('Restart windows with a gap',r=>r.windows_over_12ms);
+    row('Worst gap, ms',r=>r.p50_p99_max_ms[2].toFixed(2));
+    row('Main model share',r=>(100*r.big/r.source_blocks).toFixed(1)+'%');
+    row('CPU cores used',r=>r.cpu_cores.toFixed(2));
+    const diff=differences[change+'-'+base];
+    const better=diff.filter(d=>d<0).length,tied=diff.filter(d=>d===0).length;
+    $('host-comparison').textContent='The change produced fewer gaps in '+better+' of 4 rounds. '+
+      (tied?'There were '+tied+' ties. ':'')+'The total changed from '+opts[0].late+' to '+opts[1].late+
+      ' across '+n(opts[0].source_blocks)+' blocks per setting.';
+  }
+  $('schedule-pair').onchange=scheduling;
+  scheduling();
+  for(const [k,r] of Object.entries(data.runs)){
+    if(r.playout)$('player-run').add(new Option(r.label,k));
+  }
+  function playback(){
+    const r=data.runs[$('player-run').value];
+    const {earlier,adaptive}=r.playout;
+    $('player-rows').replaceChildren();
+    for(const [key,label] of [['exact','Fixed'],['earlier','Earlier'],['adaptive','Current']]){
+      const v=r.playout[key];
+      rows('player-rows',[label,n(v.under),v.rebuffer_ms.toFixed(1),v.queue_p01_p50_p95_p99_max_ms[1].toFixed(1)],key==='adaptive');
+    }
+    $('listening').textContent='The adaptive player builds a reserve when the queue runs low. The table shows total waiting time and median queue length after playback starts. The 95th percentile queue changed from '+
+      earlier.queue_p01_p50_p95_p99_max_ms[2].toFixed(1)+' to '+adaptive.queue_p01_p50_p95_p99_max_ms[2].toFixed(1)+
+      ' ms. Playback began '+adaptive.first_ms+' ms after the first return. The current player discarded '+
+      n(adaptive.discarded_frames)+' frames.';
+    $('playout').href='../'+r.folder+'/playout.json';
+    $('return-clock').href='../'+r.folder+'/returns.ns.gz';
+  }
+  $('player-run').value=data.primary;
+  $('player-run').onchange=playback;
+  playback();
   const selected=methods[rule];
   const ruleName=key=>$('rank-rule').querySelector('[value="'+key+'"]').textContent;
   for(const key of ['original','margin','learned']){

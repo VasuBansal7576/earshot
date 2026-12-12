@@ -17,11 +17,16 @@ import live
 ROOT = live.ROOT
 SITE = ROOT / "site"
 PUBLIC = {"/" + p for p in (
-    "README.md", "BUILD.md", "CREDITS.md", "LIMITS.md", "docs/CODELAB.md", "world/ASSETS.md",
+    "README.md", "BUILD.md", "CREDITS.md", "LIMITS.md", "docs/CODELAB.md", "docs/PLAYBACK.md", "world/ASSETS.md",
     "qnx/HASPI_CAPTURE_REPORT.md", "qnx/REPORT.md", "qnx/evidence/shipping/summary.json",
+    "qnx/evidence/acceptance-summary.json", "core/REPORT.md", "models/REPORT.md", "hearing/REPORT.md",
     "docs/evidence/handoff.csv", "docs/evidence/scores.csv", "docs/evidence/summary.json",
     "docs/evidence/full/gate.jsonl", "qnx/workers.plms", "direction/PROTOCOL.md",
     "direction/TURNS.md", "infra/hvf/README.md",
+    "docs/evidence/field/loaded/README.md", "docs/evidence/field/stream.ns.gz",
+    "docs/evidence/field/clocks/ticks.json.gz",
+    "docs/TRANSFERS.md", "docs/evidence/field/transfers/results.json", "docs/evidence/field/transfers/times.json.gz",
+    "docs/evidence/field/quiet/returns.ns.gz", "docs/evidence/field/soak/returns.ns.gz",
 )}
 MAX_INPUT = 12 + live.RATE * 4 * 53
 HEADERS = {"Cache-Control": "no-store", "X-Frame-Options": "DENY",
@@ -47,7 +52,7 @@ async def static(request):
         return web.FileResponse(path)
     if route == "/":
         route = "/index.html"
-    if not re.fullmatch(r"/(?:[a-z-]+\.html|data\.json|(?:listen|audio|screens)/[A-Za-z0-9_./-]+)", route):
+    if not re.fullmatch(r"/(?:[a-z-]+\.html|data\.json|DATA_SCHEMA\.md|(?:listen|audio|screens)/[A-Za-z0-9_./-]+)", route):
         raise web.HTTPNotFound()
     path = SITE / route[1:]
     if not path.is_file() or path.resolve() != path or not path.is_relative_to(SITE):

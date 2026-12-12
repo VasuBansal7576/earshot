@@ -10,7 +10,8 @@ Use the [current results](field/RESULTS.md) for the 18 original checks. Each res
 | Did the intended speaker stay selected? | [Turn protocol](../../direction/TURNS.md) | [All 320 endings](field/turn_trials.jsonl), [guest audio records](field/turn_qnx.json), [interpretation](../../direction/FINDINGS.md) |
 | What happened when the process died? | [Executable lesson](../CODELAB.md) | [Each source block](field/word-blocks.csv), [kernel timeline](field/word_kernel.json), [unmodified output](../../site/listen/crash/word-out.wav) |
 | What did the phone recognize? | [Meter protocol](field/METER_PROTOCOL.md) | [Baseline](field/meters.json), [held-out ranking results](field/shortcuts.json) |
-| Where did timing fail? | [Load tests](field/load.json) | [Mixed-load run](field/soak/endurance.json), [late intervals](field/soak/late.json), [partial recording](field/loaded/README.md) |
+| How fast is the live graph? | [Replay and interpretation](field/STREAM.md) | [Timing](field/timing.json), [nanosecond records](field/stream.ns.gz), [partial recording](field/loaded/README.md) |
+| Where did timing fail? | [Load tests](field/load.json) | [Mixed-load run](field/soak/endurance.json), [late intervals](field/soak/late.json) |
 | Which sessions drove the virtual sound card? | [QNX driver](../../qnx/audio/README.md) | [Period and PCM checks](field/sound.json) |
 
 The paired hearing score is computed using the original signal and the listener profile inside HASPI. The loss simulation you can hear is a separate illustration. A higher score is a model prediction. No human speech-understanding test has been performed here.

@@ -62,6 +62,7 @@ test: contract
 	clang -O2 -std=c11 -Wall -Wextra -Werror tests/frame_clock.c -o core/out/frame-clock
 	core/out/frame-clock
 	$(PY) tests/endurance_controls.py
+	$(PY) tests/deferred_trace.py
 	$(PY) tests/timing.py
 	$(PY) tests/live_room.py
 	$(PY) bridge/comparison.py --check
@@ -89,6 +90,7 @@ guest-test:
 	$(PY) tests/live_room.py --guest
 timing:
 	$(PY) qnx/timing_run.py
+	$(PY) qnx/timing_archive.py --publish
 	qnx/kernel_trace.sh
 endurance:
 	caffeinate -i $(PY) qnx/local_soak.py

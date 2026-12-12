@@ -59,6 +59,27 @@ summary{padding:4px 0}
 .meter-results label{font-size:15px;font-weight:550}
 .meter-results summary{cursor:pointer;font-weight:560}
 .sources{line-height:1.9}
+#stream-report{border-block:1px solid var(--line);padding:18px 0;margin:24px 0}
+#stream-report select{max-width:100%;min-height:42px;background:var(--paper);font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+#stream-report label{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:15px;font-weight:560}
+#stream-report summary{font-weight:600;cursor:pointer}
+#stream-report h3{font:normal clamp(24px,3vw,34px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:26px 0 14px}
+#stream-report .note{font-size:15px}
+#host-study th[scope=row]{font-weight:500}
+#host-study td:first-child,#host-study th:first-child{max-width:30ch}
+#host-study select,#player-test select{max-width:100%;min-height:42px;background:var(--paper);font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:4px 0 12px}
+#host-study label,#player-test label{display:block;margin-top:15px;font-size:14px;font-weight:600}
+#host-intro strong{color:var(--blue)}
+#host-study tr.selected,#player-rows tr.selected{background:#e6ede6}
+#player-rows th{font-weight:500}
+#host-study summary,#player-test summary{cursor:pointer;font-weight:600}
+#schedule-data tr:nth-child(2) td{font-size:14px}
+@media(max-width:570px){#schedule-data tr:nth-child(2) td{font-size:12px}#host-study table{table-layout:fixed}#host-study th[scope=col]:first-child{width:38%}#player-test tr>*{font-size:12px}}
+#gap-pair{display:grid;grid-template-columns:98px 1fr auto;gap:4px 12px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums;margin-top:18px}
+#gap-pair i{display:block;height:13px;border-radius:2px;background:var(--blue)}
+#gap-pair i+span{text-align:right}
+#gap-pair .miss{background:#a5451d}
+@media(max-width:570px){#gap-pair{font-size:13px;grid-template-columns:82px 1fr auto;gap:5px 8px}}
 @media(max-width:570px){
  #soak .overview{grid-template-columns:1fr 1fr;gap:10px 12px}
  #soak .overview div:first-child{grid-column:1/-1}
@@ -100,6 +121,19 @@ summary{padding:4px 0}
 <p id="inversion"></p>
 <p class="note">Each run used the same input. Speech quality is target SI-SNR measured over the first six seconds of returned audio. Higher values indicate closer agreement with the reference.</p>
 <div class="row jumps"><a class="more" href="priority.html">Hear the priority test ↗</a><a class="more" href="../docs/evidence/field/load.json">Six load trials ↓</a></div>
+<details id="host-study"><summary>How much does the Mac’s scheduler matter?</summary>
+<p>We rebooted the same QNX appliance 16 times. Each setting got 80,000 blocks and 160 worker kills. We changed the order in each of four rounds.</p>
+<label for="schedule-pair">Change one setting</label>
+<select id="schedule-pair">
+  <option value="DC">Scheduling the output CPU</option>
+  <option value="BA">Waiting for an interrupt</option>
+</select>
+<p id="host-intro" class="note"></p>
+<table><thead id="schedule-head"></thead><tbody id="schedule-data"></tbody></table>
+<p id="host-comparison" aria-live="polite"></p>
+<p class="note">A gap means two output finishes more than 12 ms apart. Processor use is average emulator CPU time per second across four virtual cores. Four rounds on one laptop give no guarantee on another machine.</p>
+<p class="sources"><a class="more" href="../infra/hvf/README.md">Protocol ↓</a> · <a class="more" href="../docs/evidence/field/clocks/results.json">16 recordings ↓</a> · <a class="more" href="../docs/evidence/field/clocks/ticks.json.gz" download>All timestamps ↓</a></p>
+</details>
 </section>
 <section id="timing">
 <span class="eyebrow">02 / Timing</span>
@@ -112,14 +146,34 @@ summary{padding:4px 0}
 <details id="inside" open><summary>From arrival in QNX to output · milliseconds</summary>
 <table><thead><tr><th>Path</th><th>Median</th><th>p99</th><th>Worst</th></tr></thead><tbody id="delay"></tbody></table>
 <p class="note" id="times"></p></details>
-<details><summary>Model computation alone · milliseconds</summary>
+<details id="stream-report" open><summary>Does the model keep up? · milliseconds</summary>
+<p id="model-budget"></p>
+<label>Test conditions
+  <select id="stream-window">
+    <option value="model_compute">Live graph · first 100,000</option>
+    <option value="model_compute_all">Live graph · all completed</option>
+    <option value="isolated">Model alone · 100,000</option>
+  </select>
+</label>
 <table><thead><tr><th>Model</th><th>Median</th><th>p99</th><th>Worst</th></tr></thead><tbody id="model-time"></tbody></table>
-<p class="note" id="bench"></p>
-<a class="more" href="../docs/evidence/field/benchmark.json">Inspect the isolated benchmark ↓</a></details>
-<details><summary>Replay return times through the browser monitor</summary>
+<p class="note" id="bench" aria-live="polite"></p>
+<h3>What happened during a gap?</h3>
+<p class="note" id="gap-intro"></p>
+<div id="gap-picker">
+  <label>Inspect an output <select id="gap-index"></select></label>
+  <div id="gap-pair"></div>
+  <p class="note" id="gap-story" aria-live="polite"></p>
+</div>
+<p class="note">Each output uses the previous block of audio. Compare the time between the clock ticks that released two outputs with the time between their finishes. The lengths can differ if the work after a tick takes longer. These observations alone cannot locate the cause of a delay.</p>
+<p class="note">The first attempt ran alongside another CPU test. Its worker log missed two ranges, so we kept it as a <a class="more" href="../docs/evidence/field/loaded/README.md">partial result</a>.</p>
+<p class="sources"><a class="more" href="../docs/evidence/field/benchmark.json">Model alone ↓</a> · <a class="more" href="../docs/evidence/field/timing.json">Full graph ↓</a> · <a class="more" href="../docs/evidence/field/stream.ns.gz" download>Replay data ↓</a> · <a class="more" href="../docs/evidence/field/kernel.json">Scheduler sample ↓</a></p></details>
+<details id="player-test"><summary>Replay return times through the browser monitor</summary>
+<label for="player-run">Return times from the Mac</label>
+<select id="player-run"></select>
+<table><thead><tr><th>Playback</th><th>Stops</th><th>Wait, ms</th><th>Queue, ms</th></tr></thead><tbody id="player-rows"></tbody></table>
 <p id="listening"></p>
-<p class="note">This is an offline test of a 128-frame AudioWorklet callback every 8 ms. Its inputs are measured return times at the bridge. It does not include a browser event loop, real speakers, Bluetooth or a physical listener.</p>
-<a class="more" id="playout">Monitor test ↓</a></details>
+<p class="note">We chose the new controller using the mixed-use run and froze it for a second recording. The offline test calls the actual playback code every 8 ms with 128 frames, using measured return times at the bridge. It excludes browser scheduling, speakers and Bluetooth. <a class="more" href="../docs/PLAYBACK.md">How to replay it ↗</a></p>
+<p class="sources"><a class="more" id="playout">Monitor test ↓</a> · <a class="more" id="return-clock" download>Exact return times ↓</a></p></details>
 <p class="sources"><a class="more" href="../docs/evidence/field/clock_before.json">Before ↓</a> · <a class="more" href="../docs/evidence/field/clock_after.json">After ↓</a> · <a class="more" id="clocks">Per-path timing ↓</a> · <a class="more" href="../docs/evidence/field/build.json">Verified build ↓</a></p>
 <a class="more" href="device.html">Follow a recording through a QNX sound driver ↗</a>
 </section>

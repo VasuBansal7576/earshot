@@ -43,10 +43,35 @@ def history():
                                timing=read(folder/'timing.json'))
         trace = read(folder/'playout.json')
         require(trace['full_recording'] and trace['input_sha256']==summary['host_delivery']['timing_sha256']
-                and all(trace['recorded'][k]['blocks']==summary['blocks'] for k in ('exact','adaptive')),
+                and trace['archive_sha256']==sha(folder/'returns.ns.gz')
+                and all(trace['recorded'][k]['blocks']==summary['blocks'] for k in ('exact','earlier','adaptive')),
                 'Wrong return stream for playout')
         recordings[key]['playout']=trace['recorded']
     return recordings
+
+
+def scheduling():
+    r = read(FIELD/'clocks/results.json')
+    summary = r['aggregate']
+    require(len(r['series'])==16 and set(summary['profiles'])==set('ABCD') and
+            all(len(p['late_by_round'])==4 and p['kills']==160 and p['source_blocks']==80000 and
+                p['late']==sum(p['late_by_round']) for p in summary['profiles'].values()),
+            'Missing scheduled VM recording')
+    return summary
+
+
+def stream():
+    r = read(FIELD/'timing.json')
+    require(sha(FIELD/'stream.ns.gz') == r['replay']['sha256'] and
+            r['output_ticks'] == r['source_blocks'] + r['held_ticks'] and
+            r['source_blocks'] == r['stream']['received'] == 105000 and
+            len(r['late']) == r['intervals_over_12ms'] and
+            not r['stream']['seq_errors'] and
+            all(r['model_compute'][k]['n'] == 100000 and
+                r['model_compute_all'][k]['n'] + r['without_worker_result'][k] == r['source_blocks']
+                for k in ('BIG','SMALL')), 'Invalid paced model recording')
+    return {k:r[k] for k in ('stream','model_compute','model_compute_all','held_ticks','late',
+                             'finish_interval','host_delivery','without_worker_result')}
 
 
 def meters():
@@ -82,7 +107,7 @@ def assets():
     data=dict(load=[{k:r[k] for k in fields} for r in read(FIELD/'load.json')],
               speech=[read(FIELD/(name+'.json'))[model]['speech']['mean_db'] for name,model in SCORES+REFERENCES],
               speech_pairs=speech_pairs(FIELD),
-              paired={}, runs=runs, primary=primary().name,
+              paired={}, runs=runs, primary=primary().name, stream=stream(), scheduling=scheduling(),
               voice_rooms=voice_check(), meters=meters(), benchmark=read(FIELD/'benchmark.json'), fitting=read(FIELD/'fit_curves.json'),
               gate=[{k:r[k] for k in ('id','title','result','detail')} for r in checks])
     data['mixer']=[]
