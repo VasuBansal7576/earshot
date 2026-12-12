@@ -1,0 +1,38 @@
+[
+  {
+    "profile": "ref_mild",
+    "received": 1000,
+    "zero": 0,
+    "peak": 0.5011872053146362,
+    "main": 994,
+    "held": 0,
+    "guest_delacktime_ms": 1,
+    "input_sha256": "5fa8615cce7343a78fb32d1786b6ed22f407fde431fac7a757db4c5c1fbedaa4",
+    "output_sha256": "8ad61d6dc3ffc1b2aecc9747a29954fa32027741aa90fffe3298f7152f8fd20b",
+    "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594"
+  },
+  {
+    "profile": "ref_moderate",
+    "received": 1000,
+    "zero": 0,
+    "peak": 0.5011872053146362,
+    "main": 996,
+    "held": 0,
+    "guest_delacktime_ms": 1,
+    "input_sha256": "5fa8615cce7343a78fb32d1786b6ed22f407fde431fac7a757db4c5c1fbedaa4",
+    "output_sha256": "b2f4e2e84fb308eff326e7a04db9c52cbb2c1614108e04c481c8e11fc909297d",
+    "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594"
+  },
+  {
+    "profile": "ref_sloping",
+    "received": 1000,
+    "zero": 0,
+    "peak": 0.5011872053146362,
+    "main": 995,
+    "held": 0,
+    "guest_delacktime_ms": 1,
+    "input_sha256": "5fa8615cce7343a78fb32d1786b6ed22f407fde431fac7a757db4c5c1fbedaa4",
+    "output_sha256": "93f17e0f2d1e3955814a9109723aef254d9574fafea2efdf6a81e6470d277c66",
+    "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594"
+  }
+]

@@ -1,0 +1,25 @@
+.fit-controls{display:flex;flex-wrap:wrap;gap:10px 20px;margin:24px 0 18px}
+.fit-controls label{flex:1;display:grid;gap:5px;min-width:116px;font-size:14px;font-weight:600}
+.fit-controls label:first-child{flex:2;min-width:min(240px,100%)}
+.fit-controls select{max-width:100%;width:100%;font:500 16px/1.2 -apple-system,system-ui,sans-serif;background:transparent;color:var(--ink);border:1px solid #a0a9a4;padding:10px;border-radius:8px;height:44px}
+.curve{background:var(--ink);color:white;border-radius:20px;padding:clamp(15px,3vw,28px);font-variant-numeric:tabular-nums}
+.curve-key{display:flex;gap:5px 18px;flex-wrap:wrap;font-size:14px;font-weight:600;padding-bottom:20px}
+.curve-key span{display:flex;align-items:center;gap:6px}
+.curve-key span:before{content:'';width:9px;height:9px;background:var(--mint);border-radius:50%}
+.curve-key span:nth-child(2):before{background:var(--orange);border-radius:1px;transform:rotate(45deg)}
+.curve-key span:last-child:before{width:16px;height:0;border-top:2px dashed #a9bac4;background:none;border-radius:0}
+.curve .axis{color:#cbd9dc;font-size:13px}
+.curve .horizontal{text-align:center;padding:0 0 14px 24px}
+#fit-plot{width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.curve-readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #ffffff36;padding:15px 0 10px}
+.curve-readout span{display:grid;gap:4px;font-weight:450;font-size:14px}
+.curve-readout span:nth-child(2){color:var(--mint)}
+.curve-readout span:nth-child(3){color:var(--orange)}
+.curve-readout b{font:normal clamp(27px,5vw,46px)/1.1 Georgia,serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.curve-range{display:flex;gap:15px;align-items:center;font-size:14px}
+.curve-range input{width:100%;height:40px;accent-color:var(--mint);margin:0;padding:0;cursor:pointer;min-width:0}
+#fit-values{margin:10px 0 20px}
+#fit-values summary{cursor:pointer;font-weight:600;padding:10px 0}
+#fit-table .picked{background:#d9e8e2}
+@media(max-width:530px){.curve-key{font-size:12px;gap:4px 12px}.curve-readout span,.curve-range{font-size:13px}#fit-values th,#fit-values td{font-size:12px;padding:8px 3px}}
+@media(max-width:355px){.curve-key{font-size:11px;gap:4px 9px}.curve-key span{gap:3px}}
