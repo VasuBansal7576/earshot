@@ -1,0 +1,181 @@
+{
+  "boots": [
+    {
+      "blocks": 20000,
+      "boot": 1,
+      "held": 3,
+      "host_late": 15,
+      "late": 6,
+      "matches": null,
+      "mean_cores": 1.980355836808974,
+      "mode": "off",
+      "windows_late": 3,
+      "worst_ms": 15.513333
+    },
+    {
+      "blocks": 20000,
+      "boot": 2,
+      "held": 2,
+      "host_late": 13,
+      "late": 0,
+      "matches": {
+        "clocks": {
+          "drift_ns": 0,
+          "lower_ns": -4053792,
+          "origin_ns": -4053792,
+          "upper_ns": -4053791
+        },
+        "counts": {},
+        "gaps": [],
+        "sensitive": 0
+      },
+      "mean_cores": 1.8973878567157108,
+      "mode": "on",
+      "windows_late": 0,
+      "worst_ms": 11.1795
+    },
+    {
+      "blocks": 20000,
+      "boot": 3,
+      "held": 3,
+      "host_late": 12,
+      "late": 5,
+      "matches": {
+        "clocks": {
+          "drift_ns": 1,
+          "lower_ns": -4155042,
+          "origin_ns": -4155042,
+          "upper_ns": -4155041
+        },
+        "counts": {
+          "exit_lock": 2,
+          "hypervisor": 1,
+          "timer": 2
+        },
+        "gaps": [
+          {
+            "changes": false,
+            "from_ns": 20650020958,
+            "lower": {
+              "overlap_ns": 9982959,
+              "region": "exit_lock",
+              "span": 3159
+            },
+            "overlap_ns": 9982959,
+            "region": "exit_lock",
+            "span": 3159,
+            "tick": 741,
+            "until_ns": 20664919500,
+            "upper": {
+              "overlap_ns": 9982959,
+              "region": "exit_lock",
+              "span": 3159
+            }
+          },
+          {
+            "changes": false,
+            "from_ns": 30613023833,
+            "lower": {
+              "overlap_ns": 10016875,
+              "region": "exit_lock",
+              "span": 3515
+            },
+            "overlap_ns": 10016875,
+            "region": "exit_lock",
+            "span": 3515,
+            "tick": 2400,
+            "until_ns": 30626246750,
+            "upper": {
+              "overlap_ns": 10016875,
+              "region": "exit_lock",
+              "span": 3515
+            }
+          },
+          {
+            "changes": false,
+            "from_ns": 31095023250,
+            "lower": {
+              "overlap_ns": 7470291,
+              "region": "timer",
+              "span": 3540
+            },
+            "overlap_ns": 7470291,
+            "region": "timer",
+            "span": 3540,
+            "tick": 2479,
+            "until_ns": 31108565500,
+            "upper": {
+              "overlap_ns": 7470291,
+              "region": "timer",
+              "span": 3540
+            }
+          },
+          {
+            "changes": false,
+            "from_ns": 96413163875,
+            "lower": {
+              "overlap_ns": 11429333,
+              "region": "timer",
+              "span": 7569
+            },
+            "overlap_ns": 11429333,
+            "region": "timer",
+            "span": 7569,
+            "tick": 13364,
+            "until_ns": 96429500333,
+            "upper": {
+              "overlap_ns": 11429333,
+              "region": "timer",
+              "span": 7569
+            }
+          },
+          {
+            "changes": false,
+            "from_ns": 116968019583,
+            "lower": {
+              "overlap_ns": 7979125,
+              "region": "hypervisor",
+              "span": 9411
+            },
+            "overlap_ns": 7979125,
+            "region": "hypervisor",
+            "span": 9411,
+            "tick": 16788,
+            "until_ns": 116982022500,
+            "upper": {
+              "overlap_ns": 7979125,
+              "region": "hypervisor",
+              "span": 9411
+            }
+          }
+        ],
+        "sensitive": 0
+      },
+      "mean_cores": 2.1728846756428553,
+      "mode": "on",
+      "windows_late": 2,
+      "worst_ms": 16.336458
+    },
+    {
+      "blocks": 20000,
+      "boot": 4,
+      "held": 3,
+      "host_late": 12,
+      "late": 2,
+      "matches": null,
+      "mean_cores": 2.0136524423450703,
+      "mode": "off",
+      "windows_late": 2,
+      "worst_ms": 13.187584
+    }
+  ],
+  "counts": {
+    "exit_lock": 2,
+    "hypervisor": 1,
+    "timer": 2
+  },
+  "model": "Mac16,12",
+  "os": "26.2",
+  "sensitive": 0,
+  "stream_sha256": "3db7c03338043da48a48869a1fc8a9d9d20ffc0a8445147f018e25fa1122cfb9"
+}
