@@ -3,14 +3,14 @@
 Usage:
     python empathy_qnx.py [--scenes cafe street ...] [--workers 4]
 
-Four 30 s stereo WAVs per scene, written to hearing/out/qnx/empathy/<scene>/:
+Four 30 s stereo WAVs per scene, written to hearing/out/field/empathy/<scene>/:
     a_unaided_msbg.wav   the unaided scene mix through the MSBG hearing-loss simulation  ("what they hear now")
     b_earshot_msbg.wav   the Earshot QNX output through the MSBG simulation               ("with Earshot")
     c_mix_normal.wav     the unaided scene mix, normal hearing                            (no simulation)
     d_earshot_normal.wav the Earshot QNX output, normal hearing                           (no simulation)
 
 MSBG is a SIMULATION: pyclarity 0.9.0's Clarity MSBG model, not a clinical or validated model of any
-person's hearing. These clips are for listening only. They are never scored (score_qnx.py uses the CEC2
+person's hearing. These clips are for listening only. They are never scored (score_field.py uses the CEC2
 convention, where the loss sits inside HASPI).
 
 Level handling:
@@ -54,7 +54,7 @@ LISTENER = "L0004"
 CLIP_SECONDS = 30.0
 PEAK_DBFS = -3.0
 OUT_SR = 44100
-EMPATHY_DIR = HERE / "out" / "qnx" / "empathy"
+EMPATHY_DIR = HERE / "out" / "field" / "empathy"
 DEMO_SCENES = sq.DEMO_SCENES
 MSBG_NOTE = (
     "MSBG is a simulation: pyclarity 0.9.0 Clarity MSBG model, not a clinical or validated model of any "
@@ -115,6 +115,7 @@ def make_scene(job: dict) -> dict:
     out_path = Path(job["out_path"])
     meta = job["meta"]
     sid = job["scene_id"]
+    np.random.seed(sq.cec2_seed(sid))
     dest = EMPATHY_DIR / sid
     dest.mkdir(parents=True, exist_ok=True)
 
@@ -182,30 +183,17 @@ def make_scene(job: dict) -> dict:
 
 
 def find_jobs(scenes: list[str]) -> tuple[list[dict], list[str]]:
-    captures, notes = sq.discover_captures(sq.HASPI_DIR)
-    jobs, missing = [], []
-    for cap in captures:
-        scene = sq.load_scene(cap["scene_dir"])
-        if scene["set"] != "demo" or scene["scene_id"] not in scenes:
-            continue
-        if cap["fit"] != "moderate" or cap["condition"] != "earshot":
-            continue
-        meta_path = Path(cap["capture_dir"]) / "meta.json"
-        jobs.append(
-            {
-                "scene_id": scene["scene_id"],
-                "scene_dir": str(cap["scene_dir"]),
-                "mix_path": scene["mix_path"],
-                "out_path": str(cap["out_path"]),
-                "meta": cap["meta"],
-                "meta_path": rel(meta_path),
-            }
-        )
-    have = {j["scene_id"] for j in jobs}
-    for s in scenes:
-        if s not in have:
-            missing.append(s)
-    return jobs, missing
+    sys.path.insert(0, str(HERE.parent/"qnx"))
+    import hearing_trial as h
+    jobs = []
+    for sid in scenes:
+        if sid not in DEMO_SCENES:
+            raise ValueError(sid)
+        meta = h.validate(sid,"moderate",True)
+        folder,source = h.paths(sid,"moderate",True)
+        jobs.append(dict(scene_id=sid,scene_dir=str(source.parent),mix_path=str(source),
+                         out_path=str(folder/"out.wav"),meta=meta,meta_path=rel(folder/"meta.json")))
+    return jobs, []
 
 
 def main():
@@ -229,14 +217,14 @@ def main():
     manifest = {
         "description": "Empathy clips, demo scenes, fit=moderate, listener profile=moderate (L0004).",
         "clip_key": {
-            "a_unaided_msbg": "unaided mix through MSBG: what they hear now",
-            "b_earshot_msbg": "Earshot QNX output through MSBG: with Earshot",
+            "a_unaided_msbg": "Unaided mix through the moderate MSBG simulation",
+            "b_earshot_msbg": "Earshot QNX output through the moderate MSBG simulation",
             "c_mix_normal": "unaided mix, normal hearing (no simulation)",
             "d_earshot_normal": "Earshot QNX output, normal hearing (no simulation)",
         },
         "msbg_is_simulation": True,
         "msbg_note": MSBG_NOTE,
-        "not_scored": "These clips are for listening. Scores come from score_qnx.py (CEC2 convention).",
+        "not_scored": "These clips are for listening. Scores come from score_field.py (CEC2 convention).",
         "normalisation": (
             f"One shared output gain per scene; the loudest of the four clips peaks at {PEAK_DBFS} dBFS. "
             "Relative levels between clips are kept, so the simulated loss shows as a level drop."

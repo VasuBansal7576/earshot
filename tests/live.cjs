@@ -87,7 +87,7 @@ const fs = require('node:fs');
       await p.click('#forget');
       assert.ok(!await p.isVisible('#replay'));
       console.log('PASS live fallback, acknowledged faults, 1333-block input and output replay, erase');
-      for(const name of ['readers','recording','microphone']) {
+      for(const name of ['readers','meeting_brief','meeting_finance','meeting_controls','recording','microphone']) {
         await ready();
         await p.selectOption('#source',name);
         if(name==='recording') await p.setInputFiles('#file',fake);
@@ -97,6 +97,8 @@ const fs = require('node:fs');
         if(name==='readers'){
           await p.click('[data-speaker="b"]'); await p.click('[data-speaker="auto"]');
           await p.waitForFunction(()=>document.getElementById('lane').textContent==='Voice focus');
+        } else if(name.startsWith('meeting_')){
+          assert.ok(await p.isEnabled('#trials'));
         } else assert.ok(await p.isDisabled('#trials'));
         if(name==='microphone'){
           assert.ok(await p.isDisabled('#rewind'));

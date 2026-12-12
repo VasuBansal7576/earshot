@@ -1,0 +1,52 @@
+{
+  "meeting": "ES2002a",
+  "sources": {
+    "Array1-01": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2002a/audio/ES2002a.Array1-01.wav",
+    "Array1-05": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2002a/audio/ES2002a.Array1-05.wav",
+    "Mix-Headset": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2002a/audio/ES2002a.Mix-Headset.wav"
+  },
+  "excerpts": [
+    {
+      "scene": "brief",
+      "offset_s": 130,
+      "seconds": 12,
+      "range_start": 4160044,
+      "range_end": 4544043,
+      "source_pcm16_sha256": {
+        "Array1-01": "74ef3c96df4dce776378a447c5928c96ea9f5c3ec8a054064738f7c29c9996e4",
+        "Array1-05": "91f10e098170d0e7e73b20bd4f3c3503e2afddefcac45d486bc038a0424aa26f",
+        "Mix-Headset": "fe1aa26b2f91b6be52169cf9a2d0869eab6c8092b00e8afd8333feb7b21c1920"
+      },
+      "input_f32_sha256": "c8879501362f0fb6bf902febf58aade0cdd261389860178c2cb2e3c9c0532c3c"
+    },
+    {
+      "scene": "finance",
+      "offset_s": 463,
+      "seconds": 12,
+      "range_start": 14816044,
+      "range_end": 15200043,
+      "source_pcm16_sha256": {
+        "Array1-01": "6e96ea97d5187a04bc24e87f874897b0861fe454015eb25384f6201e1fcdd907",
+        "Array1-05": "53361c964952f9f62a336073a0009aadb824671709b4f7722cdb85bb24281032",
+        "Mix-Headset": "54329696b1fd0eec2f51347d72975a78111ce6d7e947d8cf17d38b4e306d8c1f"
+      },
+      "input_f32_sha256": "a564b44e30277ce84f38986e383dbfee52b51d1f180bc166fcd23ca972e5d4db"
+    },
+    {
+      "scene": "controls",
+      "offset_s": 794,
+      "seconds": 12,
+      "range_start": 25408044,
+      "range_end": 25792043,
+      "source_pcm16_sha256": {
+        "Array1-01": "60986919ff192b6d932fac0118bff5473a0b0344bafe94276a5fe72c8e5bca86",
+        "Array1-05": "c7493f3e2703419c5ae6021077ba55ca24618da8e939bc50baee0e5bf0f635f1",
+        "Mix-Headset": "ac322e46ce98c8d2c3036a8117222b3bfd76330caa59cf629fd8f66e3dfa341c"
+      },
+      "input_f32_sha256": "756d098fee1aa3070135102fbf7825d2e35f7e8fc1e403874e2d779bab5d045c"
+    }
+  ],
+  "credit": "AMI Consortium. AMI Meeting Corpus, ES2002a. Three excerpts, 16 kHz. Two array channels paired as stereo and headset mix duplicated to both channels.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://groups.inf.ed.ac.uk/ami/corpus/"
+}

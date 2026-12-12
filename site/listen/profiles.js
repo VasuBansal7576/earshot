@@ -30,5 +30,11 @@
    describe();
  }
  for(const b of buttons)b.onclick=()=>{selected=undefined;render(b.dataset.aid)};
+ const lower=rows.filter(r=>r.delta<0).sort((a,b)=>a.delta-b.delta);
+ const more=rows.filter(r=>r.delta>0).length;
+ const ears={mild:'mild',moderate:'moderate',sloping_hf:'high-frequency loss'};
+ document.getElementById('profile-note').textContent=more+' of '+rows.length+' combinations improved. '+
+   (lower.length?'The largest drop was in '+labels[lower[0].scene]+' with the '+ears[lower[0].profile]+' profile. ':'')+
+   'Select a room to compare profiles.';
  render(current);
 })();

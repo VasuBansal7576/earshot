@@ -45,6 +45,11 @@
                 <option value="street">Street</option>
                 <option value="home_alone">Home · alarm</option>
               </optgroup>
+              <optgroup label="Meeting room · AMI">
+                <option value="meeting_brief">The brief</option>
+                <option value="meeting_finance">Project finances</option>
+                <option value="meeting_controls">Cross-talk</option>
+              </optgroup>
               <optgroup label="Voice focus"><option value="readers">Two readers</option></optgroup>
               <optgroup label="Your sound">
                 <option value="recording">Audio file</option>
@@ -161,7 +166,7 @@
           <div><dt>Worker restarts</dt><dd id="restarts">—</dd></div>
           <div><dt>Peak after limiting</dt><dd id="peak">—</dd></div>
         </dl>
-        <p class="note">Current session only. The guest round trip excludes this browser, the sound device and Bluetooth. The browser queue starts at 30 ms. With smoothing, playback speed adjusts by up to 0.25% and the target can reach 60 ms after a stall. WAVs keep the original samples. A digital level cannot predict earphone loudness.</p>
+        <p class="note">Current session only. Round trip includes queued audio, with four packets in flight for the microphone and ten for prerecorded scenes. It excludes this browser, the sound device and Bluetooth. The browser queue starts at 30 ms. With smoothing, playback speed adjusts by up to 0.25% and the target can reach 60 ms after a stall. WAVs keep the original samples. A digital level cannot predict earphone loudness.</p>
         <a href="faults.html">Explore a million-block test ↗</a>
       </div>
     </section>

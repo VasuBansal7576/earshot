@@ -8,7 +8,10 @@ NAMES={'normal':'c_mix_normal','loss':'a_unaided_msbg','loss_earshot':'b_earshot
 
 class Comparison:
     def __init__(self,scene):
-        items=[sf.read(ROOT/f'hearing/out/qnx/empathy/{scene}/{n}.wav',dtype='float32') for n in NAMES.values()]
+        base=ROOT/'hearing/out/field/empathy'/scene
+        if not base.is_dir():
+            raise SystemExit("Build the measured clips with make empathy first.")
+        items=[sf.read(base/(n+'.wav'),dtype='float32') for n in NAMES.values()]
         self.rate=items[0][1]
         assert all(sr==self.rate for x,sr in items)
         n=min(len(x) for x,sr in items)

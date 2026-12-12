@@ -70,7 +70,7 @@ window.EarshotAudio = (() => {
       this.count = 0;
     }
   }
-  async function evidence(file) {
+  async function evidence(file, blocks=1400) {
     const response=await fetch(file.path);
     if(!response.ok)throw Error('Missing recording.');
     const bytes=await response.arrayBuffer();
@@ -87,7 +87,7 @@ window.EarshotAudio = (() => {
       if(pos+8+len>dv.byteLength)break;
       if(uint(pos)===0x20746d66&&len>=16)
         format=dv.getUint16(pos+8,true)===3&&dv.getUint16(pos+10,true)===2&&uint(pos+12)===16000&&dv.getUint16(pos+22,true)===32;
-      if(uint(pos)===0x61746164&&format&&len===1400*192*4){
+      if(uint(pos)===0x61746164&&format&&len===blocks*192*4){
         const x=new Float32Array(bytes.slice(pos+8,pos+8+len));
         if(x.every(Number.isFinite))return x;
       }

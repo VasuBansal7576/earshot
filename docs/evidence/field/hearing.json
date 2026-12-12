@@ -1,0 +1,116 @@
+{
+  "algorithm": "HASPI v2, CEC2 convention, better ear. Dry speech reference calibrated to 65 dB SPL.",
+  "alignment": "All conditions use the same time span. Omit the first 174 processed frames and the last 174 input frames. The warning override bypasses fitting and can have a shorter delay.",
+  "interpretation": "Model estimates on generated scenes. No physical listening or population inference.",
+  "bootstrap": {
+    "method": "Paired scenes with replacement. Percentile CI.",
+    "draws": 10000,
+    "seed": 0
+  },
+  "capture_sha256": "fa05c89d0769e52af11d9176bf1d52d4e50d079e9abce501dd0a7a1469587ee7",
+  "scores_sha256": "3ea2a1ad8fd129a87c0150ec8048e893517f68fe4d2ea8d6ad1cc95671f85355",
+  "profiles_sha256": "147104ff8e4b49c68dd499ba759138cb9848516b798b773febf0d936ae552b1e",
+  "eval": {
+    "n": 30,
+    "means": {
+      "normal": 0.7705509110171945,
+      "unaided": 0.5369767794751314,
+      "fitted_raw": 0.5006045855478066,
+      "earshot": 0.5979163350269971
+    },
+    "earshot_minus": {
+      "unaided": {
+        "improved": 20,
+        "worse": 10,
+        "mean": 0.06093955555186554,
+        "median": 0.03390472982582804,
+        "ci95": [
+          0.007464966961993244,
+          0.12043863993253381
+        ],
+        "min": -0.20661794081750184,
+        "max": 0.5185766424733987
+      },
+      "fitted_raw": {
+        "improved": 23,
+        "worse": 7,
+        "mean": 0.09731174947919044,
+        "median": 0.0749843772650966,
+        "ci95": [
+          0.05518910077344426,
+          0.14776518496912833
+        ],
+        "min": -0.07759985566236449,
+        "max": 0.5588384717401902
+      }
+    }
+  },
+  "demo": {
+    "mild": {
+      "n": 6,
+      "means": {
+        "normal": 0.887310317596259,
+        "unaided": 0.8374985591031366,
+        "earshot": 0.8581854471973255
+      },
+      "earshot_minus": {
+        "unaided": {
+          "improved": 4,
+          "worse": 2,
+          "mean": 0.020686888094188987,
+          "median": 0.006581452802889853,
+          "ci95": [
+            -0.08894824635718306,
+            0.1559620179985499
+          ],
+          "min": -0.18551461150277737,
+          "max": 0.3179138093414211
+        }
+      }
+    },
+    "moderate": {
+      "n": 6,
+      "means": {
+        "normal": 0.887310317596259,
+        "unaided": 0.7226111337331648,
+        "earshot": 0.762903970227085
+      },
+      "earshot_minus": {
+        "unaided": {
+          "improved": 4,
+          "worse": 2,
+          "mean": 0.040292836493920105,
+          "median": 0.08937253558711439,
+          "ci95": [
+            -0.11750022144253021,
+            0.19013459307145153
+          ],
+          "min": -0.26780710228039806,
+          "max": 0.2707771992863274
+        }
+      }
+    },
+    "sloping_hf": {
+      "n": 6,
+      "means": {
+        "normal": 0.887310317596259,
+        "unaided": 0.7359387240017043,
+        "earshot": 0.7897323051236947
+      },
+      "earshot_minus": {
+        "unaided": {
+          "improved": 4,
+          "worse": 2,
+          "mean": 0.05379358112199037,
+          "median": 0.09360645905972037,
+          "ci95": [
+            -0.11304340788410594,
+            0.21434591232728567
+          ],
+          "min": -0.228474985256789,
+          "max": 0.3758172354000457
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 """Loopback tests. --guest adds a muted QNX round trip with generated audio."""
 import argparse
 import asyncio
+import io
 from pathlib import Path
 import struct
 import sys
@@ -9,15 +10,27 @@ from unittest.mock import patch
 from aiohttp import WSMsgType, WSServerHandshakeError
 from aiohttp.test_utils import TestClient, TestServer
 import numpy as np
+import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"bridge"))
 from listening_room import Room
 import clips
 import live
+from earshot_world import read_loop
 
 
 def validation():
+    for n in (1,7,48,95,96,99,2048):
+        sample=np.arange(n*2,dtype='float32').reshape(n,2)/4096
+        f=io.BytesIO()
+        sf.write(f,sample,16000,format='WAV',subtype='FLOAT')
+        f.seek(0)
+        counts={'source_loops':0}
+        with sf.SoundFile(f) as sound:
+            output=np.vstack([read_loop(sound,counts) for _ in range(7)])
+        assert np.array_equal(output,sample[np.arange(7*96)%n]) and counts['source_loops']==(7*96-1)//n
+    print('Exact 96-frame packets for short files and partial tails.')
     samples = np.full((96 * 250, 2), .02, "<f4")
     for bad in (samples[:1], samples[:96], samples[1:]):
         try:
@@ -102,7 +115,9 @@ async def checks(guest):
         async with client.ws_connect("/control", origin=origin) as remote:
             status = await remote.receive_json(timeout=2)
             assert status["t"] == "stats" and status["engine"] == "onnxruntime"
-            for source in ("kitchen", "recording", "microphone", "readers"):
+            for source in ("kitchen", "recording", "microphone", "readers", *live.MEETING):
+                if source in live.MEETING:
+                    room_pcm=live.read_pcm(live.MEETING[source],2).astype('<f4').tobytes()
                 async with client.ws_connect("/listen?source=" + source, origin=origin) as ws:
                     if source == "recording":
                         await ws.send_bytes(data)
@@ -123,6 +138,8 @@ async def checks(guest):
                             await ws.send_bytes(mic_block(seq+10))
                         if source in ("recording", "microphone"):
                             assert msg.data[8:776] == mic_block(seq)
+                        if source in live.MEETING:
+                            assert msg.data[8:776] == room_pcm[seq*768:(seq+1)*768]
                         if source == "readers" and seq in (32, 80, 150):
                             await ws.send_str({32:"b", 80:"auto", 150:"both"}[seq])
                         y = np.frombuffer(msg.data[776:], "<f4")

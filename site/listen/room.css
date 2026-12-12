@@ -42,3 +42,24 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}.split,.hero,.two{dis
 
 .try-file{font-weight:630;color:var(--blue)}
 @media(max-width:840px){.under a{display:inline-block;padding-top:7px}}
+
+#meeting{padding-block:55px;border:0}
+.table-demo{background:#e1eae4;border-radius:22px;padding:clamp(20px,3vw,36px);min-width:0}
+.table-demo select{max-width:72%;border:1px solid #9aaea8;background:transparent;border-radius:9px;padding:9px 8px;font-size:16px}
+#meeting-question{font-size:clamp(22px,2.1vw,31px);line-height:1.22;letter-spacing:-.04em;font-weight:540;min-height:2.44em}
+#meeting-versions{background:#c9d8d2}
+#meeting-versions button[aria-pressed=true]{background:var(--ink);color:var(--mint)}
+.table-play{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:18px 0 8px}
+#meeting-go{background:var(--blue);border-radius:25px;font-size:16px;color:white;min-height:45px;min-width:110px}
+#meeting-seek{min-width:0;width:100%;accent-color:var(--blue);height:30px}
+#meeting-time{font:14px ui-monospace,monospace;white-space:nowrap}
+#meeting-status,.table-demo details,#meeting-files{font-size:15px}
+#meeting-status{min-height:3em;color:#34545a}
+.table-demo summary{font-weight:600;cursor:pointer}
+#meeting-files{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:480px){
+  .table-play{gap:7px}
+  #meeting-go{min-width:90px;font-size:14px}
+  .table-demo select{font-size:14px}
+  #meeting-files{font-size:14px;gap:9px 14px}
+}

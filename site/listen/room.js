@@ -2,12 +2,8 @@
 const $=id=>document.getElementById(id);
 const names={kitchen:'Kitchen',cafe:'Café',park:'Park',home_alone:'Home',street:'Street',talk_with_friend:'Conversation'};
 const labels=['Original','Earshot','Fit only'];
-const questions={
-  14:['How soon can they send for him?', '“For if he’s anywhere on the farm, we can send for him in a minute.”'],
-  8:['Who is being asked about the farm?', '“What of the farm, Olaf?”'],
-  26:['Who says “Quite satisfied”?', '“Quite satisfied,” said Eva.']
-};
-const options=[14,8,26,...scenes.map(s=>s.id).filter(i=>!questions[i])];
+const featured=[14,8,26];
+const options=[...featured,...scenes.map(s=>s.id).filter(i=>!featured.includes(i))];
 const title=s=>names[s.scene]+' / '+String(s.id).padStart(2,'0');
 for(const i of options)$('scene').add(new Option(title(scenes[i]),i));
 const diff=s=>s.score.earshot-s.score.unaided;
@@ -96,14 +92,14 @@ function rewind(t){
  else main.currentTime=t;
  showMain();
 }
-// All versions share one sample clock. The two muted sources are switched
+// All versions share one sample clock. The alternative sources are switched
 // using short gain ramps, even when the hearing-loss simulation is changed.
 function prepare(){
  if(!buffered){main.src=src(key());return}
  if(loadTask?.controller)loadTask.controller.abort();
  main.clear();
  const id=current.id,controller=new AbortController();
- const list=Array.from({length:questions[id]?6:3},(_,k)=>String(id)+(k>=3?'s':'')+'-'+(k%3));
+ const list=Array.from({length:current.levels.simulation?6:3},(_,k)=>String(id)+(k>=3?'s':'')+'-'+(k%3));
  const task=loadTask={controller};
  task.promise=(async()=>{
    const ctx=new OfflineAudioContext(2,1,16000);
@@ -163,10 +159,16 @@ function choose(i){
  pauseRoom();ended=false;mode=0;
  $('remix').href='studio.html?scene='+i;
  current=scenes[i];$('scene').value=i;pair=true;
- $('sim').checked=!!questions[i];$('simlabel').hidden=!questions[i];
- $('reveal').open=false;$('reveal').hidden=!questions[i];
- $('prompt').textContent=questions[i]?.[0]||'Can you follow the voice through the background?';
- $('answer').textContent=questions[i]?.[1]||'';
+ $('simlabel').hidden=!current.levels.simulation;
+ if(!current.levels.simulation)$('sim').checked=false;
+ $('reveal').open=false;
+ $('prompt').textContent=prompts[i][0];
+ $('answer').textContent=prompts[i][1];
+ if(location.protocol!=='file:'){
+   const u=new URL(location.href);
+   u.searchParams.set('scene',i);
+   history.replaceState(null,'',u);
+ }
  $('selection').textContent=title(current)+' · '+[current.score.unaided,current.score.earshot,current.score.fitted_raw].map((x,j)=>labels[j]+' '+x.toFixed(4)).join('  /  ');
  for(const b of $('chart').children)b.classList.toggle('sel',Number(b.value)===i);
  prepare();showMain();
@@ -216,13 +218,32 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseRoom(
 window.addEventListener('pagehide',e=>{if(!e.persisted&&buffered){loadTask?.controller.abort();main.release()}});
 document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO'){pauseRoom();fault.pause();for(const a of document.querySelectorAll('audio'))if(a!==e.target)a.pause()}},true);
 function jump(id){fault.pause();choose(id);$('listen').scrollIntoView({block:'center'});$('play').focus({preventScroll:true})}
-for(const s of [...scenes].sort((a,b)=>diff(a)-diff(b))){
+const ordered=[...scenes].sort((a,b)=>diff(a)-diff(b));
+const minimum=diff(ordered[0]),maximum=diff(ordered.at(-1));
+const extent=Math.max(-3*minimum,1.5*maximum,.1);
+const signed=x=>(x>=0?'+':'')+x.toFixed(3).replace('-','−');
+const positive=scenes.filter(s=>diff(s)>0).length,negative=scenes.filter(s=>diff(s)<0).length;
+setText('score-count','Earshot scored higher than the original mix in '+positive+' scenes and lower in '+negative+'.');
+for(const [name,id] of [['unaided','mean-in'],['fitted_raw','mean-fit'],['earshot','mean-out']]){
+ setText(id,(scenes.reduce((a,s)=>a+s.score[name],0)/scenes.length).toFixed(3));
+}
+setText('min-change',signed(minimum));setText('max-change',signed(maximum));
+if(typeof earshotStudy!=='undefined'&&earshotStudy.earshot_minus){
+ const report=(mode,condition)=>{
+   const r=earshotStudy.earshot_minus[mode];
+   return 'Compared with '+condition+', the mean change was '+signed(r.mean)+' (95% bootstrap interval '+r.ci95.map(signed).join(' to ')+'). ';
+ };
+ setText('score-pairs',report('unaided','the original')+report('fitted_raw','fitting alone')+
+   'The flat-audiogram score for the original mix averaged '+earshotStudy.means.normal.toFixed(3)+'. The intervals describe this scene set.');
+}
+for(const s of ordered){
  const d=diff(s),b=document.createElement('button'),bar=document.createElement('i');
  b.title=title(s)+'  '+(d>0?'+':'')+d.toFixed(5);b.value=s.id;
  b.setAttribute('aria-label','Listen to '+b.title);
- bar.style.height=Math.abs(d)/.84*100+'%';if(d<0)bar.className='neg';
+ bar.style.height=Math.abs(d)/extent*100+'%';if(d<0)bar.className='neg';
  b.append(bar);b.onclick=()=>jump(s.id);$('chart').append(b)
 }
-$('best').onclick=()=>jump(8);$('worst').onclick=()=>jump(26);
+$('best').onclick=()=>jump(ordered.at(-1).id);$('worst').onclick=()=>jump(ordered[0].id);
 const wanted=new URLSearchParams(location.search).get('scene');
+if(new URLSearchParams(location.search).get('simulation')==='0')$('sim').checked=false;
 choose(scenes.find(s=>String(s.id)===wanted)?.id??14);showFault();

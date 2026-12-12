@@ -1,0 +1,163 @@
+{
+  "source": "https://groups.inf.ed.ac.uk/ami/corpus/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "AMI Consortium. AMI Meeting Corpus, ES2002a. Three excerpts, 16 kHz. Two array channels paired as stereo and headset mix duplicated to both channels.",
+  "cuts": [
+    {
+      "scene": "brief",
+      "trim": 8.623055458068848,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "profile": "normal",
+      "preset": "cafe",
+      "trace_sha256": "b7037c47d200b30b4472cba29b2e62c230aa4f048959516916974cdbb4a964c3",
+      "guest_delacktime_ms": 1,
+      "packet_window": 10,
+      "room_gain_db": -20.0,
+      "voice_gain_db": 6.0,
+      "held": 0,
+      "active_alerts": 0,
+      "lane": {
+        "RAW": 12,
+        "SMALL": 1,
+        "BIG": 1987
+      },
+      "longest_interval_ms": 24.713542,
+      "files": {
+        "room": {
+          "path": "listen/meeting/brief-room.wav",
+          "sha256": "fbcea0622b4caa8f5e4a9118e47bc930f317a894bfaf862b1bb8ed562b861de4",
+          "peak": 0.25104963779449463,
+          "lufs": -26.0,
+          "gain": 1.4125375446227546,
+          "playback_lufs": -23.0
+        },
+        "earshot": {
+          "path": "listen/meeting/brief-earshot.wav",
+          "sha256": "373df237657d327e12d67a9f952871a10c2396bbe21259764307148741bee4e6",
+          "peak": 0.20476731657981873,
+          "lufs": -29.9,
+          "gain": 2.2130947096056373,
+          "playback_lufs": -23.0
+        },
+        "headset": {
+          "path": "listen/meeting/brief-headset.wav",
+          "sha256": "6e26a0c8bde5e2bf2794fbf45e662fd6c92de2f98cf5026be0e73090fe718ddb",
+          "peak": 0.0518798828125,
+          "lufs": -46.6,
+          "gain": 15.135612484362087,
+          "playback_lufs": -23.0
+        }
+      },
+      "silent": 0,
+      "offset_s": 130,
+      "blocks": 2000
+    },
+    {
+      "scene": "finance",
+      "trim": 7.773430347442627,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "profile": "normal",
+      "preset": "cafe",
+      "trace_sha256": "390a7f18217928d6b5c0d31bba8d403c5b6baf0b6021403e0ed18da29efb7a2f",
+      "guest_delacktime_ms": 1,
+      "packet_window": 10,
+      "room_gain_db": -20.0,
+      "voice_gain_db": 6.0,
+      "held": 0,
+      "active_alerts": 0,
+      "lane": {
+        "RAW": 7,
+        "SMALL": 1,
+        "BIG": 1992
+      },
+      "longest_interval_ms": 10.09625,
+      "files": {
+        "room": {
+          "path": "listen/meeting/finance-room.wav",
+          "sha256": "e056af87776f53a1ca6c259828c3f4bfcab85c2e3d20a6fc17eb649fd494ab03",
+          "peak": 0.6499999761581421,
+          "lufs": -26.4,
+          "gain": 1.2307692759135787,
+          "playback_lufs": -24.6
+        },
+        "earshot": {
+          "path": "listen/meeting/finance-earshot.wav",
+          "sha256": "e0e3e1063a429be05454d28af7c2321b2fdf3a44f1838a20348ae7e0dbe9ff0b",
+          "peak": 0.37917447090148926,
+          "lufs": -23.2,
+          "gain": 0.8514843031324878,
+          "playback_lufs": -24.6
+        },
+        "headset": {
+          "path": "listen/meeting/finance-headset.wav",
+          "sha256": "f998ac93aeeb59afd4c79e67f2661135763aaca836e11359a7f094351de28430",
+          "peak": 0.0904541015625,
+          "lufs": -38.7,
+          "gain": 5.071969651852036,
+          "playback_lufs": -24.6
+        }
+      },
+      "silent": 0,
+      "offset_s": 463,
+      "blocks": 2000
+    },
+    {
+      "scene": "controls",
+      "trim": 18.184045791625977,
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "profile": "normal",
+      "preset": "cafe",
+      "trace_sha256": "844c290d8bd155b860e7af96cc34cdbe50b11c002fb50686659b1325d0e6288f",
+      "guest_delacktime_ms": 1,
+      "packet_window": 10,
+      "room_gain_db": -20.0,
+      "voice_gain_db": 6.0,
+      "held": 1,
+      "active_alerts": 0,
+      "lane": {
+        "RAW": 10,
+        "SMALL": 2,
+        "BIG": 1988
+      },
+      "longest_interval_ms": 10.0645,
+      "files": {
+        "room": {
+          "path": "listen/meeting/controls-room.wav",
+          "sha256": "6cde21360664fc75cfeb35251a953c157fafab22f4a23298e260ac0d64f769fd",
+          "peak": 0.40787577629089355,
+          "lufs": -24.2,
+          "gain": 1.1481536214968828,
+          "playback_lufs": -23.0
+        },
+        "earshot": {
+          "path": "listen/meeting/controls-earshot.wav",
+          "sha256": "2641a0e24829eb8c371f46a06e2ef8148042001e8629b2c35a45a41012b5f2b2",
+          "peak": 0.5011872053146362,
+          "lufs": -21.9,
+          "gain": 0.8810488730080142,
+          "playback_lufs": -23.0
+        },
+        "headset": {
+          "path": "listen/meeting/controls-headset.wav",
+          "sha256": "e777dcb1ffa5c0d7efad4c8ac20b258161e43026a90710b84c1406a7cbd8652c",
+          "peak": 0.045196533203125,
+          "lufs": -45.1,
+          "gain": 12.735030810166615,
+          "playback_lufs": -23.0
+        }
+      },
+      "silent": 0,
+      "offset_s": 794,
+      "blocks": 2000
+    }
+  ],
+  "delay": 64,
+  "impulse": {
+    "raw_delay_samples": [
+      64,
+      64
+    ],
+    "pcm_sha256": "6e1966e4b64b254e63bb4b8808714c95828446e6bd42def4aa51fe007a0299f1"
+  },
+  "processing": "Fixed stereo trim before QNX. No added noise. The headset mix never reaches QNX. Playback levels matched after the capture."
+}

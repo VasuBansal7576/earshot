@@ -208,7 +208,7 @@
     bars.forEach(b=>b.fill(0));
     if (data) {
       bars[0].set(data.map(x=>x/1000));
-      set('in-level',src === 'readers' ? '6 s preview' : '30 s preview');
+      set('in-level',src === 'readers' ? '6 s preview' : src.startsWith('meeting_') ? '12 s preview' : '30 s preview');
     } else set('in-level','—');
     set('out-level','—');
     set('clock','00:00.0');
@@ -457,6 +457,7 @@
     preview();
     msg(value === 'microphone' ? 'Leave your headphones on. Playback is delayed and can echo.' :
         value === 'readers' ? 'Choose Focus to hear the selected reader more clearly.' :
+        value.startsWith('meeting_') ? 'AMI meeting ES2002a. Two table microphones, recorded together. No synthetic noise.' :
         'Start low. Headphones help. No microphone is used for scenes or files.');
     changeState();
   }

@@ -40,6 +40,31 @@ const assert=require('node:assert/strict'),path=require('node:path');
     assert.ok(await p.evaluate(()=>document.getElementById('duet-player').paused));
     await p.click('#play');
     console.log('PASS same-clock A/B, paired transitions, loss simulation, two-second rewind, media arbitration.');
+    for(const name of ['brief','finance','controls']){
+      await p.selectOption('#agenda',name);
+      const live=await p.getAttribute('#meeting-live','href');
+      assert.equal(live,'live.html#meeting_'+name);
+      await p.click('#meeting-go');
+      await p.waitForFunction(()=>Number(document.querySelector('#meeting-seek').value)>15);
+      const previous=Number(await p.inputValue('#meeting-seek'));
+      await p.locator('#meeting-versions button').nth(1).click();
+      const at=Number(await p.inputValue('#meeting-seek'));
+      assert.ok(at>=previous&&at<previous+80);
+      assert.match(await p.textContent('#meeting-status'),/2,000/);
+      assert.equal(await p.getAttribute('#meeting-wav','href'),'listen/meeting/'+name+'-earshot.wav');
+      await p.locator('#meeting-versions button').nth(2).click();
+      await p.fill('#meeting-seek','505');
+      await p.click('#meeting-go');
+      assert.ok(Number(await p.inputValue('#meeting-seek'))>=505);
+      await p.locator('#meeting-details summary').click();
+      assert.ok(await p.isVisible('#meeting-answer'));
+      if(name==='controls')await shot('meeting');
+    }
+    await p.click('#meeting-go');await p.click('#play');
+    await p.waitForFunction(()=>main.playing&&document.querySelector('#meeting-go').textContent.includes('Resume'));
+    await p.click('#play');
+    console.log('PASS 3 AMI meetings, paired table input, QNX returns and headset reference on one clock.');
+    await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     for(const width of [320,360,390,540,640,720,840,960,1024,1280]){
       await p.setViewportSize({width,height:950});
       const full=await p.evaluate(()=>document.documentElement.scrollWidth);
@@ -49,13 +74,28 @@ const assert=require('node:assert/strict'),path=require('node:path');
     for(let i=0;i<30;i++){
       await p.selectOption('#scene',String(i));await ready();
       await p.waitForFunction(i=>current.id===i&&main.duration>5.8,i);
-      assert.ok(await p.evaluate(()=>main.data.every(x=>x.every(Number.isFinite)&&x.some(n=>n!==0))));
+      assert.ok(await p.evaluate(()=>main.data.length===6&&main.data.every(x=>x.every(Number.isFinite)&&x.some(n=>n!==0))));
+      assert.equal(await p.textContent('#prompt'),await p.evaluate(i=>prompts[i][0],i));
+      assert.ok(await p.isVisible('#simlabel'));
+      assert.ok(await p.isVisible('#reveal summary'));
+      await p.click('#reveal summary');
+      assert.equal(await p.textContent('#answer'),await p.evaluate(i=>prompts[i][1],i));
     }
-    assert.equal(new Set(requests).size,99);
+    assert.equal(new Set(requests).size,180);
+    assert.equal(await p.locator('#chart button').count(),30);
+    assert.match(await p.innerText('#score-count'),/scenes/);
+    assert.match(await p.textContent('#score-pairs'),/bootstrap/);
+    await p.click('#best');await ready();
+    assert.ok(await p.evaluate(()=>current.id===ordered.at(-1).id));
+    await p.click('#worst');await ready();
+    assert.ok(await p.evaluate(()=>current.id===ordered[0].id));
+    await p.click('[data-aid="mild"]');
+    await p.click('#paired button[data-scene="cafe"]');
+    assert.match(await p.textContent('#paired-result'),/Café/);
     await p.click('#early summary');await p.click('#slow');
     await p.waitForFunction(()=>fault.currentTime>2.86);
     await p.click('#early summary');await p.waitForFunction(()=>fault.paused);
     assert.deepEqual(errors,[]);
-    console.log('PASS 30 scenes and 99 MP3s, 10 sizes, archive player.');
+    console.log('PASS 30 scenes, questions, 180 MP3s, profile and score drilldown, 10 sizes, archive player.');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

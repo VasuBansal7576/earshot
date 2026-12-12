@@ -1,8 +1,9 @@
 """Low-latency loopback audio for the listening room.
 
 QNX owns the clock. A browser sends a microphone block only when it has
-96 stereo samples, or chooses a local, deterministic sound scene. Four
-requests may be in flight. PCM never goes to an application log or file.
+96 stereo samples, or chooses a local, deterministic sound scene. The live microphone
+uses four in-flight packets. A recorded source can read further ahead without
+waiting for the sound to arrive. PCM never goes to an application log or file.
 """
 import asyncio
 from contextlib import suppress
@@ -22,10 +23,13 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTROL = "http://127.0.0.1:7001"
 DATA_SIZE = PACKET_BYTES - HEADER.size
 RETURN = struct.Struct("<If")
-BUFFER = 4
+MIC_WINDOW = 4
+FILE_WINDOW = 10
 PEAK = 10 ** (-6 / 20) + 1e-7
 SCENES = ("talk_with_friend", "cafe", "kitchen", "park", "street", "home_alone")
-SOURCES = (*SCENES, "readers", "recording", "microphone")
+MEETING = {"meeting_"+name: ROOT / "site/listen/meeting" / (name+"-room.wav")
+           for name in ("brief","finance","controls")}
+SOURCES = (*SCENES, *MEETING, "readers", "recording", "microphone")
 READER = ROOT / "models/out/voice/demo"
 LANES = ("both", "a", "b", "auto")
 MAX_CLIP_BYTES = RATE * 8 * 30
@@ -156,6 +160,8 @@ class Stream:
         elif source in SCENES:
             audio = read_pcm(ROOT/"world/out"/source/"mix_binaural.wav", 2)
             self.room = audio.astype("<f4", copy=False).tobytes()
+        elif source in MEETING:
+            self.room = read_pcm(MEETING[source],2).astype("<f4", copy=False).tobytes()
 
     async def receive(self, ws):
         async for msg in ws:
@@ -164,7 +170,7 @@ class Stream:
             elif self.source == "microphone" and msg.type == WSMsgType.BINARY:
                 # Bound browser latency rather than replaying a stale backlog.
                 self.mic.put_nowait(check_frames(msg.data))
-                if self.mic.qsize() >= BUFFER + 3:
+                if self.mic.qsize() >= MIC_WINDOW + 3:
                     self.primed.set()
             else:
                 raise ValueError("Unexpected input")
@@ -191,7 +197,7 @@ class Stream:
         # Wait for a small real input reserve before giving the guest the first packet.
         if self.room is None:
             await asyncio.wait_for(self.primed.wait(), 4)
-        for _ in range(BUFFER):
+        for _ in range(MIC_WINDOW if self.room is None else FILE_WINDOW):
             await send()
         while True:
             packet = await asyncio.wait_for(reader.readexactly(PACKET_BYTES), 3)

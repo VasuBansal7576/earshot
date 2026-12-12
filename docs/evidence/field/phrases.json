@@ -1,0 +1,302 @@
+[
+  {
+    "scene": "scene_0000_cafe",
+    "question": "How often has the speaker done it?",
+    "phrase": "But I have occasionally done the same thing at other times.",
+    "answer": "Occasionally",
+    "utterance": "1580-141083-0046",
+    "speaker": "TinyPines",
+    "onset_s": 0.4,
+    "dry_sha256": "c93cfc611bbe4249f096feef625b171e4396d170c91baf46015103960d2d6fff"
+  },
+  {
+    "scene": "scene_0001_street",
+    "question": "What story is being told?",
+    "phrase": "And so the story of Mormonism runs on.",
+    "answer": "Mormonism",
+    "utterance": "4077-13754-0016",
+    "speaker": "Nathan Markham",
+    "onset_s": 0.3,
+    "dry_sha256": "f3d2c3ece2800520577dd472b923caf4e5759c6157df536e427017d6892199a2"
+  },
+  {
+    "scene": "scene_0002_kitchen",
+    "question": "Where did he put his hand?",
+    "phrase": "He had his hand upon Lake’s shoulder.",
+    "answer": "Shoulder",
+    "utterance": "5683-32865-0002",
+    "speaker": "Rachael Lapidis",
+    "onset_s": 0.4,
+    "dry_sha256": "fb07a94503f33c3c9f64049ee91040f79bf9828fbf43cb6732e9bc0f110460f2"
+  },
+  {
+    "scene": "scene_0003_park",
+    "question": "How often did it happen?",
+    "phrase": "This happened every year.",
+    "answer": "Every year",
+    "utterance": "672-122797-0008",
+    "speaker": "Taylor Burton-Edward",
+    "onset_s": 0.3,
+    "dry_sha256": "c0b64e581e88ca8928b436be583fcad4192e8a0839f3a55a78edd5cafa019f8a"
+  },
+  {
+    "scene": "scene_0004_home_alone",
+    "question": "What will they wear this afternoon?",
+    "phrase": "We’ll come in here this afternoon with old clothes on…",
+    "answer": "Old clothes",
+    "utterance": "6930-76324-0012",
+    "speaker": "Nolan Fout",
+    "onset_s": 0.5,
+    "dry_sha256": "425d795bebf4bdd9c807b4b338d56059555cdbdd881e3a3f529b0e83889081ca"
+  },
+  {
+    "scene": "scene_0005_talk_with_friend",
+    "question": "What kind of wheel do you hear?",
+    "phrase": "Several clothes horses, a pillion, a spinning wheel…",
+    "answer": "Spinning wheel",
+    "utterance": "2094-142345-0005",
+    "speaker": "amycsj",
+    "onset_s": 0.4,
+    "dry_sha256": "6aaaa4c0fde90978e63a6b94c701040b3ee568e7995db75772a8399fdb9e8234"
+  },
+  {
+    "scene": "scene_0006_cafe",
+    "question": "Where is he returning?",
+    "phrase": "In his return to the camp…",
+    "answer": "The camp",
+    "utterance": "1320-122617-0001",
+    "speaker": "number6",
+    "onset_s": 0.4,
+    "dry_sha256": "a1d25f092238830268195cb2951f7d3ef48999879f88f5d7fc073dfe6214d90d"
+  },
+  {
+    "scene": "scene_0007_street",
+    "question": "What choice does the speaker offer?",
+    "phrase": "So choose for yourself, to make a rush or tarry here.",
+    "answer": "Make a rush or tarry",
+    "utterance": "1320-122617-0030",
+    "speaker": "number6",
+    "onset_s": 0.3,
+    "dry_sha256": "3eaa5be1fda9be583d267e0c6eb6bd787e7ab13f97f98cf36fa3473d8cae60a5"
+  },
+  {
+    "scene": "scene_0008_kitchen",
+    "question": "Who is being asked about the farm?",
+    "phrase": "What of the farm, Olaf?",
+    "answer": "Olaf",
+    "utterance": "5142-33396-0022",
+    "speaker": "Mary Ballard-Johansson",
+    "onset_s": 0.4,
+    "dry_sha256": "1b09233fb043aa1172f33d136667c40fedd758e05c0a5b28e372b7a478bee301"
+  },
+  {
+    "scene": "scene_0009_park",
+    "question": "How long has the speaker been ready?",
+    "phrase": "I’ve been ready to go anywhere for six months.",
+    "answer": "Six months",
+    "utterance": "4970-29093-0017",
+    "speaker": "airandwaters",
+    "onset_s": 0.3,
+    "dry_sha256": "9d39e822d032d5f2ab77f10b88943595240e999c732655fad6331b49c9534074"
+  },
+  {
+    "scene": "scene_0010_home_alone",
+    "question": "Which two subjects did they argue about?",
+    "phrase": "We used to dispute about politics and religion.",
+    "answer": "Politics and religion",
+    "utterance": "3575-170457-0004",
+    "speaker": "supergirl",
+    "onset_s": 0.5,
+    "dry_sha256": "eb4eff80d115eaf3ee1dc0c27f5375b3d7e62f7e3d3e85ecf692b7e68f3cbd30"
+  },
+  {
+    "scene": "scene_0011_talk_with_friend",
+    "question": "Which two actions does the voice describe?",
+    "phrase": "To burn without ceasing, to fly…",
+    "answer": "To burn, to fly",
+    "utterance": "4507-16021-0059",
+    "speaker": "Rachel Nelson-Smith",
+    "onset_s": 0.4,
+    "dry_sha256": "c718bd89d75d8d8ff73f8f399a6c0a913d59f7d16237f83356c183a928f5a4b3"
+  },
+  {
+    "scene": "scene_0012_cafe",
+    "question": "Whose errors did she remember?",
+    "phrase": "Mindful, however, of her own errors and misfortunes…",
+    "answer": "Her own",
+    "utterance": "1221-135766-0008",
+    "speaker": "Dianne",
+    "onset_s": 0.4,
+    "dry_sha256": "72e1ea10ce85c29f9b5abf446dc62e6dd1b3edf5488efcba7b2b3dcf1818c37e"
+  },
+  {
+    "scene": "scene_0013_street",
+    "question": "When does the speaker say to stop?",
+    "phrase": "We’ve tortured each other enough for tonight.",
+    "answer": "Tonight",
+    "utterance": "4446-2275-0045",
+    "speaker": "Jen Maxwell",
+    "onset_s": 0.3,
+    "dry_sha256": "c09def656e6074e86f586f874ad6633f7205b980e86c3a8db248a01432c8dbee"
+  },
+  {
+    "scene": "scene_0014_kitchen",
+    "question": "How soon can they send for him?",
+    "phrase": "For if he’s anywhere on the farm, we can send for him in a minute.",
+    "answer": "In a minute",
+    "utterance": "2094-142345-0053",
+    "speaker": "amycsj",
+    "onset_s": 0.4,
+    "dry_sha256": "444fbc67b7c3fdec7d2f092bbee2e0edf009330a5d8165acae9e4ed34938a557"
+  },
+  {
+    "scene": "scene_0015_park",
+    "question": "Which group was present?",
+    "phrase": "All the territorial dignitaries were present.",
+    "answer": "Dignitaries",
+    "utterance": "7729-102255-0008",
+    "speaker": "Tim Bower",
+    "onset_s": 0.3,
+    "dry_sha256": "bde3eb60c2d9f41c7b524e894947dbc0e16b2cbae6d8c677ea72b1fdaeeff0c4"
+  },
+  {
+    "scene": "scene_0016_home_alone",
+    "question": "Which metal is most common?",
+    "phrase": "Gold is the most common metal…",
+    "answer": "Gold",
+    "utterance": "1284-1181-0004",
+    "speaker": "Daniel Anaya",
+    "onset_s": 0.5,
+    "dry_sha256": "9ed4b469b12cdbf846ced0836e6a3b893a7d7ed191de5c9def58c9fce5f0ddc4"
+  },
+  {
+    "scene": "scene_0017_talk_with_friend",
+    "question": "What does the speaker call it?",
+    "phrase": "“It is a duty,” said I.",
+    "answer": "A duty",
+    "utterance": "8455-210777-0032",
+    "speaker": "thecheops",
+    "onset_s": 0.4,
+    "dry_sha256": "b49f760cb5cc85c311bb8f54ff4c40525b65741d0be8189453553552b8731d97"
+  },
+  {
+    "scene": "scene_0018_cafe",
+    "question": "What did the speaker seem to lose?",
+    "phrase": "I love thee with a love I seemed to lose…",
+    "answer": "Love",
+    "utterance": "908-31957-0025",
+    "speaker": "Sam Stinson",
+    "onset_s": 0.4,
+    "dry_sha256": "cb8a1117938104826663a3167edae826ebd1329a78d5cdfb15fd17d92f902dfe"
+  },
+  {
+    "scene": "scene_0019_street",
+    "question": "How had she slept?",
+    "phrase": "Well, she was better, though she had had a bad night.",
+    "answer": "A bad night",
+    "utterance": "5683-32879-0001",
+    "speaker": "Rachael Lapidis",
+    "onset_s": 0.3,
+    "dry_sha256": "53f9da90b05233d8ce63889adcbfcad3fa0a5b31cfec8b8a42d8a21ca856104b"
+  },
+  {
+    "scene": "scene_0020_kitchen",
+    "question": "Which color is popular in the city?",
+    "phrase": "At the Emerald City where our Princess Ozma lives, green is the popular color.",
+    "answer": "Green",
+    "utterance": "1284-1180-0031",
+    "speaker": "Daniel Anaya",
+    "onset_s": 0.4,
+    "dry_sha256": "410bba4cea345e622cc78d0ead00115147581c0a03d43ca119ec09b1b5e98c2e"
+  },
+  {
+    "scene": "scene_0021_park",
+    "question": "What comes right after the rock?",
+    "phrase": "If a rock, or a rivulet, or a bit of earth…",
+    "answer": "A rivulet",
+    "utterance": "1320-122612-0011",
+    "speaker": "number6",
+    "onset_s": 0.3,
+    "dry_sha256": "165089e54c30d99e0dae369993200a82f8aa6ce0d196319e6196c0f55fd53790"
+  },
+  {
+    "scene": "scene_0022_home_alone",
+    "question": "When did the group meet?",
+    "phrase": "On Saturday mornings, when the sodality met…",
+    "answer": "Saturday mornings",
+    "utterance": "1089-134686-0011",
+    "speaker": "Peter Bobbe",
+    "onset_s": 0.5,
+    "dry_sha256": "242419fc9f98790496e71e7fa52244963eb550ff19df429e7477b549457b6b5f"
+  },
+  {
+    "scene": "scene_0023_talk_with_friend",
+    "question": "Where did she pour the liquid?",
+    "phrase": "She poured into the dish a quantity from each of these bottles.",
+    "answer": "The dish",
+    "utterance": "1284-1181-0007",
+    "speaker": "Daniel Anaya",
+    "onset_s": 0.4,
+    "dry_sha256": "f4b7430e171fddf32509ad4825c000439e0381565508b7922bd82a7319e3d813"
+  },
+  {
+    "scene": "scene_0024_cafe",
+    "question": "What is she pointing to?",
+    "phrase": "Said she, pointing to the playthings.",
+    "answer": "Playthings",
+    "utterance": "7021-79740-0012",
+    "speaker": "Nodo420",
+    "onset_s": 0.4,
+    "dry_sha256": "1e34b8df20f59a28c4baff974f9ad1a69dbff6a998c2a9d67f4befc50a6da9ec"
+  },
+  {
+    "scene": "scene_0025_street",
+    "question": "Who could afford it?",
+    "phrase": "But Philip did afford it.",
+    "answer": "Philip",
+    "utterance": "4970-29093-0012",
+    "speaker": "airandwaters",
+    "onset_s": 0.3,
+    "dry_sha256": "970614cf074b2f93e8c8f721548c16b01e68d8f97e902b4348b4f9f2383173ec"
+  },
+  {
+    "scene": "scene_0026_kitchen",
+    "question": "Who says “Quite satisfied”?",
+    "phrase": "“Quite satisfied,” said Eva.",
+    "answer": "Eva",
+    "utterance": "8455-210777-0007",
+    "speaker": "thecheops",
+    "onset_s": 0.4,
+    "dry_sha256": "03b5f9160dff578a82e05b7314baea0080d23ffa45bcb3ad5982c2f303c799a8"
+  },
+  {
+    "scene": "scene_0027_park",
+    "question": "What is the speaker glad to get done?",
+    "phrase": "Oh, but I’m glad to get this place mowed.",
+    "answer": "Mowed",
+    "utterance": "237-134500-0005",
+    "speaker": "rachelellen",
+    "onset_s": 0.3,
+    "dry_sha256": "bc99eae0a6b81f675616fb82b1772030e4b9810dfb1919fa682b713509263580"
+  },
+  {
+    "scene": "scene_0028_home_alone",
+    "question": "Which two words describe how he looked?",
+    "phrase": "He gazed about, perplexed, astonished.",
+    "answer": "Perplexed, astonished",
+    "utterance": "1995-1837-0017",
+    "speaker": "AJai Hilton",
+    "onset_s": 0.5,
+    "dry_sha256": "b60a7a21503cd23a47f3ff2d753e9782ed1df390cec44ea5df1176b0dd75f76a"
+  },
+  {
+    "scene": "scene_0029_talk_with_friend",
+    "question": "How many years has it been?",
+    "phrase": "She has been dead these twenty years.",
+    "answer": "Twenty years",
+    "utterance": "121-127105-0009",
+    "speaker": "Nikolle Doolin",
+    "onset_s": 0.4,
+    "dry_sha256": "e06413cd3fcfdab257b0875cc2d45c9e743ec393f4dbc0f9ac1c08b50432dd39"
+  }
+]

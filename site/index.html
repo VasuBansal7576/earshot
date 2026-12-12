@@ -26,7 +26,24 @@
 <details id="reveal"><summary>Reveal the words</summary><p id="answer"></p></details>
 </div>
 </section>
-<div class="under"><span>Start with low volume. Headphones help.</span><span><a class="try-file" href="focus.html">Try your own recording ↗</a></span><span><a href="compare.html">Try three blind comparisons ↗</a></span></div>
+<div class="under"><span>Start with low volume. Headphones help.</span><span><a class="try-file" href="focus.html">Try your own recording ↗</a></span><span><a href="compare.html#words">Catch six details ↗</a></span><span><a href="compare.html">Compare blind ↗</a></span></div>
+<section class="split" id="meeting">
+<div>
+<span class="eyebrow">A recorded meeting / Edinburgh</span>
+<h2>Across the <em>table.</em></h2>
+<p>Four people are designing a remote control. Can you follow the conversation when two people speak at once?</p>
+<p class="note">Earshot gets only the two table microphones. The headset mix lets you check what was said up close. These three excerpts have no added noise or simulated hearing loss.</p>
+<p class="note"><a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Consortium · ES2002a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Array channels paired and amplified together. The Earshot version adds QNX processing. Playback levels are matched.</p>
+</div>
+<div class="table-demo">
+<div class="row"><label for="agenda" class="micro">Moment</label><select id="agenda"><option value="brief">The assignment</option><option value="finance">A change of topic</option><option value="controls">Two voices at once</option></select></div>
+<p id="meeting-question"></p>
+<div class="tabs" id="meeting-versions" role="group" aria-label="Meeting recording"><button>Table</button><button>Earshot</button><button>Headsets</button></div>
+<div class="table-play"><button id="meeting-go">▶ Listen</button><input type="range" min="0" max="1000" value="0" id="meeting-seek" aria-label="Meeting position"><span id="meeting-time"></span></div>
+<p id="meeting-status" role="status">12 seconds · Start quietly.</p>
+<details id="meeting-details"><summary>Check the answer</summary><p id="meeting-answer"></p></details>
+<div id="meeting-files"><a id="meeting-wav" download>Original WAV ↓</a><a href="../docs/evidence/field/meeting.json">Capture log ↗</a><a id="meeting-live" hidden>Run live ↗</a></div>
+</div></section>
 <section class="split voices" id="voices">
 <div>
 <span class="eyebrow">Listening experiment / Two readers</span>
@@ -139,29 +156,30 @@
 </section>
 <section id="study">
 <span class="eyebrow">04 / All 30 scenes</span><h2>Where does it <em>help?</em></h2>
-<div class="two"><p>Earshot scored higher than the original mix in 24 scenes and lower in six. Even two kitchens tell different stories. <button class="link" id="best">Hear a gain</button> or <button class="link" id="worst">hear a loss</button>.</p>
+<div class="two"><p><span id="score-count"></span> <button class="link" id="best">Hear a gain</button> or <button class="link" id="worst">hear a loss</button>.</p>
 <p>HASPI estimates speech intelligibility on a scale of 0 to 1. We used one moderate hearing profile. These are model scores on simulated scenes. No listeners were tested.</p></div>
-<div class="means"><div>Original <b>0.537</b></div><div>Fit only <b>0.517</b></div><div>Earshot <b>0.627</b></div></div>
+<div class="means"><div>Original <b id="mean-in"></b></div><div>Fit only <b id="mean-fit"></b></div><div>Earshot <b id="mean-out"></b></div></div>
 <p class="note">Mean scores across scenes. Select any bar to load the corresponding recording. The bars show Earshot minus original, ordered from lowest to highest.</p>
 <div class="chart" id="chart"></div>
-<div class="row micro"><span>−0.235</span><span>Change in HASPI</span><span>+0.520</span></div>
+<div class="row micro"><span id="min-change"></span><span>Change in HASPI</span><span id="max-change"></span></div>
 <p id="selection" aria-live="polite"></p>
 <a class="more" id="remix" href="studio.html">Remix this scene ↗</a>
 <details><summary>How we made the comparison</summary>
-<p>Each six-second scene has a dry target voice. The original is the stereo mixture. Fit only uses the QNX fitting and dynamics path with AI off. Earshot adds speech separation. We aligned the two outputs by 174 samples, trimmed the common interval and matched playback loudness with a constant gain per recording. Three kitchen examples also offer an offline Clarity MSBG illustration of moderate hearing loss.</p>
-<p>We scored the original captures before playback adjustments or simulation using HASPI v2, better ear, dry reference and the L0004 audiogram. Mean paired gain over the original was 0.090 (95% bootstrap interval 0.036 to 0.149). The gain over fit only was 0.111 (0.058 to 0.166). These intervals describe this scene set.</p><a href="../docs/evidence/scores.csv">Scene scores ↓</a> · <a href="../docs/evidence/summary.json">Study summary ↗</a></details>
+<p>Each six-second scene has a dry target voice. The original is the stereo mixture. For Fit only, both AI workers were paused. QNX still applied fitting, compression, the warning override and the limiter. Earshot adds speech separation. We aligned the two outputs by 174 samples, trimmed the common interval and matched playback loudness with a constant gain per recording. Every scene also offers an offline Clarity MSBG illustration of moderate hearing loss. The warning path bypasses fitting and can arrive earlier.</p>
+<p>We scored the original captures before playback adjustments or simulation using HASPI v2, better ear, dry reference and the L0004 audiogram. <span id="score-pairs"></span></p>
+<p><a href="../docs/evidence/field/scores.csv">Scene scores ↓</a> · <a href="../docs/evidence/field/hearing.json">Study summary ↗</a> · <a href="../docs/evidence/field/listening.json">Playback levels ↓</a> · <a href="../docs/evidence/field/phrases.json">Read the phrases ↗</a></p></details>
 </section>
 <section id="profiles">
 <span class="eyebrow">Follow-up / Six longer recordings</span>
 <h2>Whose hearing <em>changes the result?</em></h2>
 <div class="two"><p>Each dot pair compares the same 30-second recording with and without Earshot. Choose a profile to see what changes.</p>
-<p>All three profiles improved on average. In the café the moderate profile scored worse. Select the café row to see that tradeoff across profiles.</p></div>
+<p><span id="profile-note">Select a room below to see how results vary across profiles.</span></p></div>
 <div class="profile-switch" role="group" aria-label="Simulated hearing profile">
 <button data-aid="mild">Mild</button><button data-aid="moderate" aria-pressed="true">Moderate</button><button data-aid="sloping_hf">High-frequency loss</button></div>
 <div id="paired"></div>
 <p id="paired-result" aria-live="polite"></p>
 <p class="note">HASPI v2 on a 0–1 scale. Hollow markers show the unaided mix. Filled markers show Earshot. Scores are estimates, not listener tests.</p>
-<a class="more" href="../docs/evidence/full/profiles.csv">Download the 18 comparisons ↓</a>
+<a class="more" href="../docs/evidence/field/profiles.csv">Download the 18 comparisons ↓</a>
 </section>
 <section class="split" id="try">
 <div><span class="eyebrow">05 / On your own Mac</span><h2>Try your <em>own room.</em></h2><p>Test a voice against a fan, a running tap or a second conversation. The local app routes your recording or microphone to your own QNX guest. Replay the last eight seconds to catch a phrase you missed.</p><a class="more" href="https://github.com/VasuBansal7576/earshot/blob/main/BUILD.md">Set up the QNX guest ↗</a></div>
@@ -171,12 +189,14 @@
 <div class="two"><p>A separate detector reopens the mix for alarm patterns. The first held-out run produced ten false openings in an hour. The revised detector opened once in a new hour of decoys. It still missed a four-beep warning and can take seconds to name a pattern. You cannot rely on it for warnings.</p><p>A digital limiter held a test spike to −6 dBFS. Earphone volume depends on hardware. This prototype is for research only. It provides no medical or hearing protection.</p></div>
 <a class="more" href="faults.html">Explore 1,000,000 blocks and the longest delay ↗</a><br>
 <a class="more" href="priority.html">Hear why scheduling priority matters ↗</a><br>
+<a class="more" href="device.html">Switch between the sound card’s input and output ↗</a><br>
 <a class="more" href="results.html">See the measurements and all 18 targets ↗</a><br><a class="more lab" href="lab.html#laws">Explore the earlier mixer, alarms and limiter ↗</a>
 </section>
 </main>
 <footer><b>Earshot</b><a href="https://github.com/VasuBansal7576/earshot">Source ↗</a><a href="../CREDITS.md">Credits ↗</a><a href="../LIMITS.md">Limits ↗</a>
 <p>Separation by UW Aurchestra. Modified LibriSpeech test-clean recordings by Vassil Panayotov et al. <a href="https://www.openslr.org/12/">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CIPIC HRTFs © 2001 The Regents of the University of California. All Rights Reserved. <a href="../world/ASSETS.md">Notices and ambience credits</a>.</p></footer>
 <script src="listen/audio.js"></script><script src="listen/transport.js"></script>
-<script src="listen/data.js"></script><script src="listen/waves.js"></script><script src="listen/room.js"></script>
+<script src="listen/data.js"></script><script src="listen/phrases.js"></script><script src="listen/waves.js"></script><script src="listen/room.js"></script>
 <script src="listen/handoff.js"></script>
+<script src="listen/meeting.js"></script>
 <script src="listen/profile-data.js"></script><script src="listen/profiles.js"></script><script src="listen/voices.js"></script></body></html>
