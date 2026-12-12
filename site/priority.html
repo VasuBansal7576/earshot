@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear scheduling priority · Earshot</title>
+<meta name="description" content="Listen to what happened when four tasks took the CPU. Compare original QNX output packets with a replay of their measured arrival times.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css"><link rel="stylesheet" href="listen/priority.css">
+</head><body>
+<header>
+<a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+<nav><a href="trace.html">Restart</a><a href="results.html">Results</a><a href="faults.html">Stress test</a></nav>
+</header>
+<main>
+<div class="intro"><div><span class="eyebrow">QNX 8.0 · On four virtual CPUs</span>
+<h1>Who goes <em>first?</em></h1></div>
+<p>Four tasks compete for the CPU. At low priority, audio stalls for five seconds. Switch to “Output first” to hear the same load with a different priority.</p></div>
+<div class="board" aria-busy="true" id="board">
+<div class="row mode">
+  <div class="tabs" role="group" aria-label="Playback timing">
+    <button aria-pressed="true" id="clock">Arrival clock</button>
+    <button aria-pressed="false" id="joined">Packets only</button>
+  </div>
+  <div class="row delay"><label for="buffer">Reserve</label><input id="buffer" type="range" min="0" max="120" step="1" value="32" disabled><output for="buffer" id="budget">32 ms</output></div>
+</div>
+<p id="tip">Reading the returned audio and packet arrival times…</p>
+<div class="frames" id="frames">
+  <div id="tracks"></div>
+  <div id="head"><div id="needle"></div></div>
+</div>
+<input id="scrub" type="range" min="0" max="134399" value="0" step="96" aria-label="Position in all four recordings" disabled>
+<div class="row bar"><span id="pos">0.000 / 8.400 s</span><span id="packet">Preparing…</span></div>
+<div class="row transport">
+  <button class="primary" id="play" disabled>▶ Play</button>
+  <button id="again" aria-label="Back to start" disabled>↺</button>
+  <button id="load" disabled>Before the load ↗</button>
+  <label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="15"><output for="volume" id="vol">15%</output>
+</div>
+<div id="error" role="alert" hidden></div>
+</div>
+<div class="row under"><span>Choose a row while listening. The playhead stays in place. Start low.</span>
+<a id="download" hidden download>Download original packets as WAV ↓</a></div>
+<section class="comparison">
+ <div>
+  <span class="eyebrow">Selected recording</span>
+  <h2 id="name">Low priority</h2>
+  <dl>
+   <div><dt>Output priority</dt><dd id="fifo">—</dd></div>
+   <div><dt>Competing priority</dt><dd id="other">—</dd></div>
+   <div><dt>Blocked output ticks</dt><dd id="blocked">—</dd></div>
+   <div><dt>Largest gap in QNX<span>Between fresh outputs</span></dt><dd id="gap">—</dd></div>
+   <div><dt>Largest gap on Mac<span>Between packets</span></dt><dd id="wire">—</dd></div>
+   <div><dt>Longest simulated silence</dt><dd id="lost">—</dd></div>
+  </dl>
+ </div>
+ <div class="lanes">
+  <span class="eyebrow">Inside the 1,400 returned blocks</span>
+  <h2>What played?</h2>
+  <div class="steps" id="steps"></div>
+  <p id="explain"></p>
+  <p id="quality"></p>
+ </div>
+</section>
+<section class="story">
+ <h2>Every packet arrived.</h2>
+ <p>All four runs returned the full 8.4 seconds of stereo sound. None of their audio blocks were silent. Yet in the low-priority run, the 171st packet came back about five seconds after the one before it.</p>
+ <p>Switch to <b>Packets only</b>. The silence disappears. Playing a recording with the packets joined hides the wait that a listener could have experienced.</p>
+ <p>QNX runs the highest-priority ready task on each available CPU. Four tasks at priority 22 can block the output task at priority 10. At priority 62, output can run even when both speech models fall behind. It can still miss deadlines in a virtual machine.</p>
+ <details><summary>How the replay works</summary>
+  <p>Each run used the same kitchen mix, 96 stereo frames per packet at 16 kHz, a normal hearing profile and the café preset. The VM ran on an M4 Mac. The network stack stayed at priority 24. The guest trace measures output completion. The Mac records when the bridge received each packet.</p>
+  <p>The arrival clock starts playback after the selected reserve, measured from the first received packet. Each subsequent packet plays in full, as soon as both it and the previous packet are ready. Orange marks silence inserted by this model while it waits. It shows the first 8.4 seconds of playback, so a late ending can fall outside the view. The download always contains all the original packets with no added silence.</p>
+  <p>This replay uses a simple queue to illustrate scheduling. The live player uses an adaptive monitor. Neither replay measures speakers, Bluetooth, acoustic latency or perceived quality. A fresh output gap can include time spent holding a previous input.</p>
+  <p id="repeated"></p>
+  <p><a href="../docs/evidence/field/load.json">Six guest trials ↓</a> · <a href="listen/pressure/index.json">Packet times and hashes ↓</a> · <a href="../world/ASSETS.md">Audio sources ↗</a></p>
+ </details>
+</section>
+</main>
+<footer><a href="index.html">← Listening room</a><a href="trace.html">Watch a restart ↗</a><a href="faults.html">Look through a million blocks ↗</a></footer>
+<script src="listen/audio.js"></script><script src="listen/transport.js"></script>
+<script src="listen/pressure.js"></script><script src="listen/priority.js"></script>
+</body></html>
