@@ -1,0 +1,567 @@
+{
+  "complete_worker_record": false,
+  "eligible_for_timing_acceptance": false,
+  "overruns": [
+    {
+      "worker": "BIG",
+      "observer_overrun": true,
+      "from_id": 62003,
+      "to_id": 62091,
+      "intervening_inputs": 87,
+      "intervening_worker_available_at_output": 0,
+      "ladder": [
+        40,
+        47,
+        0
+      ]
+    },
+    {
+      "worker": "BIG",
+      "observer_overrun": true,
+      "from_id": 68871,
+      "to_id": 68963,
+      "intervening_inputs": 91,
+      "intervening_worker_available_at_output": 0,
+      "ladder": [
+        5,
+        86,
+        0
+      ]
+    }
+  ],
+  "explanation": "The independent output trace is continuous. Two worker observer markers preclude complete worker timing. Warm-up and skipped inputs do not produce records. Counts include only observed model completions.",
+  "source_blocks": 105000,
+  "observed": {
+    "SMALL": {
+      "n": 104847,
+      "over_6ms": 159,
+      "median_ms": 2.103917,
+      "p99_ms": 4.698676539999998,
+      "max_ms": 55.534333
+    },
+    "BIG": {
+      "n": 100323,
+      "over_6ms": 8973,
+      "median_ms": 4.067917,
+      "p99_ms": 7.366205519999999,
+      "max_ms": 60.784
+    }
+  },
+  "peak": 0.501187205,
+  "lanes": {
+    "RAW": {
+      "n": 500,
+      "over_6ms": 295,
+      "median_ms": 6.028875,
+      "p99_ms": 25.52538282999995,
+      "max_ms": 54.146125
+    },
+    "SMALL": {
+      "n": 19563,
+      "over_6ms": 15355,
+      "median_ms": 6.038542,
+      "p99_ms": 6.42696888,
+      "max_ms": 19.587042
+    },
+    "BIG": {
+      "n": 84937,
+      "over_6ms": 71281,
+      "median_ms": 6.018042,
+      "p99_ms": 6.25569324,
+      "max_ms": 17.2025
+    }
+  },
+  "monitor": {
+    "n": 105000,
+    "over_6ms": 4,
+    "median_ms": 0.05325,
+    "p99_ms": 0.169625,
+    "max_ms": 42.688459
+  },
+  "late": [
+    {
+      "tick": 1312,
+      "seq": 1312,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 16.897208,
+      "trigger_interval_ms": 16.890458,
+      "trigger_to_finish_us": 31.125,
+      "work_us": 23.458,
+      "monitor_us": 53.375
+    },
+    {
+      "tick": 1414,
+      "seq": 1414,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 19.000834,
+      "trigger_interval_ms": 18.981083,
+      "trigger_to_finish_us": 51.334,
+      "work_us": 44.542,
+      "monitor_us": 64.875
+    },
+    {
+      "tick": 3306,
+      "seq": 3306,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 13.409167,
+      "trigger_interval_ms": 13.364875,
+      "trigger_to_finish_us": 72.042,
+      "work_us": 64.542,
+      "monitor_us": 60.5
+    },
+    {
+      "tick": 3307,
+      "seq": 3307,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 14.243833,
+      "trigger_interval_ms": 14.284833,
+      "trigger_to_finish_us": 31.042,
+      "work_us": 24.167,
+      "monitor_us": 117.042
+    },
+    {
+      "tick": 8628,
+      "seq": 8628,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 15.468791,
+      "trigger_interval_ms": 15.467209,
+      "trigger_to_finish_us": 16.666,
+      "work_us": 13.458,
+      "monitor_us": 32.75
+    },
+    {
+      "tick": 10837,
+      "seq": 10837,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 13.265166,
+      "trigger_interval_ms": 13.247667,
+      "trigger_to_finish_us": 32.666,
+      "work_us": 26.291,
+      "monitor_us": 30.375
+    },
+    {
+      "tick": 10838,
+      "seq": 10838,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.115167,
+      "trigger_interval_ms": 12.114041,
+      "trigger_to_finish_us": 33.792,
+      "work_us": 26.5,
+      "monitor_us": 65.666
+    },
+    {
+      "tick": 29259,
+      "seq": 29259,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 15.706875,
+      "trigger_interval_ms": 15.74925,
+      "trigger_to_finish_us": 32.584,
+      "work_us": 26.292,
+      "monitor_us": 115.167
+    },
+    {
+      "tick": 32607,
+      "seq": 32606,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 13.570333,
+      "trigger_interval_ms": 13.571666,
+      "trigger_to_finish_us": 30.0,
+      "work_us": 22.916,
+      "monitor_us": 55.25
+    },
+    {
+      "tick": 38148,
+      "seq": 38147,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 17.183084,
+      "trigger_interval_ms": 17.185708,
+      "trigger_to_finish_us": 16.792,
+      "work_us": 13.334,
+      "monitor_us": 43.291
+    },
+    {
+      "tick": 38149,
+      "seq": 38148,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 13.795625,
+      "trigger_interval_ms": 13.773875,
+      "trigger_to_finish_us": 38.542,
+      "work_us": 30.5,
+      "monitor_us": 36.667
+    },
+    {
+      "tick": 40140,
+      "seq": 40139,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 19.573209,
+      "trigger_interval_ms": 19.555167,
+      "trigger_to_finish_us": 31.875,
+      "work_us": 25.542,
+      "monitor_us": 33.792
+    },
+    {
+      "tick": 44328,
+      "seq": 44327,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.8,
+      "trigger_interval_ms": 12.786083,
+      "trigger_to_finish_us": 32.292,
+      "work_us": 25.917,
+      "monitor_us": 38.583
+    },
+    {
+      "tick": 53221,
+      "seq": 53219,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 13.236375,
+      "trigger_interval_ms": 13.234333,
+      "trigger_to_finish_us": 32.083,
+      "work_us": 26.0,
+      "monitor_us": 70.958
+    },
+    {
+      "tick": 53324,
+      "seq": 53322,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 13.178458,
+      "trigger_interval_ms": 13.183292,
+      "trigger_to_finish_us": 25.75,
+      "work_us": 19.583,
+      "monitor_us": 67.375
+    },
+    {
+      "tick": 58526,
+      "seq": 58524,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.23975,
+      "trigger_interval_ms": 12.24175,
+      "trigger_to_finish_us": 35.875,
+      "work_us": 25.5,
+      "monitor_us": 80.083
+    },
+    {
+      "tick": 61973,
+      "seq": 61971,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 13.484125,
+      "trigger_interval_ms": 13.472333,
+      "trigger_to_finish_us": 45.292,
+      "work_us": 33.833,
+      "monitor_us": 75.75
+    },
+    {
+      "tick": 61983,
+      "seq": 61980,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.164292,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 448.833,
+      "monitor_us": 61.959
+    },
+    {
+      "tick": 61986,
+      "seq": 61982,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 19.955959,
+      "trigger_interval_ms": 19.939291,
+      "trigger_to_finish_us": 54.584,
+      "work_us": 35.584,
+      "monitor_us": 176.375
+    },
+    {
+      "tick": 61989,
+      "seq": 61984,
+      "held": true,
+      "lane": "RAW",
+      "interval_ms": 12.716291,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 18.916,
+      "monitor_us": 78.625
+    },
+    {
+      "tick": 62058,
+      "seq": 62052,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 50.730834,
+      "trigger_interval_ms": 8.155791,
+      "trigger_to_finish_us": 42612.834,
+      "work_us": 42600.084,
+      "monitor_us": 304.291
+    },
+    {
+      "tick": 62062,
+      "seq": 62055,
+      "held": true,
+      "lane": "RAW",
+      "interval_ms": 53.935833,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 46.083,
+      "monitor_us": 72.791
+    },
+    {
+      "tick": 62065,
+      "seq": 62058,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 18.588,
+      "trigger_interval_ms": 18.589625,
+      "trigger_to_finish_us": 37.083,
+      "work_us": 24.375,
+      "monitor_us": 90.208
+    },
+    {
+      "tick": 64720,
+      "seq": 64712,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.747208,
+      "trigger_interval_ms": 12.732667,
+      "trigger_to_finish_us": 52.75,
+      "work_us": 38.125,
+      "monitor_us": 88.417
+    },
+    {
+      "tick": 67189,
+      "seq": 67181,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 24.366333,
+      "trigger_interval_ms": 24.36125,
+      "trigger_to_finish_us": 40.667,
+      "work_us": 30.958,
+      "monitor_us": 176.084
+    },
+    {
+      "tick": 67190,
+      "seq": 67182,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.041208,
+      "trigger_interval_ms": 12.053834,
+      "trigger_to_finish_us": 28.041,
+      "work_us": 20.0,
+      "monitor_us": 85.125
+    },
+    {
+      "tick": 75959,
+      "seq": 75951,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 54.074625,
+      "trigger_interval_ms": 23.193375,
+      "trigger_to_finish_us": 30952.75,
+      "work_us": 26.0,
+      "monitor_us": 129.5
+    },
+    {
+      "tick": 75964,
+      "seq": 75955,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 13.901167,
+      "trigger_interval_ms": 13.906209,
+      "trigger_to_finish_us": 29.125,
+      "work_us": 19.334,
+      "monitor_us": 77.417
+    },
+    {
+      "tick": 81015,
+      "seq": 81006,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 18.414625,
+      "trigger_interval_ms": 18.415583,
+      "trigger_to_finish_us": 42.458,
+      "work_us": 28.541,
+      "monitor_us": 102.416
+    },
+    {
+      "tick": 81017,
+      "seq": 81008,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 23.715916,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 29.375,
+      "monitor_us": 61.0
+    },
+    {
+      "tick": 81021,
+      "seq": 81011,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.047875,
+      "trigger_interval_ms": 12.582958,
+      "trigger_to_finish_us": 33.792,
+      "work_us": 22.709,
+      "monitor_us": 630.708
+    },
+    {
+      "tick": 83460,
+      "seq": 83449,
+      "held": true,
+      "lane": "RAW",
+      "interval_ms": 15.715459,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 18.834,
+      "monitor_us": 102.458
+    },
+    {
+      "tick": 83461,
+      "seq": 83449,
+      "held": true,
+      "lane": "RAW",
+      "interval_ms": 17.260083,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 30.25,
+      "monitor_us": 102.458
+    },
+    {
+      "tick": 83464,
+      "seq": 83451,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 14.090792,
+      "trigger_interval_ms": 14.096458,
+      "trigger_to_finish_us": 46.417,
+      "work_us": 34.0,
+      "monitor_us": 118.125
+    },
+    {
+      "tick": 90914,
+      "seq": 90901,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 25.425208,
+      "trigger_interval_ms": 25.416834,
+      "trigger_to_finish_us": 53.083,
+      "work_us": 30.792,
+      "monitor_us": 101.542
+    },
+    {
+      "tick": 94884,
+      "seq": 94869,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 15.061167,
+      "trigger_interval_ms": 15.115042,
+      "trigger_to_finish_us": 29.542,
+      "work_us": 20.709,
+      "monitor_us": 150.625
+    },
+    {
+      "tick": 98498,
+      "seq": 98483,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 51.89325,
+      "trigger_interval_ms": 51.899166,
+      "trigger_to_finish_us": 49.667,
+      "work_us": 36.542,
+      "monitor_us": 109.791
+    },
+    {
+      "tick": 103452,
+      "seq": 103437,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 21.325167,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 54.375,
+      "monitor_us": 100.083
+    },
+    {
+      "tick": 103453,
+      "seq": 103437,
+      "held": true,
+      "lane": "RAW",
+      "interval_ms": 12.611875,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 5878.417,
+      "monitor_us": 100.083
+    }
+  ],
+  "intervals_over_12ms": 39,
+  "finish": {
+    "n": 105015,
+    "over_6ms": 51784,
+    "median_ms": 5.999833,
+    "p99_ms": 6.245917,
+    "max_ms": 54.074625
+  },
+  "held_ticks": 16,
+  "trace_lost": 0,
+  "host": {
+    "blocks": 105000,
+    "timing_sha256": "769060f1df485c7162042eef9462db4693ebb690511e0a9186b420fb719c5bb8",
+    "return_interval_p50_p99_max_ms": [
+      5.99975,
+      6.579425320000002,
+      61.153292
+    ],
+    "over_12ms": 78,
+    "over_24ms": 16,
+    "over_48ms": 4,
+    "round_trip_p50_p99_max_ms": [
+      23.765625,
+      24.41729267,
+      119.110292
+    ],
+    "sent_first_to_last_return_s": 630.691896042,
+    "physical_playback": false
+  },
+  "pcm": {
+    "reference": "talk_with_friend",
+    "source_loops": 21,
+    "reference_pcm_sha256": "dd3fd419f600042b4030cfde3e95ee149aafb80d1e045b0b8307ccd4696e4341",
+    "sent_pcm_sha256": "3077e9f9219b07ec53b379c67d4137379e797367950ff182b1aa37928d66b3ba",
+    "returned_pcm_sha256": "108932d383fc35baf323fbf2aa6333077bde51970fc42f44553517f3dbe9f03a",
+    "frames": 10080000,
+    "identical_input": true,
+    "all_zero": 0,
+    "unexpected_zero": 0,
+    "near_silence": 0,
+    "definition": "Input RMS above -60 dBFS and output RMS below -100 dBFS, per stereo block."
+  },
+  "files": {
+    "after.json": "098f2cddff436de2fd62f9996ca3a8140f2df392ab7e7d662f7183ef27122a5d",
+    "before.json": "dd684e6120afc0956942662578f44546124987605377ec5c5effc31946f4de44",
+    "in.wav": "899f0d45e3102a5f1c824be1cabb8004646a23d47cb682fca9bd757ea33ea154",
+    "out.wav": "4b55f8d8821a5dba5b03d9b56ba735c5970bccfe94fe709b13fc9757c24ac7e3",
+    "scheduler.kev": "3952fe3e375dd9676f2d7bd294c8e349f74816089a998bd4e1486a572538b4cd",
+    "summary.json": "012c331ec50f3a3619c62bbb0c382acfeed0dd4d96868b157072da4ab42a099e",
+    "timing.csv": "769060f1df485c7162042eef9462db4693ebb690511e0a9186b420fb719c5bb8",
+    "trace.jsonl.gz": "c99147f241461973567ab95d002a2185a42fc0d9d1577069633b23e8e1be35cf",
+    "trace.jsonl.previous.gz": "6afa8225a0b294d3d1fffbe9d5e51206d8818422a60c1b9b0e61b3b0144877aa",
+    "trace.jsonl.workers.jsonl.gz": "d67817ad0dc9bb90e366878a863761adf80e040a764c67994730a520b163466f",
+    "trace.jsonl.workers.jsonl.previous.gz": "4864346cbd6e371d882f36837fbc922aeb08d0e6dc7d68ffc212ad7bebcacbc0"
+  }
+}

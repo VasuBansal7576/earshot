@@ -20,6 +20,7 @@ import soundfile as sf
 from acceptance import ROOT, SSH, stats
 from build_record import check
 from delivery import host_delivery, late_intervals
+from low_delay import audio_network
 
 D = ROOT / 'bridge/out/field-timing'
 E = ROOT / 'docs/evidence/field'
@@ -149,6 +150,7 @@ def analyze():
     zero = int((np.max(abs(samples.reshape(-1,192)), axis=1) == 0).sum())
     require(zero == capture['silent_blocks'], 'PCM silence count differs')
     report['peak'] = float(np.max(abs(samples)))
+    report['guest_delacktime_ms'] = start.get('guest_delacktime_ms')
     report['stream'] = {k:capture[k] for k in ('received','silent_blocks','seq_errors')}
     report['host_delivery'] = host_delivery(D/'timing.csv', BLOCKS)
     report['capture_sha256'] = {p.name:digest(p) for p in sorted(D.iterdir())
@@ -157,6 +159,7 @@ def analyze():
     write(E/'timing.json',report)
 
 
+@audio_network()
 def record():
     require(not check(), 'Build changed')
     require(not stats()['streaming'] and SSH[2]=='2222', 'Development guest is busy')
@@ -166,6 +169,8 @@ def record():
     remote('sh stop.sh && sh start.sh')
     remote('echo off >/dev/earshot/tracks && echo cafe >/dev/earshot/preset && echo normal >/dev/earshot/fit')
     before = stats()
+    before['guest_delacktime_ms'] = int(remote('sysctl -n net.inet.tcp.delacktime'))
+    require(before['guest_delacktime_ms']==1, 'Unexpected TCP timer')
     require(before['engine']=='onnxruntime' and before['high_res_timer'] and not before['tracks']
             and not before['blocks'] and not before['source_blocks'] and not before['streaming'], 'Unexpected service state')
     write(D/'before.json',before)
