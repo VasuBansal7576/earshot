@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Earshot · Restart on “@@word@@”</title>
+<link rel="icon" href="data:,">
+<style>@@room@@
+@@instruments@@
+@@style@@</style></head><body>
+<header><span class="brand">Earshot</span><a href="#activity">Inspect the kernel ↓</a></header>
+<main>
+<div class="opening">
+ <div>
+  <span class="eyebrow">One restart · Real QNX output</span>
+  <h1>On the word<br>“<em>@@word@@</em>”</h1>
+  <p>We asked QNX to stop the main speech model during this word. Can you hear a change? Start at low volume.</p>
+  <p id="position" role="status">Checking the recording…</p>
+ </div>
+ <div class="cue">
+  <div id="line" aria-label="Select a word to hear it in context"></div>
+  <div class="buttons">
+   <button id="sentence" disabled>Play sentence</button>
+   <button id="solo" disabled>Replay request</button>
+  </div>
+  <input type="range" min="0" max="1399" value="0" aria-label="Audio position in blocks" id="stepper" disabled>
+  <div id="source" class="micro">1,400 blocks / 8.4 seconds</div>
+ </div>
+</div>
+<div class="totals" id="totals"></div>
+<div id="activity">
+ <span class="eyebrow">One recording · Four virtual CPUs</span>
+ <h2>Who covered <em>the gap?</em></h2>
+ <p id="caption"></p>
+ <p class="note">The orange line is the request. Dots show the output decision every six milliseconds. Bars show when threads ran. Empty space can include unrelated work. Step through the plot with the arrow keys or follow the sound at quarter speed.</p>
+</div>
+@@graph@@
+<p id="clock"></p>
+<details>
+ <summary>Inspect the recording</summary>
+ <p>A QNX worker receives the stop request through the fault controller. QPLMS brings up a new worker. The output process can choose the main estimate, the backup estimate or aligned room sound. It never waits for either model.</p>
+ <p>The word boundaries are approximate. We place the request between the two surrounding output completion timestamps. This file plays the returned samples in order. Delays between returns are not included in playback. Download the evidence to inspect individual delays.</p>
+ <p id="timing"></p>
+ <div class="links"><a id="wav" download="@@word@@-output.wav">Guest WAV ↓</a><a id="rows" download="@@word@@-blocks.csv">Source blocks ↓</a><a id="kev" download="@@word@@-trace.json">Kernel trace JSON ↓</a></div>
+ <p class="note" id="digest"></p>
+</details>
+<details><summary>Credits and licences</summary>
+<p>This Earshot demonstration uses QNX 8.0 in QEMU, ONNX Runtime and UW <a href="https://arxiv.org/abs/2603.00395v3">Aurchestra</a>. The target is LibriSpeech test-clean 260-123288-0011 read by Brad Bush. Speech is from <a href="https://www.openslr.org/12/">LibriSpeech</a> by Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur, from LibriVox, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts were cropped, punctuated, positioned, mixed with CC0 and generated sounds and processed. Spatial cues use the CIPIC HRTF Database, UC Davis.</p>
+<pre>@@notices@@</pre>
+</details>
+</main>
+<footer><span>Earshot · Research prototype</span><a href="#position">Back to the word ↑</a></footer>
+<script id="capture" type="application/octet-stream">@@data@@</script>
+<script id="info" type="application/json">@@summary@@</script>
+<script>@@transport@@</script>
+<script>@@core@@</script>
+<script>@@app@@</script>
+</body></html>

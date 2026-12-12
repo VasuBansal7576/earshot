@@ -1,0 +1,29 @@
+.opening{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:6%}
+.opening p{max-width:32em}
+.opening h1{margin-top:12px}
+.cue{background:var(--blue);color:white;padding:clamp(19px,3.45vw,43px);border-radius:24px;min-width:0}
+#line{letter-spacing:-.025em;margin:0 -4px 24px;font:normal clamp(24px,2.3vw,34px)/1.25 Georgia,serif}
+#line button{font:inherit;letter-spacing:inherit;padding:1px 5px;border-radius:6px}
+#line button:hover{background:#0e338d}
+#line .selected{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+#line button.speaking{background:var(--mint);color:var(--ink);text-decoration:none}
+.buttons,.links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.buttons button{font-weight:620;border:1px solid #b6d0ff;border-radius:40px;padding:12px 18px;font-size:16px;min-height:46px}
+#sentence{background:white;color:var(--blue)}
+.buttons :disabled{opacity:.6}
+.cue :focus-visible{outline:3px solid #ffb284;outline-offset:2px}
+#source{letter-spacing:.04em;color:var(--mint)}
+#stepper{width:100%;accent-color:var(--mint);margin:13px 0 6px;min-height:28px}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:25px 0;margin:40px 0 64px}
+.totals b{font:normal clamp(36px,4.5vw,62px)/1 Georgia,serif;letter-spacing:-.05em;display:block;color:var(--blue);margin-bottom:10px}
+.totals div{font-size:16px;line-height:1.3}
+h2{font-size:clamp(43px,5.2vw,75px);margin:16px 0}
+#position{color:var(--muted);font-size:16px}
+#activity p{max-width:70ch}
+#caption{min-height:0}
+#clock{font-size:16px;color:var(--muted);margin:18px 0 34px}
+details{border-top:1px solid var(--line);padding:20px 0;font-size:16px}
+summary{cursor:pointer;font-weight:640}
+pre,#digest{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Menlo,monospace}
+.links{gap:20px}
+@media(max-width:840px){main{margin:34px auto}.opening{grid-template-columns:1fr;gap:10px}.totals{grid-template-columns:1fr 1fr;gap:24px;margin:30px 0 44px}#line{font-size:clamp(22px,5.5vw,28px)}.buttons button{padding:11px 14px;font-size:15px}.opening h1{font-size:clamp(54px,11vw,80px)}}

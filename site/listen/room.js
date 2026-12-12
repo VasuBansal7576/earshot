@@ -170,7 +170,11 @@ function choose(i){
    history.replaceState(null,'',u);
  }
  $('selection').textContent=title(current)+' · '+[current.score.unaided,current.score.earshot,current.score.fitted_raw].map((x,j)=>labels[j]+' '+x.toFixed(4)).join('  /  ');
- for(const b of $('chart').children)b.classList.toggle('sel',Number(b.value)===i);
+ for(const b of $('chart').children){
+  const current=Number(b.value)===i;
+  b.classList.toggle('sel',current);
+  b.setAttribute('aria-pressed',String(current));
+ }
  prepare();showMain();
 }
 $('scene').onchange=e=>choose(+e.target.value);

@@ -117,6 +117,7 @@
         </div>
         <p class="note" id="clip-details"></p>
         <a id="from-clip" href="trace.html">Watch the same crash across four CPUs ↗</a>
+        <a href="trace.html#choose-word">Choose a different word ↗</a>
       </div>
     </div>
   </div>
@@ -166,8 +167,8 @@
 <div class="two"><p><span id="score-count"></span> <button class="link" id="best">Hear a gain</button> or <button class="link" id="worst">hear a loss</button>.</p>
 <p>HASPI estimates speech intelligibility on a scale of 0 to 1. We used one moderate hearing profile. These are model scores on simulated scenes. No listeners were tested.</p></div>
 <div class="means"><div>Original <b id="mean-in"></b></div><div>Fit only <b id="mean-fit"></b></div><div>Earshot <b id="mean-out"></b></div></div>
-<p class="note">Mean scores across scenes. Select any bar to load the corresponding recording. The bars show Earshot minus original, ordered from lowest to highest.</p>
-<div class="chart" id="chart"></div>
+<p class="note" id="study-keys">Mean scores across scenes. Select a bar to hear the recording. The bars show Earshot minus original, from the largest loss to the largest gain.<span class="small-keys"> Read across each row, starting at the top. Each line marks zero.</span></p>
+<div class="chart" id="chart" role="group" aria-label="Recordings by change in HASPI" aria-describedby="study-keys"></div>
 <div class="row micro"><span id="min-change"></span><span>Change in HASPI</span><span id="max-change"></span></div>
 <p id="selection" aria-live="polite"></p>
 <a class="more" id="remix" href="studio.html">Remix this scene ↗</a>

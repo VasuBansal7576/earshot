@@ -80,3 +80,16 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}.split,.hero,.two{dis
 #meeting-lines .speaking b{color:var(--blue)}
 .word-now{background:var(--blue);color:white;border-radius:3px;box-shadow:0 0 0 2px var(--blue)}
 @media (forced-colors:active){.word-now{text-decoration:underline double}#meeting-lines button:focus-visible{outline-color:Highlight}}
+
+.small-keys{display:none}
+@media(max-width:920px){
+ .small-keys{display:inline}
+ .chart{
+  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));height:auto;
+  grid-auto-rows:108px;gap:12px 2px;
+  background:linear-gradient(transparent 71px,#748388 71px 72px,transparent 72px) 0 0/100% 120px;
+ }
+ .chart button{width:100%}
+ .chart button.sel{outline:2px solid var(--ink);outline-offset:-2px}
+ .chart button:focus-visible{outline:3px solid #f27d3b;outline-offset:2px}
+}
