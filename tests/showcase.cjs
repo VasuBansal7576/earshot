@@ -81,6 +81,9 @@ const {launch}=require('./gallery.cjs');
     await p.click('[data-stop="90"]');
     await shot('06-speed.png','#playground','#playground',
       'Four QNX boots compare the same speech model with two implementations. The line marks a 4.5 millisecond time limit.',18);
+    await open('taps.html','#spot:visible');
+    await shot('07-phone.png','body','#tour',
+      'Follow eleven changes on the controller. Each tap plays part of the same QNX kitchen recording, ending with a real worker restart.',12);
     assert.deepEqual(errors,[]);
     fs.writeFileSync(path.join(folder,'captions.json'),JSON.stringify(items,null,2)+'\n');
   }finally{

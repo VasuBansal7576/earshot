@@ -19,12 +19,19 @@
  let choice=0,previous='',windowEnd=0;
  const take=data.crash;
  const playing=$('play').querySelector('span'), playIcon=$('play').querySelector('path');
+ const repeat=EarshotRepeat({
+   tracks:()=>player.data?.slice(mode==='listen'&&!$('simulate').checked?2:0).slice(0,2),
+   second:'Earshot',position:()=>player.time(),level:()=>player.volume,
+   pause:()=>{pair=false;player.pause()}
+ });
+ player.addEventListener('play',()=>repeat.stop());
 
  function message(error){
    $('error').hidden=!error;
    txt('error',error||'');
  }
  function reset(){
+   repeat.clear();
    player.clear();
    player.speed=1;
    alert=null;pair=false;windowEnd=0;opening=-1;
@@ -46,6 +53,7 @@
    }
  }
  function setChannel(i){
+   repeat.stop();
    choice=i;
    for(const [j,id] of ['a','b'].entries())$(id).setAttribute('aria-pressed',String(j===i));
    if(player.data){
@@ -68,7 +76,10 @@
    txt('time',seconds(t)+' / '+seconds(player.duration));
    let label=$(choice?'b':'a').textContent;
    if(pair)label+=' · 1 of 2';
-   if(mode==='alarm'&&alert&&choice===1)label=EarshotDSP.names[alert.classes[i]];
+   if(mode==='alarm'&&alert&&choice===1){
+     const block=Math.min(Math.floor((t+(alert.original ? .004 : 0))/.006),alert.classes.length-1);
+     label=EarshotDSP.names[alert.classes[block]];
+   }
    if(mode==='crash'&&choice===1)label=['Room','Backup','Main'][Number(take.sequence[i])]+' · block '+i;
    if(mode==='crash'&&player.speed!==1)label+=' · ¼×';
    txt('state',label);
@@ -136,7 +147,7 @@
  $('jump').onclick=jump;
  $('a').onclick=()=>{pair=false;setChannel(0)};
  $('b').onclick=()=>{pair=false;setChannel(1)};
- $('simulate').onchange=()=>setChannel(choice);
+ $('simulate').onchange=()=>{setChannel(choice);if(player.data)repeat.set('Earshot')};
  seek.oninput=()=>{windowEnd=0;pair=false;player.seek(player.duration*seek.value/10000,1)};
  seek.onkeydown=e=>{
    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
@@ -148,6 +159,7 @@
    txt('a',a);txt('b',b);
    for(const id of replay)$(id).disabled=false;
    player.set(tracks);setChannel(initial);
+   if(mode==='listen'||mode==='front')repeat.set(b);
    if(mode==='alarm')$('jump').disabled=opening<0;
  }
  async function music(bytes){
@@ -190,6 +202,21 @@
      txt('facts','Forward scored higher in '+compare.forward_minus.speech.higher+' of '+compare.n+' simulated rooms.');
    }
  }
+ function recorded(w,record) {
+   const pcm=new Int16Array(unpack(record.pcm));
+   alert=EarshotRecording.replay(w,pcm,record.mode);
+   const guest=record.guest.flatMap(([code,n])=>Array(n).fill(code));
+   const same=guest.length===alert.classes.length&&alert.classes.every((c,i)=>guest[i]===c);
+   opening=alert.classes.findIndex(x=>x!==0);
+   txt('source','FSD50K · '+record.sid);
+   txt('question','Play the room. Switch to All muted. Does the sound get through?');
+   txt('detector',opening<0?'No opening. The entire output stayed silent.':
+     EarshotDSP.names[alert.classes[opening]]+' at '+(opening+1)*6+' ms from the start of the clip.');
+   band(alert.classes,c=>c?'#ff996f':'#435a66');
+   prepared('Room','All muted',[alert.original,alert.muted],0);
+   txt('facts',(record.mode===2?'Horn on':'Default')+' · '+(same?
+     'All '+guest.length.toLocaleString('en-US')+' decisions matched QNX.':'Browser decisions differ from QNX.'));
+ }
  async function guard(stamp){
    txt('source','Mute test');txt('jump','Find alert');
    txt('question','Do you hear anything with every slider muted?');
@@ -197,6 +224,9 @@
    const w=await dsp;
    if(stamp!==revision)return;
    const sound=$('tone').value;
+   const record=data.field[sound];
+   $('left').parentElement.hidden=!!record;
+   if(record)return recorded(w,record);
    const input=EarshotDSP.example(new Int16Array(unpack(data.bed)),sound,1,$('left').checked?'left':'right');
    alert=EarshotDSP.render(w,input,{horn:true,roomDB:-60});
    opening=alert.classes.findIndex(x=>x!==0);
@@ -261,7 +291,7 @@
  };
  $('scene').onchange=()=>show('listen');
  $('tone').onchange=$('left').onchange=()=>show('alarm');
- $('usefile').onclick=()=>{player.pause();$('file').click()};
+ $('usefile').onclick=()=>{repeat.stop();player.pause();$('file').click()};
  $('file').onchange=()=>{
    const f=$('file').files[0];
    $('file').value='';
@@ -286,7 +316,7 @@
  }
  txt('readers','Readers and source IDs · '+data.listen.map(x=>x.speaker+' ('+x.source+')').join(', ')+
    '. Two-voice example · '+data.front.sources.join(', ')+'. Restart · '+take.speech+'.');
- for(const item of data.ambient){
+ for(const item of [...data.ambient,...Object.values(data.field)]){
    const li=document.createElement('li'),a=document.createElement('a');
    a.href=item.source_url;a.textContent=item.title+' by '+item.author;
    li.append(a);$('ambient').append(li);

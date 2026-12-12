@@ -95,7 +95,15 @@ const source=path.resolve(__dirname,'../site/offline.html');
       await pause();
     }
     console.log('PASS saved file, no network, six comparisons, synchronized playback and automatic A/B.');
+    await p.click('#repeat summary');
+    await p.selectOption('#rp-speed','.65');
+    await p.click('#rp-play');
+    await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('First · Room'));
+    await p.click('#rp-play');
+    await p.check('#simulate');await p.click('#rp-twice');
+    await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('First · Earshot'));
     await switchTo('front');
+    assert.ok(!await p.locator('#repeat').evaluate(d=>d.open));
     assert.match(await p.innerText('#question'),/right/);
     await start();await p.click('#b');await pause();
     await p.setInputFiles('#file',path.join(folder,'speaker.wav'));
@@ -104,7 +112,11 @@ const source=path.resolve(__dirname,'../site/offline.html');
     await enabled();assert.equal(await p.inputValue('#file'),'');
     assert.match(await p.innerText('#facts'),/Local filter/);
     await start();await p.click('#b');await pause();
+    await p.click('#repeat summary');
+    await p.click('#rp-twice');
+    await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('First · In front'));
     await p.click('#forget');await enabled();assert.match(await p.innerText('#facts'),/15 of 18/);
+    assert.equal(await p.locator('#rp-signal').evaluate(c=>c.width),0);
     await p.setInputFiles('#file',{name:'broken.wav',mimeType:'audio/wav',buffer:Buffer.from('not audio')});
     await p.waitForSelector('#error');assert.equal(await p.isDisabled('#play'),true);
     console.log('PASS genuine stereo sample and malformed, mono and cleared files.');
@@ -135,6 +147,17 @@ const source=path.resolve(__dirname,'../site/offline.html');
       assert.equal(props.first<0,silent,key+' output '+JSON.stringify(props));
     }
     console.log('PASS 12 local warning configurations, peaks, real silence and source sound.');
+    for(const sound of ['yelp','ambulance','blast']){
+      await p.selectOption('#tone',sound);await enabled();await pressed('a');
+      assert.ok(await p.locator('#left').isHidden());
+      assert.match(await p.innerText('#facts'),/decisions matched QNX/);
+      await start();await p.click('#b');await pause();
+      const [room,out]=await p.evaluate(()=>inputs.slice(-2).map(({pair})=>pair.some(x=>x!==0)));
+      assert.ok(room);assert.equal(out,sound==='yelp');
+      assert.equal(await p.isDisabled('#jump'),!out);
+      if(sound==='ambulance')await layout('ambulance');
+    }
+    console.log('PASS three CC0 recordings replayed offline and compared with actual QNX decisions.');
     await switchTo('crash');await pressed('b');
     await start();await pause();
     const returned=await p.evaluate(async()=>{
@@ -157,7 +180,7 @@ const source=path.resolve(__dirname,'../site/offline.html');
     await p.evaluate(()=>document.querySelectorAll('#credits,#credits details').forEach(d=>d.open=true));
     await layout('proof');
     await p.click('#next');await enabled();await pressed('a');
-    assert.deepEqual(await p.evaluate(()=>[localStorage.length,sessionStorage.length,opens]),[0,0,1]);
+    assert.deepEqual(await p.evaluate(()=>[localStorage.length,sessionStorage.length,opens]),[0,0,2]);
     assert.deepEqual(calls,[]);assert.deepEqual(issues,[]);
     fs.unlinkSync(file);
     console.log('PASS bit-exact QNX return, quarter speed backup and recovery, no requests, all chapters at 16 widths.');

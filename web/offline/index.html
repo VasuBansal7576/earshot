@@ -35,7 +35,7 @@
     <div class="tag">In this browser · Live calculation</div>
     <h1>What gets <br><em>through?</em></h1>
     <p>Mute every sound. A separate monitor can still let a warning through from both ears. Change the sound and test the same C code that runs on QNX.</p>
-    <p class="hint">Keep your volume low. The monitor can miss a warning or let one through late. Try the chime to hear a false alert.</p>
+    <p class="hint">Keep your volume low. Try the chime for a false alert, then the passing ambulance for a complete miss. Never rely on this for warnings.</p>
   </div>
   <div class="copy" id="crash" hidden>
     <div class="tag">QNX 8.0 · Recorded process failure</div>
@@ -47,7 +47,10 @@
     <div class="row top">
       <span id="source" class="tag"></span>
       <label id="scene-label">Scene <select id="scene" aria-label="Scene"><option>Kitchen 14</option><option>Café 00</option><option>Café 12</option></select></label>
-      <label id="tone-label" hidden>Sound <select id="tone" aria-label="Warning sound"><option value="wail">Siren</option><option value="low">Smoke alarm</option><option value="co">CO alarm</option><option value="horn">Horn</option><option value="chime">Chime</option><option value="music">Music only</option></select></label>
+      <label id="tone-label" hidden>Sound <select id="tone" aria-label="Warning sound">
+        <optgroup label="Generated"><option value="wail">Siren</option><option value="low">Smoke alarm</option><option value="co">CO alarm</option><option value="horn">Horn</option><option value="chime">Chime</option><option value="music">Music only</option></optgroup>
+        <optgroup label="Recorded · FSD50K"><option value="yelp">Fast siren</option><option value="ambulance">Ambulance</option><option value="blast">Short horn</option></optgroup>
+      </select></label>
     </div>
     <div id="question" aria-live="polite"></div>
     <div class="scope">
@@ -81,6 +84,7 @@
       <div class="legend"><span>Main</span><span>Backup</span><span>Room</span></div>
       <small>The strip marks the source of each returned block. Word boundaries are approximate.</small>
     </div>
+    <details id="repeat" hidden><summary>Replay a few words</summary></details>
     <p role="alert" id="error" hidden></p>
   </div>
 </div>
@@ -94,12 +98,13 @@
   <div class="row"><h2>What did QNX <em>do?</em></h2><p class="tag" id="tally"></p></div>
   <p>Every 6 ms an output process chooses the best available signal. The main and backup speech models run independently. If both are late, the room itself is the fallback. A separate warning monitor and a digital peak limiter remain in the path.</p>
   <p id="outcome"></p>
-  <p>Earshot is a research prototype on QNX 8.0 in QEMU on an M4 Mac. The rooms here are simulated. HASPI models speech intelligibility. A higher score suggests a potential benefit. These are computer tests with no human listeners. The demo cannot measure your hearing or guarantee protection.</p>
+  <p>Earshot is a research prototype on QNX 8.0 in QEMU on an M4 Mac. The listening rooms are simulated. The mute test also has three field recordings. HASPI models speech intelligibility. A higher score suggests a potential benefit. These are computer tests with no human listeners. The demo cannot measure your hearing or guarantee protection.</p>
   <details id="scores"><summary>Inspect all 18 targets</summary><ol id="checks"></ol></details>
   <details id="credits"><summary>Sources and licences</summary>
    <p>Built with QNX 8.0, qnx-hvf and ONNX Runtime. Speech separation uses <a href="https://arxiv.org/abs/2603.00395v3">Aurchestra</a> by Seunghyun Oh, Malek Itani, Aseem Gauri and Shyamnath Gollakota. Hearing loss simulation, reference fitting and HASPI use <a href="https://github.com/claritychallenge/clarity">Clarity</a>. The filters in the two-voice test were trained for this project.</p>
    <p>Speech from the <a href="https://www.openslr.org/12/">LibriSpeech</a> test-clean corpus by Vassil Panayotov et al., from LibriVox, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cropped, spatialized, mixed, processed, aligned and adjusted playback levels. The first three comparisons use MP3 previews. The two-voice and restart examples embed floating-point samples returned by QNX.</p>
    <p id="readers"></p>
+   <p>The three recorded warnings use <a href="https://zenodo.org/records/4060432">FSD50K</a> by Fonseca et al. (metadata under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The CC0 Freesound clips listed below were resampled to 16 kHz, peak scaled and sent identically to both ears.</p>
    <p>Spatial cues use the CIPIC HRTF Database, UC Davis. Room sounds include CC0 Freesound previews, listed below. Earshot generated the music and example warning tones. The warning and private stereo tests run the C code as WebAssembly locally. The scheduled process restart is a recording.</p>
    <details><summary>Room sound credits</summary><ul id="ambient"></ul></details>
    <details><summary>Software and dataset notices</summary><pre>@@notices@@</pre></details>

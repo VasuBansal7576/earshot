@@ -75,6 +75,27 @@ def listening():
     return result
 
 
+def recorded_warnings():
+    """Three CC0 field recordings. Include the block decisions from QNX for comparison."""
+    index = read(D / "recordings.json")
+    examples = {sample["id"]: sample for sample in index["samples"]}
+    out = {}
+    for key, sid, mode in (("yelp", 58015, 0), ("ambulance", 378257, 0), ("blast", 17124, 2)):
+        sample = examples[sid]
+        record = sample["trials"][mode]
+        test = (S / "recordings" / f"{sid}.pcm").read_bytes()
+        if checksum(test) != sample["sha256"] or len(test) != sample["frames"] * 2:
+            raise ValueError(f"Different audio in recording {sid}")
+        assert sample["license"].endswith("/publicdomain/zero/1.0/")
+        assert sum(n for _, n in record["guest"]) == (sample["frames"] + 95) // 96
+        out[key] = {
+            "sid": sid, "pcm": encode(test), "mode": mode,
+            "guest": record["guest"], "source_url": sample["original"],
+            "title": sample["title"], "author": sample["by"],
+        }
+    return out
+
+
 def make_payload():
     audit = [json.loads(line) for line in (D / "gate.jsonl").read_text().splitlines()]
     if [r["id"] for r in audit] != list(range(1, 19)) or any(r["result"] == "OPEN" for r in audit):
@@ -145,6 +166,7 @@ def make_payload():
         "front": front,
         "hearing": sound,
         "warning": detector,
+        "field": recorded_warnings(),
         "ambient": ambient,
         "core": encode((S / "earshot.wasm").read_bytes()),
         "spatial": encode((S / "front.wasm").read_bytes()),
@@ -176,7 +198,7 @@ def notices():
 def render():
     data = make_payload()
     values = {
-        "style": (T / "style.css").read_text(),
+        "style": (T / "style.css").read_text() + "\n" + (S / "repeat.css").read_text(),
         "payload": json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace(
             "<", "\\u003c"
         ),
@@ -186,8 +208,11 @@ def render():
             for p in [
                 S / "transport.js",
                 S / "dsp.js",
+                S / "recorded-core.js",
                 S / "front-core.js",
                 S / "audio.js",
+                S / "slow.js",
+                S / "repeat.js",
                 T / "app.js",
             ]
         ),
