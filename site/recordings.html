@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Try eight recordings from FSD50K with all the sliders down. See what 288 clips did to the QNX warning detector.">
+<link rel="icon" href="data:,">
+<title>Outside the generator · Earshot</title>
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/recorded.css">
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+<nav><a href="guard.html">Mute test</a><a href="warnings.html">Generated alarms</a><a href="results.html">Results</a></nav>
+</header>
+<main>
+<section class="split" id="first">
+  <div class="statement">
+    <span class="eyebrow">QNX 8.0 &nbsp; / &nbsp; FSD50K</span>
+    <h1>What did mute <em>let through?</em></h1>
+    <p class="lede" id="headline">We tested 288 recordings from Freesound. Select a siren, a horn or a household sound. Listen before and after muting every slider.</p>
+    <p class="note">These files mix field recordings and sound effects. Their labels describe the whole file. Never rely on this prototype to hear a warning.</p>
+    <a class="more" href="#collection">See all seven groups ↓</a>
+  </div>
+  <div class="recorder">
+    <div class="row"><label for="clip">Recording</label><select disabled id="clip"></select></div>
+    <div class="row"><label for="setting">Test</label>
+      <select disabled id="setting">
+        <option value="0">Default · −12 dBFS</option>
+        <option value="1">Quieter · −30 dBFS</option>
+        <option value="2">Horn on · −12 dBFS</option>
+      </select>
+    </div>
+    <div class="ruler">
+     <canvas aria-hidden="true" id="signal"></canvas>
+     <input type="range" min="0" max="1" step=".006" id="point" value="0" aria-label="Playback position in seconds" disabled>
+    </div>
+    <div class="row"><span class="micro" id="time">0.00 s</span><span class="legend">Open in QNX</span></div>
+    <div class="mix" role="group" aria-label="Listen to">
+      <button type="button" data-route="0" disabled aria-pressed="true">Original</button>
+      <button type="button" data-route="1" disabled aria-pressed="false">All sliders muted</button>
+    </div>
+    <div class="row">
+      <button type="button" id="go" disabled>Play</button>
+      <button type="button" id="jump" disabled>First response</button>
+      <span id="decision" class="micro"></span>
+    </div>
+    <p class="caution"><strong>Start quietly.</strong> Some sounds are sharp. The muted mix can go completely silent.</p>
+    <p id="state" role="status">Checking the recording…</p>
+    <button id="retry" hidden>Try again</button>
+  </div>
+</section>
+<section class="about">
+  <div>
+    <span class="eyebrow">One file &nbsp; / &nbsp; Both ears</span>
+    <h2 id="answer">Inspect the <em>response.</em></h2>
+    <p id="detail"></p>
+    <p class="note"><a id="creator" rel="noreferrer">Source recording</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0</a></p>
+  </div>
+  <div>
+    <dl>
+      <div><dt>First open block ends</dt><dd id="first-response">—</dd></div>
+      <div><dt>Input energy under open blocks</dt><dd id="fraction">—</dd></div>
+      <div><dt>Whole-file level change</dt><dd id="level">—</dd></div>
+    </dl>
+    <p class="note">We measure from the start of the file. The sound may begin later. Level includes any background in the clip. The graph shows QNX decisions and the original waveform. Playback runs the same processing code in this tab.</p>
+  </div>
+</section>
+<section id="collection">
+  <div class="collection-head">
+    <div><span class="eyebrow">All 288 recordings &nbsp; / &nbsp; Offline QNX run</span>
+    <h2>Which sounds <em>opened the room?</em></h2></div>
+    <div><label for="view">Compare groups</label><br>
+      <select id="view" disabled>
+        <option value="open">Any opening</option>
+        <option value="siren">Siren response</option>
+        <option value="horn">Horn response</option>
+        <option value="same_energy_or_more">At least the original level</option>
+      </select>
+    </div>
+  </div>
+  <p class="intro" id="basis">Counts are per file. Each file appears in a single group.</p>
+  <div id="groups" role="table" aria-label="Recordings that met the selected condition"></div>
+  <p id="finding"></p>
+  <p class="note">“Quieter” reduces both channels to one eighth of their amplitude. “Horn on” keeps the original test level. It gave the horn response on two dishes and pans recordings and none of the 31 vehicle horn files. Other responses opened the room on 15 horn files. A short opening can pass only a small part of a recording.</p>
+</section>
+<section class="about">
+  <div>
+    <h2>What’s in <em>the test?</em></h2>
+    <p>Every CC0 file in seven selected labels from the FSD50K evaluation set. We chose eight playback examples from their descriptions before measuring any of the 288 files.</p>
+    <p>The set includes ambiguous labels, clips with several sounds, and sounds used by Earshot before. It cannot establish sensitivity, response time from an alarm’s onset or a false alarm rate in a room.</p>
+  </div>
+  <div>
+    <p>Each clip runs with a fresh detector in QNX, using one microphone signal in both ears, no hearing correction and a timely silent speech estimate. This is an offline experiment. It excludes scheduling, live microphones and playback devices.</p>
+    <p class="note" id="agreement"></p>
+    <p class="note"><a href="../world/recordings/PROTOCOL.md">Test design</a> · <a href="../docs/evidence/field/recordings.csv" download>864 measurements ↓</a> · <a href="../docs/evidence/field/recordings.bin.gz" download>Decision logs ↓</a></p>
+    <p class="note"><a href="https://zenodo.org/records/4060432">FSD50K</a> by Eduardo Fonseca and colleagues, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We selected and grouped the labels, resampled and level-adjusted CC0 sounds and processed them in Earshot. <a href="../world/recordings/clips.json">Source list and credits</a>.</p>
+  </div>
+</section>
+</main>
+<footer><span>Earshot · Research prototype</span><a href="guard.html">Try another clip ↗</a></footer>
+<script src="listen/transport.js"></script>
+<script src="listen/recorded.js"></script>
+</body></html>

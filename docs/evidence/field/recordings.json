@@ -1,0 +1,1631 @@
+{
+  "recording_sha256": "627106a38b5303e71467c45d807617db7ac4f7160d06ab19a48ba96cc582d335",
+  "probe_sha256": "3bd8431909eea300e5e1bdd48146812341bd0b8b54830d54c5ce8863b0da8163",
+  "adapter_sha256": "e019504d4b69bc162d1db3d05e39152244203ddb8387b51249bfd4e7dcfe8e7e",
+  "files": 288,
+  "conditions": {
+    "default": {
+      "all": {
+        "files": 288,
+        "open": 71,
+        "siren": 23,
+        "horn": 0,
+        "three": 1,
+        "four": 5,
+        "unclassified": 53,
+        "same_energy_or_more": 39,
+        "blocks": 545466,
+        "web_differences": 0
+      },
+      "groups": {
+        "Siren": {
+          "files": 34,
+          "open": 24,
+          "siren": 20,
+          "horn": 0,
+          "three": 1,
+          "four": 0,
+          "unclassified": 8,
+          "same_energy_or_more": 16,
+          "blocks": 90094,
+          "web_differences": 0
+        },
+        "Vehicle_horn_and_car_horn_and_honking": {
+          "files": 31,
+          "open": 15,
+          "siren": 3,
+          "horn": 0,
+          "three": 0,
+          "four": 2,
+          "unclassified": 14,
+          "same_energy_or_more": 8,
+          "blocks": 57387,
+          "web_differences": 0
+        },
+        "Doorbell": {
+          "files": 17,
+          "open": 8,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 1,
+          "unclassified": 8,
+          "same_energy_or_more": 6,
+          "blocks": 25181,
+          "web_differences": 0
+        },
+        "Bicycle_bell": {
+          "files": 30,
+          "open": 6,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 0,
+          "unclassified": 6,
+          "same_energy_or_more": 4,
+          "blocks": 44945,
+          "web_differences": 0
+        },
+        "Microwave_oven": {
+          "files": 40,
+          "open": 6,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 0,
+          "unclassified": 6,
+          "same_energy_or_more": 1,
+          "blocks": 63143,
+          "web_differences": 0
+        },
+        "Dishes_and_pots_and_pans": {
+          "files": 82,
+          "open": 9,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 1,
+          "unclassified": 9,
+          "same_energy_or_more": 4,
+          "blocks": 108691,
+          "web_differences": 0
+        },
+        "Traffic_noise_and_roadway_noise": {
+          "files": 54,
+          "open": 3,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 1,
+          "unclassified": 2,
+          "same_energy_or_more": 0,
+          "blocks": 156025,
+          "web_differences": 0
+        }
+      }
+    },
+    "quiet": {
+      "all": {
+        "files": 288,
+        "open": 72,
+        "siren": 23,
+        "horn": 0,
+        "three": 1,
+        "four": 5,
+        "unclassified": 54,
+        "same_energy_or_more": 39,
+        "blocks": 545466,
+        "web_differences": 0
+      },
+      "groups": {
+        "Siren": {
+          "files": 34,
+          "open": 24,
+          "siren": 20,
+          "horn": 0,
+          "three": 1,
+          "four": 0,
+          "unclassified": 8,
+          "same_energy_or_more": 16,
+          "blocks": 90094,
+          "web_differences": 0
+        },
+        "Vehicle_horn_and_car_horn_and_honking": {
+          "files": 31,
+          "open": 16,
+          "siren": 3,
+          "horn": 0,
+          "three": 0,
+          "four": 2,
+          "unclassified": 15,
+          "same_energy_or_more": 8,
+          "blocks": 57387,
+          "web_differences": 0
+        },
+        "Doorbell": {
+          "files": 17,
+          "open": 8,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 1,
+          "unclassified": 8,
+          "same_energy_or_more": 6,
+          "blocks": 25181,
+          "web_differences": 0
+        },
+        "Bicycle_bell": {
+          "files": 30,
+          "open": 6,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 0,
+          "unclassified": 6,
+          "same_energy_or_more": 4,
+          "blocks": 44945,
+          "web_differences": 0
+        },
+        "Microwave_oven": {
+          "files": 40,
+          "open": 6,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 0,
+          "unclassified": 6,
+          "same_energy_or_more": 1,
+          "blocks": 63143,
+          "web_differences": 0
+        },
+        "Dishes_and_pots_and_pans": {
+          "files": 82,
+          "open": 9,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 1,
+          "unclassified": 9,
+          "same_energy_or_more": 4,
+          "blocks": 108691,
+          "web_differences": 0
+        },
+        "Traffic_noise_and_roadway_noise": {
+          "files": 54,
+          "open": 3,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 1,
+          "unclassified": 2,
+          "same_energy_or_more": 0,
+          "blocks": 156025,
+          "web_differences": 0
+        }
+      }
+    },
+    "horn": {
+      "all": {
+        "files": 288,
+        "open": 72,
+        "siren": 23,
+        "horn": 2,
+        "three": 1,
+        "four": 5,
+        "unclassified": 53,
+        "same_energy_or_more": 40,
+        "blocks": 545466,
+        "web_differences": 0
+      },
+      "groups": {
+        "Siren": {
+          "files": 34,
+          "open": 24,
+          "siren": 20,
+          "horn": 0,
+          "three": 1,
+          "four": 0,
+          "unclassified": 8,
+          "same_energy_or_more": 16,
+          "blocks": 90094,
+          "web_differences": 0
+        },
+        "Vehicle_horn_and_car_horn_and_honking": {
+          "files": 31,
+          "open": 15,
+          "siren": 3,
+          "horn": 0,
+          "three": 0,
+          "four": 2,
+          "unclassified": 14,
+          "same_energy_or_more": 8,
+          "blocks": 57387,
+          "web_differences": 0
+        },
+        "Doorbell": {
+          "files": 17,
+          "open": 8,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 1,
+          "unclassified": 8,
+          "same_energy_or_more": 6,
+          "blocks": 25181,
+          "web_differences": 0
+        },
+        "Bicycle_bell": {
+          "files": 30,
+          "open": 6,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 0,
+          "unclassified": 6,
+          "same_energy_or_more": 4,
+          "blocks": 44945,
+          "web_differences": 0
+        },
+        "Microwave_oven": {
+          "files": 40,
+          "open": 6,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 0,
+          "unclassified": 6,
+          "same_energy_or_more": 1,
+          "blocks": 63143,
+          "web_differences": 0
+        },
+        "Dishes_and_pots_and_pans": {
+          "files": 82,
+          "open": 10,
+          "siren": 0,
+          "horn": 2,
+          "three": 0,
+          "four": 1,
+          "unclassified": 9,
+          "same_energy_or_more": 5,
+          "blocks": 108691,
+          "web_differences": 0
+        },
+        "Traffic_noise_and_roadway_noise": {
+          "files": 54,
+          "open": 3,
+          "siren": 0,
+          "horn": 0,
+          "three": 0,
+          "four": 1,
+          "unclassified": 2,
+          "same_energy_or_more": 0,
+          "blocks": 156025,
+          "web_differences": 0
+        }
+      }
+    }
+  },
+  "seconds": 3271.974875,
+  "samples": [
+    {
+      "id": 58014,
+      "group": "Siren",
+      "labels": [
+        "Motor_vehicle_(road)",
+        "Siren",
+        "Vehicle",
+        "Alarm"
+      ],
+      "by": "guitarguy1985",
+      "title": "wail.wav",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://freesound.org/s/58014/",
+      "frames": 257936,
+      "sha256": "b299bab0adc9b6ed977282bb74f88f96644728cb5c97a0bf385772b786fe0990",
+      "trials": [
+        {
+          "blocks": 2687,
+          "opened": 2607,
+          "siren": 2607,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": 276,
+          "open_energy_fraction": 0.9675744274474262,
+          "change_db": 2.8268488786122536,
+          "sample_peak": 0.352617084980011,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              45
+            ],
+            [
+              1,
+              1306
+            ],
+            [
+              0,
+              35
+            ],
+            [
+              1,
+              1301
+            ]
+          ],
+          "web": [
+            [
+              0,
+              45
+            ],
+            [
+              1,
+              1306
+            ],
+            [
+              0,
+              35
+            ],
+            [
+              1,
+              1301
+            ]
+          ],
+          "energy": {
+            "input": 6395.681050753221,
+            "opened": 6188.2974308189005,
+            "output": 12262.292896144852,
+            "peak": 0.352617084980011
+          }
+        },
+        {
+          "blocks": 2687,
+          "opened": 2607,
+          "siren": 2607,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": 276,
+          "open_energy_fraction": 0.9675744274474262,
+          "change_db": 2.8268488786122536,
+          "sample_peak": 0.04407713562250137,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              45
+            ],
+            [
+              1,
+              1306
+            ],
+            [
+              0,
+              35
+            ],
+            [
+              1,
+              1301
+            ]
+          ],
+          "web": [
+            [
+              0,
+              45
+            ],
+            [
+              1,
+              1306
+            ],
+            [
+              0,
+              35
+            ],
+            [
+              1,
+              1301
+            ]
+          ],
+          "energy": {
+            "input": 99.93251641801908,
+            "opened": 96.69214735654532,
+            "output": 191.59832650226332,
+            "peak": 0.04407713562250137
+          }
+        },
+        {
+          "blocks": 2687,
+          "opened": 2607,
+          "siren": 2607,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": 276,
+          "open_energy_fraction": 0.9675744274474262,
+          "change_db": 2.8268488786122536,
+          "sample_peak": 0.352617084980011,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              45
+            ],
+            [
+              1,
+              1306
+            ],
+            [
+              0,
+              35
+            ],
+            [
+              1,
+              1301
+            ]
+          ],
+          "web": [
+            [
+              0,
+              45
+            ],
+            [
+              1,
+              1306
+            ],
+            [
+              0,
+              35
+            ],
+            [
+              1,
+              1301
+            ]
+          ],
+          "energy": {
+            "input": 6395.681050753221,
+            "opened": 6188.2974308189005,
+            "output": 12262.292896144852,
+            "peak": 0.352617084980011
+          }
+        }
+      ]
+    },
+    {
+      "id": 58015,
+      "group": "Siren",
+      "labels": [
+        "Siren",
+        "Car",
+        "Motor_vehicle_(road)",
+        "Alarm",
+        "Vehicle"
+      ],
+      "by": "guitarguy1985",
+      "title": "yelp.wav",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://freesound.org/s/58015/",
+      "frames": 83830,
+      "sha256": "60b59bf8fb42feb9dd6f80bbfc5bc0ce066523fb28840f69f9ad97c20e65d325",
+      "trials": [
+        {
+          "blocks": 874,
+          "opened": 857,
+          "siren": 857,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": 108,
+          "open_energy_fraction": 0.9818445707927321,
+          "change_db": 2.8780864362066074,
+          "sample_peak": 0.3531343936920166,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              857
+            ]
+          ],
+          "web": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              857
+            ]
+          ],
+          "energy": {
+            "input": 1912.5903032887727,
+            "opened": 1877.8664054349065,
+            "output": 3710.4842564466835,
+            "peak": 0.3531343936920166
+          }
+        },
+        {
+          "blocks": 874,
+          "opened": 857,
+          "siren": 857,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": 108,
+          "open_energy_fraction": 0.9818445707927321,
+          "change_db": 2.8780864362066074,
+          "sample_peak": 0.044141799211502075,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              857
+            ]
+          ],
+          "web": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              857
+            ]
+          ],
+          "energy": {
+            "input": 29.884223488887073,
+            "opened": 29.341662584920414,
+            "output": 57.97631650697943,
+            "peak": 0.044141799211502075
+          }
+        },
+        {
+          "blocks": 874,
+          "opened": 857,
+          "siren": 857,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": 108,
+          "open_energy_fraction": 0.9818445707927321,
+          "change_db": 2.8780864362066074,
+          "sample_peak": 0.3531343936920166,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              857
+            ]
+          ],
+          "web": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              857
+            ]
+          ],
+          "energy": {
+            "input": 1912.5903032887727,
+            "opened": 1877.8664054349065,
+            "output": 3710.4842564466835,
+            "peak": 0.3531343936920166
+          }
+        }
+      ]
+    },
+    {
+      "id": 378257,
+      "group": "Siren",
+      "labels": [
+        "Traffic_noise_and_roadway_noise",
+        "Motor_vehicle_(road)",
+        "Siren",
+        "Vehicle",
+        "Alarm"
+      ],
+      "by": "13GPanska_Kubinova_Karolina",
+      "title": "ambulance passing on riverside.wav",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://freesound.org/s/378257/",
+      "frames": 180433,
+      "sha256": "c493d778eb53c7495aa9b1bcaa967392c7a2784af3240a40309ce7f5a72a916a",
+      "trials": [
+        {
+          "blocks": 1880,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              1880
+            ]
+          ],
+          "web": [
+            [
+              0,
+              1880
+            ]
+          ],
+          "energy": {
+            "input": 164.42095844633877,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        },
+        {
+          "blocks": 1880,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              1880
+            ]
+          ],
+          "web": [
+            [
+              0,
+              1880
+            ]
+          ],
+          "energy": {
+            "input": 2.5690774757240433,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        },
+        {
+          "blocks": 1880,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              1880
+            ]
+          ],
+          "web": [
+            [
+              0,
+              1880
+            ]
+          ],
+          "energy": {
+            "input": 164.42095844633877,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": 405590,
+      "group": "Siren",
+      "labels": [
+        "Siren",
+        "Alarm"
+      ],
+      "by": "JohnLaVine333",
+      "title": "Siren ( Concrete Stairwell Direct ).wav",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://freesound.org/s/405590/",
+      "frames": 448000,
+      "sha256": "c782e196bb4ffbcd2d32c1504f6cc52fc0a617905cd97bee63bd99367ed1935c",
+      "trials": [
+        {
+          "blocks": 4667,
+          "opened": 2629,
+          "siren": 2629,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": 1638,
+          "open_energy_fraction": 0.6242601427346868,
+          "change_db": 0.7557305465860958,
+          "sample_peak": 0.2811022102832794,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              272
+            ],
+            [
+              1,
+              388
+            ],
+            [
+              0,
+              399
+            ],
+            [
+              1,
+              507
+            ],
+            [
+              0,
+              333
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              366
+            ],
+            [
+              1,
+              474
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "web": [
+            [
+              0,
+              272
+            ],
+            [
+              1,
+              388
+            ],
+            [
+              0,
+              399
+            ],
+            [
+              1,
+              507
+            ],
+            [
+              0,
+              333
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              366
+            ],
+            [
+              1,
+              474
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "energy": {
+            "input": 766.3895692499354,
+            "opened": 478.42646189033985,
+            "output": 912.0583840216259,
+            "peak": 0.2811022102832794
+          }
+        },
+        {
+          "blocks": 4667,
+          "opened": 2629,
+          "siren": 2629,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": 1638,
+          "open_energy_fraction": 0.6242601427346868,
+          "change_db": 0.7557305465860958,
+          "sample_peak": 0.03513777628540993,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              272
+            ],
+            [
+              1,
+              388
+            ],
+            [
+              0,
+              399
+            ],
+            [
+              1,
+              507
+            ],
+            [
+              0,
+              333
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              366
+            ],
+            [
+              1,
+              474
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "web": [
+            [
+              0,
+              272
+            ],
+            [
+              1,
+              388
+            ],
+            [
+              0,
+              399
+            ],
+            [
+              1,
+              507
+            ],
+            [
+              0,
+              333
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              366
+            ],
+            [
+              1,
+              474
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "energy": {
+            "input": 11.974837019530241,
+            "opened": 7.47541346703656,
+            "output": 14.250912250337905,
+            "peak": 0.03513777628540993
+          }
+        },
+        {
+          "blocks": 4667,
+          "opened": 2629,
+          "siren": 2629,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": 1638,
+          "open_energy_fraction": 0.6242601427346868,
+          "change_db": 0.7557305465860958,
+          "sample_peak": 0.2811022102832794,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              272
+            ],
+            [
+              1,
+              388
+            ],
+            [
+              0,
+              399
+            ],
+            [
+              1,
+              507
+            ],
+            [
+              0,
+              333
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              366
+            ],
+            [
+              1,
+              474
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "web": [
+            [
+              0,
+              272
+            ],
+            [
+              1,
+              388
+            ],
+            [
+              0,
+              399
+            ],
+            [
+              1,
+              507
+            ],
+            [
+              0,
+              333
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              502
+            ],
+            [
+              0,
+              366
+            ],
+            [
+              1,
+              474
+            ],
+            [
+              0,
+              334
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "energy": {
+            "input": 766.3895692499354,
+            "opened": 478.42646189033985,
+            "output": 912.0583840216259,
+            "peak": 0.2811022102832794
+          }
+        }
+      ]
+    },
+    {
+      "id": 17124,
+      "group": "Vehicle_horn_and_car_horn_and_honking",
+      "labels": [
+        "Vehicle_horn_and_car_horn_and_honking",
+        "Alarm",
+        "Car",
+        "Motor_vehicle_(road)",
+        "Vehicle"
+      ],
+      "by": "cognito perceptu",
+      "title": "car sharp horn.wav",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://freesound.org/s/17124/",
+      "frames": 10472,
+      "sha256": "05121d4f06cbcddf612e77e4987ba9dfa692c6486e50c3058c5579928ff646bd",
+      "trials": [
+        {
+          "blocks": 110,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              110
+            ]
+          ],
+          "web": [
+            [
+              0,
+              110
+            ]
+          ],
+          "energy": {
+            "input": 6.587089888751507,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        },
+        {
+          "blocks": 110,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              110
+            ]
+          ],
+          "web": [
+            [
+              0,
+              110
+            ]
+          ],
+          "energy": {
+            "input": 0.1029232795117423,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        },
+        {
+          "blocks": 110,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              110
+            ]
+          ],
+          "web": [
+            [
+              0,
+              110
+            ]
+          ],
+          "energy": {
+            "input": 6.587089888751507,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": 2539,
+      "group": "Doorbell",
+      "labels": [
+        "Bell",
+        "Doorbell",
+        "Door",
+        "Domestic_sounds_and_home_sounds",
+        "Alarm"
+      ],
+      "by": "eliasheuninck",
+      "title": "bel1.aif",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://freesound.org/s/2539/",
+      "frames": 123465,
+      "sha256": "7cc397a44c9808a8736c832bb187f239736139a25cca90c993d45dbc37cefccf",
+      "trials": [
+        {
+          "blocks": 1287,
+          "opened": 708,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 708,
+          "first_end_ms": 102,
+          "open_energy_fraction": 0.7934515126070303,
+          "change_db": 1.6512378126372704,
+          "sample_peak": 0.22711783647537231,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              16
+            ],
+            [
+              5,
+              708
+            ],
+            [
+              0,
+              563
+            ]
+          ],
+          "web": [
+            [
+              0,
+              16
+            ],
+            [
+              5,
+              708
+            ],
+            [
+              0,
+              563
+            ]
+          ],
+          "energy": {
+            "input": 38.75755701586604,
+            "opened": 30.752242239192128,
+            "output": 56.686569533970214,
+            "peak": 0.22711783647537231
+          }
+        },
+        {
+          "blocks": 1287,
+          "opened": 708,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 708,
+          "first_end_ms": 102,
+          "open_energy_fraction": 0.7934515126070303,
+          "change_db": 1.6512378126372704,
+          "sample_peak": 0.02838972955942154,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              16
+            ],
+            [
+              5,
+              708
+            ],
+            [
+              0,
+              563
+            ]
+          ],
+          "web": [
+            [
+              0,
+              16
+            ],
+            [
+              5,
+              708
+            ],
+            [
+              0,
+              563
+            ]
+          ],
+          "energy": {
+            "input": 0.6055868283729069,
+            "opened": 0.480503784987377,
+            "output": 0.8857276489682846,
+            "peak": 0.02838972955942154
+          }
+        },
+        {
+          "blocks": 1287,
+          "opened": 708,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 708,
+          "first_end_ms": 102,
+          "open_energy_fraction": 0.7934515126070303,
+          "change_db": 1.6512378126372704,
+          "sample_peak": 0.22711783647537231,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              16
+            ],
+            [
+              5,
+              708
+            ],
+            [
+              0,
+              563
+            ]
+          ],
+          "web": [
+            [
+              0,
+              16
+            ],
+            [
+              5,
+              708
+            ],
+            [
+              0,
+              563
+            ]
+          ],
+          "energy": {
+            "input": 38.75755701586604,
+            "opened": 30.752242239192128,
+            "output": 56.686569533970214,
+            "peak": 0.22711783647537231
+          }
+        }
+      ]
+    },
+    {
+      "id": 137134,
+      "group": "Microwave_oven",
+      "labels": [
+        "Microwave_oven",
+        "Alarm",
+        "Domestic_sounds_and_home_sounds"
+      ],
+      "by": "VibeEnterprise",
+      "title": "15 Beeps - High Pitched Alarm",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://freesound.org/s/137134/",
+      "frames": 115200,
+      "sha256": "51ea6bea2fcfa97b0b423ee3383dcdfaff0167b3fb588aa2758a09df04a1e528",
+      "trials": [
+        {
+          "blocks": 1200,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              1200
+            ]
+          ],
+          "web": [
+            [
+              0,
+              1200
+            ]
+          ],
+          "energy": {
+            "input": 3058.19425223954,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        },
+        {
+          "blocks": 1200,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              1200
+            ]
+          ],
+          "web": [
+            [
+              0,
+              1200
+            ]
+          ],
+          "energy": {
+            "input": 47.784285191242816,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        },
+        {
+          "blocks": 1200,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              1200
+            ]
+          ],
+          "web": [
+            [
+              0,
+              1200
+            ]
+          ],
+          "energy": {
+            "input": 3058.19425223954,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": 190031,
+      "group": "Dishes_and_pots_and_pans",
+      "labels": [
+        "Coin_(dropping)",
+        "Dishes_and_pots_and_pans",
+        "Domestic_sounds_and_home_sounds"
+      ],
+      "by": "eizzof",
+      "title": "Coins falling in bowl",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://freesound.org/s/190031/",
+      "frames": 410282,
+      "sha256": "76a89d9f701edc1cfeaef35894bf7bb77da9ccbf13ef588aaecdca04a82c5c21",
+      "trials": [
+        {
+          "blocks": 4274,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              4274
+            ]
+          ],
+          "web": [
+            [
+              0,
+              4274
+            ]
+          ],
+          "energy": {
+            "input": 80.16897615324706,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        },
+        {
+          "blocks": 4274,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              4274
+            ]
+          ],
+          "web": [
+            [
+              0,
+              4274
+            ]
+          ],
+          "energy": {
+            "input": 1.2526402523944853,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        },
+        {
+          "blocks": 4274,
+          "opened": 0,
+          "siren": 0,
+          "three": 0,
+          "four": 0,
+          "horn": 0,
+          "unclassified": 0,
+          "first_end_ms": null,
+          "open_energy_fraction": 0.0,
+          "change_db": null,
+          "sample_peak": 0.0,
+          "web_differences": 0,
+          "guest": [
+            [
+              0,
+              4274
+            ]
+          ],
+          "web": [
+            [
+              0,
+              4274
+            ]
+          ],
+          "energy": {
+            "input": 80.16897615324706,
+            "opened": 0.0,
+            "output": 0.0,
+            "peak": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}

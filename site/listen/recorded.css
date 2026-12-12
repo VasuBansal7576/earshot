@@ -1,0 +1,76 @@
+:root{--forest:#124638;--track:#dde3db}
+#first{grid-template-columns:1fr 1fr;gap:6%;padding:62px 0}
+#first h1{font-size:clamp(68px,6.6vw,99px)}
+#headline{max-width:32ch;line-height:1.4;letter-spacing:-.02em}
+.statement>.more{margin-top:12px;display:inline-block}
+.recorder{background:var(--forest);padding:34px;border-radius:24px;box-shadow:0 8px #0b372b;color:white;min-width:0}
+.recorder .row{gap:10px}
+.recorder .row+.row{margin-top:12px}
+.recorder button,.recorder label,.recorder select,.legend,#collection label{font:600 16px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.01em;text-transform:none;color:inherit}
+.recorder select,#view{background:var(--paper);border:0;color:var(--ink);border-radius:9px;min-height:44px;max-width:100%;padding:10px 26px 10px 12px;font-size:16px}
+.recorder select{width:65%;min-width:0;text-overflow:ellipsis}
+.recorder button{background:none;border:0;border-radius:10px;padding:10px 14px;min-height:46px}
+.recorder button:disabled{cursor:default}
+.recorder button:focus-visible,.recorder input:focus-visible,.recorder select:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ruler{position:relative;height:124px;margin:24px 0 10px}
+.ruler canvas,.ruler input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.ruler input{opacity:0;cursor:ew-resize}
+.ruler:focus-within{outline:2px solid white;outline-offset:4px}
+.legend{font-size:13px}
+.legend:before{content:"";display:inline-block;margin-right:7px;background:var(--orange);width:10px;height:10px}
+.mix{display:grid;grid-template-columns:1fr 1fr;background:#072d24;padding:4px;border-radius:12px;margin:20px 0 14px}
+.mix button[aria-pressed=true]{background:#fff;color:var(--forest)}
+#go,#retry{background:var(--mint);color:var(--ink);border-radius:30px;padding:12px 22px}
+#jump{text-decoration:underline;text-underline-offset:4px}
+#jump:disabled{color:#bbd7cd;text-decoration:none}
+#decision{letter-spacing:.5px;font-size:12px;text-align:right}
+.caution,#state{font-size:14px;line-height:1.45;margin:20px 0 0}
+#state{margin:10px 0 0;color:#cfede0;min-height:2.9em}
+#retry{margin-top:12px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+h2{font-size:clamp(42px,4.8vw,72px);max-width:15ch}
+#answer{font-size:clamp(42px,4vw,61px);margin-top:16px}
+dl{margin:0}
+dl>div{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:18px 0}
+dd{font:600 17px ui-monospace,Menlo,monospace;color:var(--blue);margin:0;text-align:right;white-space:nowrap}
+#collection label{display:inline-block;margin:8px 0}
+#view{border:1px solid var(--muted);min-width:270px}
+.collection-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px}
+.collection-head h2{max-width:19ch;margin:15px 0 0}
+#groups{margin:38px 0 30px}
+#groups>div{display:grid;grid-template-columns:1.5fr repeat(3,1fr);align-items:center;gap:4%;padding:15px 0;border-top:1px solid var(--line);font-size:16px;font-weight:520}
+#groups>div:first-child{font-size:14px;color:var(--muted)}
+#groups [role=cell]{font:600 15px/1.3 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.rail{display:block;margin-top:6px;height:8px;background:var(--track);border-radius:2px;overflow:hidden}
+.rail i{display:block;height:100%;background:var(--forest)}
+#groups [aria-current=true] .rail i{background:var(--blue)}
+#groups [aria-current=true]{color:var(--blue)}
+#finding,.intro,#collection .note{max-width:72ch}
+#creator{overflow-wrap:anywhere}
+@media(max-width:950px){
+ #first,.about{display:grid;grid-template-columns:1fr;gap:30px;align-items:start}
+ #headline{max-width:50ch}
+ .collection-head{display:block}
+ #first h1{font-size:clamp(54px,11vw,82px);max-width:13ch}
+ .recorder{padding:26px}
+ #groups>div{gap:2%;font-size:15px}
+}
+@media(max-width:610px){
+ #first,.about,#collection{padding:40px 0}
+ .recorder{padding:18px}
+ .recorder .row{flex-wrap:wrap;gap:6px}
+ .recorder label{font-size:14px}
+ .recorder select{width:66%;padding-inline:6px}
+ .recorder button{font-size:15px;padding:9px}
+ #go{padding:12px 18px}
+ #decision{width:100%;text-align:left}
+ .ruler{height:100px}
+ #groups>div{grid-template-columns:repeat(3,1fr);gap:8px 10px}
+ #groups [role=rowheader]{grid-column:1/-1}
+ #groups [role=columnheader]:first-child{display:none}
+ #groups [role=cell]{font-size:14px}
+ #view{min-width:0;width:100%}
+ .legend{font-size:12px}
+ dl>div{font-size:15px}
+ dd{font-size:15px}
+}
