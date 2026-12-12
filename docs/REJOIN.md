@@ -1,0 +1,17 @@
+# Hear it again without stopping the recording
+
+A listener who stops to repeat a word may miss the next one. Try a two-second replay while a recording is going through the [local QNX app](../site/live.html). The guest should continue to run and the browser should come back to the current sound on its own. Keep the [stopped phrase tool](REPEAT.md) for close study, comparing unmodified tracks and exporting WAVs.
+
+## Boundaries fixed before the experiment
+
+* Use built-in scenes and permitted file playback. Do not put the replay processor in a microphone, word-triggered restart or shared phone session. It is a listening tool for a recording, separate from guest scheduling, warning tests and stress runs. Disable switching between the room and the QNX return during replay. Keep the volume and stop controls active.
+* Place a second processor **after** the existing playback buffer and before the listener’s volume control. It sees only the stereo monitor signal selected for listening. Keep at most 32,768 stereo frames (2.048 seconds at 16 kHz) in memory. Before a request, the monitor must pass through unchanged, with no extra queued frames. After a stop, disconnect and clear it. No remote processing or storage.
+* Once two seconds of playback have been observed since the first signal, a request should repeat exactly 32,000 frames, with a five-millisecond crossfade into the past. During these two seconds keep the new samples coming in. For the next ten seconds advance through twelve seconds of the recording. The listener can choose to skip ahead at any time, with a short crossfade to the current position.
+* To shorten the sound, overlap nearby segments instead of changing the sampling rate. Every 20 ms choose one shift for both channels using only samples already received. Prefer an alignment with similar waveforms, within seven milliseconds of the intended cumulative advance. Do not skip more than 18 ms in any one step. The last step must join the current monitor exactly. The operation changes sound, can blur attacks and may affect speech.
+
+## Checks
+
+1. At several offsets, including ring boundaries, check which stereo samples reach a simulated audio callback. Check the five-millisecond transition, complete repeat, progress bounds, cancellation, incomplete inputs, a second request, silence, stop and return to bit-identical playback. A convex sum of the two segments must not raise the peak above the largest input sample. No channel swaps or changes to input samples.
+2. During the ten-second catch-up test pure tones at 80, 100, 120, 160, 220, 261.6256, 392, 440 and 1,000 Hz. Test the same signals in the other channel with polarity inverted. Require the largest spectral component in the output within 1% of the original frequency. Keep failures visible. Test a transient train and a recorded phrase. A tone check does not establish speech quality.
+3. Use a real Chrome audio worklet with muted playback and the live UI. Check the current guest block count during replay and after it, the displayed delay, return, cancellation, and stopping during replay. Confirm that the actual inputs and guest returns in **Last phrase** match independent copies of the original packets. Check microphone exclusion with a synthetic stream.
+4. Keep any live microphone route unchanged. Do not claim real-device latency, comprehension, alarm audibility, or gap-free playback from this test. The new control can deliberately delay the listener by up to two seconds **in addition** to the active playback buffer and device delay.
