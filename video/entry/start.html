@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Earshot · Entry kit</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#f7f5ee;--ink:#132834;--muted:#506068;--line:#bdc8c1;--blue:#1747ce}
+*{box-sizing:border-box}body{max-width:1220px;width:89%;margin:auto;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{min-height:90px;border-bottom:1px solid var(--line);padding:14px 0}
+.logo{font-weight:730;font-size:27px;letter-spacing:-.05em;display:flex;align-items:center;gap:10px}
+svg,em{color:var(--blue)}
+.micro{font:600 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+a,button{color:inherit;text-underline-offset:4px;cursor:pointer}
+a{font-size:16px}a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+main{margin:46px 0 18px}
+h1,h2{font:normal clamp(50px,5.4vw,80px)/.99 Georgia,serif;letter-spacing:-.045em;margin:.21em 0}
+h2{font-size:clamp(31px,3vw,46px)}
+h1 em{white-space:nowrap}
+.lead{display:grid;grid-template-columns:2fr 3fr;align-items:start;gap:5%}
+p{max-width:53ch;margin:1em 0}
+.sub{color:var(--muted);font-size:14px}
+figure{margin:0;min-width:0}
+video{width:100%;height:auto;display:block;aspect-ratio:16/9;background:var(--ink);border:1px solid var(--line);border-radius:15px}
+figcaption{margin:13px 0;font-size:14px}
+.primary{display:inline-flex;align-items:center;gap:14px;background:var(--blue);color:white;border-radius:50px;padding:13px 20px;text-decoration:none;font-weight:600}
+.primary:hover{background:var(--ink)}
+details{border-top:1px solid var(--line);margin-top:38px;padding:18px 0}
+details+details{margin-top:0}
+#transcript ol{display:block;margin:14px 0 0;max-width:78ch}
+#transcript button{display:flex;align-items:baseline;width:100%;padding:8px 5px}
+#transcript button[aria-current]{background:#dce6fc;border-radius:3px}
+summary{cursor:pointer;font-weight:600}
+ol{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px;list-style:none;padding:0}
+button{background:transparent;border:0;padding:6px 0;font:inherit;font-size:16px;text-align:left}
+button:hover{text-decoration:underline}
+button b{font:14px ui-monospace,monospace;color:var(--blue);margin-right:10px}
+section{border-top:1px solid var(--line);padding:30px 0 36px}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:18px 0 20px}
+.files.try{grid-template-columns:1fr 1fr;gap:18px 4%}
+.files h3{font-size:18px;margin:.6em 0}
+.files a{display:block;padding:6px 0}
+.try{margin-bottom:0}
+.try a{color:var(--blue);font-weight:650}
+.try p{font-size:15px;margin:3px 0 .5em;color:var(--muted);max-width:36ch}
+footer{border-top:1px solid var(--line);padding:22px 0 36px}
+@media(max-width:850px){.lead{display:flex;flex-direction:column;gap:14px}figure{width:100%}.files{grid-template-columns:1fr 1fr;gap:14px}ol{grid-template-columns:1fr}main{margin-top:30px}}
+@media(max-width:480px){.files{display:block}.files>div{margin:22px 0}.files a{padding:9px 0}.micro{font-size:11px}.logo{font-size:24px}p{font-size:16px}}
+</style></head>
+<body>
+<header>
+<div class="logo"><svg width="39" height="34" viewBox="0 0 39 34" role="presentation"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</div>
+<span class="micro">QNX Global Hackathon · Local draft</span>
+</header>
+<main>
+<div class="lead">
+<div>
+  <span class="micro">Robotics &amp; Medical</span>
+  <h1>Keep the <em>next word.</em></h1>
+  <p>Hear the difference in a noisy kitchen. Then listen for the moment the main speech worker stops in the middle of a sentence.</p>
+  <a class="primary" href="Earshot-demo.html">Try the offline demo <span aria-hidden="true">↗</span></a>
+  <p class="sub">Start at low volume. No account, installation or microphone required.</p>
+</div>
+<figure>
+  <video id="film" controls playsinline preload="metadata" poster="Cover.png" aria-label="Earshot project demonstration in English" src="Earshot.mp4"></video>
+  <figcaption class="row"><span>English · {{time}} · 1080p</span><a href="Earshot.mp4">Open film ↗</a></figcaption>
+</figure>
+</div>
+<details id="chapters"><summary>Jump to a chapter</summary><ol>{{chapters}}</ol></details>
+<details id="transcript"><summary>Read the English transcript</summary>
+  <p class="sub">This includes answers to the listening questions. Select a line to jump to that part of the film.</p>
+  <ol>{{transcript}}</ol>
+</details>
+<section aria-labelledby="try-title">
+  <h2 id="try-title">Try it offline</h2>
+  <div class="files try">
+    <div>
+      <a href="Earshot-phone.html">Try the phone ↗</a>
+      <p>Replay eleven taps from one kitchen recording. Turn down the noise, switch presets and hear the main worker restart.</p>
+    </div>
+    <div>
+      <a href="Earshot-tempest.html">Replay the word “tempest” ↗</a>
+      <p>We stopped the main model mid-word. Hear the recording and step through the late return in QNX.</p>
+    </div>
+    <div>
+      <a href="Earshot-listen.html">Test yourself on 24 voices ↗</a>
+      <p>Listen once, then choose the word you heard. The mix stays hidden until the end. Answers stay on this device.</p>
+    </div>
+    <div>
+      <a href="Earshot-performance.html">Move the time limit ↗</a>
+      <p>Compare two speech engines on the same conversation. See which calls would miss your deadline.</p>
+    </div>
+  </div>
+  <p class="sub">For the full collection, open <b>Listen.command</b> on a Mac or run <code>python3 -I -S Earshot.py</code> in this folder. Requires Python 3.9 or newer. Keep the Source folder beside the launcher.</p>
+</section>
+<section>
+  <h2>Submission files</h2>
+  <p class="sub">Review the checklist before publishing. No files are uploaded by this page.</p>
+  <div class="files">
+    <div><h3>Devpost</h3><a href="Checklist.md">Submission checklist</a><a href="Devpost.md">Project description</a><a href="Cover.png">Project cover</a><a href="Gallery/Captions.md">Seven screenshots and captions</a><a href="Credits/CREDITS.md">Credits and licences</a></div>
+    <div><h3>YouTube</h3><a href="YouTube.txt">Description and chapters</a><a href="Thumbnail.jpg">Thumbnail</a><a href="Earshot.srt">English subtitles · SRT</a><a href="Earshot.vtt">English subtitles · VTT</a></div>
+    <div><h3>Source and evidence</h3><a href="Source/Earshot.zip">Source archive</a><a href="Checks/RESULTS.md">{{passed}} passed · {{failed}} missed</a><a href="Checks/movie.json">Encoded film checks</a><a href="SHA256SUMS">File checksums</a></div>
+  </div>
+  <p class="sub">Research prototype. The measurements are from a virtual QNX guest, test recordings and simulations. Human listening and physical device trials remain open.</p>
+</section>
+</main>
+<footer><span class="micro">Earshot · {{revision}}</span><a href="Credits/ASSETS.md">Audio sources</a></footer>
+<script>
+'use strict';
+const film=document.querySelector('video');
+const cues={{cues}};
+const lines=document.querySelectorAll('#transcript button');
+let current=-1;
+function follow(){
+  const i=cues.findIndex(([a,b])=>a<=film.currentTime&&film.currentTime<b);
+  if(i===current)return;
+  if(current>=0)lines[current].removeAttribute('aria-current');
+  current=i;
+  if(i>=0)lines[i].setAttribute('aria-current','time');
+}
+film.addEventListener('timeupdate',follow);
+film.addEventListener('seeked',follow);
+if(typeof VTTCue==='function'&&film.addTextTrack){
+  const track=film.addTextTrack('captions','English','en');
+  for(const [start,end,body] of cues)track.addCue(new VTTCue(start,end,body));
+  track.mode='hidden';
+}
+for(const button of document.querySelectorAll('[data-sec]')){
+  button.onclick=()=>{film.currentTime=Number(button.dataset.sec);film.focus();film.scrollIntoView({block:'center'})};
+}
+</script>
+</body></html>

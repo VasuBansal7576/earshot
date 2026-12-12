@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+out/work/
+
+# Private, full-resolution edits and terminal captures. Public frame checks
+# and the selected source manifest live beside them.
+footage/_attempt*/
+footage/phone_*/
+footage/terminal_*/
+footage/*.mp4
+footage/*.log
+footage/*-proof.txt
+footage/tools/
