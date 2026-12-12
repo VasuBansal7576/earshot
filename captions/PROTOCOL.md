@@ -1,0 +1,19 @@
+# Can I find the word I missed?
+
+Exploratory follow-up, fixed before running this recognizer on Earshot audio. A listener may want to check a phrase after stopping. If the words are useful, let them replay the room and the QNX return around a tentative word. Leave the live path, safety decisions, recorded audio, hearing scores and the 18 original tests alone.
+
+## Data and method
+
+Use all 24 [listening questions](../web/session/items.json) in their existing order. Keep all five versions for each. Read the original, fitted, speech, direction and combined signals from the [first complete captures](../direction/CONVERSATION.md), with their [published sample hashes](../docs/evidence/field/conversation.csv). Align as in that study, trim the first 95,826 aligned frames to 998 complete blocks of 96 frames, and feed float32 stereo without gain changes. Use no text prompts, previous words, question information or speaker labels for recognition.
+
+Add eight six-second synthetic stereo controls with identical channels. Use digital silence, a constant at 0.0001, three tones (220, 440 and 880 Hz at 0.08 peak) and three independent uniform noise clips (NumPy PCG64 seeds 1, 2 and 3, range ±0.08). Count **any** shown word on a control as a false output. Also test invalid input and short clips separately. Controls have no role in model selection.
+
+Use [whisper.cpp 1.9.6](https://github.com/ggml-org/whisper.cpp/tree/96ec4d9823e9d0211944172da35f9f29134af990) and [Whisper tiny.en](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin) on QNX 8 AArch64. The model SHA-256 is `921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f`. Average channels and skip audio shorter than one second or below 0.001 RMS. Decode at temperature zero, greedy, best of one, no fallback, English, two CPU threads and token timestamps. Withhold any segment with a no-speech estimate of at least 0.5 or a geometric mean text-token probability below 0.5. Withhold phrases with fewer than two words, or four consecutive repeats of the same word. Report only words with bounded replay times. These are engineering cutoffs, with no probability calibration. Use a fresh decoding context for each clip and the first complete run for each batch. Keep failed attempts. Record model initialization, per-clip inference, total host time and batch size separately.
+
+## Reading the result
+
+* Match the three fixed alternatives as whole words in order, ignoring case and punctuation except internal apostrophes. Count only the correct alternative by itself as a hit. Separate any distractor, other guesses and no words. Report these counts out of 24 per version. Compare the speech return with the room for each question. Show the misses. A hit can coexist with many wrong words.
+* Check the same result from the published token data. Keep question answers out of the main demo and offer spoiler warnings. No transcribed microphone or personal clips go in the evidence. The answer file is never available to the QNX process.
+* Offer this as a button for stopped, private replays on the local development guest only if **both** room and speech reach at least 12 of 24 hits each, each of those two versions has at most one distractor, and no control produces words. If any condition fails, keep the experiment separate and show how it failed. No retuning on this set.
+
+These are selected English openings in simulated scenes already used in the project. This compares a machine with reference words. It does not measure intelligibility for people, verify a speaker, test other languages, prove word boundaries or justify a safety alert. See the [model card](https://github.com/openai/whisper/blob/main/model-card.md) about invented text and consent. Never rely on a guessed word for important decisions.
