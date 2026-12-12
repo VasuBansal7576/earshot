@@ -2,7 +2,10 @@ SHELL := /bin/bash
 PY := world/.venv/bin/python
 CONFIG := PIPELINE=real SAFETY=real AI=ort
 .PHONY: setup build deploy demo phone compare test gate timing endurance load classes voices guest-test
-.PHONY: contract audit qualify evaluation-inputs
+.PHONY: contract audit qualify evaluation-inputs offline
+offline:
+	$(PY) web/offline.py
+	$(PY) web/offline.py --check
 qualify:
 	python3 qnx/qualify.py --run
 audit:
@@ -58,7 +61,7 @@ test: contract
 	$(PY) bridge/loop_delay.py --self-test
 	hearing/.venv/bin/python hearing/verify_reference.py
 gate: test
-	@status=0; $(PY) tests/gate.py || status=$$?; $(PY) tests/publish_metrics.py || exit 1; exit $$status
+	@status=0; $(PY) tests/gate.py || status=$$?; $(PY) tests/publish_metrics.py || exit 1; $(PY) web/offline.py || exit 1; exit $$status
 guest-test:
 	$(PY) qnx/guest_contract.py
 	$(PY) qnx/check_protocol.py

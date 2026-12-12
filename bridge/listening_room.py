@@ -52,7 +52,7 @@ async def static(request):
     path = SITE / route[1:]
     if not path.is_file() or path.resolve() != path or not path.is_relative_to(SITE):
         raise web.HTTPNotFound()
-    if path.suffix != ".html":
+    if path.suffix != ".html" or route == "/offline.html":
         return web.FileResponse(path)
     html = path.read_text().replace("<body>", '<body data-local="1">', 1)
     if route == "/index.html":

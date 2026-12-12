@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Earshot · Listen offline</title><link rel="icon" href="data:,">
+<style>@@style@@</style></head>
+<body>
+<header>
+  <a class="brand" href="#listen" aria-label="Earshot home"><svg width="36" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>Earshot</a>
+  <span class="stamp"><i></i> Offline listening room</span>
+  <a class="more" href="#proof">18 tests ↓</a>
+</header>
+<main>
+<nav aria-label="Listening demonstrations" id="chapters">
+ <button data-mode="listen" aria-pressed="true"><span>01</span> Catch a word</button>
+ <button data-mode="front" aria-pressed="false"><span>02</span> Face forward</button>
+ <button data-mode="alarm" aria-pressed="false"><span>03</span> Mute the room</button>
+ <button data-mode="crash" aria-pressed="false"><span>04</span> Lose the AI</button>
+</nav>
+<div id="show">
+  <div class="copy" id="listen">
+    <div class="tag">QNX 8.0 · Recorded comparisons</div>
+    <h1>What did <br>they <em>say?</em></h1>
+    <p>Turning up the volume turns up the dishes, too. Earshot separates speech from the room so you can bring one up and turn the other down.</p>
+    <p class="hint">Start quietly. Listen for the answer, then switch between the same moment with and without Earshot.</p>
+  </div>
+  <div class="copy" id="front" hidden>
+    <div class="tag" id="front-tag">QNX 8.0 · Two voices</div>
+    <h1>Who has <br>your <em>ear?</em></h1>
+    <p>Both people are talking. You want to hear the one in front. A filter uses small differences between your ears to bring that voice forward.</p>
+    <p class="hint">Try it with headphones. When you turn away, this mode can suppress the voice you want.</p>
+  </div>
+  <div class="copy" id="alarm" hidden>
+    <div class="tag">In this browser · Live calculation</div>
+    <h1>What gets <br><em>through?</em></h1>
+    <p>Mute every sound. A separate monitor can still let a warning through from both ears. Change the sound and test the same C code that runs on QNX.</p>
+    <p class="hint">Keep your volume low. The monitor can miss a warning or let one through late. Try the chime to hear a false alert.</p>
+  </div>
+  <div class="copy" id="crash" hidden>
+    <div class="tag">QNX 8.0 · Recorded process failure</div>
+    <h1>Did you <br>hear <em>“sail”?</em></h1>
+    <p>We stopped the main speech process in the middle of this word. Another process was already listening. QNX started a replacement while the backup carried the sentence.</p>
+    <p class="hint" id="crash-note"></p>
+  </div>
+  <div class="deck" aria-label="Listening controls">
+    <div class="row top">
+      <span id="source" class="tag"></span>
+      <label id="scene-label">Scene <select id="scene" aria-label="Scene"><option>Kitchen 14</option><option>Café 00</option><option>Café 12</option></select></label>
+      <label id="tone-label" hidden>Sound <select id="tone" aria-label="Warning sound"><option value="wail">Siren</option><option value="low">Smoke alarm</option><option value="co">CO alarm</option><option value="horn">Horn</option><option value="chime">Chime</option><option value="music">Music only</option></select></label>
+    </div>
+    <div id="question" aria-live="polite"></div>
+    <div class="scope">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div id="marks" aria-hidden="true"></div>
+      <i id="needle"></i>
+      <input type="range" id="seek" aria-label="Audio position" min="0" max="10000" step="1" value="0" disabled>
+    </div>
+    <div class="row counters"><span id="state">Preparing audio…</span><span id="time">0.00 s</span></div>
+    <div id="modes" role="group" aria-label="Audio version"><button id="a" disabled>Original</button><button id="b" disabled>Earshot</button></div>
+    <div class="row actions">
+      <button id="play" disabled><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2L18 10L4 18Z"></path></svg><span>Play</span></button>
+      <button id="again" disabled>↺ Replay</button>
+      <button id="jump" disabled>Play both</button>
+    </div>
+    <div class="extra" id="simbox">
+      <label><input type="checkbox" checked id="simulate"> Simulate moderate hearing loss</label>
+      <details id="answer"><summary>Reveal the words</summary><p id="words"></p></details>
+    </div>
+    <div class="extra" id="filebox" hidden>
+      <input type="file" hidden id="file" accept="audio/*">
+      <button id="usefile">Choose your own stereo audio ↗</button>
+      <button id="forget" hidden>Clear file</button>
+      <small>Up to 30 seconds. The file stays in this tab. Use two distinct channels recorded at ear level.</small>
+    </div>
+    <div class="extra" id="earbox" hidden>
+      <label><input type="checkbox" id="left"> Put the sound on the left</label>
+      <small id="detector"></small>
+    </div>
+    <div class="extra" id="lane" hidden>
+      <div class="legend"><span>Main</span><span>Backup</span><span>Room</span></div>
+      <small>The strip marks the source of each returned block. Word boundaries are approximate.</small>
+    </div>
+    <p role="alert" id="error" hidden></p>
+  </div>
+</div>
+<div class="row bottom">
+ <span>Start quietly. Headphones help.</span>
+ <span id="facts"></span>
+ <button id="next" class="more">Next · Face forward →</button>
+</div>
+<noscript>This offline demo needs JavaScript and Web Audio in a modern browser.</noscript>
+<section id="proof">
+  <div class="row"><h2>What did QNX <em>do?</em></h2><p class="tag" id="tally"></p></div>
+  <p>Every 6 ms an output process chooses the best available signal. The main and backup speech models run independently. If both are late, the room itself is the fallback. A separate warning monitor and a digital peak limiter remain in the path.</p>
+  <p id="outcome"></p>
+  <p>Earshot is a research prototype on QNX 8.0 in QEMU on an M4 Mac. The rooms here are simulated. HASPI models speech intelligibility. A higher score suggests a potential benefit. These are computer tests with no human listeners. The demo cannot measure your hearing or guarantee protection.</p>
+  <details id="scores"><summary>Inspect all 18 targets</summary><ol id="checks"></ol></details>
+  <details id="credits"><summary>Sources and licences</summary>
+   <p>Built with QNX 8.0, qnx-hvf and ONNX Runtime. Speech separation uses <a href="https://arxiv.org/abs/2603.00395v3">Aurchestra</a> by Seunghyun Oh, Malek Itani, Aseem Gauri and Shyamnath Gollakota. Hearing loss simulation, reference fitting and HASPI use <a href="https://github.com/claritychallenge/clarity">Clarity</a>. The filters in the two-voice test were trained for this project.</p>
+   <p>Speech from the <a href="https://www.openslr.org/12/">LibriSpeech</a> test-clean corpus by Vassil Panayotov et al., from LibriVox, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cropped, spatialized, mixed, processed, aligned and adjusted playback levels. The first three comparisons use MP3 previews. The two-voice and restart examples embed floating-point samples returned by QNX.</p>
+   <p id="readers"></p>
+   <p>Spatial cues use the CIPIC HRTF Database, UC Davis. Room sounds include CC0 Freesound previews, listed below. Earshot generated the music and example warning tones. The warning and private stereo tests run the C code as WebAssembly locally. The scheduled process restart is a recording.</p>
+   <details><summary>Room sound credits</summary><ul id="ambient"></ul></details>
+   <details><summary>Software and dataset notices</summary><pre>@@notices@@</pre></details>
+  </details>
+</section>
+</main>
+<footer><span>Earshot · QNX Global Hackathon</span><a class="more" href="#chapters">Listen again ↑</a></footer>
+<script type="application/json" id="recordings">@@payload@@</script>
+<script>@@code@@</script>
+</body></html>

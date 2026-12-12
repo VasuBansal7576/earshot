@@ -14,6 +14,7 @@ CHECKS = [
     ("tests/voice_evidence.py",),
     ("tests/direction_evidence.py", "--player"),
     ("tests/audit_mutations.py",),
+    ("web/offline.py", "--check"),
 ]
 
 
