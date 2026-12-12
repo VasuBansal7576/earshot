@@ -9,8 +9,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from dev_ports import RECHECK
 from cold_boot import EXE, INFRA, PID, SSH, VM, stats
+from dev_ports import RECHECK
 
 
 @dataclass(frozen=True)
@@ -50,7 +50,10 @@ def recheck():
 
 def inspect(pid, guest=APPLIANCE):
     status = subprocess.run(
-        ["ps", "-p", str(pid), "-o", "uid=,stat=,command="], capture_output=True, text=True, check=False
+        ["ps", "-ww", "-p", str(pid), "-o", "uid=,stat=,command="],
+        capture_output=True,
+        text=True,
+        check=False,
     )
     if status.returncode != 0:
         return False
@@ -74,6 +77,25 @@ def inspect(pid, guest=APPLIANCE):
     ):
         raise RuntimeError("PID is not the isolated Earshot trial appliance")
     return True
+
+
+def wait_for_exit(pid, path, sock_path):
+    # On macOS a quitting process can lose its arguments before it disappears
+    # from ps. The full ownership check is mandatory before sending quit. From
+    # this point we only observe liveness, never send a signal or another quit.
+    for _ in range(100):
+        result = subprocess.run(
+            ["ps", "-p", str(pid), "-o", "stat="], capture_output=True, text=True, check=False
+        )
+        state = result.stdout.strip()
+        gone = result.returncode == 1 and not state and not result.stderr
+        if (gone or state.startswith("Z")) and not sock_path.exists():
+            if path.is_file() and path.resolve() == path and path.read_text().strip() == str(pid):
+                path.unlink()
+            print("Closed isolated Earshot VM", pid)
+            return
+        time.sleep(0.1)
+    raise RuntimeError("QEMU monitor did not exit")
 
 
 def stop(guest=APPLIANCE):
@@ -117,14 +139,7 @@ def stop(guest=APPLIANCE):
                 pass
         except ConnectionResetError:
             pass
-    for _ in range(100):
-        if not inspect(pid, guest):
-            if path.read_text().strip() == str(pid):
-                path.unlink()
-            print("Closed isolated Earshot VM", pid)
-            return
-        time.sleep(0.1)
-    raise RuntimeError("QEMU monitor did not exit")
+    wait_for_exit(pid, path, sock_path)
 
 
 if __name__ == "__main__":

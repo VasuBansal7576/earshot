@@ -25,8 +25,40 @@ def reject(kind, action):
     raise AssertionError(f"{action} did not raise {kind}")
 
 
+def teardown(folder):
+    base = Path(folder).resolve()
+    pid_file, monitor = base / "trial.pid", base / "trial.sock"
+    pid_file.write_text("101")
+    # Darwin ps can report a live process without its arguments during exit.
+    closing = subprocess.CompletedProcess([], 0, "U+\n", "")
+    gone = subprocess.CompletedProcess([], 1, "", "")
+    replacement = subprocess.CompletedProcess([], 0, "S", "")
+    zombie = subprocess.CompletedProcess([], 0, "Z", "")
+
+    def wait():
+        finish.wait_for_exit(101, pid_file, monitor)
+
+    with patch.object(finish.time, "sleep"):
+        with patch.object(subprocess, "run", side_effect=[closing, closing, gone]) as seen:
+            wait()
+            assert seen.call_count == 3 and not pid_file.exists()
+            assert all(c.args[0][-1] == "stat=" for c in seen.call_args_list)
+        pid_file.write_text("102")
+        with patch.object(subprocess, "run", return_value=zombie):
+            wait()
+            assert pid_file.read_text() == "102"
+        pid_file.write_text("101")
+        with patch.object(subprocess, "run", return_value=replacement):
+            reject(RuntimeError, wait)
+        monitor.touch()
+        with patch.object(subprocess, "run", return_value=gone):
+            reject(RuntimeError, wait)
+        assert pid_file.read_text() == "101" and monitor.exists()
+
+
 def checks():
     with tempfile.TemporaryDirectory() as folder:
+        teardown(folder)
         base = Path(folder).resolve() / "out/recheck-fixture"
         q.stage(base)
         reject(FileExistsError, lambda: q.stage(base))
