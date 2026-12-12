@@ -27,3 +27,9 @@ The rolling mode uses a second [audio worklet](../site/listen/rejoin-worklet.js)
 Run `world/.venv/bin/python tests/rejoin.py` to repeat the signal checks. The largest frequency error among the nine tones was 0.102% (392 Hz became 392.4 Hz). The synthetic train retained 48 separate pulses. The two channels of a QNX recording were identical to the original from the end of the return fade. This does not test how the accelerated words sound to a person.
 
 Run `world/.venv/bin/python tests/browser.py --only rejoin_live` for the browser controls. Chrome uses timed packets from the controller recording, a deliberately idle status feed and muted audio. The first version required a fresh status report before enabling Last phrase. That blocked a save with audio still arriving. The control now follows the audio count. The test compares both downloaded WAVs against 1,333 consecutive packets after a full catch-up, an early skip and a stop during replay. Use `--guest` on an idle development VM for the same test with fresh QNX packets.
+
+## One run with the development guest
+
+During the [muted Chrome test](evidence/field/live-browser.json), the received block counter advanced from 352 to 2,344 while the listening copy repeated and caught up. The first two seconds of replay were followed by 50 progress reports at 200 ms intervals. The worklet finished at the end of 192,000 output frames. We then tried an early return and stopped during another repeat. Both saved clips still matched 1,333 consecutive input and output packets exactly.
+
+[Check the packet counts and timeline](../tests/live_reports.cjs) with `node tests/live_reports.cjs`. The retained record contains counters and progress events. The [live test](../tests/rejoin_live.cjs) compares the actual WAV bytes. It sends no microphone input and uses no physical earbud.

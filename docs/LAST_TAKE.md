@@ -44,3 +44,9 @@ node tests/saved_takes.cjs --check
 ```
 
 The first three commands check the original sentence and constructed decision logs. The next two stop and restart a real QNX worker while Chrome is muted. The standard guest checks compare saved samples with the packets received by the tab. The word test records all eight offsets, including any misses, in the test folder. The manual and Arm tests also reopen the saved file with the server out of the playback path and compare the exported CSV with the original. The test scripts use the [same scene recipe](evidence/field/scenes.csv). They run different control sequences, so these examples cannot compare speed or quality. Use the [four-boot trial](../models/c_infer/accelerate/RESULTS.md) for that question.
+
+## What happened in the browser?
+
+In one [recorded Chrome run](evidence/field/live-browser.json), the stop signal landed inside all eight estimated word boundaries. The signals came 4.1 to 7.2 ms before the intended word midpoints. Each request caused a single verified QNX replacement. None of the eight saved excerpts had held ticks. A different run can miss. The display interpolates the signal time between guest ticks. It cannot tell which exact audio sample was playing when the process died.
+
+The [live check](../tests/target.cjs) compared each exported channel with its original packets. The [offline check](../tests/live_reports.cjs) recomputes word membership and offsets from the summaries. These are separate from the [eight pre-recorded word examples](WORD_RESULTS.md) and the earlier recording used in the film.

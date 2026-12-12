@@ -75,6 +75,7 @@ def main():
     subprocess.run(["node", "tests/saved_takes.cjs", "--check"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/repeat.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/spot.cjs"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tests/live_reports.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/mix_snapshot.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/wave.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/ab.cjs"], cwd=ROOT, check=True)

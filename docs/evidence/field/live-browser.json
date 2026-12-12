@@ -1,0 +1,418 @@
+{
+  "date_utc": "20261212T183059.124047Z",
+  "engine": "onnxruntime",
+  "source": "talk_with_friend",
+  "muted": true,
+  "suite_files": {
+    "rejoin_live.cjs": "f0a6fcfc936ad0560199e9ee83fba670038f7b0f37c4ea1d2343a0c40d7290c5",
+    "target.cjs": "4e6a1682ec5249929072368d4a16596743946e3c37c21924b9c3c49254bc2b35",
+    "inspect.cjs": "736d3d2a7285fc98075c9d132beeb0aa12b8a9a931436aadf3c56e612d9ff8d1",
+    "inspect_helpers.cjs": "07ddade9180499e4f46cb1680549929b59bf076b8b76b26173f866f04fc90566"
+  },
+  "replay": {
+    "source": "QNX",
+    "at": 352,
+    "during": 677,
+    "back": 2344,
+    "latest": 2385,
+    "files": [
+      2396,
+      2396
+    ],
+    "frames": 192000,
+    "events": [
+      {
+        "state": "ready",
+        "at": 32192,
+        "delay": 0
+      },
+      {
+        "state": "repeat",
+        "at": 32896,
+        "delay": 32000
+      },
+      {
+        "state": "catch",
+        "at": 64896,
+        "delay": 32000
+      },
+      {
+        "state": "catch",
+        "at": 68096,
+        "delay": 31441
+      },
+      {
+        "state": "catch",
+        "at": 71296,
+        "delay": 30794
+      },
+      {
+        "state": "catch",
+        "at": 74496,
+        "delay": 30190
+      },
+      {
+        "state": "catch",
+        "at": 77696,
+        "delay": 29471
+      },
+      {
+        "state": "catch",
+        "at": 80896,
+        "delay": 28878
+      },
+      {
+        "state": "catch",
+        "at": 84096,
+        "delay": 28152
+      },
+      {
+        "state": "catch",
+        "at": 87296,
+        "delay": 27614
+      },
+      {
+        "state": "catch",
+        "at": 90496,
+        "delay": 26936
+      },
+      {
+        "state": "catch",
+        "at": 93696,
+        "delay": 26338
+      },
+      {
+        "state": "catch",
+        "at": 96896,
+        "delay": 25510
+      },
+      {
+        "state": "catch",
+        "at": 100096,
+        "delay": 25058
+      },
+      {
+        "state": "catch",
+        "at": 103296,
+        "delay": 24388
+      },
+      {
+        "state": "catch",
+        "at": 106496,
+        "delay": 23768
+      },
+      {
+        "state": "catch",
+        "at": 109696,
+        "delay": 23061
+      },
+      {
+        "state": "catch",
+        "at": 112896,
+        "delay": 22467
+      },
+      {
+        "state": "catch",
+        "at": 116096,
+        "delay": 21872
+      },
+      {
+        "state": "catch",
+        "at": 119296,
+        "delay": 21167
+      },
+      {
+        "state": "catch",
+        "at": 122496,
+        "delay": 20567
+      },
+      {
+        "state": "catch",
+        "at": 125696,
+        "delay": 19820
+      },
+      {
+        "state": "catch",
+        "at": 128896,
+        "delay": 19273
+      },
+      {
+        "state": "catch",
+        "at": 132096,
+        "delay": 18647
+      },
+      {
+        "state": "catch",
+        "at": 135296,
+        "delay": 17964
+      },
+      {
+        "state": "catch",
+        "at": 138496,
+        "delay": 17273
+      },
+      {
+        "state": "catch",
+        "at": 141696,
+        "delay": 16714
+      },
+      {
+        "state": "catch",
+        "at": 144896,
+        "delay": 16084
+      },
+      {
+        "state": "catch",
+        "at": 148096,
+        "delay": 15432
+      },
+      {
+        "state": "catch",
+        "at": 151296,
+        "delay": 14792
+      },
+      {
+        "state": "catch",
+        "at": 154496,
+        "delay": 14059
+      },
+      {
+        "state": "catch",
+        "at": 157696,
+        "delay": 13519
+      },
+      {
+        "state": "catch",
+        "at": 160896,
+        "delay": 12883
+      },
+      {
+        "state": "catch",
+        "at": 164096,
+        "delay": 12213
+      },
+      {
+        "state": "catch",
+        "at": 167296,
+        "delay": 11610
+      },
+      {
+        "state": "catch",
+        "at": 170496,
+        "delay": 10969
+      },
+      {
+        "state": "catch",
+        "at": 173696,
+        "delay": 10185
+      },
+      {
+        "state": "catch",
+        "at": 176896,
+        "delay": 9704
+      },
+      {
+        "state": "catch",
+        "at": 180096,
+        "delay": 9036
+      },
+      {
+        "state": "catch",
+        "at": 183296,
+        "delay": 8354
+      },
+      {
+        "state": "catch",
+        "at": 186496,
+        "delay": 7785
+      },
+      {
+        "state": "catch",
+        "at": 189696,
+        "delay": 7128
+      },
+      {
+        "state": "catch",
+        "at": 192896,
+        "delay": 6438
+      },
+      {
+        "state": "catch",
+        "at": 196096,
+        "delay": 5821
+      },
+      {
+        "state": "catch",
+        "at": 199296,
+        "delay": 5143
+      },
+      {
+        "state": "catch",
+        "at": 202496,
+        "delay": 4589
+      },
+      {
+        "state": "catch",
+        "at": 205696,
+        "delay": 3857
+      },
+      {
+        "state": "catch",
+        "at": 208896,
+        "delay": 3218
+      },
+      {
+        "state": "catch",
+        "at": 212096,
+        "delay": 2618
+      },
+      {
+        "state": "catch",
+        "at": 215296,
+        "delay": 1908
+      },
+      {
+        "state": "catch",
+        "at": 218496,
+        "delay": 1184
+      },
+      {
+        "state": "catch",
+        "at": 221696,
+        "delay": 667
+      },
+      {
+        "state": "current",
+        "at": 224895,
+        "delay": 0
+      },
+      {
+        "state": "repeat",
+        "at": 225920,
+        "delay": 32000
+      },
+      {
+        "state": "current",
+        "at": 227023,
+        "delay": 0
+      },
+      {
+        "state": "repeat",
+        "at": 228608,
+        "delay": 32000
+      }
+    ]
+  },
+  "targets": [
+    {
+      "name": "ceased",
+      "at_ms": 1465.856554297135,
+      "offset_ms": -4.143445702864938,
+      "inside": true,
+      "held": 0,
+      "counts": [
+        1,
+        28,
+        1304
+      ]
+    },
+    {
+      "name": "advance",
+      "at_ms": 2034.809017267129,
+      "offset_ms": -5.190982732870907,
+      "inside": true,
+      "held": 0,
+      "counts": [
+        1,
+        25,
+        1307
+      ]
+    },
+    {
+      "name": "leave",
+      "at_ms": 3474.7418434770025,
+      "offset_ms": -5.258156522997524,
+      "inside": true,
+      "held": 0,
+      "counts": [
+        1,
+        26,
+        1306
+      ]
+    },
+    {
+      "name": "sail",
+      "at_ms": 4045.590174846612,
+      "offset_ms": -4.409825153387828,
+      "inside": true,
+      "held": 0,
+      "counts": [
+        0,
+        22,
+        1311
+      ]
+    },
+    {
+      "name": "loose",
+      "at_ms": 4345.685889860592,
+      "offset_ms": -4.314110139407603,
+      "inside": true,
+      "held": 0,
+      "counts": [
+        0,
+        22,
+        1311
+      ]
+    },
+    {
+      "name": "shock",
+      "at_ms": 5802.762601349663,
+      "offset_ms": -7.237398650337127,
+      "inside": true,
+      "held": 0,
+      "counts": [
+        2,
+        27,
+        1304
+      ]
+    },
+    {
+      "name": "tempest",
+      "at_ms": 6583.611548453524,
+      "offset_ms": -6.3884515464760625,
+      "inside": true,
+      "held": 0,
+      "counts": [
+        2,
+        26,
+        1305
+      ]
+    },
+    {
+      "name": "capsize",
+      "at_ms": 7435.50123741965,
+      "offset_ms": -4.498762580348739,
+      "inside": true,
+      "held": 0,
+      "counts": [
+        2,
+        24,
+        1307
+      ]
+    }
+  ],
+  "inspection": {
+    "name": "take-onnxruntime",
+    "counts": [
+      0,
+      358,
+      975
+    ],
+    "held": 0,
+    "blocks": 1333,
+    "event": {
+      "kind": "kill",
+      "ns": 4847271292
+    }
+  }
+}
