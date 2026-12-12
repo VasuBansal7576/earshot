@@ -16,6 +16,7 @@ import live
 import phrase_trace
 import pairing
 import table_guest
+import kitchen
 
 ROOT = live.ROOT
 MAX_INPUT = 12 + live.RATE * 4 * 53
@@ -102,19 +103,26 @@ class Room:
         name = request.query.get("source")
         forward = request.query.get("forward", "0")
         take = request.query.get("take", "0")
+        solo = take == "kitchen" and name == "recording" and forward == "0"
         if (name not in live.SOURCES or forward not in ("0", "1", "speech") or
-            take not in ("0","1") or (take == "1" and (name not in live.SCENES or forward != "0")) or
+            (take not in ("0","1") and not solo) or (take == "1" and (name not in live.SCENES or forward != "0")) or
             (forward != "0" and name not in live.STEREO) or
             any(len(request.query.getall(k)) != 1 or k not in ("source", "forward", "take") for k in request.query)):
             raise web.HTTPBadRequest(text="Unknown source.")
         if self.target is live.Guest.ARM and (forward != "0" or name == "readers" or name in live.spatial.DEMOS):
             raise web.HTTPBadRequest(text="Use the development guest for direction or voice focus.")
+        if solo and (self.target is not live.Guest.NORMAL or not phrase_trace.available()):
+            raise web.HTTPServiceUnavailable(text="Use the development guest with decision logs.")
         if self.sharing and (name not in live.SCENES or forward != "0"):
             raise web.HTTPConflict(text="Disconnect the phone before using this source.")
         if self.busy.locked():
             raise web.HTTPConflict()
         async with self.busy:
             state = await live.ready(self.client, self.target)
+            if solo:
+                if not kitchen.settings(state):
+                    raise web.HTTPConflict(text="Use the café preset and normal profile.")
+                return await kitchen.Kitchen(state).run(request, self.client)
             try:
                 session = await asyncio.to_thread(
                     live.Stream, name, forward != "0", forward == "speech", self.target
