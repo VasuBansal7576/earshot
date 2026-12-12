@@ -15,20 +15,36 @@ CHECKS = [
     ("tests/direction_evidence.py", "--player"),
     ("tests/turn_evidence.py",),
     ("tests/site_links.py",),
+    ("web/controller.py",),
+    ("web/meeting_lines.py",),
+    ("web/conversation.py","--check"),
+    ("web/conversation_trace.py",),
+    ("tests/conversation.py","--records"),
     ("tests/fader_controls.py",),
+    ("web/preset_examples.py", "--check"),
+    ("tests/fader_rejections.py",),
+    ("tests/monitor_evidence.py",),
+    ("world/recordings/report.py", "--check"),
+    ("world/recordings/second/score.py", "--check"),
+    ("world/recordings/second/tests.py", "--archive"),
     ("web/studio_pack.py", "--check"),
     ("world/recipes.py", "--check"),
     ("qnx/lesson.py",),
     ("qnx/lesson.py", "--take", "pause"),
+    ("web/word/card.py","--check"),
     ("qnx/timing_archive.py", "--check"),
     ("tests/timing.py",),
+    ("tests/native_execution.py",),
+    ("web/compute/build.py", "--check"),
     ("tests/deferred_trace.py",),
     ("qnx/archive_compare.py", "--check"),
     ("qnx/schedule_results.py", "--check"),
     ("tests/lesson_evidence.py",),
+    ("tests/upstream_evidence.py",),
     ("bridge/comparison.py", "--check"),
     ("tests/audit_mutations.py",),
     ("web/offline.py", "--check"),
+    ("web/session/build.py", "--check"),
 ]
 
 
@@ -48,6 +64,11 @@ def main():
             ["node", "tests/playout.cjs", "--archive", folder / "returns.ns.gz", "--check"],
             cwd=ROOT, check=True,
         )
+    subprocess.run(["node", "tests/reserve.cjs", "--check"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tests/stall.cjs", "--check"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tests/loop_core.cjs"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tests/saved_takes.cjs", "--check"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tests/repeat.cjs"], cwd=ROOT, check=True)
     print("Published outcomes reproduced, including each failed target.")
 
 

@@ -1,0 +1,1141 @@
+{
+  "digests": {
+    "forms": "34307cc066a32aa4f3eeda3fe01a216640eba1878b1505cfa1512717c06abd5b",
+    "items": "c015d7d2c9242b096f9f2a848398906aa746d7dea1e54416c6ef51ae98948ae1",
+    "method": "5d39cab2adc8cae13ffe012afb262d3f8e2cd02815c4513e94430d46153ea38c",
+    "sources": "4494fce2cf838134a87bec320c9a7c7d6e0128d68c1cdc6790dca1b51879f3b4",
+    "sample": "c4c2846e84487583f06e7acbb994f0fd805de39038db17966d67d0596e35f04e",
+    "simulation": "6aeea26b6104729e0596e9a6779cd97d7a34598a2ac1ca0d0979c7dc925b5ac2",
+    "encoder": "ec6479c9408d04d116d386d05631b2cd68b5764151e6eb4c9fdc6e34b757ddcb"
+  },
+  "clips": {
+    "54": {
+      "scene": "scene_0054_cafe",
+      "seed": 53215961,
+      "calibration": 0.01725418451357834,
+      "tracks": {
+        "room": {
+          "gain": 7.07945784384138,
+          "source_lufs": -40.0,
+          "lufs": -23.5,
+          "pcm_sha256": "5062c62786d65a1aa4adf660092bd256a4bb43ad2e64f189ac4785b3d9d56f1d",
+          "mp3_sha256": "8aaea92934a4576817cc986d7e37d6fe224d605d7cc02ffe510098e17c5ac8e1",
+          "samples": 95826,
+          "peak": 0.3608088493347168,
+          "source": "793fd194727df003e5469e43a6c8762becfe0c7dabdb4b554cf4e386a16f1783"
+        },
+        "fit": {
+          "gain": 4.265795188015928,
+          "source_lufs": -35.6,
+          "lufs": -23.4,
+          "pcm_sha256": "245ade4a1474fabd2ade6712552389dd7e53f9cece6e0a77d951f6b6fabaa868",
+          "mp3_sha256": "da71925b109ec234eb8094f2155af0725557b056d7660fa48c37ac66de71e1a2",
+          "samples": 95826,
+          "peak": 0.30946117639541626,
+          "source": "b0a62b2433823ba26051c0f756c9a8f66a27efa7a3cbda694687a35a4a5a0b8a"
+        },
+        "speech": {
+          "gain": 4.623810213992604,
+          "source_lufs": -36.3,
+          "lufs": -23.5,
+          "pcm_sha256": "016b846bc902981e8913452576e72539286fbe8d6ddc73f7c997671eea823cc7",
+          "mp3_sha256": "690d2bf55a4a9c44e82667e675cb3b4b20c62904e4f1c095b53deb37e2492e35",
+          "samples": 95826,
+          "peak": 0.30862224102020264,
+          "source": "246f3c9467f9874da32a60adb27353383372434b92c27ec915115e1f9628480b"
+        },
+        "combined": {
+          "gain": 4.677351412871981,
+          "source_lufs": -36.4,
+          "lufs": -23.4,
+          "pcm_sha256": "d7ef0fcae6ba868f5e1419ae4da92e8fb2c57b3f78cc420db66a1fe31e4bcf60",
+          "mp3_sha256": "4a1027922f362f807a15e103fe5fc91f6b6bcfb86f74b70bda0f6ff5b9ee3e69",
+          "samples": 95826,
+          "peak": 0.309080570936203,
+          "source": "6527228c59c5666d895b6a43b937240a7ee05a0f93a9daf53cda9984dbb68ede"
+        }
+      }
+    },
+    "84": {
+      "scene": "scene_0084_cafe",
+      "seed": 48998879,
+      "calibration": 0.017213885207976468,
+      "tracks": {
+        "room": {
+          "gain": 6.237348354824191,
+          "source_lufs": -38.9,
+          "lufs": -23.6,
+          "pcm_sha256": "412c9a6ac8471fa8faff53c39142c3f4564be296c4cbaaf4f0225f81c3a95b2d",
+          "mp3_sha256": "936bb565cbd165f8698f87397395b7576cb8fd4e87ec1d56ffde5ce65b11d748",
+          "samples": 95826,
+          "peak": 0.3559038043022156,
+          "source": "26f1ce354bcf77d9414066198bd114f2984984be03e42e6e5d11cb79dcc0cf01"
+        },
+        "fit": {
+          "gain": 3.981071705534973,
+          "source_lufs": -35.0,
+          "lufs": -23.4,
+          "pcm_sha256": "c341985cebc45b1e7f823fcf68bdca7b241c16eed03eae17c8098f1881616496",
+          "mp3_sha256": "bfaa4b35d18c10c5b87ba8dbebfe705bbfdb6e10a1b1aeb127501e9acefebba5",
+          "samples": 95826,
+          "peak": 0.3235779404640198,
+          "source": "8e13fa91b78f22eb6362157f18d3e4bc4b07e47cb929b805b7c4c9845aa8e7c8"
+        },
+        "speech": {
+          "gain": 4.265795188015928,
+          "source_lufs": -35.6,
+          "lufs": -23.5,
+          "pcm_sha256": "0213156ef1e48c8ae884621ec35829726e2effea47478bf43692b919a6efd78a",
+          "mp3_sha256": "1567c4e84231188cec4e4b33359fad23b25f7ae063a4aff0e75703746d638061",
+          "samples": 95826,
+          "peak": 0.30449041724205017,
+          "source": "259f412563644e2662f5517102b91feb4116fd0d0d5694634ad434ab4129b3e2"
+        },
+        "combined": {
+          "gain": 4.07380277804113,
+          "source_lufs": -35.2,
+          "lufs": -23.7,
+          "pcm_sha256": "bc07369bb3b204ef2e3351438c5a9407dfda7b931518ad8065ad17ec51677996",
+          "mp3_sha256": "1a8a316452ea474312c75b56929da56fdaccdcdb5385dce56c2192aae54871f5",
+          "samples": 95826,
+          "peak": 0.3035185635089874,
+          "source": "23426a4b1109039e18fddcddebfdee112ce1a8d552eab40ad4fdec5e68cbcb7d"
+        }
+      }
+    },
+    "102": {
+      "scene": "scene_0102_cafe",
+      "seed": 15492074,
+      "calibration": 0.0169248058013439,
+      "tracks": {
+        "room": {
+          "gain": 7.244359600749906,
+          "source_lufs": -40.2,
+          "lufs": -23.4,
+          "pcm_sha256": "68fb80e0ea4d7182fdb88996d992d786fcac528a59f69abf78d5be383feb11d0",
+          "mp3_sha256": "0ebed5cb7c9e68ed855cc1908e6f84c7784bf144a4d19f9c071553950213c907",
+          "samples": 95826,
+          "peak": 0.4821457862854004,
+          "source": "95f6354644e2bc4bb6be37fe2126c471a4a6a5fd6eb1c62e0d7ab96d48917c4d"
+        },
+        "fit": {
+          "gain": 4.265795188015928,
+          "source_lufs": -35.6,
+          "lufs": -23.5,
+          "pcm_sha256": "cdaaac060a9a58e243239aba980b2cc318f0a02bb2331249afd2a124480c04d5",
+          "mp3_sha256": "3907543c29229f93cd3a3b60a898983d5e3ea5ec06d21cb588c82827eadfb54f",
+          "samples": 95826,
+          "peak": 0.3296123147010803,
+          "source": "c6f686ada2b6314c2ca0a953a8655d538f4bce0b7dd4b083f5ba891cd0909b90"
+        },
+        "speech": {
+          "gain": 4.7315125896148045,
+          "source_lufs": -36.5,
+          "lufs": -23.5,
+          "pcm_sha256": "553a1ef0b763d5426038d51adced2dbfddcd5dfb5759b389bdf4bba7fbf577c2",
+          "mp3_sha256": "6df2b78f6e212cad5690fb7c78b97a16788550cce65c1c295ccc5ced3b1e5601",
+          "samples": 95826,
+          "peak": 0.3267979323863983,
+          "source": "7a3f31aebb09cb031d95093b2ae2896685b509016191f39b2a55fd6222b6ad02"
+        },
+        "combined": {
+          "gain": 4.7315125896148045,
+          "source_lufs": -36.5,
+          "lufs": -23.4,
+          "pcm_sha256": "5ebadca39e29f1973764862cc841c3280a8f4bdd4c6c7449234ad668a0ba790d",
+          "mp3_sha256": "ed84e6193382074d7ec4653c72d4f9214f42e84f1f9df72ac9f54ca377c4d2ab",
+          "samples": 95826,
+          "peak": 0.3290300667285919,
+          "source": "744cafcf121e70790e8485180f5d5368738fd3a71dd175fdc5514ef3283cdd21"
+        }
+      }
+    },
+    "72": {
+      "scene": "scene_0072_cafe",
+      "seed": 88700628,
+      "calibration": 0.019464699903513186,
+      "tracks": {
+        "room": {
+          "gain": 7.161434102129019,
+          "source_lufs": -40.1,
+          "lufs": -23.4,
+          "pcm_sha256": "acf3273bdfe7dd806cfa29db4cc0ed585c52ea0124af5a90408bedc035214094",
+          "mp3_sha256": "1ee47232f63d27c9df786878aa4449a02f3ff135526be57f9ec558f1460daaed",
+          "samples": 95826,
+          "peak": 0.3701505661010742,
+          "source": "d8590c8545c975d142ab93982b36984b6f74e8898c813d0f72914f9ca669492b"
+        },
+        "fit": {
+          "gain": 4.265795188015928,
+          "source_lufs": -35.6,
+          "lufs": -23.4,
+          "pcm_sha256": "dc7de0f25f3388b065faca775ae36e7d6b483229e5961c6a8c5ea79f2930c3b4",
+          "mp3_sha256": "cf4cfee7a0970860674c15f2fa1165dea914d0554c75f661909eabce36e43094",
+          "samples": 95826,
+          "peak": 0.31151121854782104,
+          "source": "25286ef4795ce70907d97b3bd09d9f8e7c87a73f176d4f8d19a8d16023784640"
+        },
+        "speech": {
+          "gain": 4.570881896148752,
+          "source_lufs": -36.2,
+          "lufs": -23.4,
+          "pcm_sha256": "1c9ea6d1ac3e053ccec2cbb1611d1dcf5c9632ea1a051135d81187649dfdb977",
+          "mp3_sha256": "f5f3d644733398512b73101d74e1a9df8fde3deb486edf57b8a190490cd60204",
+          "samples": 95826,
+          "peak": 0.30594637989997864,
+          "source": "7700e82d5a46f1c10f2e7e67291f1857ba3717caf52d8335a3fa718c36a5dd54"
+        },
+        "combined": {
+          "gain": 4.570881896148752,
+          "source_lufs": -36.2,
+          "lufs": -23.4,
+          "pcm_sha256": "9581362f4186799161d4596275ecbdef37a0e2ef087a01af5d20ed3b59312b82",
+          "mp3_sha256": "56768b659cde989148bc861261cf435127731fa4501417230d33e6cf83bd435e",
+          "samples": 95826,
+          "peak": 0.3055666983127594,
+          "source": "83c69d2e5da136de122c9f7a81daf50032daa310f965ed55b1d74361a9354f0f"
+        }
+      }
+    },
+    "79": {
+      "scene": "scene_0079_street",
+      "seed": 48727356,
+      "calibration": 0.02292834443953634,
+      "tracks": {
+        "room": {
+          "gain": 10.232929922807546,
+          "source_lufs": -43.2,
+          "lufs": -23.5,
+          "pcm_sha256": "764e90e89c587d24794ba5a6fae09f91c37b9d24bc9599b115252434ca5cb091",
+          "mp3_sha256": "2fc83faa133c86c9ac26adb4920d01be2198c5c13775b2cf1e796811a797eeb8",
+          "samples": 95826,
+          "peak": 0.36357223987579346,
+          "source": "f7ffab8de6a4cc1db90433f95fde16385b04480b41baf572e7c04a2861864526"
+        },
+        "fit": {
+          "gain": 6.309573444801933,
+          "source_lufs": -39.0,
+          "lufs": -23.5,
+          "pcm_sha256": "747a7899e4a9b7b0ef14a005a52fec91fe22958419dfcc4f69e79a5621fab6e7",
+          "mp3_sha256": "4f0585f983033f0d4df1f39e6432b5b6fe0509c815b616ceebed5c175bd3d34e",
+          "samples": 95826,
+          "peak": 0.29046374559402466,
+          "source": "d0f5d3873a52a8071154e26d4a864f88fc6d8681b1651968478ebe4f1591dd1d"
+        },
+        "speech": {
+          "gain": 6.531305526474723,
+          "source_lufs": -39.3,
+          "lufs": -23.5,
+          "pcm_sha256": "c535432b148f247a51878b9be5dad5f200fcd164bdee590f1d1f3b6a12acf486",
+          "mp3_sha256": "c9f5bc9fcab0b7cd4012f3e0667e45fd6823525a278ad5feea5d9d0ea3e5a69f",
+          "samples": 95826,
+          "peak": 0.28795260190963745,
+          "source": "48cdf9cf421fcdb347b01a0442fd76fa65bb0bc34dfb9ad22f6f0388f47cf51a"
+        },
+        "combined": {
+          "gain": 6.531305526474723,
+          "source_lufs": -39.3,
+          "lufs": -23.5,
+          "pcm_sha256": "146b0c200e5fc0555c3e4b5165dfb211b6d9e395437e4f46daf0477a2f3ab972",
+          "mp3_sha256": "32447524715250e996b06e0f6133b0baf8471640a8429e182d9f196d9000680c",
+          "samples": 95826,
+          "peak": 0.29043716192245483,
+          "source": "e2d3d0a9462c37bf92167b1c275573850445ad1a86709a1494a840186da9bccd"
+        }
+      }
+    },
+    "91": {
+      "scene": "scene_0091_street",
+      "seed": 72405784,
+      "calibration": 0.016323153923853584,
+      "tracks": {
+        "room": {
+          "gain": 6.237348354824191,
+          "source_lufs": -38.9,
+          "lufs": -23.4,
+          "pcm_sha256": "7fff8a1230577ca830aa1b0c0ba9390bda294960867ca027e328965b8c5b78fc",
+          "mp3_sha256": "12790d77a42ded12fb05e1561426d624e4da83e3704c32c49e31afc532aef527",
+          "samples": 95826,
+          "peak": 0.3037991225719452,
+          "source": "9423aef5539768539b21889bb4c85b5452c93e195432dcee49b90ec094fac0e4"
+        },
+        "fit": {
+          "gain": 4.315190768277654,
+          "source_lufs": -35.7,
+          "lufs": -23.4,
+          "pcm_sha256": "796aeee1a83f61fcde014eac1a75a1c418ee10cad6dbfb374d20ceaf9deeacd5",
+          "mp3_sha256": "a4d26dde7eb142502484d7eabb8232351c701edd0f72b368f9dfc7d3f898369f",
+          "samples": 95826,
+          "peak": 0.25040942430496216,
+          "source": "ebfe1cf133dd0b2d96ed56514df279d0849feba76b0bbce0d5a05403532ad620"
+        },
+        "speech": {
+          "gain": 4.570881896148752,
+          "source_lufs": -36.2,
+          "lufs": -23.5,
+          "pcm_sha256": "71d8408b6ca72d0b6b3d7f81cf20565ba08dbe851e3067955b7f8e0de77c7667",
+          "mp3_sha256": "9905726274e985142a048cdff8146a01dfec52c454072b7a62547863f55f800b",
+          "samples": 95826,
+          "peak": 0.25586041808128357,
+          "source": "9c05fe940533c1a5fa3e81e61bb557d5bb6f847916b983aefd4d799511f5c00b"
+        },
+        "combined": {
+          "gain": 4.518559443749226,
+          "source_lufs": -36.1,
+          "lufs": -23.5,
+          "pcm_sha256": "7450ad547c44a2b9d45a8993f78bce3cea107d99506a5965f66cb9d72fda23a3",
+          "mp3_sha256": "80f665cf31d0644e7b4e6ca9eb83873159e5bf8d6683e3582c1eb6feb022ea9e",
+          "samples": 95826,
+          "peak": 0.25464189052581787,
+          "source": "89ca092f6c547bb2c066d30f49c71b5bcd332084d0fe8f5976220daf0048f3c3"
+        }
+      }
+    },
+    "115": {
+      "scene": "scene_0115_street",
+      "seed": 28234201,
+      "calibration": 0.017997387073650003,
+      "tracks": {
+        "room": {
+          "gain": 6.531305526474723,
+          "source_lufs": -39.3,
+          "lufs": -23.6,
+          "pcm_sha256": "97b01f8ea429619b2042a1e6d33a27dfe665d03fd01b79d5f0b3d56b36f92d00",
+          "mp3_sha256": "429174882275d6e93352609c9cad7c135dcae2bf1bd31ff66bf00b56658a3d51",
+          "samples": 95826,
+          "peak": 0.39889219403266907,
+          "source": "b43ffd4423278e0feed880990a617ded07902063a5edb12918538061e820b1ae"
+        },
+        "fit": {
+          "gain": 4.365158322401658,
+          "source_lufs": -35.8,
+          "lufs": -23.5,
+          "pcm_sha256": "35025918758e085ef3294793ed5a9e042999385eef6904603746b3ad0a6157a3",
+          "mp3_sha256": "5a1b789d6b5e3d68d33a54baa4a4da42b387f83f374339d3098acf10811a85c3",
+          "samples": 95826,
+          "peak": 0.2983618378639221,
+          "source": "26b8e93d221e006553b7757b5b3ae63f3f936a833c70cf68116fbdaed9de1e8d"
+        },
+        "speech": {
+          "gain": 4.623810213992604,
+          "source_lufs": -36.3,
+          "lufs": -23.5,
+          "pcm_sha256": "57d164fddb0819ddeb0068ca3a3fd4c50ab10172709b1e81cbbdb247ebe6f608",
+          "mp3_sha256": "a9dc45d880d70ae1c161b26292d0a2a4a06e8cce53ad59ce1ed7402f312b01f7",
+          "samples": 95826,
+          "peak": 0.311884343624115,
+          "source": "1ad9e2ed8316764613c53e35c28e53c0fed31f18ac0fc7096cc385f77b08aa25"
+        },
+        "combined": {
+          "gain": 4.623810213992604,
+          "source_lufs": -36.3,
+          "lufs": -23.4,
+          "pcm_sha256": "de3cded0d2941b92cb955d8f3233fb5c6cafaacdb70f8ebce28b653d39a958bf",
+          "mp3_sha256": "716724672a3ae501e1237b3fcc98cdd0f1cdb2df3cbd97b07ce9939be33e694d",
+          "samples": 95826,
+          "peak": 0.3122066259384155,
+          "source": "47822f54f1c7f3d92175befc78af8a393b682bc13ef793b3c8d66d159d681795"
+        }
+      }
+    },
+    "67": {
+      "scene": "scene_0067_street",
+      "seed": 74561883,
+      "calibration": 0.016526400631074085,
+      "tracks": {
+        "room": {
+          "gain": 4.786300923226385,
+          "source_lufs": -36.6,
+          "lufs": -23.9,
+          "pcm_sha256": "2272acd3f4f35df296b97a882351400101f43f9a8059033d7d14a153c5ef4a71",
+          "mp3_sha256": "6ae6f1d21f18a8e020237587633542d9fa4503a19d19688725d23907c8863507",
+          "samples": 95826,
+          "peak": 0.33577051758766174,
+          "source": "4c7617576d12b3ea18fc545aad5ae515ee7a3ff3a0487b82ddb5a5a96c5efd14"
+        },
+        "fit": {
+          "gain": 4.07380277804113,
+          "source_lufs": -35.2,
+          "lufs": -23.4,
+          "pcm_sha256": "07284d3b8020edc717d253e91ab98a807f624587bb67bcfdbd23785e3a4c1a09",
+          "mp3_sha256": "9e375bce584f6ccf8cf8485b808d5e735dd849d3d9dcc8ca5ef9da0c38a2ce38",
+          "samples": 95826,
+          "peak": 0.31551575660705566,
+          "source": "79bfc83e85027c0ba16d8371530e78159be979069a0c28a8d0d92e458108fca8"
+        },
+        "speech": {
+          "gain": 4.315190768277654,
+          "source_lufs": -35.7,
+          "lufs": -23.4,
+          "pcm_sha256": "6d2bc252274dbe6de930c1711f3bd884cfeef69c36f4004ed85a11644ee2030d",
+          "mp3_sha256": "b97af01381a2fb68ba39718220ccb5b2d5e48af3fa284c58c70908669e540cf1",
+          "samples": 95826,
+          "peak": 0.32764318585395813,
+          "source": "c6b98778bcfa750a31df7bad9b12e577232189e211e518a7812de9ced336c057"
+        },
+        "combined": {
+          "gain": 4.265795188015928,
+          "source_lufs": -35.6,
+          "lufs": -23.5,
+          "pcm_sha256": "ec745bb816cebfab89eae39e37bc33093ab84707e93f2e069c32b9984d4934a3",
+          "mp3_sha256": "45feab32a13f14953939861285e79330baf90fa8b174181f7cf89ebd3b54e294",
+          "samples": 95826,
+          "peak": 0.3234688639640808,
+          "source": "6efefb4186b9a4785aff45de8e82f167c6815e32f74ea6d9ee909d6b104ee5e7"
+        }
+      }
+    },
+    "86": {
+      "scene": "scene_0086_kitchen",
+      "seed": 35099460,
+      "calibration": 0.03325346119325321,
+      "tracks": {
+        "room": {
+          "gain": 17.78279410038923,
+          "source_lufs": -48.0,
+          "lufs": -23.4,
+          "pcm_sha256": "1183b92f0fa5ed758b551e8cfecb2b038dd29542d470418cc440343a177c9913",
+          "mp3_sha256": "f31842aa602df0fb16feb154253b627239b59347fd54f056942398623e5352a5",
+          "samples": 95826,
+          "peak": 0.48750022053718567,
+          "source": "261c4e1810e768f8cc1f42a64240907ec86ff458619d0c1b64e13b2481b4ed63"
+        },
+        "fit": {
+          "gain": 7.328245331389037,
+          "source_lufs": -40.3,
+          "lufs": -23.5,
+          "pcm_sha256": "088bb488cd63d4f024f114affc07287d261a0af9ca82cb0fafb0a707d098699f",
+          "mp3_sha256": "891e7943eff987f2a158ea058a75d9f2328887d76177d4a1a194339266fdfac6",
+          "samples": 95826,
+          "peak": 0.44230127334594727,
+          "source": "5063c8296b402b4899f86ea82cef6f387422eba22a69a20331c4d68f6919c159"
+        },
+        "speech": {
+          "gain": 6.237348354824191,
+          "source_lufs": -38.9,
+          "lufs": -23.5,
+          "pcm_sha256": "a275d20214f131ef418c4b4892588e6d2e6bd953c528a560bb74f4536c1fe638",
+          "mp3_sha256": "706d33e80e2599326e52b824f7278f649e799c0fa10a7ca6b4f2e3bdfa635a31",
+          "samples": 95826,
+          "peak": 0.40255874395370483,
+          "source": "3c1e3f7ce31fe2dd0e2d1a0a75fd63ac8e92054b90f80f15951ba0c4f3dbfd18"
+        },
+        "combined": {
+          "gain": 6.531305526474723,
+          "source_lufs": -39.3,
+          "lufs": -23.4,
+          "pcm_sha256": "3a783030e610543a3f492baa131ccda9ef717bc4518dbf513e531eeff08dbdd2",
+          "mp3_sha256": "6831c52a41f23994dd85c131b716e04b6c60e0317147fe1321b27a781c424399",
+          "samples": 95826,
+          "peak": 0.4206898808479309,
+          "source": "e7b54093e5825022b520dabef50edfa434844cd197df33976b350018461d4b9b"
+        }
+      }
+    },
+    "80": {
+      "scene": "scene_0080_kitchen",
+      "seed": 65232634,
+      "calibration": 0.03396844479273502,
+      "tracks": {
+        "room": {
+          "gain": 15.822910921563047,
+          "source_lufs": -48.9,
+          "lufs": -25.4,
+          "pcm_sha256": "84d419341e9413732547931ebf30c9116a1da118ffe1f4a0629e16ccceeb8dd4",
+          "mp3_sha256": "8f9b4a1f91a21b436e8f0e200f0cb792064a80f91f7f5db2cd2bdd48a758f0a9",
+          "samples": 95826,
+          "peak": 0.7206568121910095,
+          "source": "e2e40db04aa3d84fac7fffe5fa90e3500524b1e1b4a09410ffd579121a7f4f88"
+        },
+        "fit": {
+          "gain": 8.208926802076396,
+          "source_lufs": -43.2,
+          "lufs": -25.3,
+          "pcm_sha256": "af5328974cd6e45723aad3093114fbb4f0629d4eeeb3ea7e632edc6d96ebbd01",
+          "mp3_sha256": "698e8a2bc1f95e854257204185a8383c7a77c2e34a1646d8b2ae9d9eb8ebd666",
+          "samples": 95826,
+          "peak": 0.32056310772895813,
+          "source": "7f1aa0a30188273888bcd6643babe37c9881ae5f9d8d8f79b1e9bfad3ce21649"
+        },
+        "speech": {
+          "gain": 7.149676357223147,
+          "source_lufs": -42.0,
+          "lufs": -25.4,
+          "pcm_sha256": "322dbf06cb50fb2743f91b6ce626c7455b0517b43fac5833ed60be2e271e00cc",
+          "mp3_sha256": "3345459130e7406c4b900f387b9eb749fcbdcf14a3fb076acf257b299bd5edb1",
+          "samples": 95826,
+          "peak": 0.3579304814338684,
+          "source": "4edb980b066fd6778e84e61aa1e855d68794a5b2aa3009a3a3da14f020fee580"
+        },
+        "combined": {
+          "gain": 6.986929854066208,
+          "source_lufs": -41.8,
+          "lufs": -25.3,
+          "pcm_sha256": "13e29d478720e57b12f4fb9c9911ed9c49093ba543d2d5da894996d40dcbdb1b",
+          "mp3_sha256": "01fed435647d77967a72ca75d9ed4e5c22d2ed7140d525280bb544573a3a1987",
+          "samples": 95826,
+          "peak": 0.30546069145202637,
+          "source": "2e6c801053e75b3481e0d64ba373dc1d0bbcac130a433c12ed6da5aa15e38ea6"
+        }
+      }
+    },
+    "68": {
+      "scene": "scene_0068_kitchen",
+      "seed": 46323312,
+      "calibration": 0.037408439619310695,
+      "tracks": {
+        "room": {
+          "gain": 10.806138246720042,
+          "source_lufs": -46.3,
+          "lufs": -26.3,
+          "pcm_sha256": "316efef470d1c71293a31d34db5b2a0bd6ddc353ebe54165f34659e0644eee81",
+          "mp3_sha256": "a8508c6ebc349986775cc327e8c61c12be3a52e8b4c86afa8adb6904f4778147",
+          "samples": 95826,
+          "peak": 0.7534087896347046,
+          "source": "3ec9fbd962bf91f62ecd4a253c4e16087bd62c1b1ed5f138440994d3ad4f9cdb"
+        },
+        "fit": {
+          "gain": 7.139544737872228,
+          "source_lufs": -42.7,
+          "lufs": -26.1,
+          "pcm_sha256": "bfa138c892b3bbd92a89f86c8be3696f6765209e1684d96042ccee39e15e3f51",
+          "mp3_sha256": "3a0c8357b0a4be6e7cc6477830cc73afae61e4e59cc701826325cacb27cafe6f",
+          "samples": 95826,
+          "peak": 0.40731915831565857,
+          "source": "40e3c56318d0d3d0d94bb0bc653249a875a5915159d1196698efe25d011da153"
+        },
+        "speech": {
+          "gain": 7.057819045065248,
+          "source_lufs": -42.6,
+          "lufs": -26.1,
+          "pcm_sha256": "9ec0a3caa1bdb1bcc5b36c97e689ecb5a2adf451ceb75b3f8b49531809fa272f",
+          "mp3_sha256": "68f75bae493b773a2d5d148c53c5dad173a4d155f7a0146c03adedf7de64df3b",
+          "samples": 95826,
+          "peak": 0.3026968836784363,
+          "source": "f227db84458620bce7340cdb552f0386963220dd775fe06bf852cc9ba85a26ad"
+        },
+        "combined": {
+          "gain": 6.818212292236326,
+          "source_lufs": -42.3,
+          "lufs": -26.1,
+          "pcm_sha256": "a686d8740a0ad4374fdf4d0fece8d70b2fc0d1ea8d061a48280024eb6ee5a492",
+          "mp3_sha256": "5bad9a509282c7a950f3c60a401ff45c7ea2caf1ffb0915f6dc7ad165b9ea731",
+          "samples": 95826,
+          "peak": 0.28741538524627686,
+          "source": "aec2bcfbb2de02091e90c534ec2b7ce1d1b8388f7119c68bacd1f890ab122ce1"
+        }
+      }
+    },
+    "98": {
+      "scene": "scene_0098_kitchen",
+      "seed": 17836751,
+      "calibration": 0.036373182469586304,
+      "tracks": {
+        "room": {
+          "gain": 20.59412515147288,
+          "source_lufs": -49.4,
+          "lufs": -23.5,
+          "pcm_sha256": "0251edd3fbbd29094129894380c4f5bd9ad007f50e27cd9666ceee174a086a51",
+          "mp3_sha256": "52b3ed1e435aeaa45ba0622a58a3c00abbb4353ae057d0070c0f6fb6e2c424e3",
+          "samples": 95826,
+          "peak": 0.7216076850891113,
+          "source": "5ed9c3fc34d2c81146cef9cd4d86879d25f8a3c927a16f5f407958a8f9a1cf38"
+        },
+        "fit": {
+          "gain": 8.684470567546734,
+          "source_lufs": -41.9,
+          "lufs": -23.5,
+          "pcm_sha256": "2a5ad0f1995ea7638bb1e45fd8b134b0fe8ec328aa1f266d26c42c64fb6c4455",
+          "mp3_sha256": "d6746a300e79ca0d779602ac7ce8b56e4ca8b2434b4cb2bffd8ef14166c4c50b",
+          "samples": 95826,
+          "peak": 0.4644705653190613,
+          "source": "dcf1978bc1b5e82a919b962cf69b4abef2b1a99a8718a9fbcd57b2169338ac78"
+        },
+        "speech": {
+          "gain": 7.920331291669999,
+          "source_lufs": -41.1,
+          "lufs": -23.6,
+          "pcm_sha256": "1e6bb92f92e4a939b316ca158d69f8c206854be986c35054c776bae41394fc8b",
+          "mp3_sha256": "cc075b221693f316392ca8beba225c6b872b23a736de18edd0a7196f5040bd83",
+          "samples": 95826,
+          "peak": 0.3906647264957428,
+          "source": "fecc360d1137b0b9e09d6c7a66e681ab9a4e85a8d550f5edc1e36a57aab22954"
+        },
+        "combined": {
+          "gain": 7.477274899688799,
+          "source_lufs": -40.6,
+          "lufs": -23.5,
+          "pcm_sha256": "7f73a41fc9a895553951ea3d0b01bafb86b910149adc89e025bf85ce3ce2bbc4",
+          "mp3_sha256": "c796a496449849138d2fc6097618203ec3e505bc88d7c2d5233c3ee5c3b3ad54",
+          "samples": 95826,
+          "peak": 0.36368322372436523,
+          "source": "83921df3b9259aa57cd63088a82ccc6c489f13617216a624e7a4efef8ad5e8da"
+        }
+      }
+    },
+    "117": {
+      "scene": "scene_0117_park",
+      "seed": 5807523,
+      "calibration": 0.05119953323301085,
+      "tracks": {
+        "room": {
+          "gain": 16.46928282353779,
+          "source_lufs": -51.2,
+          "lufs": -27.4,
+          "pcm_sha256": "7411a1170caa475eba30dc3e1f00499b44cfb89cce9114b2a9dcd96909012f13",
+          "mp3_sha256": "63f13feb6cdbf0dda90020ed584299d9e223051b9704e1d5f9c099d15c37ad4c",
+          "samples": 95826,
+          "peak": 0.7407048344612122,
+          "source": "9053514924de5381b3bb9e6c0fc2192411c95640318f9e4c71c153e28b9f1d5e"
+        },
+        "fit": {
+          "gain": 5.516640553600802,
+          "source_lufs": -41.7,
+          "lufs": -27.3,
+          "pcm_sha256": "52926cd932e9b0a531eed3493dbcb34886a0a0722d48457cde75242e189f1b9c",
+          "mp3_sha256": "26881f7cbe8f407be238b374c73098dc7ad4926f7913abbcd89e81abdedfbe22",
+          "samples": 95826,
+          "peak": 0.2593434154987335,
+          "source": "04825da8342d7f20a0f0dbd4c935d4086444edb117c5b0fccc3d8430281c59ce"
+        },
+        "speech": {
+          "gain": 6.786950592892193,
+          "source_lufs": -43.5,
+          "lufs": -27.3,
+          "pcm_sha256": "c56135502ba260fda94517b63145c77c9eea303b21e8525cae1ac244269d0a46",
+          "mp3_sha256": "ae293099b7b9559d68180ae0e9b223b6ed3952498578ddda432eb970fa80c0d9",
+          "samples": 95826,
+          "peak": 0.3179719150066376,
+          "source": "f4e660f461911f5f4a64a172d4e2526b8bc7a6eb47285362c9da64bddce50e6d"
+        },
+        "combined": {
+          "gain": 6.118918766909238,
+          "source_lufs": -42.6,
+          "lufs": -27.4,
+          "pcm_sha256": "ef3d58c044f8bedd5c194fda5410efe80b68128a04fd6e950359c2b2b106d5e8",
+          "mp3_sha256": "9123542932394e8223371819b11a57893cdbefbca6dd2b627774f856e491a3ba",
+          "samples": 95826,
+          "peak": 0.3146760165691376,
+          "source": "61b6fcc2cc4fd015a7ce882be8dac573458577a80cc9a5d33be833868c986a68"
+        }
+      }
+    },
+    "111": {
+      "scene": "scene_0111_park",
+      "seed": 99685299,
+      "calibration": 0.036896798956280175,
+      "tracks": {
+        "room": {
+          "gain": 12.589254117941675,
+          "source_lufs": -45.0,
+          "lufs": -23.5,
+          "pcm_sha256": "16b1bcac9ae52481d2145c4b004be9f4086b174a4c7597acbf32606caf9f0e74",
+          "mp3_sha256": "ea7a6b407fe997cd9e2fcfed86ee687b61dfc934fe23d08a9734303e5cb53b83",
+          "samples": 95826,
+          "peak": 0.6898981928825378,
+          "source": "1dd8acb6af133da8cece93afeb356e7bbe32b5185d25fa2106a2e42d15a1ec6b"
+        },
+        "fit": {
+          "gain": 7.852356346100718,
+          "source_lufs": -40.9,
+          "lufs": -23.4,
+          "pcm_sha256": "c081d70e40121d923743f5dd9ee4053cc2019c1509a7b40f5bb269363aeffd29",
+          "mp3_sha256": "c4ea81e131adb6958707b2d6e7c2672a474d54d98ccaac257c603ec18ab0bce6",
+          "samples": 95826,
+          "peak": 0.41371747851371765,
+          "source": "ff0f5112afe9920af28d0eb53bc968b8a2343165f585c8302ca0f796995abd35"
+        },
+        "speech": {
+          "gain": 8.413951416451956,
+          "source_lufs": -41.5,
+          "lufs": -23.6,
+          "pcm_sha256": "e53ec922a46bac06f12a3398b4a88c2cb881f66bbf627519036bb051562a064a",
+          "mp3_sha256": "eefe114265993d39921e27d1223ba4ed2ccfba8c6fea947dad26750c7517f29d",
+          "samples": 95826,
+          "peak": 0.3720706105232239,
+          "source": "1e96b973e3d2252d54831eb6c6d0566f8a04129485c8ca11c3bf4a3511098a8f"
+        },
+        "combined": {
+          "gain": 8.035261221856176,
+          "source_lufs": -41.1,
+          "lufs": -23.5,
+          "pcm_sha256": "8e98410274776301b579781d521388ef5aa1ade34a1bacec056bbcea7e743876",
+          "mp3_sha256": "41ec7ff23bc1d99e48803cc9178227ae550cb964f460c11408a6d449e099ecb3",
+          "samples": 95826,
+          "peak": 0.3693656623363495,
+          "source": "a689190c41a6430e9b8dba15954ea62ad023a42bf5183abacc1df06ba51f9a7c"
+        }
+      }
+    },
+    "93": {
+      "scene": "scene_0093_park",
+      "seed": 42633555,
+      "calibration": 0.035934440812793324,
+      "tracks": {
+        "room": {
+          "gain": 11.481536214968829,
+          "source_lufs": -44.2,
+          "lufs": -23.4,
+          "pcm_sha256": "c1065d37d0413ecf6cdee1dea755f9f567ac227eec49df76a964d253a4ac6492",
+          "mp3_sha256": "820f5ddd094242ff60c1d02b8ba40f1d9f5f6cd87ca3aef0bd12c5cc3e55107a",
+          "samples": 95826,
+          "peak": 0.6187176704406738,
+          "source": "55332b9c7a65644a8e12bab0faf40fb0a75ccb6c73276f9e5d13b517ae7cca50"
+        },
+        "fit": {
+          "gain": 7.328245331389037,
+          "source_lufs": -40.3,
+          "lufs": -23.4,
+          "pcm_sha256": "fe05e879cbe2b627a90ac379a006c00ff1c0eeec9749d54241f8ca75402194f6",
+          "mp3_sha256": "2b0d4a4a55008f41e34349305a2423235d13e73d964753f48d03f73a2c6efe2f",
+          "samples": 95826,
+          "peak": 0.4610788822174072,
+          "source": "cff9bf742de103494f069019f8d538112e7b7b270e29aa71ccef7b19e11f3834"
+        },
+        "speech": {
+          "gain": 9.440608762859235,
+          "source_lufs": -42.5,
+          "lufs": -23.4,
+          "pcm_sha256": "3490e9e1b3ab915a1dfe693b80f19342cb89b27103f51a6efb83aefa36fa5a59",
+          "mp3_sha256": "fe49adadad6cadcdeb2662cac68d1282b89525af71691a10b05dd46ec11ab66a",
+          "samples": 95826,
+          "peak": 0.5409355163574219,
+          "source": "ed619ad10dcf0c69f28421e9eb0df211cf3cf92d1e4c375cd8bcbb9514e73f9d"
+        },
+        "combined": {
+          "gain": 7.585775750291843,
+          "source_lufs": -40.6,
+          "lufs": -23.4,
+          "pcm_sha256": "3643bca12bb5a23b77f91409bc46539a96ce8466a3108c0f3eda07414e0eb53a",
+          "mp3_sha256": "851a2100f5ae760ef78f2624675d98bfbc82bd30ad1d734d8832afd9b10de511",
+          "samples": 95826,
+          "peak": 0.4307747185230255,
+          "source": "9aa5f9119cc4dbcf01944a4f044de3d2b7205bfcf4af91f891f676ca1a7637fa"
+        }
+      }
+    },
+    "99": {
+      "scene": "scene_0099_park",
+      "seed": 52668145,
+      "calibration": 0.04268738649261227,
+      "tracks": {
+        "room": {
+          "gain": 15.48816618912481,
+          "source_lufs": -46.8,
+          "lufs": -23.4,
+          "pcm_sha256": "98a5d39049ffb1b2a7fe2cb6a315f852c742edf2da44d386bf0800b488d4c7c0",
+          "mp3_sha256": "7f2f4343d9b1991f1d7302e8c125b92ad1904173c5645e7d69c523ca2f39b1c1",
+          "samples": 95826,
+          "peak": 0.5891841053962708,
+          "source": "284629710dccead12f1b13d756ee7e2e1aceeb3335d09bcff073eae36a921cfa"
+        },
+        "fit": {
+          "gain": 6.918309709189362,
+          "source_lufs": -39.8,
+          "lufs": -23.4,
+          "pcm_sha256": "84700a4fc5fc3a686eceba1bcd3b1eef37557b44e6b33b12338ecd0027e5409e",
+          "mp3_sha256": "951964a5bd5ebe19dc4d0878727b22eed4294078d21590e178dfff39848f2624",
+          "samples": 95826,
+          "peak": 0.49879318475723267,
+          "source": "ae5fbd39269be08b7dcae919fff60abe41c8c9d66515210def2f6aee95864062"
+        },
+        "speech": {
+          "gain": 7.585775750291843,
+          "source_lufs": -40.6,
+          "lufs": -23.5,
+          "pcm_sha256": "5641cc52276e316a7ebb5587bfc8d19ae7a4a72ab0b9e2feafcb9d9a7cfc4a4a",
+          "mp3_sha256": "c656644ae9aaf1bb7de420b5c67847579e780243016dba45c3c66b04b24204a9",
+          "samples": 95826,
+          "peak": 0.43233099579811096,
+          "source": "356e8f817e5dacc46e85f49f212667bee98306fd1734928da06d2927d2592ab9"
+        },
+        "combined": {
+          "gain": 7.161434102129019,
+          "source_lufs": -40.1,
+          "lufs": -23.4,
+          "pcm_sha256": "84fffbcf98ab11f3fd28da7600bcd17849fa83ba87e72067f2583a43f4b68b93",
+          "mp3_sha256": "e61c796b38e1e7ffce0ffceca9af70e6636ca0ba3d57c0eea541633575c4d26d",
+          "samples": 95826,
+          "peak": 0.4391722083091736,
+          "source": "e3cbc430483b45c5da6d74d73ec33cfc479d5f402a7ec8dba0e0001811326451"
+        }
+      }
+    },
+    "40": {
+      "scene": "scene_0040_home_alone",
+      "seed": 8112880,
+      "calibration": 0.033700593093912115,
+      "tracks": {
+        "room": {
+          "gain": 36.30780547701014,
+          "source_lufs": -54.2,
+          "lufs": -23.6,
+          "pcm_sha256": "546097cc1672c10e52e23578b336a7b8bda748d0165af1f0dc400a683214209a",
+          "mp3_sha256": "4c108f511eb33b2e948e312f7a066e7f836028d57613495da7a9b02fc4b3641f",
+          "samples": 95826,
+          "peak": 0.6433125138282776,
+          "source": "21a42deea020bfbd26e9869987866f4cd0bbd8b3fb1a57ced7f1f6a3358f93ae"
+        },
+        "fit": {
+          "gain": 19.275249131909362,
+          "source_lufs": -48.7,
+          "lufs": -23.4,
+          "pcm_sha256": "2c764144080e19bdc0def8903ec6d641e2956aa08e5e988f3960d70d980da3dd",
+          "mp3_sha256": "24743011bf1314f11f00a7ca077ce07281010f06c651d515359b15b8ff109a38",
+          "samples": 95826,
+          "peak": 0.48118114471435547,
+          "source": "9e21694035946645c6ee2424a8aa5cee656bda1d5d190fed93b8a3231c1aa0b4"
+        },
+        "speech": {
+          "gain": 20.417379446695293,
+          "source_lufs": -49.2,
+          "lufs": -23.4,
+          "pcm_sha256": "735124727e6a1e3e601002d73d2b0964686152b3a0ddc81c2d6ea6e27a70f084",
+          "mp3_sha256": "7e1907e6d906ddd80cdb2759974d4361308a3366b24b095b58aade208750fdce",
+          "samples": 95826,
+          "peak": 0.4929455816745758,
+          "source": "42e4fb1b85c9b0e11ab441e7a39345b04b77a5157a4a5b44e13c9939150d7a88"
+        },
+        "combined": {
+          "gain": 20.417379446695293,
+          "source_lufs": -49.2,
+          "lufs": -23.4,
+          "pcm_sha256": "9060e938bfc1349688ccf693d8b09ba88aba7b9cc0b79a761ef16d4080365af1",
+          "mp3_sha256": "eb5e53b72898ff20d40e957fccd17bbc4ed54028ddb6584e771ca805619b2ea3",
+          "samples": 95826,
+          "peak": 0.4929455816745758,
+          "source": "4d62e2945a7fc8ad5f0e057133748332061a1e19efcdbed24cb5c7957296d361"
+        }
+      }
+    },
+    "82": {
+      "scene": "scene_0082_home_alone",
+      "seed": 26008991,
+      "calibration": 0.03798910118724747,
+      "tracks": {
+        "room": {
+          "gain": 42.169650342858226,
+          "source_lufs": -55.5,
+          "lufs": -23.4,
+          "pcm_sha256": "59f30fa1c3475d5661ef27ea962f1515709615a57eb4620238b8e2a92fdd8cfb",
+          "mp3_sha256": "fe04578d2613df0036708fd56d5e19beb9ecce7d4db48961cbd065ac01673bfb",
+          "samples": 95826,
+          "peak": 0.41794052720069885,
+          "source": "4248632a2de93ab1747dbb442ba58ddf5d965737f9732128732efd1078ecb050"
+        },
+        "fit": {
+          "gain": 19.054607179632484,
+          "source_lufs": -48.6,
+          "lufs": -23.5,
+          "pcm_sha256": "d9d93b417b8e59d8805c4b0d186176bed711143751e002ee1e205824957a55e3",
+          "mp3_sha256": "4eab4894b84b6390904d8ab0c666115c89fa6ab75b48a6305e1dd7bacdf6a7b1",
+          "samples": 95826,
+          "peak": 0.5926988124847412,
+          "source": "51989cef272f0cf91f0919634d329473a4762a9b15bc63cd13aa27fd96220c56"
+        },
+        "speech": {
+          "gain": 23.71373705661655,
+          "source_lufs": -50.5,
+          "lufs": -23.5,
+          "pcm_sha256": "d32a14e658f927f0b8c718de4402639e6feac9cc80065932b1f14f7ce8da581f",
+          "mp3_sha256": "5605d55013cf70852b23eca8a43d93496221173608ad76d6d23a92e18a68ac8b",
+          "samples": 95826,
+          "peak": 0.38454097509384155,
+          "source": "6cea161b0484c415ebaa4fbdbd5db3aa16d3a2a007162cebecfb961be71c9923"
+        },
+        "combined": {
+          "gain": 23.71373705661655,
+          "source_lufs": -50.5,
+          "lufs": -23.4,
+          "pcm_sha256": "d9b525fa5b467d7968dd07dfec08fe08677d68c042f8f6b790594acb42718b28",
+          "mp3_sha256": "db368ba3cb756a1e2a151c55c5f8d06f4e2dd5b6801a5a2b068766932c3ab3b0",
+          "samples": 95826,
+          "peak": 0.38454097509384155,
+          "source": "f455a608d19494f76cb7475446239126618e66a3666740be55644b6d0671140e"
+        }
+      }
+    },
+    "88": {
+      "scene": "scene_0088_home_alone",
+      "seed": 53592842,
+      "calibration": 0.03225657326448172,
+      "tracks": {
+        "room": {
+          "gain": 38.018939632056124,
+          "source_lufs": -54.6,
+          "lufs": -23.5,
+          "pcm_sha256": "903140e49e2da3ba1f01d1277acf12577d17061c4579d6983c597f9bb1d04b46",
+          "mp3_sha256": "74f15884b8fd01157d12300f7799aa339115ddf7115613f070b629b5464c1f59",
+          "samples": 95826,
+          "peak": 0.30647069215774536,
+          "source": "153d1343fb0a9e56687eece3a65d0bdac46dd48f7578e48cee8ebc77cc2cfa55"
+        },
+        "fit": {
+          "gain": 18.197008586099845,
+          "source_lufs": -48.2,
+          "lufs": -23.4,
+          "pcm_sha256": "d69251ebddf34c1d8637703dfd6936b040bd71259e03e1518bda61643d11bda8",
+          "mp3_sha256": "5e0fd92410ee9b9f1b5b32fe5547d2d824a5b200b378a9e9095a8048961e8d94",
+          "samples": 95826,
+          "peak": 0.4404147267341614,
+          "source": "7bd388a1c3f283b0862cc7b15c20692d786ad443ec23d7f22380ae099b356d98"
+        },
+        "speech": {
+          "gain": 20.417379446695293,
+          "source_lufs": -49.2,
+          "lufs": -23.6,
+          "pcm_sha256": "f76a121a8d4ce493718c407ec20a62a1f852a5c813c950782242c8e012dc495d",
+          "mp3_sha256": "81bfaabf7fa7e7c5e0bbe715d1ac99e300356754e77bc5783d5f9ba91cb3476b",
+          "samples": 95826,
+          "peak": 0.28623056411743164,
+          "source": "b0fbf6d6137f107306526ac32cee04051d181a57a359aebca2cf42e42046110d"
+        },
+        "combined": {
+          "gain": 20.417379446695293,
+          "source_lufs": -49.2,
+          "lufs": -23.6,
+          "pcm_sha256": "a6f31d3f3883c39acd58270a45d465456ee8caee6404b74d34cb88cc4bee73fa",
+          "mp3_sha256": "2943ae0768a1158578c1c8346dd43bbe3ccfb389eac8490a20f9ff4796fb3240",
+          "samples": 95826,
+          "peak": 0.28623056411743164,
+          "source": "66b4f71ef90ea8555461a67a9f0469c5a484cad79b6df5721c4228d5920c0e9f"
+        }
+      }
+    },
+    "112": {
+      "scene": "scene_0112_home_alone",
+      "seed": 28826729,
+      "calibration": 0.03861024858120379,
+      "tracks": {
+        "room": {
+          "gain": 37.58374042884443,
+          "source_lufs": -54.5,
+          "lufs": -23.5,
+          "pcm_sha256": "ec457be04586ab3b6cbb7816744263ccc7e0cf5f516c1784989140d23aa6e382",
+          "mp3_sha256": "2409ae1017a85d37abaf39a24e20e5f585afac87861693baca4cf6bef2e1b3af",
+          "samples": 95826,
+          "peak": 0.4930812120437622,
+          "source": "b4b77159afe4a24228dac022cb422fc8f93fec9c0147d98b1405c3826a808f2d"
+        },
+        "fit": {
+          "gain": 18.197008586099845,
+          "source_lufs": -48.2,
+          "lufs": -23.4,
+          "pcm_sha256": "1f1434fc153ed40a5e9d6054829fd873ccde841b292afe308dafaa40a5771ee3",
+          "mp3_sha256": "c62bd9848b4ef4d7b0a816551d45b9e26ec29f90ef6359620a8e1a03826c989a",
+          "samples": 95826,
+          "peak": 0.6022790670394897,
+          "source": "a7bdc351f5f8b180b940142149435aee1df2e9f27f72232c8e9226edba4b699c"
+        },
+        "speech": {
+          "gain": 17.179083871575894,
+          "source_lufs": -47.7,
+          "lufs": -23.6,
+          "pcm_sha256": "65b83c6bcc7c167300e7e21a680db7fa47223252afcf51c5ac1c527358b12a7d",
+          "mp3_sha256": "871e76d52122abb6d4715127e1cc41d8c8d4b8395dbc00be9353ac38dab039f6",
+          "samples": 95826,
+          "peak": 0.663407027721405,
+          "source": "1dcdc5a105b3717dee483b699a628de39593e0f83cfc23951efeffc193286336"
+        },
+        "combined": {
+          "gain": 17.179083871575894,
+          "source_lufs": -47.7,
+          "lufs": -23.6,
+          "pcm_sha256": "2f3ad674da1892507781557a3f603c5d9a1cd556ef3b6186a0df8d5af2f29c11",
+          "mp3_sha256": "beb342af4eaf2dc582982dff96f8e652de2b8b1baaea5cf49219d9bbb3bc99c1",
+          "samples": 95826,
+          "peak": 0.7070553302764893,
+          "source": "64b6ae7c8db13aa9df62fe149774983fb3e5f92b996674bddf4b075db9d1a146"
+        }
+      }
+    },
+    "47": {
+      "scene": "scene_0047_talk_with_friend",
+      "seed": 82732824,
+      "calibration": 0.0236897878725465,
+      "tracks": {
+        "room": {
+          "gain": 10.232929922807546,
+          "source_lufs": -43.2,
+          "lufs": -23.4,
+          "pcm_sha256": "bc117c3ca82df82f495381de175efcddc2bdd884171398ed5b84221b1caf6551",
+          "mp3_sha256": "672f48c3845ef417940d1c4fe069e746ededd7669b7d8b4898c8fcda260ac77a",
+          "samples": 95826,
+          "peak": 0.37188920378685,
+          "source": "e1ea3c7b4ebd262b4bca7198151821de15ad9624fdd13adbe0caa4527b7f11b8"
+        },
+        "fit": {
+          "gain": 5.754399373371572,
+          "source_lufs": -38.2,
+          "lufs": -23.4,
+          "pcm_sha256": "615e74b076d5bee68b35a340b1d303bd6a45ad7d034b31b4e2041028601a398d",
+          "mp3_sha256": "77ac4d1bc6d7f448ff888a58222e03d85b34b8f452832301d001be0e236f3774",
+          "samples": 95826,
+          "peak": 0.3353304862976074,
+          "source": "f1b9086dc839c0d93666ba43e174b79b3bbbfab542578e0767a7883c0856bea5"
+        },
+        "speech": {
+          "gain": 6.382634861905489,
+          "source_lufs": -39.1,
+          "lufs": -23.5,
+          "pcm_sha256": "ed972854dfd9b3dbe7e199dfd5f71061060bd6f2face369f8dba06116cb5c31e",
+          "mp3_sha256": "82d7e3669144d4e7dc28b8fa33dc2cf8aa43575a2b9ad3c7e245b907b236ed6d",
+          "samples": 95826,
+          "peak": 0.34073179960250854,
+          "source": "b8593a386cc72b8c46f1e3de9af7408b61977deaaf9658a2f1593ba55ac98961"
+        },
+        "combined": {
+          "gain": 6.309573444801933,
+          "source_lufs": -39.0,
+          "lufs": -23.4,
+          "pcm_sha256": "6bd3b9cd56f59c8e31476701a22cbe040eaf2416ecbc574fea8ec88a6579c6c5",
+          "mp3_sha256": "3cae7994a74b2b5285a7d19523402fe58eacf44f539e166e214c4739455217ff",
+          "samples": 95826,
+          "peak": 0.3379831612110138,
+          "source": "8d9d3a3f08aef579196409001e2d93d2274457ca6d33a3354dd2edddb5572e45"
+        }
+      }
+    },
+    "59": {
+      "scene": "scene_0059_talk_with_friend",
+      "seed": 36185609,
+      "calibration": 0.017528858242066347,
+      "tracks": {
+        "room": {
+          "gain": 6.309573444801933,
+          "source_lufs": -39.0,
+          "lufs": -23.5,
+          "pcm_sha256": "81921f34baf08f60b685775e6ce2e5f88a7dcb2f86759e21b53874ea30390f41",
+          "mp3_sha256": "627c5ee08589905bfcdab0b2000bdda906dc85d9c63fa1513126890f1a54da69",
+          "samples": 95826,
+          "peak": 0.3600673973560333,
+          "source": "1fe795a58fa67d6d3e691f69dc1ba842f27cba8cf709bec4692ba321d261172b"
+        },
+        "fit": {
+          "gain": 3.6728230049808457,
+          "source_lufs": -34.3,
+          "lufs": -23.4,
+          "pcm_sha256": "514bf4440f0f05413d0d746a578a47ef872a594a23f2cb3513eaa5f0e7aa5e67",
+          "mp3_sha256": "fb40cba0f1796a1ae3492972e66bf2255085ec6b04a280fc0113ec3e239ad378",
+          "samples": 95826,
+          "peak": 0.26216623187065125,
+          "source": "d5abd4d152d68a8c8ffe4470e1e820a507740df76f7a01d5b2926ca4b021771d"
+        },
+        "speech": {
+          "gain": 4.07380277804113,
+          "source_lufs": -35.2,
+          "lufs": -23.5,
+          "pcm_sha256": "2650f03193ffecd6f017a1c485208bf32be45e219ef6bb2bd098b63991c58d1e",
+          "mp3_sha256": "8cb4d599b22aeac548338b874618461fc82c5850206d6d7b5678b91630a26c31",
+          "samples": 95826,
+          "peak": 0.26350128650665283,
+          "source": "64cfdfa44c5ee8911dec3ce4c807f74d19c1dc33d9832d531cbed2c0d055a0c9"
+        },
+        "combined": {
+          "gain": 4.120975190973302,
+          "source_lufs": -35.3,
+          "lufs": -23.4,
+          "pcm_sha256": "b140f0e3767ab3372c82e1391a1773e5dc749725e703649a675d581ff09ef296",
+          "mp3_sha256": "7652e08b0cbba782ec193ca54ed6ce562361e46273a724a1e987b957fcd2cb8a",
+          "samples": 95826,
+          "peak": 0.26264023780822754,
+          "source": "2a832e98f4ddae76a2dec28c5b401a78fc89bfb15eb45ecd632806f2b4cb2617"
+        }
+      }
+    },
+    "89": {
+      "scene": "scene_0089_talk_with_friend",
+      "seed": 92605265,
+      "calibration": 0.01774626924774236,
+      "tracks": {
+        "room": {
+          "gain": 6.918309709189362,
+          "source_lufs": -39.8,
+          "lufs": -23.6,
+          "pcm_sha256": "1d00ce6f2bb4ee4ed585b6bd987f2d7820e2b44e98c595f550b8210eb9d9f992",
+          "mp3_sha256": "1951efe9beabc820db922f6f999595252b2e02bef6992f32a4d12645b734bab0",
+          "samples": 95826,
+          "peak": 0.4275643527507782,
+          "source": "19a791bf260417b74fcf744fb02c94af767e2ed63b73218c08855b61d6726691"
+        },
+        "fit": {
+          "gain": 4.315190768277654,
+          "source_lufs": -35.7,
+          "lufs": -23.5,
+          "pcm_sha256": "06231eaceab4b3ce84c69dc0dca352151c1941a304707af414c5a17adc047b81",
+          "mp3_sha256": "c044a5c6ee7e390bd0f2bb303c03629c3010c26499b909312437067776840124",
+          "samples": 95826,
+          "peak": 0.36023661494255066,
+          "source": "6f88c82e695cb0d34e7c0e85c06496047f1299fcc5107485ed070012ac0344da"
+        },
+        "speech": {
+          "gain": 4.518559443749226,
+          "source_lufs": -36.1,
+          "lufs": -23.5,
+          "pcm_sha256": "a9a6dec0bd8d1e8f88f8eb4403dd73e489cbfb5a2396d7a777b36993760d0b4f",
+          "mp3_sha256": "f05d4ea3a6ab40bf974b6d95cca422bafe72a795f8d4dc628b2612802169b369",
+          "samples": 95826,
+          "peak": 0.367941677570343,
+          "source": "a936f8fd1ce3a62e83355dda8575f6cd71fb679187fb84f2849f964103104f19"
+        },
+        "combined": {
+          "gain": 4.466835921509632,
+          "source_lufs": -36.0,
+          "lufs": -23.5,
+          "pcm_sha256": "c6f22462697a95b625f118a9ada58e2565d3a6bc9e5937070c63d387c3a49157",
+          "mp3_sha256": "64736eaa1f28e1e7768a1d773c9eeceee98706f8580c692f75aabce131b451e9",
+          "samples": 95826,
+          "peak": 0.3627021312713623,
+          "source": "5c47dac7ff210ef6857039ace62d1bac980178ff06bd65cdfdc4c85c38ff648a"
+        }
+      }
+    },
+    "95": {
+      "scene": "scene_0095_talk_with_friend",
+      "seed": 75179349,
+      "calibration": 0.0183794675861567,
+      "tracks": {
+        "room": {
+          "gain": 6.918309709189362,
+          "source_lufs": -39.8,
+          "lufs": -23.4,
+          "pcm_sha256": "bc77513b36deb6f13f55aaaedcc6ba0c57a06b4f760d9d2dd7f2af336a85573f",
+          "mp3_sha256": "87efccde01a0f0616cafbccd71fe361666c8a87cfbf3360a69e5518167a6db84",
+          "samples": 95826,
+          "peak": 0.2929040193557739,
+          "source": "d347762fc193d6ce91ac58ba8ae7d110768615f765fe5c1be8b2bacf4ec40547"
+        },
+        "fit": {
+          "gain": 4.027170343254593,
+          "source_lufs": -35.1,
+          "lufs": -23.4,
+          "pcm_sha256": "b4260ec1cfa2e1974a0dc9c7c7b6e29fe4777b6ba620c714c538954f248decb7",
+          "mp3_sha256": "ca1284d70ef601eb60afcb71892c6ade703819ee608f757830282e6e287e8f2a",
+          "samples": 95826,
+          "peak": 0.25762739777565,
+          "source": "54e2286d0b88b4d5f5b5217ab70988fdfdd388a5f2386840d7720d4538002c0f"
+        },
+        "speech": {
+          "gain": 4.518559443749226,
+          "source_lufs": -36.1,
+          "lufs": -23.4,
+          "pcm_sha256": "c05f41a2b2f168e1e5b37616c2206a506ab93de521f84b6232bc54bb9bdc8325",
+          "mp3_sha256": "52d9ee5b3bc2b4b76a07a313366a422bef570ee30fe215b367a20fcfb6498d5e",
+          "samples": 95826,
+          "peak": 0.2559981346130371,
+          "source": "66dc56c55019208c18a9e0d42ac42222ac1c3dd4b751f334f8b41c706b4ac31f"
+        },
+        "combined": {
+          "gain": 4.466835921509632,
+          "source_lufs": -36.0,
+          "lufs": -23.4,
+          "pcm_sha256": "4e3e85ea6df0ef492d216076d85850091b8fd383c9ee5613726fb996e3247298",
+          "mp3_sha256": "f0ab74ee3a7df800217d688fdc2ba4a59e64312fbd8a3fccc6d1010cf3682291",
+          "samples": 95826,
+          "peak": 0.2554103434085846,
+          "source": "2e9536fc53252d45dfda30ce5042149c7defc66f89419bd94d92541ee8fd0e23"
+        }
+      }
+    }
+  }
+}

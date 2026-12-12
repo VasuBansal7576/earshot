@@ -1,0 +1,102 @@
+:root {--ink:#132834;--muted:#53616a;--paper:#f7f5ee;--mint:#baffde;--line:#c3ccc6;--blue:#1643c8;--light:#e6ece4}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {width:min(94%,1080px);padding:0 10px;margin:auto;color:var(--ink);background:var(--paper);font:18px/1.52 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,.row,footer,.play,.go {display:flex;align-items:center;justify-content:space-between;gap:12px}
+header {padding:21px 0;border-bottom:1px solid var(--line);font-size:15px;min-height:84px}
+.brand {font-size:24px;letter-spacing:-.045em;font-weight:700}
+.brand i {letter-spacing:-.12em;font-size:20px;color:var(--blue);margin-right:5px}
+button,input,summary,label {font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button {border:0;border-radius:32px;padding:15px 26px;font-weight:600;line-height:1.25}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible {outline:3px solid #be4204;outline-offset:4px}
+.card button:focus-visible,.letters input:focus-visible+span {outline:3px solid #ffb08b;outline-offset:3px}
+[tabindex="-1"]:focus {outline:none}
+button:disabled {opacity:.56;cursor:wait}
+button:active:not(:disabled) {transform:translateY(1px)}
+@media(hover:hover) {button:hover {box-shadow:inset 0 0 0 2px currentColor} summary:hover {color:var(--blue)}}
+#end {background:transparent;text-decoration:underline;text-underline-offset:4px;font-size:15px;padding:10px 0}
+main {min-height:68vh}
+h1,h2 {font:normal clamp(62px,8.7vw,114px)/1 Georgia,serif;letter-spacing:-.065em;margin:12px 0 28px}
+h2 {font-size:clamp(44px,6vw,74px);line-height:1.06}
+em,a {color:var(--blue)}
+h3,p,pre {margin:.8em 0}
+.label,#count {font:600 13px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}
+.label {color:var(--blue)}
+.lead {font-size:clamp(23px,2.3vw,31px);line-height:1.25;letter-spacing:-.035em}
+.intro {display:grid;grid-template-columns:1.07fr 1fr;gap:8%;align-items:center;margin:60px 0 38px}
+.fine,aside,footer,.save p {font-size:16px;color:var(--muted)}
+aside {max-width:680px;margin-bottom:32px}
+.card {background:var(--ink);color:var(--paper);border-radius:26px;padding:clamp(22px,3.3vw,42px)}
+.card .label {color:var(--mint)}
+.card p {font-size:16px}
+#practice {color:var(--ink);background:var(--paper);justify-content:center}
+#practice-help,.card .tip {color:#d2e2e4;font-size:15px;margin:12px 0 22px}
+.play,.go {width:100%;border-radius:14px;min-height:57px}
+.go {background:var(--mint);color:var(--ink)}
+.go span {font-size:25px;line-height:1}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+legend {font-weight:650;padding:0 0 10px}
+.letters {display:flex;gap:9px}
+.letters label {position:relative;flex:1;text-align:center}
+.letters input {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+.letters span {display:block;padding:9px;border-radius:11px;border:1px solid #819da9;font-weight:600}
+.letters input:checked+span {background:var(--mint);color:var(--ink);border-color:transparent}
+#trial,#break,#finish {max-width:760px;margin:clamp(32px,8vh,90px) auto 64px}
+#steps {display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0 clamp(30px,6vh,60px)}
+#steps i {height:6px;border-radius:4px;background:#d2d9d3}
+#steps .here {background:var(--blue)}
+#steps .done {background:var(--ink)}
+#question {max-width:740px;min-height:2.22em;font-size:clamp(40px,5.7vw,72px);line-height:1.09;letter-spacing:-.048em}
+#play {background:var(--blue);color:white;font-size:22px;position:relative;isolation:isolate;overflow:hidden;height:83px}
+#bar {width:100%;position:absolute;inset:0;background:#153a9b;transform:scaleX(0);transform-origin:left;z-index:-1}
+#status {font-size:16px;color:var(--muted)}
+#options {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#options button {background:var(--ink);color:white;border-radius:15px;font-size:20px;min-height:74px;text-align:left}
+#options button:last-child {color:var(--ink);background:var(--light)}
+.primary {background:var(--blue);color:white}
+.outline {border:1px solid var(--muted);background:none}
+table {border-collapse:collapse;width:100%;margin-bottom:25px;font-variant-numeric:tabular-nums}
+th,td {padding:12px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child {width:50%;text-align:left}
+caption {text-align:left;margin:12px 0;font-size:16px}
+#interrupted {background:#ffdec8;padding:18px;border-radius:14px}
+#files {display:block;margin:10px 0 24px;max-width:100%;font-size:16px}
+#files::file-selector-button {font:inherit;background:var(--ink);padding:10px 16px;border:0;border-radius:14px;color:white}
+#analysis p {font-size:16px}
+details {border-top:1px solid var(--line);padding:4px 0}
+summary {font-weight:630;padding:14px 0}
+#lines {padding-left:25px}
+#lines li {margin:0 0 17px;padding-left:7px}
+#lines span {display:block;margin-top:4px;color:var(--muted);font-size:16px}
+.save {background:var(--light);padding:24px;border-radius:20px;margin:25px 0}
+.save h3 {margin-top:0}
+dialog {border:0;border-radius:24px;padding:30px;color:var(--ink);background:var(--paper);max-width:min(92vw,480px)}
+dialog::backdrop {background:#0a243abc}
+dialog h2 {font-size:40px}
+dialog button {padding:13px 15px}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+footer {font-size:14px;align-items:baseline;border-top:1px solid var(--line);margin:40px 0 28px}
+footer>details {border-top:0;min-width:0}
+footer>span {flex-shrink:0}
+@media(max-width:800px){
+ body {font-size:17px;width:min(96%,620px)}
+ .intro {grid-template-columns:1fr;gap:14px;margin:32px 0 24px}
+ h1 {font-size:clamp(52px,13.5vw,84px);margin-bottom:16px}
+ header {min-height:64px;padding:14px 0;flex-wrap:wrap}
+ #end {font-size:14px}
+ .brand {font-size:21px}
+ .label,#count {font-size:11px}
+ footer {display:block}
+ #options {grid-template-columns:1fr;gap:8px}
+ #options button,#play {padding:14px 18px;font-size:18px;min-height:57px}
+ #play {height:66px}
+ #trial,#break,#finish {margin:35px 0 50px}
+ #question {min-height:0;margin-bottom:26px}
+ #steps {margin:12px 0 30px}
+ th,td {font-size:15px}
+}
+@media(max-width:480px){
+ header:has(#end:not([hidden])) #count {order:3;flex-basis:100%}
+ dialog {padding:22px}
+ dialog button {font-size:15px;padding:12px}
+}

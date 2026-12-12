@@ -15,9 +15,10 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'bridge'))
 from listening_room import Room
 
-STANDARD=('room','blind','questions','studio','focus','guard','warnings','priority','handoff',
-          'device','front','turn','results','archive','offline','phone')
-GUEST=('live','experience')
+STANDARD=('gallery','room','conversation','blind','questions','studio','carry','focus','guard','warnings','recordings','taps','priority','handoff','words',
+          'device','front','turn','results','compute','archive','presets','offline','phone','loop','session')
+GUEST=('live','experience','monitor','loop_guest','inspect')
+EXTRA=('accessibility','engines','inspect_fixture')
 
 
 async def run(args):
@@ -46,7 +47,7 @@ async def run(args):
             argv=[url,folder]
             if name=='phone':
                 argv.append('--guided')
-            elif name=='turn' and args.guest:
+            elif name in ('turn','carry') and args.guest:
                 argv.append('--guest')
             elif name=='experience':
                 argv=['http://127.0.0.1:7001/',url]
@@ -77,7 +78,7 @@ async def run(args):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--guest',action='store_true',help='Allow live synthetic audio and worker fault checks')
-    parser.add_argument('--only',choices=STANDARD+GUEST,nargs='+')
+    parser.add_argument('--only',choices=STANDARD+GUEST+EXTRA,nargs='+')
     parser.add_argument('--fail-fast',action='store_true')
     args=parser.parse_args()
     guard=nullcontext()

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>One listen · Earshot</title>
+<link rel="icon" href="data:,">
+<style>@@style@@</style>
+</head><body>
+<header>
+  <span class="brand"><i aria-hidden="true">)))</i> Earshot</span>
+  <span id="count">First listen <span aria-hidden="true">/</span> 24 details</span>
+  <button id="end" hidden>End session</button>
+</header>
+<main>
+<noscript>This exercise uses local JavaScript to play the recordings and check answers. Enable JavaScript to begin.</noscript>
+<section id="welcome">
+ <div class="intro">
+  <div>
+   <p class="label">Four rounds · About six minutes</p>
+   <h1 tabindex="-1">One <em>listen.</em></h1>
+   <p class="lead">Can you catch one detail the first time you hear someone speak?</p>
+   <p>Read the question. Listen once. Pick the detail you heard, or say you couldn’t tell. You’ll hear a new reader in every clip.</p>
+   <p class="fine">Each scene includes a simulation of moderate hearing loss. This exercise can’t measure your hearing. Stop whenever you like.</p>
+  </div>
+  <div class="card">
+   <div class="label">Check the volume</div>
+   <p>Start quietly. Find a comfortable level with this unscored sample. Keep the same volume for all four rounds.</p>
+   <button id="practice" class="play">Play a sample</button>
+   <p id="practice-help" role="status">“I’ve been ready to go anywhere for six months.”</p>
+   <fieldset><legend>Choose a form</legend>
+    <div class="letters">
+    <label><input name="form" type="radio" value="A" checked><span>A</span></label>
+    <label><input name="form" type="radio" value="B"><span>B</span></label>
+    <label><input name="form" type="radio" value="C"><span>C</span></label>
+    <label><input name="form" type="radio" value="D"><span>D</span></label>
+    </div>
+   </fieldset>
+   <p class="tip">On your own, any form works. With friends, take one form each. The voices stay the same. The processing changes.</p>
+   <button class="go" id="begin">Start listening <span aria-hidden="true">→</span></button>
+  </div>
+ </div>
+ <aside>All recordings are in this file. No microphone, account or uploading. Your answers stay in this tab unless you choose to save them. Closing or reloading clears your progress.</aside>
+ <details id="analyze"><summary>Combine completed forms on this device</summary>
+   <p>Use one completed form per listener with their agreement. Choose all files together. We show totals only when the same number of A, B, C and D forms are present. Each selection replaces the last.</p>
+   <p class="fine">Interrupted sessions and duplicate files are excluded. Different attempts by the same person can’t be detected. The checksum catches accidental changes and can’t prove who responded.</p>
+   <label for="files">Choose Earshot answer files</label>
+   <input id="files" type="file" accept=".json,application/json" multiple>
+   <div id="analysis" role="status"></div>
+   <button id="clear" class="outline" hidden>Clear results</button>
+ </details>
+</section>
+<section id="trial" hidden>
+ <div class="row label"><span id="round"></span><span id="scene"></span></div>
+ <div id="steps" aria-hidden="true"></div>
+ <h2 id="question" tabindex="-1"></h2>
+ <div id="player">
+  <button class="play" id="play"><span id="bar" aria-hidden="true"></span><span id="verb">Play once</span><span>6 s</span></button>
+  <p id="status" role="status"></p>
+ </div>
+ <fieldset id="choices" hidden><legend>Which did you hear?</legend><div id="options"></div></fieldset>
+</section>
+<section hidden id="break">
+ <span class="label" id="round-count"></span>
+ <h2 tabindex="-1">Take a <em>moment.</em></h2>
+ <p>Leave this tab open. The next six voices will be here when you’re ready.</p>
+ <button id="resume" class="primary">Continue</button>
+</section>
+<section id="finish" hidden>
+ <span class="label" id="complete"></span>
+ <h2 tabindex="-1" id="total"></h2>
+ <p>Each row used six different sentences. Difficulty, guessing and room sounds all affect the counts. These small differences can’t establish a benefit or recommend a setting.</p>
+ <div id="results"></div>
+ <p id="interrupted" hidden></p>
+ <details id="answers">
+   <summary>See the opening lines and your answers</summary>
+   <ol id="lines"></ol>
+ </details>
+ <details>
+   <summary>What changed between recordings?</summary>
+   <p>Room audio is the original stereo mix. The fit adds frequency-dependent gain and compression in QNX. The speech model tries to separate voices from other sounds. Speech in front first uses the difference between the two channels to favor sound straight ahead. A voice from the side can disappear.</p>
+   <p>All four use the same moderate hearing loss simulation and a similar playback level within each scene. The last two include fitting. Each form uses every option once in each kind of room. All four forms together cover every sentence under every option.</p>
+ </details>
+ <div class="save">
+  <h3>Keep a local copy</h3>
+  <p>The file contains the form and version, answer positions, interruption flags, a random code for spotting duplicate files and a checksum. It contains no name or device details. Keep it private.</p>
+  <button id="save" class="primary">Save my answers</button>
+  <p id="receipt" role="status"></p>
+ </div>
+ <button id="forget" class="outline">Clear answers and go back</button>
+</section>
+<dialog id="confirm" aria-labelledby="confirm-title">
+ <h2 id="confirm-title">End this session?</h2>
+ <p>Answers in this tab will be cleared. Downloaded files will stay on your device.</p>
+ <div class="row">
+ <button id="stay" class="outline" autofocus>Keep going</button>
+ <button id="discard" class="primary">End and clear</button>
+ </div>
+</dialog>
+</main>
+<footer>
+ <details id="sources"><summary>Recording credits and licences</summary>
+  <p>Earshot uses QNX 8.0 in QEMU, ONNX Runtime, UW <a href="https://arxiv.org/abs/2603.00395v3">Aurchestra</a>, a directional filter and the <a href="https://github.com/claritychallenge/clarity">Clarity</a> MSBG simulation. All processing happened before playback.</p>
+  <p>Speech and openings from <a href="https://www.openslr.org/12/">LibriSpeech</a> test-clean by Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur, derived from LibriVox and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts were cropped, positioned, mixed, processed, aligned, level matched and encoded as MP3. Transcript excerpts were punctuated for display.</p>
+  <p>Spatial cues use the CIPIC HRTF Database, UC Davis. Backgrounds include synthesized sounds and <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> Freesound recordings. The reader list includes the practice clip.</p>
+  <pre>@@credits@@</pre>
+  <details><summary>Software and dataset notices</summary><pre>@@notices@@</pre></details>
+ </details>
+ <span>Earshot · Listening exercise</span>
+</footer>
+<script id="material" type="application/json">@@payload@@</script>
+<script>@@script@@</script>
+</body></html>
