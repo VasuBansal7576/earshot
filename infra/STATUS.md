@@ -13,6 +13,7 @@ account recovery notes have been retired. No SDK, keys or VM images ship here.
 | a64 | 2222 | 7000 and 7002 | 7001 | Initial toolchain check only |
 
 QEMU forwards to loopback. The interactive and recheck machines have separate disks and port ranges. The appliance ports are exclusive to one experiment at a time.
+The private recheck uses a trusted local HTTP probe. It connects to the forwarded socket on port 17001 and addresses the guest controller at its ordinary loopback authority, `127.0.0.1:7001`. Browser traffic on 17001 remains unsupported. The recheck also sends the offline class separator’s input through its own SSH connection on 12222.
 The development image confines the AI workers. Other roles remain permissive
 for tracing and debugging. Keep the machine and its local accounts trusted.
 

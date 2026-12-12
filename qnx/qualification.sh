@@ -18,6 +18,7 @@ finish(){
 }
 trap finish EXIT
 make setup
+"$py" qnx/dev_ports.py ready
 "$py" tests/package_inputs.py
 make contract
 make detector-time

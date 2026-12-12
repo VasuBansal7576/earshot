@@ -157,8 +157,11 @@ def main():
     def read_stats():
         while not done.is_set():
             try:
-                with urllib.request.urlopen(f'http://{args.host}:{args.port+1}/stats', timeout=1) as r:
-                    stats.update(json.load(r))
+                if args.host in ('127.0.0.1', 'localhost') and args.port == DEV.audio:
+                    stats.update(DEV.read_stats(timeout=1))
+                else:
+                    with urllib.request.urlopen(f'http://{args.host}:{args.port+1}/stats', timeout=1) as r:
+                        stats.update(json.load(r))
             except Exception as e:
                 stats['http_error'] = str(e)
             done.wait(1)

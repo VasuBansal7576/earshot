@@ -39,6 +39,11 @@ MEMBERS = {
 # These sources are used to interpret the recorded data in a new temporary directory.
 # Never execute scripts from the measurements ZIP. Keep all adjudication code at release files.
 REPLAY = {
+    "bridge/earshot_world.py",
+    "bridge/studio.py",
+    "qnx/acceptance.py",
+    "qnx/dev_ports.py",
+    "qnx/stop_appliance.py",
     "tests/gate.py",
     "tests/evidence.py",
     "tests/detector_identity.py",

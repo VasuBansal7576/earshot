@@ -18,8 +18,8 @@ audit:
 setup:
 	bash qnx/prepare.sh
 	@$(MAKE) build
-	@url=$$($(PY) qnx/dev_ports.py stats) || exit 1; \
-	if ! curl -fsS --max-time 2 "$$url" >/dev/null; then $(MAKE) deploy; else echo 'Existing guest services preserved. Run make deploy to replace them.'; fi
+	@if $(PY) qnx/dev_ports.py ready; then echo 'Existing guest services preserved. Run make deploy to replace them.'; \
+	elif [ "$$?" = 3 ]; then $(MAKE) deploy; else exit 1; fi
 build:
 	python3 models/qnx_ort/generate_shapes.py
 	bash models/qnx_ort/build_qnx.sh

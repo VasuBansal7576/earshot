@@ -92,7 +92,28 @@ def downloads(folder):
     print("PASS independent pinned download copy, mismatches, redirects and exclusions")
 
 
+def stats_requests():
+    for ports, port in ((dev_ports.INTERACTIVE, 7001), (dev_ports.RECHECK, 17001)):
+        with patch.object(dev_ports.http.client, "HTTPConnection") as connect:
+            conn = connect.return_value
+            reply = conn.getresponse.return_value.__enter__.return_value
+            reply.status = 200
+            reply.read.return_value = b'{"t":"stats","streaming":0}'
+            assert ports.read_stats()["streaming"] == 0
+            connect.assert_called_once_with("127.0.0.1", port, timeout=2)
+            conn.request.assert_called_once_with("GET", "/stats", headers={"Host": "127.0.0.1:7001"})
+            conn.close.assert_called_once()
+            reply.read.return_value = b'{"t":"stats"}'
+            reject(ValueError, ports.read_stats)
+            for status in (302, 403, 503):
+                reply.status = status
+                reject(RuntimeError, ports.read_stats)
+            assert connect.call_count == conn.close.call_count == 5
+    print("PASS forwarded stats with guest authority, separate sockets and malformed response handling")
+
+
 def checks():
+    stats_requests()
     with tempfile.TemporaryDirectory() as folder:
         downloads(folder)
         teardown(folder)
@@ -105,8 +126,11 @@ def checks():
             reject(RuntimeError, lambda: dev_ports.select(ROOT))
             assert dev_ports.RECHECK.network().endswith("127.0.0.1:17010-:7010")
             script = (
-                "import acceptance as a, dev_ports as d, stop_appliance as f; "
+                "import sys, acceptance as a, dev_ports as d, stop_appliance as f; "
+                "sys.path.insert(0, '../bridge'); import studio; "
                 "assert a.SSH[2] == f.recheck().port == '12222'; "
+                "assert studio.SSH[studio.SSH.index('-p')+1] == '12222'; "
+                "assert 'HostKeyAlias=[127.0.0.1]:2222' in studio.SSH; "
                 "assert d.DEV.stats=='http://127.0.0.1:17001/stats'; "
                 "assert f.APPLIANCE.port=='2233'; "
                 "assert 'HostKeyAlias=[127.0.0.1]:2222' in a.SSH"

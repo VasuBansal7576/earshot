@@ -12,12 +12,17 @@ import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "qnx"))
+from dev_ports import DEV
+
 KEY = ROOT / "infra/state/ssh"
 SSH = [
     "ssh",
     "-T",
     "-p",
-    "2222",
+    str(DEV.ssh),
+    "-o",
+    "HostKeyAlias=[127.0.0.1]:2222",
     "-i",
     str(KEY / "guest"),
     "-o",
