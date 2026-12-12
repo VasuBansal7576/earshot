@@ -65,6 +65,17 @@ async def checks(guest):
                     assert 'data-local="1"' in await response.text()
         for path in ("/.env", "/docs/evidence/", "/listen/", "/infra/state", "/qnx/src/ai.c"):
             assert (await client.get(path)).status == 404
+        assert (await client.get("/model/small")).status == 403
+        outside = {"X-Earshot-Model":"1"}
+        for path in ("/model/big5", "/model/weights", "/model/small/last.pt"):
+            assert (await client.get(path, headers=outside)).status == 404
+        for name in ("small", "big"):
+            file = ROOT / "models/downloads" / name / "checkpoints/last.pt"
+            async with client.get("/model/"+name, headers=outside) as r:
+                if file.is_file():
+                    assert r.status == 200 and await r.read() == file.read_bytes()
+                else:
+                    assert r.status == 404
         for path in ("/focus", "/process", "/studio", "/delay"):
             assert (await client.post(path, data=b"short")).status == 403
             assert (await client.post(path, data=b"short", headers=headers)).status == 400

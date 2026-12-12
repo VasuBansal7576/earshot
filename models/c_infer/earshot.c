@@ -2,10 +2,12 @@
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
-#include <stdio.h>
+
 #if defined(__aarch64__) && !defined(EAR_NO_NEON)
 #include <arm_neon.h>
 #define EAR_NEON 1
+#elif defined(__wasm_simd128__)
+#include <wasm_simd128.h>
 #endif
 enum {F=129,H=64,LMAX=6,CMAX=32};
 typedef struct {const float *wi,*wh,*bi,*bh;} Rnn;
@@ -34,12 +36,21 @@ static const float *find(const EarModel*m,const char*n){
   if(!strncmp((const char*)r,n,112)){uint64_t o=u64(r+136),c=u64(r+144);if(o>m->nf || c>m->nf-o || c!=expected_count(m,n))return NULL;return (const float*)(m->blob+m->payload)+o;}}
  return NULL;
 }
-static const float *get(EarModel*m,const char*pre,const char*suffix){char n[112];snprintf(n,sizeof(n),"%s%s",pre,suffix);return find(m,n);}
-static int rnn_init(EarModel*m,Rnn*r,const char*pre,const char*rev){char s[64];
- snprintf(s,sizeof(s),".weight_ih_l0%s.T",rev);r->wi=get(m,pre,s);
- snprintf(s,sizeof(s),".weight_hh_l0%s.T",rev);r->wh=get(m,pre,s);
- snprintf(s,sizeof(s),".bias_ih_l0%s",rev);r->bi=get(m,pre,s);
- snprintf(s,sizeof(s),".bias_hh_l0%s",rev);r->bh=get(m,pre,s);
+/* Tensor names have fixed suffixes and six single-digit layer indices.
+ * Keep initialization available in a freestanding WASM worker without stdio. */
+static const float *get(EarModel *m,const char *prefix,const char *suffix) {
+ char key[112];
+ size_t n=strlen(prefix), k=strlen(suffix);
+ if(n+k>=sizeof(key))return NULL;
+ memcpy(key,prefix,n);
+ memcpy(key+n,suffix,k+1);
+ return find(m,key);
+}
+static int rnn_init(EarModel*m,Rnn*r,const char*pre,int rev){
+ r->wi=get(m,pre,rev?".weight_ih_l0_reverse.T":".weight_ih_l0.T");
+ r->wh=get(m,pre,rev?".weight_hh_l0_reverse.T":".weight_hh_l0.T");
+ r->bi=get(m,pre,rev?".bias_ih_l0_reverse":".bias_ih_l0");
+ r->bh=get(m,pre,rev?".bias_hh_l0_reverse":".bias_hh_l0");
  return r->wi&&r->wh&&r->bi&&r->bh;
 }
 size_t ear_model_bytes(void){return sizeof(EarModel);}
@@ -53,13 +64,17 @@ int ear_init(void*mem,size_t n,const void*blob,size_t bytes){
  for(uint32_t j=0;j<m->nt;j++){const unsigned char*r=p+64+160*j;uint32_t rank=u32(r+112);uint64_t cnt=1;if(!memchr(r,0,112)||rank>5)return -4;for(uint32_t i=0;i<rank;i++){uint32_t d=u32(r+116+4*i);if(!d||d>m->nf/cnt)return -4;cnt*=d;}if(cnt!=u64(r+144)||u64(r+136)>m->nf||cnt>m->nf-u64(r+136))return -4;}
 #define LOAD(field,name) do{m->field=find(m,name);if(!m->field)return -5;}while(0)
  LOAD(conv,"tfgridnet.conv.weight");LOAD(convb,"tfgridnet.conv.bias");LOAD(lnw,"tfgridnet.ln.weight");LOAD(lnb,"tfgridnet.ln.bias");LOAD(deconv,"tfgridnet.deconv.weight");LOAD(deconvb,"tfgridnet.deconv.bias");LOAD(dr,"dft_r");LOAD(di,"dft_i");LOAD(ir,"idft_r");LOAD(ii,"idft_i");LOAD(win,"window");
- for(int j=0;j<m->l;j++){Block*b=&m->blocks[j];char pre[80];snprintf(pre,sizeof(pre),"tfgridnet.blocks.%d",j);
+ for(int j=0;j<m->l;j++){Block*b=&m->blocks[j];char pre[]="tfgridnet.blocks.0";
+ pre[sizeof(pre)-2]=(char)('0'+j);
 #define BLOAD(field,suffix) do{b->field=get(m,pre,suffix);if(!b->field)return -6;}while(0)
  BLOAD(nw,".intra_norm.weight");BLOAD(nb,".intra_norm.bias");BLOAD(iw,".intra_linear.weight.T");BLOAD(ib,".intra_linear.bias");BLOAD(lnw,".inter_norm.weight");BLOAD(lnb,".inter_norm.bias");BLOAD(ilw,".inter_linear.weight.T");BLOAD(ilb,".inter_linear.bias");
  if(m->k>1){BLOAD(cw,".freq_compress.weight");BLOAD(cb,".freq_compress.bias");BLOAD(dw,".freq_decompress.weight");BLOAD(db,".freq_decompress.bias");}
- char rpre[96];snprintf(rpre,sizeof(rpre),"%s.intra_seq2seq",pre);if(!rnn_init(m,&b->fw,rpre,"")||!rnn_init(m,&b->bw,rpre,"_reverse"))return -7;
- snprintf(rpre,sizeof(rpre),"%s.inter_rnn",pre);if(!rnn_init(m,&b->inter,rpre,""))return -7;
- if(j){snprintf(pre,sizeof(pre),"tfgridnet.film_layers.film_layer_%d",j);const float*aw=get(m,pre,".a.weight"),*ab=get(m,pre,".a.bias"),*bw=get(m,pre,".b.weight"),*bb=get(m,pre,".b.bias");if(!aw||!ab||!bw||!bb)return -8;for(int c=0;c<m->c;c++){b->a[c]=aw[c*20+17]+ab[c];b->b[c]=bw[c*20+17]+bb[c];}}
+ char intra[]="tfgridnet.blocks.0.intra_seq2seq",inter[]="tfgridnet.blocks.0.inter_rnn";
+ intra[sizeof(pre)-2]=inter[sizeof(pre)-2]=pre[sizeof(pre)-2];
+ if(!rnn_init(m,&b->fw,intra,0)||!rnn_init(m,&b->bw,intra,1)||!rnn_init(m,&b->inter,inter,0))return -7;
+ if(j){char film[]="tfgridnet.film_layers.film_layer_0";
+ film[sizeof(film)-2]=(char)('0'+j);
+ const float*aw=get(m,film,".a.weight"),*ab=get(m,film,".a.bias"),*bw=get(m,film,".b.weight"),*bb=get(m,film,".b.bias");if(!aw||!ab||!bw||!bb)return -8;for(int c=0;c<m->c;c++){b->a[c]=aw[c*20+17]+ab[c];b->b[c]=bw[c*20+17]+bb[c];}}
  }
  return 0;
 }
@@ -73,15 +88,65 @@ static void mv(float*y,const float*x,const float*w,const float*b,int ni,int no){
  for(;o+16<=no;o+=16){float32x4_t a=vld1q_f32(b+o),d=vld1q_f32(b+o+4),e=vld1q_f32(b+o+8),f=vld1q_f32(b+o+12);
   for(int i=0;i<ni;i++){const float*p=w+i*no+o;float v=x[i];a=vmlaq_n_f32(a,vld1q_f32(p),v);d=vmlaq_n_f32(d,vld1q_f32(p+4),v);e=vmlaq_n_f32(e,vld1q_f32(p+8),v);f=vmlaq_n_f32(f,vld1q_f32(p+12),v);}
   vst1q_f32(y+o,a);vst1q_f32(y+o+4,d);vst1q_f32(y+o+8,e);vst1q_f32(y+o+12,f);}
+#elif defined(__wasm_simd128__)
+ for(;o+16<=no;o+=16){
+  v128_t a=wasm_v128_load(b+o),d=wasm_v128_load(b+o+4);
+  v128_t e=wasm_v128_load(b+o+8),f=wasm_v128_load(b+o+12);
+  for(int i=0;i<ni;i++){
+   const float*p=w+i*no+o;
+   v128_t v=wasm_f32x4_splat(x[i]);
+   a=wasm_f32x4_add(a,wasm_f32x4_mul(v,wasm_v128_load(p)));
+   d=wasm_f32x4_add(d,wasm_f32x4_mul(v,wasm_v128_load(p+4)));
+   e=wasm_f32x4_add(e,wasm_f32x4_mul(v,wasm_v128_load(p+8)));
+   f=wasm_f32x4_add(f,wasm_f32x4_mul(v,wasm_v128_load(p+12)));
+  }
+  wasm_v128_store(y+o,a); wasm_v128_store(y+o+4,d);
+  wasm_v128_store(y+o+8,e); wasm_v128_store(y+o+12,f);
+ }
 #endif
  for(;o<no;o++){float v=b[o];for(int i=0;i<ni;i++)v+=x[i]*w[i*no+o];y[o]=v;}
 }
 static void ln(float*y,const float*x,const float*w,const float*b,int n){
  float mean=0,var=0;for(int i=0;i<n;i++)mean+=x[i];mean/=n;for(int i=0;i<n;i++){float d=x[i]-mean;var+=d*d;}float inv=1.f/sqrtf(var/n+1e-5f);for(int i=0;i<n;i++)y[i]=(x[i]-mean)*inv*w[i]+b[i];
 }
+#if defined(__wasm_simd128__) && !defined(EAR_SCALAR_ACTIVATIONS)
+#include "wasm_cells.h"
+#endif
+#ifdef EARSHOT_WASM_CELLS_H
+// The temporal LSTMs have independent state for each frequency bin. Reuse
+// each matrix load across four of them without changing the sum order.
+static void mv_four(float*y,const float*x,const float*w,const float*b,int ni,int no){
+ for(int o=0;o<no;o+=16) {
+  v128_t accum[4][4];
+  for(int k=0;k<4;k++)
+   for(int col=0;col<4;col++)accum[k][col]=wasm_v128_load(b+o+4*col);
+  for(int i=0;i<ni;i++) {
+   v128_t weight[4];
+   for(int col=0;col<4;col++)weight[col]=wasm_v128_load(w+i*no+o+4*col);
+   for(int k=0;k<4;k++) {
+    v128_t v=wasm_f32x4_splat(x[k*ni+i]);
+    for(int col=0;col<4;col++)
+     accum[k][col]=wasm_f32x4_add(accum[k][col],wasm_f32x4_mul(v,weight[col]));
+   }
+  }
+  for(int k=0;k<4;k++)
+   for(int col=0;col<4;col++)wasm_v128_store(y+k*no+o+4*col,accum[k][col]);
+ }
+}
+static void four_cells(const Rnn*r,const float*x,float*h,float*c,int channels) {
+ float a[4][4*H],b[4][4*H];
+ mv_four(&a[0][0],x,r->wi,r->bi,channels,4*H);
+ mv_four(&b[0][0],h,r->wh,r->bh,H,4*H);
+ for(int i=0;i<4;i++)update_cell(a[i],b[i],h+i*H,c+i*H);
+}
+#endif
 static void cell(const Rnn*r,const float*x,float*h,float*c,int ni){
  float a[4*H],b[4*H];mv(a,x,r->wi,r->bi,ni,4*H);mv(b,h,r->wh,r->bh,H,4*H);
+#ifdef EARSHOT_WASM_CELLS_H
+ update_cell(a,b,h,c);
+#else
  for(int i=0;i<H;i++){float ig=1.f/(1.f+expf(-(a[i]+b[i]))),fg=1.f/(1.f+expf(-(a[H+i]+b[H+i]))),g=tanhf(a[2*H+i]+b[2*H+i]),og=1.f/(1.f+expf(-(a[3*H+i]+b[3*H+i])));c[i]=fg*c[i]+ig*g;h[i]=og*tanhf(c[i]);}
+#endif
 }
 int ear_step(const EarModel*m,const float in[192],const float*si,float out[96],float*so,void*workspace){
  if(!m||!in||!si||!out||!so||!workspace)return -1;
@@ -106,7 +171,14 @@ int ear_step(const EarModel*m,const float in[192],const float*si,float out[96],f
   else for(int i=0;i<F*C;i++)w->x[i]+=w->proj[i];
   for(int f=0;f<F;f++)ln(w->norm+f*C,w->x+f*C,b->lnw,b->lnb,C);
   float*cs=states+j*2*F*H,*hs=cs+F*H;
-  for(int f=0;f<F;f++){cell(&b->inter,w->norm+f*C,hs+f*H,cs+f*H,C);mv(w->tmp+f*C,hs+f*H,b->ilw,b->ilb,H,C);}
+  int f=0;
+#ifdef EARSHOT_WASM_CELLS_H
+  for(;f+4<=F;f+=4) {
+   four_cells(&b->inter,w->norm+f*C,hs+f*H,cs+f*H,C);
+   mv_four(w->tmp+f*C,hs+f*H,b->ilw,b->ilb,H,C);
+  }
+#endif
+  for(;f<F;f++){cell(&b->inter,w->norm+f*C,hs+f*H,cs+f*H,C);mv(w->tmp+f*C,hs+f*H,b->ilw,b->ilb,H,C);}
   for(int i=0;i<F*C;i++)w->x[i]+=w->tmp[i];
  }
  /* ConvTranspose2d: time input index t contributes kernel time 2-t. */

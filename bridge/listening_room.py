@@ -88,6 +88,16 @@ class Room:
     async def control(self, request):
         return await live.controller(request, self.client)
 
+    async def model(self, request):
+        # Only the two public checkpoints are available, never arbitrary paths.
+        if request.headers.get("X-Earshot-Model") != "1":
+            raise web.HTTPForbidden()
+        name = request.match_info["name"]
+        file = ROOT / "models/downloads" / name / "checkpoints/last.pt"
+        if not file.is_file() or file.resolve() != file:
+            raise web.HTTPNotFound()
+        return web.FileResponse(file, headers={"Cross-Origin-Resource-Policy": "same-origin"})
+
     async def stream(self, request):
         name = request.query.get("source")
         if name not in live.SOURCES:
@@ -168,6 +178,7 @@ class Room:
         app.router.add_get("/control", self.control, allow_head=False)
         app.router.add_get("/listen", self.stream, allow_head=False)
         app.router.add_get("/status", self.status)
+        app.router.add_get("/model/{name:small|big}", self.model)
         for route in ("/process", "/studio", "/focus", "/delay"):
             app.router.add_post(route, self.post)
         app.router.add_get("/{path:.*}", static)

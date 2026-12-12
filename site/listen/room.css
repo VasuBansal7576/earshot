@@ -39,3 +39,6 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}.split,.hero,.two{dis
 .rail:before,.rail:after{position:absolute;content:'';width:10px;height:10px;border:2px solid var(--tone);border-radius:50%;top:50%;transform:translate(-50%,-50%);left:var(--a);background:var(--paper);z-index:1}
 .rail:after{left:var(--b);background:var(--tone)}
 @media(max-width:640px){#paired button{grid-template-columns:1fr auto;gap:12px;padding:16px 6px 19px}.rail{grid-area:2/1/3/-1}.profile-switch button{font-size:13px;padding:10px}}
+
+.try-file{font-weight:630;color:var(--blue)}
+@media(max-width:840px){.under a{display:inline-block;padding-top:7px}}

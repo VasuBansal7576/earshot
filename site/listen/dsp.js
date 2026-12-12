@@ -64,16 +64,19 @@ globalThis.EarshotDSP = (() => {
     return room;
   }
 
-  function render(w, room, {horn=false, mix=null, profile=0, roomDB=-60}={}) {
+  function render(w, room, {horn=false, mix=null, profile=0, roomDB=-60, estimate=null, speechDB=0}={}) {
     if (!(room instanceof Float32Array) || !room.length || room.length % samples ||
         room.length > rate*2*30 || !room.every(Number.isFinite)) throw Error('Incomplete audio.');
     const blocks = room.length / samples, out = new Float32Array(room.length);
     const classes = new Uint8Array(blocks), reduction = new Float32Array(blocks);
+    if (estimate && (mix || estimate.length!==room.length/2 || !estimate.every(Number.isFinite) ||
+        ![roomDB,speechDB].every(db=>Number.isFinite(db) && db>=-60 && db<=12))) throw Error('Invalid speech mix.');
     if (mix && (mix.tracks.length!==20 || mix.levels.length!==21 ||
         !mix.tracks.every(stem=>stem.length===room.length/2 && stem.every(Number.isFinite)) ||
         !mix.levels.every(db=>Number.isFinite(db) && db>=-60 && db<=12))) throw Error('Incomplete tracks.');
     const speech = 17, other = 20;
-    w.reset_engine(profile,mix ? mix.levels[speech]:roomDB,mix ? mix.levels[other]:roomDB,+horn);
+    w.reset_engine(profile,mix ? mix.levels[speech] : estimate ? speechDB : roomDB,
+                   mix ? mix.levels[other] : roomDB,+horn);
     const ptr = (method,n) => new Float32Array(w.memory.buffer, w[method](), n);
     const input=ptr('input_ptr',samples), result=ptr('output_ptr',samples);
     const voice=ptr('speech_ptr',frame), extra=ptr('extra_ptr',frame);
@@ -82,7 +85,12 @@ globalThis.EarshotDSP = (() => {
     for(let b=0;b<blocks;b++) {
       const offset = b*samples;
       input.set(room.subarray(offset,offset+samples));
-      if (mix) {
+      if (estimate) {
+        for(let j=0;j<frame;j++){
+          const i = b*frame + j - 64;
+          voice[j] = i>=0 ? estimate[i] : 0;
+        }
+      } else if (mix) {
         // Stored estimates have already been aligned to their input frames.
         // The guest mixer consumes them 64 samples later, alongside delayed stereo.
         for(let j=0;j<frame;j++) {
