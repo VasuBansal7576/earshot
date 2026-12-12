@@ -556,11 +556,9 @@
     border-radius: 12px;
     padding: 10px 8px;
     text-align: center;
-    opacity: 0.55;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
   .ladder-step.active {
-    opacity: 1;
     border-color: var(--teal);
     background: var(--teal-dim);
   }
@@ -580,7 +578,7 @@
   }
   .ladder-desc {
     font-size: 11px;
-    color: var(--muted);
+    color: #aebbce;
     margin-top: 2px;
   }
 
@@ -1070,7 +1068,7 @@
       </div>
       <div class="card extra">
         <label><input type="checkbox" id="horn"> Experimental car horn override</label>
-        <p>Can mistake music for a horn. Keep awareness of your surroundings. No alarm is guaranteed.</p>
+        <p>The horn rule identified none of 31 horn recordings. It labelled two kitchen sounds as horns. A passing ambulance stayed muted. Never rely on Earshot for warnings.</p>
       </div>
     </section>
 

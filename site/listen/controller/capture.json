@@ -1,0 +1,665 @@
+{
+  "record_sha256": "4f7a23d687f78e09d902a6578151e1438a8b569644eef76d85f3ee033fb8685b",
+  "app": {
+    "guest": "QNX 8.0.0 QEMU_virt",
+    "count": 123,
+    "app": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+    "controller": "29d48538b684c39a145733b2333ffdc224f9e1f85462c1a439f3f0ea80758b8f"
+  },
+  "session": 1022,
+  "counters": {
+    "source_blocks": 1103041,
+    "blocks": 1103054,
+    "action_serial": 13
+  },
+  "restart": {
+    "main": 26406933,
+    "replacement": 161742869,
+    "backup": 163807266,
+    "serial": 14,
+    "request_ns": 71670405831000
+  },
+  "hashes": {
+    "in.wav": "deac01db13f44d9afaf090ea3005bfcb2c196320f9c0eb2d0bb3f20636264176",
+    "out.wav": "86abfa8949302dab87864f736d5281b132606522de542a6cda0c7ed471118fa1",
+    "phone/take.json": "a6721e791e46ac024bcdc9406b709011d60a579f39f981e422e9ced83fde3842",
+    "shell.json": "2f192c5fc8c8b113489d12db1967a68ec84de2860cd309a2aa7a203d4b3c0d0c",
+    "summary.json": "d36c8b0f9a4dca7d6cef66adaba3941551958af3c25c8e9f8e3a48359face861",
+    "trace.jsonl": "de05d80f18358c1316e858ea3978bd9e5de3aa786a28e68ad2a15f32475d898b",
+    "timing.csv": "8a021a9e0e006631bfc04717fb69dcbbcfce39006a8cbe28effd9eb720fa9b0f",
+    "build.json": "93aba94c7c0f858ad5d38eac07956cb3189b84202e77be839862a887c4cd9242"
+  },
+  "held": 0,
+  "origin": "2026-12-12T14:00:25.897Z",
+  "steps": [
+    {
+      "tap": 2.783605875,
+      "x": 308.3359375,
+      "y": 437.140625,
+      "width": 105.328125,
+      "height": 36,
+      "selector": "[data-quick=\"voice\"][data-val=\"6\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1103699,
+        "blocks": 1103711,
+        "preset": "raw",
+        "profile": "normal",
+        "g_voice_db": 0,
+        "g_rest_db": 0,
+        "tracks": 0,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "accepted": 2.9149607079999997,
+      "expected": {
+        "g_voice_db": 6
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1103722,
+        "blocks": 1103734,
+        "preset": "custom",
+        "profile": "normal",
+        "g_voice_db": 6,
+        "g_rest_db": 0,
+        "tracks": 0,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 2.9187093749999993,
+      "prior": {
+        "name": "00033.png",
+        "t": 2.7025872494999996,
+        "open": 2.663595583,
+        "close": 2.7415789159999995,
+        "sha256": "565731bd5e725d526ea914b9ccf51ab4d5da83d4c9f9e63cf5cf30e3a0c099a4",
+        "file": "step-01-prior.png"
+      },
+      "settled": {
+        "name": "00042.png",
+        "t": 3.440741583,
+        "open": 3.4076211659999998,
+        "close": 3.473862,
+        "sha256": "509bc503efe8f330ef9c3fd9403f3ce4c61e4381ae35f62c74dc06f90eaa7bca",
+        "file": "step-01-settled.png"
+      }
+    },
+    {
+      "tap": 5.268399041,
+      "x": 195,
+      "y": 644.71875,
+      "width": 105.34375,
+      "height": 36,
+      "selector": "[data-quick=\"rest\"][data-val=\"-20\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1104111,
+        "blocks": 1104123,
+        "preset": "custom",
+        "profile": "normal",
+        "g_voice_db": 6,
+        "g_rest_db": 0,
+        "tracks": 0,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "accepted": 5.334111791000001,
+      "expected": {
+        "g_rest_db": -20
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1104123,
+        "blocks": 1104134,
+        "preset": "custom",
+        "profile": "normal",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 0,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 5.336908666,
+      "prior": {
+        "name": "00064.png",
+        "t": 5.194681937,
+        "open": 5.143623708,
+        "close": 5.245740166000001,
+        "sha256": "ceea1b9221285ce4424f31edcc6f8269cf191ee188660d9c3c2e4b53c9894622",
+        "file": "step-02-prior.png"
+      },
+      "settled": {
+        "name": "00072.png",
+        "t": 5.851247812,
+        "open": 5.801951833,
+        "close": 5.9005437910000005,
+        "sha256": "5d6a7c7d3ac1b16f76b65ae47049c7ef5ecd0129d23522abd6ad5a059696e5ab",
+        "file": "step-02-settled.png"
+      }
+    },
+    {
+      "tap": 7.36474825,
+      "x": 194.9921875,
+      "y": 240.5625,
+      "width": 116.671875,
+      "height": 44,
+      "selector": "[data-preset=\"nature\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1104460,
+        "blocks": 1104472,
+        "preset": "custom",
+        "profile": "normal",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 0,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "accepted": 7.452093083,
+      "expected": {
+        "preset": "nature"
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1104482,
+        "blocks": 1104493,
+        "preset": "nature",
+        "profile": "normal",
+        "g_voice_db": -6,
+        "g_rest_db": -10,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 7.4920582079999996,
+      "prior": {
+        "name": "00090.png",
+        "t": 7.2872261035,
+        "open": 7.253500290999999,
+        "close": 7.320951916000001,
+        "sha256": "595534ecf79888c6c2077cf4e72423114eb155286145ae9818b161f95aa2f797",
+        "file": "step-03-prior.png"
+      },
+      "settled": {
+        "name": "00099.png",
+        "t": 8.0247017915,
+        "open": 7.982604333,
+        "close": 8.06679925,
+        "sha256": "34f07e071a75e85a8116b7747ee0fe8c3c0226e54f40f64f6e8007eb13ae6fea",
+        "file": "step-03-settled.png"
+      }
+    },
+    {
+      "tap": 9.668250875,
+      "x": 72.328125,
+      "y": 190.5625,
+      "width": 116.65625,
+      "height": 44,
+      "selector": "[data-preset=\"cafe\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1104843,
+        "blocks": 1104855,
+        "preset": "nature",
+        "profile": "normal",
+        "g_voice_db": -6,
+        "g_rest_db": -10,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "accepted": 9.744247125,
+      "expected": {
+        "preset": "cafe"
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1104856,
+        "blocks": 1104868,
+        "preset": "cafe",
+        "profile": "normal",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 9.746875333,
+      "prior": {
+        "name": "00119.png",
+        "t": 9.606064707999998,
+        "open": 9.574414458,
+        "close": 9.637714957999998,
+        "sha256": "1c81e91e7708c7351c01a385aa61005466cf94f96494631fecafba774ac4ef8c",
+        "file": "step-04-prior.png"
+      },
+      "settled": {
+        "name": "00127.png",
+        "t": 10.253654624499998,
+        "open": 10.214782332999999,
+        "close": 10.292526915999998,
+        "sha256": "2c52f2eddece54a1668124f6cb5e6462cd6483d984cea08678316a11615f7fd9",
+        "file": "step-04-settled.png"
+      }
+    },
+    {
+      "tap": 12.699738291,
+      "x": 347.796875,
+      "y": 812,
+      "width": 72.40625,
+      "height": 52,
+      "selector": "[data-tab=\"fit\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1105349,
+        "blocks": 1105360,
+        "preset": "cafe",
+        "profile": "normal",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1105366,
+        "blocks": 1105378,
+        "preset": "cafe",
+        "profile": "normal",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 12.802342583,
+      "prior": {
+        "name": "00156.png",
+        "t": 12.650942103999999,
+        "open": 12.609345207999999,
+        "close": 12.692538999999998,
+        "sha256": "2d6826c8f369ae1777a2f7cf35a1565ecb3832016fa58009081a362ee19a1cd8",
+        "file": "step-05-prior.png"
+      },
+      "settled": {
+        "name": "00164.png",
+        "t": 13.333071707999999,
+        "open": 13.290237999999999,
+        "close": 13.375905416,
+        "sha256": "c065650ba5eb63fb5dfc362465cc7e772896307a18fc27e6889025722f2997d6",
+        "file": "step-05-settled.png"
+      }
+    },
+    {
+      "tap": 13.84332625,
+      "x": 149,
+      "y": 190.5625,
+      "width": 86,
+      "height": 44,
+      "selector": "[data-profile=\"mild\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1105536,
+        "blocks": 1105548,
+        "preset": "cafe",
+        "profile": "normal",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "accepted": 13.92815675,
+      "expected": {
+        "profile": "mild"
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1105551,
+        "blocks": 1105563,
+        "preset": "cafe",
+        "profile": "mild",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 13.931039583,
+      "prior": {
+        "name": "00170.png",
+        "t": 13.8050268955,
+        "open": 13.772455124999999,
+        "close": 13.837598666,
+        "sha256": "6d2a31c436acaa0e538ad47730ddc8ee08067b7b69a4cff95ca49bd0ce294108",
+        "file": "step-06-prior.png"
+      },
+      "settled": {
+        "name": "00178.png",
+        "t": 14.465841687,
+        "open": 14.426560416,
+        "close": 14.505122958,
+        "sha256": "967b732a3eb82891347ffe739a9e5b6cb07f1a24fa90aa1f031ae47ee6f6e35e",
+        "file": "step-06-settled.png"
+      }
+    },
+    {
+      "tap": 15.209309915999999,
+      "x": 333,
+      "y": 190.5625,
+      "width": 86,
+      "height": 44,
+      "selector": "[data-profile=\"sloping\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1105764,
+        "blocks": 1105776,
+        "preset": "cafe",
+        "profile": "mild",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "accepted": 15.287319208,
+      "expected": {
+        "profile": "sloping"
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1105778,
+        "blocks": 1105789,
+        "preset": "cafe",
+        "profile": "sloping",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 15.289545540999999,
+      "prior": {
+        "name": "00187.png",
+        "t": 15.171580333,
+        "open": 15.139193375,
+        "close": 15.203967291,
+        "sha256": "deb4383bb73afa91bdf22b4fc406686f628ff289e3319be7bdcd3bc2a9ca453e",
+        "file": "step-07-prior.png"
+      },
+      "settled": {
+        "name": "00195.png",
+        "t": 15.801444,
+        "open": 15.767378875,
+        "close": 15.835509124999998,
+        "sha256": "25cf57c841adb40214d45e228daebd16499451d318e15dd2a213d54f2bf19d60",
+        "file": "step-07-settled.png"
+      }
+    },
+    {
+      "tap": 16.875839625,
+      "x": 241,
+      "y": 190.5625,
+      "width": 86,
+      "height": 44,
+      "selector": "[data-profile=\"moderate\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1106042,
+        "blocks": 1106054,
+        "preset": "cafe",
+        "profile": "sloping",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "accepted": 16.956454583000003,
+      "expected": {
+        "profile": "moderate"
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1106056,
+        "blocks": 1106068,
+        "preset": "cafe",
+        "profile": "moderate",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 16.96310975,
+      "prior": {
+        "name": "00208.png",
+        "t": 16.832346562,
+        "open": 16.796758708000002,
+        "close": 16.867934416,
+        "sha256": "3a7ba7fa376b443591e8c4c9f1498b9563da13e4e576a7bc66865a77c5aef935",
+        "file": "step-08-prior.png"
+      },
+      "settled": {
+        "name": "00216.png",
+        "t": 17.453246812000003,
+        "open": 17.421817166,
+        "close": 17.484676458000003,
+        "sha256": "cab6a13abe058569d1cb7415595b48180be8c8118271634c454b823484b13d87",
+        "file": "step-08-settled.png"
+      }
+    },
+    {
+      "tap": 22.427735041,
+      "x": 271.390625,
+      "y": 812,
+      "width": 72.40625,
+      "height": 52,
+      "selector": "[data-tab=\"chaos\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1106967,
+        "blocks": 1106979,
+        "preset": "cafe",
+        "profile": "moderate",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1106979,
+        "blocks": 1106991,
+        "preset": "cafe",
+        "profile": "moderate",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 22.495771375,
+      "prior": {
+        "name": "00278.png",
+        "t": 22.362765000000003,
+        "open": 22.32554575,
+        "close": 22.399984250000003,
+        "sha256": "d5ce26a3008731be4608dae812d48395a179950e471978f328f1e220be24a539",
+        "file": "step-09-prior.png"
+      },
+      "settled": {
+        "name": "00286.png",
+        "t": 23.018201333,
+        "open": 22.975966375,
+        "close": 23.060436291000002,
+        "sha256": "3b04a3bc44d8c6d691a0686e2591477640ddc0e2ac3d615768ffff2fa2b7b630",
+        "file": "step-09-settled.png"
+      }
+    },
+    {
+      "tap": 25.049128583,
+      "x": 195,
+      "y": 381.78125,
+      "width": 362,
+      "height": 58,
+      "selector": "[data-chaos=\"kill_ai\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1107404,
+        "blocks": 1107416,
+        "preset": "cafe",
+        "profile": "moderate",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1107414,
+        "blocks": 1107426,
+        "preset": "cafe",
+        "profile": "moderate",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "done": 25.110770375,
+      "prior": {
+        "name": "00306.png",
+        "t": 24.988726270500003,
+        "open": 24.956278875,
+        "close": 25.021173666000003,
+        "sha256": "df8988a3a7feb2dd7a7d78bb6e1c8f3e507da5fd73f6008a056a0728bb9e9d34",
+        "file": "step-10-prior.png"
+      },
+      "settled": {
+        "name": "00314.png",
+        "t": 25.633006854,
+        "open": 25.5910415,
+        "close": 25.674972208,
+        "sha256": "e61d74085abe54580299d0dd761c5587408e55c229e9b2f9fc103f3b9e54f268",
+        "file": "step-10-settled.png"
+      }
+    },
+    {
+      "tap": 27.036031291,
+      "x": 195,
+      "y": 436.28125,
+      "width": 362,
+      "height": 68,
+      "selector": "[data-chaos=\"kill_ai\"]",
+      "before": {
+        "source_sessions": 1022,
+        "source_blocks": 1107733,
+        "blocks": 1107745,
+        "preset": "cafe",
+        "profile": "moderate",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 13
+      },
+      "accepted": 27.399602458,
+      "expected": {
+        "action_serial": 14
+      },
+      "after": {
+        "source_sessions": 1022,
+        "source_blocks": 1107794,
+        "blocks": 1107806,
+        "preset": "cafe",
+        "profile": "moderate",
+        "g_voice_db": 6,
+        "g_rest_db": -20,
+        "tracks": 1,
+        "ai_pid": 26406933,
+        "ai_ready_pid": 26406933,
+        "small_pid": 163807266,
+        "action_serial": 14
+      },
+      "done": 27.401219958000002,
+      "prior": {
+        "name": "00318.png",
+        "t": 26.164586041000003,
+        "open": 25.914864916000003,
+        "close": 26.414307166000004,
+        "sha256": "e270af887cb052776b64efada64cfb8cf2d36e55f2aaf313f7355e78ed8aa10d",
+        "file": "step-11-prior.png"
+      },
+      "settled": {
+        "name": "00325.png",
+        "t": 28.335954312000002,
+        "open": 28.298772958,
+        "close": 28.373135666000003,
+        "sha256": "51c68f42b5d0250f9e99552117e1d55a5e1764b8d9178b64884335926adcf3f0",
+        "file": "step-11-settled.png"
+      }
+    }
+  ],
+  "last": {
+    "source_sessions": 1022,
+    "source_blocks": 1108607,
+    "blocks": 1108619,
+    "preset": "cafe",
+    "profile": "moderate",
+    "g_voice_db": 6,
+    "g_rest_db": -20,
+    "tracks": 1,
+    "ai_pid": 161742869,
+    "ai_ready_pid": 161742869,
+    "small_pid": 163807266,
+    "action_serial": 14
+  }
+}

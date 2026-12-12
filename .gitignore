@@ -58,6 +58,7 @@ models/qnx_ort/private*/
 !site/listen/stalls/*.wav
 !site/listen/meeting/*.wav
 !site/listen/device/*.wav
+!site/listen/controller/*.wav
 !site/audio/front/*.flac
 !site/audio/conversation/*.flac
 !site/audio/studio/*.flac
