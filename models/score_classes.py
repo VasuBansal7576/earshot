@@ -6,7 +6,7 @@ import soundfile as sf
 from agc import prepare_policy
 from common import CLASSES, ROOT, ort_session, embedding
 
-DEST = ROOT.parent/'docs/evidence/full'
+DEST = ROOT.parent/'docs/evidence/field'
 MAPPING = {'speech':['target_speech','other_talker_1','other_talker_2','cafe_babble'],
            'birds_chirping':['birds'], 'siren':['siren_passing'], 'car_horn':['car_horn'],
            'music':['cafe_music','kitchen_music','room_music']}

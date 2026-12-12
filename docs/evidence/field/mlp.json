@@ -1,0 +1,99 @@
+{
+  "mlp5": {
+    "alarm_clock": {
+      "n": 0,
+      "mean_db": null
+    },
+    "baby_cry": {
+      "n": 0,
+      "mean_db": null
+    },
+    "birds_chirping": {
+      "n": 33,
+      "mean_db": [
+        16.237539062199012,
+        -5.246358601330775
+      ]
+    },
+    "car_horn": {
+      "n": 34,
+      "mean_db": [
+        30.205943277707934,
+        -12.053144936059253
+      ]
+    },
+    "cat": {
+      "n": 0,
+      "mean_db": null
+    },
+    "cock_a_doodle_doo": {
+      "n": 0,
+      "mean_db": null
+    },
+    "computer_typing": {
+      "n": 0,
+      "mean_db": null
+    },
+    "cricket": {
+      "n": 0,
+      "mean_db": null
+    },
+    "dog": {
+      "n": 0,
+      "mean_db": null
+    },
+    "door_knock": {
+      "n": 0,
+      "mean_db": null
+    },
+    "glass_breaking": {
+      "n": 0,
+      "mean_db": null
+    },
+    "gunshot": {
+      "n": 0,
+      "mean_db": null
+    },
+    "hammer": {
+      "n": 0,
+      "mean_db": null
+    },
+    "music": {
+      "n": 100,
+      "mean_db": [
+        16.834849766490876,
+        10.242622227324011
+      ]
+    },
+    "ocean": {
+      "n": 0,
+      "mean_db": null
+    },
+    "singing": {
+      "n": 0,
+      "mean_db": null
+    },
+    "siren": {
+      "n": 101,
+      "mean_db": [
+        6.705063110795688,
+        5.516739128714228
+      ]
+    },
+    "speech": {
+      "n": 200,
+      "mean_db": [
+        4.367532077434591,
+        2.595345119609829
+      ]
+    },
+    "thunderstorm": {
+      "n": 0,
+      "mean_db": null
+    },
+    "toilet_flush": {
+      "n": 0,
+      "mean_db": null
+    }
+  }
+}

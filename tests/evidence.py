@@ -5,7 +5,7 @@ import json
 import math
 from collections import Counter, defaultdict
 from pathlib import Path
-from statistics import fmean
+from statistics import fmean, median
 import sys
 
 import numpy as np
@@ -64,11 +64,41 @@ def averages(directory, dataset, model=None):
             all(v['n'] or v['mean_db'] is None for v in summary.values()), dataset+' classes differ')
     for label, values in groups.items():
         stats = summary[label]
-        require(len(values) == stats['n'] and all(
+        require(all(math.isfinite(v) for row in values for v in row) and len(values) == stats['n'] and all(
             math.isclose(fmean(samples), stored, abs_tol=1e-6)
             for samples, stored in zip(zip(*values), stats['mean_db'], strict=True)),
             f'{dataset} does not reproduce {label}')
+        if not model:
+            require(all(math.isclose(median(samples), stored, abs_tol=1e-6)
+                        for samples, stored in zip(zip(*values), stats['median_db'], strict=True)),
+                    f'{dataset} median does not reproduce {label}')
     return summary
+
+
+def speech_pairs(folder):
+    """Verify scene identity across the two controls and three shipped modes."""
+    modes = {}
+    for name in ('guided', 'hybrid', 'mlp', 'separation'):
+        for r in rows(folder/(name+'.csv')):
+            if r['class'] == 'speech':
+                scenes = modes.setdefault(r['model'], {})
+                require(r['scene'] not in scenes, 'Repeated speech scene')
+                scenes[r['scene']] = float(r['snri_db'])
+    require(set(modes) == {'big','mlp5','big5','big20','hybrid'}, 'Missing separation control')
+    keys = set(modes['big'])
+    require(all(set(s) == keys for s in modes.values()) and
+            {s.split('_')[1] for s in keys} == {f'{i:04d}' for i in range(200)},
+            'The same 200 scenes must be measured in all five modes')
+    difference = [modes['hybrid'][s] - modes['mlp5'][s] for s in sorted(keys)]
+    panels = []
+    for name in ('balanced', 'balanced_live', 'balanced_hybrid'):
+        examples = rows(folder/(name+'.csv'))
+        require(len(examples)==700 and {int(r['seed']) for r in examples}==set(range(80310,80510)),
+                'Expected 2 to 5 labels for each of 200 seeded mixtures')
+        panels.append({(r['seed'],r['label']):(r['sources'],r['hrtf'],r['indices']) for r in examples})
+    require(len(panels[0])==700 and panels[0]==panels[1]==panels[2], 'Different sources or directions in class panels')
+    return dict(pairs=len(keys), better=sum(d>0 for d in difference), worse=sum(d<0 for d in difference),
+                mean=fmean(difference), minimum=min(difference), maximum=max(difference))
 
 
 def check_route(folder, unity=False):
@@ -197,14 +227,16 @@ def hearing(folder):
     require(actual==expected and len(actual)==len(records)==81,'Missing or duplicate hearing recordings')
     excluded=captures['excluded']
     counts=Counter((r['scene'],r['profile'],r['ai_enabled']) for r in excluded)
-    require(not captures['physical_playback'] and all(r['midstream_repeats']>0 for r in excluded) and
+    require(not captures['physical_playback'] and captures['guest_delacktime_ms']==1 and
+            all(r['midstream_repeats']>0 and r['build_sha256']==build for r in excluded) and
             set(counts)<=expected and max(counts.values(),default=0)<=2, 'Wrong alignment retry')
     hashes={}
     for r in records:
         scene=r['scene']
         n=334 if scene=='_calibration' else (1000 if scene in short else 5000)
         require(r['rate']==16000 and r['input_frames']==r['output_frames']==n*96 and r['input_exact']
-                and not r['sequence_errors'] and not r['midstream_repeats'] and r['trace_records']==n+r['repeats']
+                and not r['sequence_errors'] and not r['missing_monitor'] and not r['midstream_repeats']
+                and r['trace_records']==n+r['repeats']
                 and sum(r['ladder'].values())==n and
                 (r['ladder']['BIG']>0 if r['ai_enabled'] else r['ladder']['RAW']==n)
                 and r['latency_samples_per_ear']==[174,174] and r['latency_samples']==174
@@ -216,6 +248,9 @@ def hearing(folder):
         require(hashes.setdefault(scene,identity)==identity and
                 all(isinstance(v,str) and len(v)==64 for v in [identity[0],r['output_pcm_sha256'],r['trace_sha256']]),
                 'Source audio differs for '+scene)
+    for trial in excluded:
+        require((trial['input_pcm_sha256'], trial.get('dry_sha256'))==hashes[trial['scene']],
+                'Excluded take used a different input')
     raw=rows(folder/'scores.csv')
     scores={(r['scene_id'],r['profile'],r['condition']):float(r['haspi']) for r in raw}
     expected={(s,'normal_hearing','normal') for s in (*demos,*short)}
