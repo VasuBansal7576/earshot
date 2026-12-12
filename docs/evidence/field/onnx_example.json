@@ -1,0 +1,151 @@
+{
+  "upstream": "135eaeb99834f92ff3afb6e58843f0f564ef2105",
+  "patch_sha256": "4d8490c5c90b794acf1b50a712924348c2e4440b2dbcd248f4bb98191a831293",
+  "source_sha256": {
+    "models/common.py": "335971804c3bebe1659e230b1a2b1cfbbf070b30395e16cf133895c13d97a85f",
+    "contributions/prepare.py": "2fc1ec8d179403e5c3fb9994181f4f4d2491bcc2ad170fcde4abc638f99f8f2d",
+    "contributions/onnx_stream/export.py": "e8144d6a869efbaa65db8819f5ac3411a998e636faa52d1d59c8862330453226",
+    "contributions/onnx_stream/README.md": "f7fa4f4a81b600c30419f0831c65feb897987f1df7351a05c6cc9684810cbb84"
+  },
+  "cases": {
+    "small": {
+      "samples_per_ear": 47983,
+      "steps_including_flush": 501,
+      "fft_step": {
+        "absolute_peak_error": 1.3565113476943225e-08,
+        "snr_db": 83.96087529345486
+      },
+      "one_shot": {
+        "absolute_peak_error": 1.3416070032690186e-08,
+        "snr_db": 84.48679604869253
+      },
+      "maximum_state_drift": 9.1552734375e-05,
+      "state_with_most_drift": "tfnet_bufs_block_bufs_buf0_c0",
+      "reset_matches": true,
+      "checkpoint_sha256": "38e9c07a39d9a0f4aa93367c5742c5bc22cf1dc8f5d37a3c45acf8a5a93c455f",
+      "config_sha256": "54a3d8db6f16c07566bcf53ead6b3f72b0c2af5ba53a3c357727d8d71c2e21f6",
+      "graph_sha256": "4f52d64f7a6b3ca71d204239f51cd4c0f1290ca9a86947179c4a7d992a8a0311",
+      "outputs": 1,
+      "active_labels": [
+        17
+      ],
+      "toolchain": {
+        "torch": "2.15.0",
+        "onnx": "1.23.2",
+        "runtime": "1.32.0"
+      },
+      "checkpoint": "last",
+      "state_floats": 104872
+    },
+    "big": {
+      "samples_per_ear": 47983,
+      "steps_including_flush": 501,
+      "fft_step": {
+        "absolute_peak_error": 1.5176738088484854e-08,
+        "snr_db": 78.71463229843098
+      },
+      "one_shot": {
+        "absolute_peak_error": 1.5087607607711107e-08,
+        "snr_db": 79.39610072051214
+      },
+      "maximum_state_drift": 0.0005481839179992676,
+      "state_with_most_drift": "tfnet_bufs_block_bufs_buf0_c0",
+      "reset_matches": true,
+      "checkpoint_sha256": "f31c74014305e5e862c03ba92ed46e9f9fb606b6d1acab7b6cbfb7928e9a1e87",
+      "config_sha256": "be07ec68f0d344f80f4d440bcdd79045ea0c41873dcd2da76e9b569694b671c9",
+      "graph_sha256": "7b055800f02f1d8e3d98f13b95abb53431427150cbed7fdef96bd7909ae7b164",
+      "outputs": 1,
+      "active_labels": [
+        17
+      ],
+      "toolchain": {
+        "torch": "2.15.0",
+        "onnx": "1.23.2",
+        "runtime": "1.32.0"
+      },
+      "checkpoint": "last",
+      "state_floats": 109000
+    },
+    "big5": {
+      "samples_per_ear": 47983,
+      "steps_including_flush": 501,
+      "fft_step": {
+        "absolute_peak_error": 1.3387762010097504e-08,
+        "snr_db": 107.65923879844289
+      },
+      "one_shot": {
+        "absolute_peak_error": 7.450580596923828e-09,
+        "snr_db": 109.2382225443597
+      },
+      "maximum_state_drift": 3.62396240234375e-05,
+      "state_with_most_drift": "tfnet_bufs_block_bufs_buf0_c0",
+      "reset_matches": true,
+      "checkpoint_sha256": "59545e7cfb1299771ea29088c12160be4bef340b9aca0c05aacafded3691a342",
+      "config_sha256": "ff94b966faaa587901802bcadb27df5a61a2e8edf97b5f78acb9e2cc459b17c8",
+      "graph_sha256": "5ca18c6622e212445e7e483d530f02c821df197ee5c23cc0ea22be5ac3d8acf4",
+      "outputs": 5,
+      "active_labels": [
+        0,
+        2,
+        8,
+        16,
+        17
+      ],
+      "toolchain": {
+        "torch": "2.15.0",
+        "onnx": "1.23.2",
+        "runtime": "1.32.0"
+      },
+      "checkpoint": "last",
+      "state_floats": 110280
+    },
+    "big20": {
+      "samples_per_ear": 47983,
+      "steps_including_flush": 501,
+      "fft_step": {
+        "absolute_peak_error": 2.8870999813079834e-08,
+        "snr_db": 112.11098248112917
+      },
+      "one_shot": {
+        "absolute_peak_error": 2.7008354663848877e-08,
+        "snr_db": 113.9822905677037
+      },
+      "maximum_state_drift": 3.0517578125e-05,
+      "state_with_most_drift": "tfnet_bufs_block_bufs_buf1_c0",
+      "reset_matches": true,
+      "checkpoint_sha256": "91e7ba3929aadee9152fd65020cbbad7ddf31863895bfe33df5c4fb2dc0847db",
+      "config_sha256": "1542387b3e277cfbba112218df50fee834c72f08c5ed11e226ed58c7740c74e1",
+      "graph_sha256": "8a66a410c9ced1d4bb215a5ed7a57810dc45aa1856ef1167d6eb4070efba5206",
+      "outputs": 20,
+      "active_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "toolchain": {
+        "torch": "2.15.0",
+        "onnx": "1.23.2",
+        "runtime": "1.32.0"
+      },
+      "checkpoint": "best",
+      "state_floats": 115080
+    }
+  }
+}
