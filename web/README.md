@@ -40,3 +40,9 @@ make browser-ai
 ```
 
 The test rejects altered model bytes and layout descriptors. It runs all 2,000 reference steps against the continuous PyTorch path, tests state reset and checks restored gain and alignment. If a current guest parity capture exists it compares that output, too. The small offline rendering tests also exercise the last sample, stereo polarity, all three FIR delays, gain matching, full mute and the warning override. Browser speed varies with device and browser. No browser timing enters the QNX audit.
+
+### Picking the browser implementation
+
+We [compared two builds](voice_speed/PROTOCOL.md) using the same local models and four recordings. The candidate ordered weights into tiles for SIMD and needed 768 KiB more memory per worker. All samples matched across paired builds in all 48 worker runs, including WebKit and Firefox. Chrome finished sooner on the candidate in eight out of eight pairs. The median reductions were **4.33%** on the small network and **3.10%** on the large network. Both missed the 5% minimum we set beforehand. The page still loads the original 31,906-byte module.
+
+[Inspect the recorded pairs](../docs/evidence/field/voice_speed.json) or run `world/.venv/bin/python web/voice_speed/report.py --check`. These are offline processing times on one Mac. The [QNX Arm trial](../models/c_infer/accelerate/RESULTS.md) used different kernels and measured time per streaming block.
