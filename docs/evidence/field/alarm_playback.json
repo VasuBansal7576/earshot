@@ -1,0 +1,18 @@
+{
+  "events": 500,
+  "input_sha256": "3d765df9e95bd1d6cbe0a9b67007685320e9b78246585d43b35f60fc66ee1e94",
+  "index_sha256": "2d311138cd23d54ada26703bcacb485fe8c718fd0945efd57437bfa74ecbde1d",
+  "room_and_output_preview_snr_min_median_db": [
+    [
+      12.158575990332457,
+      11.207806392088804
+    ],
+    [
+      19.046500287151293,
+      18.55939182732554
+    ]
+  ],
+  "bytes": 90962676,
+  "mp3": "Stereo, input and output concatenated with one common gain. 300 ms separator.",
+  "checks": "Every input byte, first opening, first correct name, peak and active event delta against the frozen field trial."
+}

@@ -1,0 +1,3912 @@
+{
+  "scene_0002_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5683",
+      "speaker_gender": "F",
+      "speaker_name": "Rachael Lapidis",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5683/32865/5683-32865-0002.flac",
+        "assets/librispeech/LibriSpeech/test-clean/5683/32866/5683-32866-0021.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5683 (Rachael Lapidis), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8455",
+      "speaker_gender": "M",
+      "speaker_name": "thecheops",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8455/210777/8455-210777-0040.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8455 (thecheops), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0003_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "672",
+      "speaker_gender": "M",
+      "speaker_name": "Taylor Burton-Edward",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/672/122797/672-122797-0008.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 672 (Taylor Burton-Edward), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3979/2830-3979-0010.flac",
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0066.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0008_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5142",
+      "speaker_gender": "F",
+      "speaker_name": "Mary Ballard-Johansson",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5142/33396/5142-33396-0022.flac",
+        "assets/librispeech/LibriSpeech/test-clean/5142/33396/5142-33396-0002.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5142 (Mary Ballard-Johansson), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4077",
+      "speaker_gender": "M",
+      "speaker_name": "Nathan Markham",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4077/13754/4077-13754-0013.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4077 (Nathan Markham), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0009_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4970",
+      "speaker_gender": "F",
+      "speaker_name": "airandwaters",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4970/29093/4970-29093-0017.flac",
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0029.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4970 (airandwaters), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7127",
+      "speaker_gender": "M",
+      "speaker_name": "Bill Kneeland",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7127/75946/7127-75946-0029.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7127 (Bill Kneeland), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0014_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2094",
+      "speaker_gender": "F",
+      "speaker_name": "amycsj",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2094/142345/2094-142345-0053.flac",
+        "assets/librispeech/LibriSpeech/test-clean/2094/142345/2094-142345-0014.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2094 (amycsj), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1320",
+      "speaker_gender": "M",
+      "speaker_name": "number6",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1320/122617/1320-122617-0018.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1320 (number6), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0015_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7729",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Bower",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7729/102255/7729-102255-0008.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7729 (Tim Bower), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4507",
+      "speaker_gender": "F",
+      "speaker_name": "Rachel Nelson-Smith",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4507/16021/4507-16021-0024.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4507 (Rachel Nelson-Smith), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0020_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1284",
+      "speaker_gender": "F",
+      "speaker_name": "Daniel Anaya",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1284/1180/1284-1180-0031.flac",
+        "assets/librispeech/LibriSpeech/test-clean/1284/1181/1284-1181-0000.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1284 (Daniel Anaya), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1320",
+      "speaker_gender": "M",
+      "speaker_name": "number6",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1320/122617/1320-122617-0012.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1320 (number6), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0021_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1320",
+      "speaker_gender": "M",
+      "speaker_name": "number6",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1320/122612/1320-122612-0011.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1320 (number6), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1580",
+      "speaker_gender": "F",
+      "speaker_name": "TinyPines",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1580/141083/1580-141083-0004.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1580 (TinyPines), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0026_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8455",
+      "speaker_gender": "M",
+      "speaker_name": "thecheops",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8455/210777/8455-210777-0007.flac",
+        "assets/librispeech/LibriSpeech/test-clean/8455/210777/8455-210777-0032.flac",
+        "assets/librispeech/LibriSpeech/test-clean/8455/210777/8455-210777-0026.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8455 (thecheops), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5105",
+      "speaker_gender": "M",
+      "speaker_name": "elongman",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5105/28241/5105-28241-0007.flac",
+        "assets/librispeech/LibriSpeech/test-clean/5105/28240/5105-28240-0023.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5105 (elongman), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0027_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "237",
+      "speaker_gender": "F",
+      "speaker_name": "rachelellen",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/237/134500/237-134500-0005.flac",
+        "assets/librispeech/LibriSpeech/test-clean/237/134500/237-134500-0012.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 237 (rachelellen), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1221",
+      "speaker_gender": "F",
+      "speaker_name": "Dianne",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1221/135767/1221-135767-0021.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1221 (Dianne), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0032_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "6829",
+      "speaker_gender": "F",
+      "speaker_name": "LadyBug",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/6829/68769/6829-68769-0044.flac",
+        "assets/librispeech/LibriSpeech/test-clean/6829/68769/6829-68769-0051.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 6829 (LadyBug), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "908",
+      "speaker_gender": "M",
+      "speaker_name": "Sam Stinson",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/908/157963/908-157963-0016.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 908 (Sam Stinson), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0033_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1284",
+      "speaker_gender": "F",
+      "speaker_name": "Daniel Anaya",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1284/1181/1284-1181-0006.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1284 (Daniel Anaya), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7021",
+      "speaker_gender": "M",
+      "speaker_name": "Nodo420",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7021/85628/7021-85628-0016.flac",
+        "assets/librispeech/LibriSpeech/test-clean/7021/79740/7021-79740-0012.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7021 (Nodo420), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0038_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8224",
+      "speaker_gender": "M",
+      "speaker_name": "Leanne Kinkopf",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8224/274384/8224-274384-0009.flac",
+        "assets/librispeech/LibriSpeech/test-clean/8224/274381/8224-274381-0010.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8224 (Leanne Kinkopf), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4970",
+      "speaker_gender": "F",
+      "speaker_name": "airandwaters",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0000.flac",
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0037.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4970 (airandwaters), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0039_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "260",
+      "speaker_gender": "M",
+      "speaker_name": "Brad Bush",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/260/123288/260-123288-0001.flac",
+        "assets/librispeech/LibriSpeech/test-clean/260/123286/260-123286-0030.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 260 (Brad Bush), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1188",
+      "speaker_gender": "M",
+      "speaker_name": "Duncan Murrell",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1188/133604/1188-133604-0023.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1188 (Duncan Murrell), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0044_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5639",
+      "speaker_gender": "M",
+      "speaker_name": "Ulf Bjorklund",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5639/40744/5639-40744-0002.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5639 (Ulf Bjorklund), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1320",
+      "speaker_gender": "M",
+      "speaker_name": "number6",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1320/122617/1320-122617-0011.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1320 (number6), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0045_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "672",
+      "speaker_gender": "M",
+      "speaker_name": "Taylor Burton-Edward",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/672/122797/672-122797-0019.flac",
+        "assets/librispeech/LibriSpeech/test-clean/672/122797/672-122797-0066.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 672 (Taylor Burton-Edward), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "260",
+      "speaker_gender": "M",
+      "speaker_name": "Brad Bush",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/260/123286/260-123286-0021.flac",
+        "assets/librispeech/LibriSpeech/test-clean/260/123288/260-123288-0010.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 260 (Brad Bush), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0050_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0032.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5142",
+      "speaker_gender": "F",
+      "speaker_name": "Mary Ballard-Johansson",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5142/33396/5142-33396-0031.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5142 (Mary Ballard-Johansson), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0051_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1995",
+      "speaker_gender": "F",
+      "speaker_name": "AJai Hilton",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1995/1826/1995-1826-0015.flac",
+        "assets/librispeech/LibriSpeech/test-clean/1995/1826/1995-1826-0005.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1995 (AJai Hilton), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5683",
+      "speaker_gender": "F",
+      "speaker_name": "Rachael Lapidis",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5683/32865/5683-32865-0005.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5683 (Rachael Lapidis), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0056_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "3575",
+      "speaker_gender": "F",
+      "speaker_name": "supergirl",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/3575/170457/3575-170457-0024.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 3575 (supergirl), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "61",
+      "speaker_gender": "M",
+      "speaker_name": "Paul-Gabriel Wiener",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/61/70968/61-70968-0004.flac",
+        "assets/librispeech/LibriSpeech/test-clean/61/70970/61-70970-0003.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 61 (Paul-Gabriel Wiener), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0057_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0053.flac",
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0076.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8555",
+      "speaker_gender": "F",
+      "speaker_name": "Michelle Goode",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8555/284449/8555-284449-0017.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8555 (Michelle Goode), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0062_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0005.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7729",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Bower",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7729/102255/7729-102255-0040.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7729 (Tim Bower), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0063_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2094",
+      "speaker_gender": "F",
+      "speaker_name": "amycsj",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2094/142345/2094-142345-0021.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2094 (amycsj), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1284",
+      "speaker_gender": "F",
+      "speaker_name": "Daniel Anaya",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1284/134647/1284-134647-0006.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1284 (Daniel Anaya), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0068_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "908",
+      "speaker_gender": "M",
+      "speaker_name": "Sam Stinson",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/908/31957/908-31957-0000.flac",
+        "assets/librispeech/LibriSpeech/test-clean/908/157963/908-157963-0011.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 908 (Sam Stinson), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7729",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Bower",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7729/102255/7729-102255-0031.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7729 (Tim Bower), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0069_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8555",
+      "speaker_gender": "F",
+      "speaker_name": "Michelle Goode",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8555/284449/8555-284449-0003.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8555 (Michelle Goode), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "237",
+      "speaker_gender": "F",
+      "speaker_name": "rachelellen",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/237/134500/237-134500-0007.flac",
+        "assets/librispeech/LibriSpeech/test-clean/237/134500/237-134500-0004.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 237 (rachelellen), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0074_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7127",
+      "speaker_gender": "M",
+      "speaker_name": "Bill Kneeland",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7127/75947/7127-75947-0006.flac",
+        "assets/librispeech/LibriSpeech/test-clean/7127/75946/7127-75946-0020.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7127 (Bill Kneeland), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1188",
+      "speaker_gender": "M",
+      "speaker_name": "Duncan Murrell",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1188/133604/1188-133604-0033.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1188 (Duncan Murrell), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0075_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4970",
+      "speaker_gender": "F",
+      "speaker_name": "airandwaters",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0026.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4970 (airandwaters), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0003.flac",
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0035.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0080_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2300",
+      "speaker_gender": "M",
+      "speaker_name": "Mitchell L Leopard",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2300/131720/2300-131720-0013.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2300 (Mitchell L Leopard), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "121",
+      "speaker_gender": "F",
+      "speaker_name": "Nikolle Doolin",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/121/121726/121-121726-0012.flac",
+        "assets/librispeech/LibriSpeech/test-clean/121/127105/121-127105-0010.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 121 (Nikolle Doolin), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0081_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7729",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Bower",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7729/102255/7729-102255-0038.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7729 (Tim Bower), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4446",
+      "speaker_gender": "F",
+      "speaker_name": "Jen Maxwell",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4446/2275/4446-2275-0037.flac",
+        "assets/librispeech/LibriSpeech/test-clean/4446/2273/4446-2273-0018.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4446 (Jen Maxwell), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0086_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8555",
+      "speaker_gender": "F",
+      "speaker_name": "Michelle Goode",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8555/284447/8555-284447-0018.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8555 (Michelle Goode), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4970",
+      "speaker_gender": "F",
+      "speaker_name": "airandwaters",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0024.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4970 (airandwaters), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0087_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1188",
+      "speaker_gender": "M",
+      "speaker_name": "Duncan Murrell",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1188/133604/1188-133604-0016.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1188 (Duncan Murrell), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2094",
+      "speaker_gender": "F",
+      "speaker_name": "amycsj",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2094/142345/2094-142345-0050.flac",
+        "assets/librispeech/LibriSpeech/test-clean/2094/142345/2094-142345-0006.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2094 (amycsj), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0092_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1188",
+      "speaker_gender": "M",
+      "speaker_name": "Duncan Murrell",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1188/133604/1188-133604-0010.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1188 (Duncan Murrell), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4992",
+      "speaker_gender": "F",
+      "speaker_name": "Joyce Martin",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4992/41806/4992-41806-0016.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4992 (Joyce Martin), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0093_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2961",
+      "speaker_gender": "F",
+      "speaker_name": "Leni",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2961/960/2961-960-0017.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2961 (Leni), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8224",
+      "speaker_gender": "M",
+      "speaker_name": "Leanne Kinkopf",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8224/274381/8224-274381-0009.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8224 (Leanne Kinkopf), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0098_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4992",
+      "speaker_gender": "F",
+      "speaker_name": "Joyce Martin",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4992/23283/4992-23283-0007.flac",
+        "assets/librispeech/LibriSpeech/test-clean/4992/41797/4992-41797-0020.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4992 (Joyce Martin), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3979/2830-3979-0005.flac",
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0073.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0099_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5683",
+      "speaker_gender": "F",
+      "speaker_name": "Rachael Lapidis",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5683/32879/5683-32879-0009.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5683 (Rachael Lapidis), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "237",
+      "speaker_gender": "F",
+      "speaker_name": "rachelellen",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/237/134500/237-134500-0015.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 237 (rachelellen), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0104_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7729",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Bower",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7729/102255/7729-102255-0007.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7729 (Tim Bower), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "672",
+      "speaker_gender": "M",
+      "speaker_name": "Taylor Burton-Edward",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/672/122797/672-122797-0002.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 672 (Taylor Burton-Edward), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0105_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1188",
+      "speaker_gender": "M",
+      "speaker_name": "Duncan Murrell",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1188/133604/1188-133604-0038.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1188 (Duncan Murrell), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1221",
+      "speaker_gender": "F",
+      "speaker_name": "Dianne",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1221/135766/1221-135766-0001.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1221 (Dianne), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0110_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1580",
+      "speaker_gender": "F",
+      "speaker_name": "TinyPines",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1580/141083/1580-141083-0037.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1580 (TinyPines), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "6829",
+      "speaker_gender": "F",
+      "speaker_name": "LadyBug",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/6829/68769/6829-68769-0008.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 6829 (LadyBug), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0111_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4970",
+      "speaker_gender": "F",
+      "speaker_name": "airandwaters",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0029.flac",
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0030.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4970 (airandwaters), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7176",
+      "speaker_gender": "M",
+      "speaker_name": "KalenXI",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7176/92135/7176-92135-0043.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7176 (KalenXI), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0116_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5105",
+      "speaker_gender": "M",
+      "speaker_name": "elongman",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5105/28241/5105-28241-0002.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5105 (elongman), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "3570",
+      "speaker_gender": "F",
+      "speaker_name": "sarac",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/3570/5695/3570-5695-0002.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 3570 (sarac), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0117_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2094",
+      "speaker_gender": "F",
+      "speaker_name": "amycsj",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2094/142345/2094-142345-0000.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2094 (amycsj), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2961",
+      "speaker_gender": "F",
+      "speaker_name": "Leni",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2961/960/2961-960-0018.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2961 (Leni), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0122_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8224",
+      "speaker_gender": "M",
+      "speaker_name": "Leanne Kinkopf",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8224/274381/8224-274381-0001.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8224 (Leanne Kinkopf), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7021",
+      "speaker_gender": "M",
+      "speaker_name": "Nodo420",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7021/79740/7021-79740-0000.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7021 (Nodo420), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0123_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2961",
+      "speaker_gender": "F",
+      "speaker_name": "Leni",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2961/960/2961-960-0007.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2961 (Leni), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "3575",
+      "speaker_gender": "F",
+      "speaker_name": "supergirl",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/3575/170457/3575-170457-0011.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 3575 (supergirl), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0128_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4077",
+      "speaker_gender": "M",
+      "speaker_name": "Nathan Markham",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4077/13754/4077-13754-0010.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4077 (Nathan Markham), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0064.flac",
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0072.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0129_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8463",
+      "speaker_gender": "F",
+      "speaker_name": "Michele Fry",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8463/287645/8463-287645-0007.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8463 (Michele Fry), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5639",
+      "speaker_gender": "M",
+      "speaker_name": "Ulf Bjorklund",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5639/40744/5639-40744-0024.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5639 (Ulf Bjorklund), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0134_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0032.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "260",
+      "speaker_gender": "M",
+      "speaker_name": "Brad Bush",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/260/123288/260-123288-0007.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 260 (Brad Bush), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0135_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "3570",
+      "speaker_gender": "F",
+      "speaker_name": "sarac",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/3570/5694/3570-5694-0019.flac",
+        "assets/librispeech/LibriSpeech/test-clean/3570/5694/3570-5694-0008.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 3570 (sarac), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4970",
+      "speaker_gender": "F",
+      "speaker_name": "airandwaters",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0029.flac",
+        "assets/librispeech/LibriSpeech/test-clean/4970/29093/4970-29093-0002.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4970 (airandwaters), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0140_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1580",
+      "speaker_gender": "F",
+      "speaker_name": "TinyPines",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1580/141083/1580-141083-0035.flac",
+        "assets/librispeech/LibriSpeech/test-clean/1580/141084/1580-141084-0018.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1580 (TinyPines), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0005.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0141_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8455",
+      "speaker_gender": "M",
+      "speaker_name": "thecheops",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8455/210777/8455-210777-0049.flac",
+        "assets/librispeech/LibriSpeech/test-clean/8455/210777/8455-210777-0050.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8455 (thecheops), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "672",
+      "speaker_gender": "M",
+      "speaker_name": "Taylor Burton-Edward",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/672/122797/672-122797-0055.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 672 (Taylor Burton-Edward), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0146_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "6930",
+      "speaker_gender": "M",
+      "speaker_name": "Nolan Fout",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/6930/75918/6930-75918-0010.flac",
+        "assets/librispeech/LibriSpeech/test-clean/6930/81414/6930-81414-0005.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 6930 (Nolan Fout), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8555",
+      "speaker_gender": "F",
+      "speaker_name": "Michelle Goode",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8555/284449/8555-284449-0015.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8555 (Michelle Goode), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0147_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "260",
+      "speaker_gender": "M",
+      "speaker_name": "Brad Bush",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/260/123286/260-123286-0021.flac",
+        "assets/librispeech/LibriSpeech/test-clean/260/123288/260-123288-0000.flac",
+        "assets/librispeech/LibriSpeech/test-clean/260/123286/260-123286-0027.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 260 (Brad Bush), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8224",
+      "speaker_gender": "M",
+      "speaker_name": "Leanne Kinkopf",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8224/274381/8224-274381-0009.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8224 (Leanne Kinkopf), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0152_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1580",
+      "speaker_gender": "F",
+      "speaker_name": "TinyPines",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1580/141083/1580-141083-0010.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1580 (TinyPines), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2961",
+      "speaker_gender": "F",
+      "speaker_name": "Leni",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2961/960/2961-960-0012.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2961 (Leni), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0153_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7021",
+      "speaker_gender": "M",
+      "speaker_name": "Nodo420",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7021/79730/7021-79730-0002.flac",
+        "assets/librispeech/LibriSpeech/test-clean/7021/85628/7021-85628-0006.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7021 (Nodo420), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7127",
+      "speaker_gender": "M",
+      "speaker_name": "Bill Kneeland",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7127/75946/7127-75946-0014.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7127 (Bill Kneeland), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0158_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4507",
+      "speaker_gender": "F",
+      "speaker_name": "Rachel Nelson-Smith",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4507/16021/4507-16021-0018.flac",
+        "assets/librispeech/LibriSpeech/test-clean/4507/16021/4507-16021-0008.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4507 (Rachel Nelson-Smith), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "260",
+      "speaker_gender": "M",
+      "speaker_name": "Brad Bush",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/260/123440/260-123440-0016.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 260 (Brad Bush), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0159_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1284",
+      "speaker_gender": "F",
+      "speaker_name": "Daniel Anaya",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1284/1180/1284-1180-0015.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1284 (Daniel Anaya), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8230",
+      "speaker_gender": "M",
+      "speaker_name": "David Jenkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8230/279154/8230-279154-0006.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8230 (David Jenkins), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0164_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8224",
+      "speaker_gender": "M",
+      "speaker_name": "Leanne Kinkopf",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8224/274384/8224-274384-0006.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8224 (Leanne Kinkopf), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1188",
+      "speaker_gender": "M",
+      "speaker_name": "Duncan Murrell",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1188/133604/1188-133604-0007.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1188 (Duncan Murrell), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0165_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4970",
+      "speaker_gender": "F",
+      "speaker_name": "airandwaters",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0000.flac",
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0013.flac",
+        "assets/librispeech/LibriSpeech/test-clean/4970/29095/4970-29095-0012.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4970 (airandwaters), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "5105",
+      "speaker_gender": "M",
+      "speaker_name": "elongman",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/5105/28240/5105-28240-0006.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 5105 (elongman), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0170_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "672",
+      "speaker_gender": "M",
+      "speaker_name": "Taylor Burton-Edward",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/672/122797/672-122797-0043.flac",
+        "assets/librispeech/LibriSpeech/test-clean/672/122797/672-122797-0032.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 672 (Taylor Burton-Edward), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2094",
+      "speaker_gender": "F",
+      "speaker_name": "amycsj",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2094/142345/2094-142345-0013.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2094 (amycsj), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0171_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7021",
+      "speaker_gender": "M",
+      "speaker_name": "Nodo420",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7021/79740/7021-79740-0002.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7021 (Nodo420), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1580",
+      "speaker_gender": "F",
+      "speaker_name": "TinyPines",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1580/141084/1580-141084-0000.flac",
+        "assets/librispeech/LibriSpeech/test-clean/1580/141084/1580-141084-0042.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1580 (TinyPines), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0176_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "908",
+      "speaker_gender": "M",
+      "speaker_name": "Sam Stinson",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/908/31957/908-31957-0011.flac",
+        "assets/librispeech/LibriSpeech/test-clean/908/157963/908-157963-0023.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 908 (Sam Stinson), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4077",
+      "speaker_gender": "M",
+      "speaker_name": "Nathan Markham",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4077/13751/4077-13751-0021.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4077 (Nathan Markham), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_316643",
+      "file": "assets/freesound/dishes_316643.wav",
+      "title": "dishes clearing.aiff",
+      "author": "bevibeldesign",
+      "source_url": "https://freesound.org/people/bevibeldesign/sounds/316643/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dishes clearing.aiff' by bevibeldesign (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0177_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1320",
+      "speaker_gender": "M",
+      "speaker_name": "number6",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1320/122617/1320-122617-0003.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1320 (number6), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "672",
+      "speaker_gender": "M",
+      "speaker_name": "Taylor Burton-Edward",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/672/122797/672-122797-0034.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 672 (Taylor Burton-Edward), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0182_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "4077",
+      "speaker_gender": "M",
+      "speaker_name": "Nathan Markham",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/4077/13754/4077-13754-0004.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 4077 (Nathan Markham), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8230",
+      "speaker_gender": "M",
+      "speaker_name": "David Jenkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8230/279154/8230-279154-0036.flac",
+        "assets/librispeech/LibriSpeech/test-clean/8230/279154/8230-279154-0035.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8230 (David Jenkins), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0183_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "7021",
+      "speaker_gender": "M",
+      "speaker_name": "Nodo420",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/7021/85628/7021-85628-0002.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 7021 (Nodo420), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2961",
+      "speaker_gender": "F",
+      "speaker_name": "Leni",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2961/960/2961-960-0021.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2961 (Leni), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0188_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8463",
+      "speaker_gender": "F",
+      "speaker_name": "Michele Fry",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8463/294825/8463-294825-0000.flac",
+        "assets/librispeech/LibriSpeech/test-clean/8463/294828/8463-294828-0028.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8463 (Michele Fry), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "3575",
+      "speaker_gender": "F",
+      "speaker_name": "supergirl",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/3575/170457/3575-170457-0020.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 3575 (supergirl), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_862603",
+      "file": "assets/freesound/kitchen_862603.wav",
+      "title": "Kitchen Ambience",
+      "author": "BeaconStudio",
+      "source_url": "https://freesound.org/people/BeaconStudio/sounds/862603/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Kitchen Ambience' by BeaconStudio (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0189_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "8224",
+      "speaker_gender": "M",
+      "speaker_name": "Leanne Kinkopf",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/8224/274381/8224-274381-0005.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 8224 (Leanne Kinkopf), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0071.flac",
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0024.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_268865",
+      "file": "assets/freesound/car_268865.wav",
+      "title": "car passing by in distance",
+      "author": "PhilllChabbb",
+      "source_url": "https://freesound.org/people/PhilllChabbb/sounds/268865/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by in distance' by PhilllChabbb (Freesound), CC0 1.0"
+    }
+  ],
+  "scene_0194_kitchen": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "6930",
+      "speaker_gender": "M",
+      "speaker_name": "Nolan Fout",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/6930/76324/6930-76324-0017.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 6930 (Nolan Fout), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "3729",
+      "speaker_gender": "F",
+      "speaker_name": "Heather Hogan",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/3729/6852/3729-6852-0001.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 3729 (Heather Hogan), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "kitchen_693965",
+      "file": "assets/freesound/kitchen_693965.wav",
+      "title": "dish select.wav",
+      "author": "BeroundSound",
+      "source_url": "https://freesound.org/people/BeroundSound/sounds/693965/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'dish select.wav' by BeroundSound (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "dishes_426875",
+      "file": "assets/freesound/dishes_426875.wav",
+      "title": "Dishes",
+      "author": "katfolker",
+      "source_url": "https://freesound.org/people/katfolker/sounds/426875/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Dishes' by katfolker (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "synthesized",
+      "generator": "synth.synthesize_music(style='acoustic')",
+      "license": "Earshot Original Synthesis (MIT / CC0-compatible)",
+      "attribution": "Original deterministic chord progression, bass, and brush-drum synthesis"
+    }
+  ],
+  "scene_0195_park": [
+    {
+      "source_type": "librispeech",
+      "speaker_id": "2830",
+      "speaker_gender": "M",
+      "speaker_name": "Tim Perkins",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/2830/3980/2830-3980-0030.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 2830 (Tim Perkins), CC BY 4.0"
+    },
+    {
+      "source_type": "librispeech",
+      "speaker_id": "1995",
+      "speaker_gender": "F",
+      "speaker_name": "AJai Hilton",
+      "files": [
+        "assets/librispeech/LibriSpeech/test-clean/1995/1837/1995-1837-0017.flac",
+        "assets/librispeech/LibriSpeech/test-clean/1995/1837/1995-1837-0022.flac"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://www.openslr.org/12",
+      "attribution": "LibriSpeech test-clean speaker 1995 (AJai Hilton), CC BY 4.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "park_861427",
+      "file": "assets/freesound/park_861427.wav",
+      "title": "City Park Birds Busy Road Background",
+      "author": "qubodup",
+      "source_url": "https://freesound.org/people/qubodup/sounds/861427/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'City Park Birds Busy Road Background' by qubodup (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "birds_852999",
+      "file": "assets/freesound/birds_852999.wav",
+      "title": "Birdsong and Chirping in a Quiet Natural Setting",
+      "author": "hoshisato",
+      "source_url": "https://freesound.org/people/hoshisato/sounds/852999/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'Birdsong and Chirping in a Quiet Natural Setting' by hoshisato (Freesound), CC0 1.0"
+    },
+    {
+      "source_type": "freesound_cc0",
+      "clip_id": "car_441881",
+      "file": "assets/freesound/car_441881.wav",
+      "title": "car passing by.wav",
+      "author": "brunobegot",
+      "source_url": "https://freesound.org/people/brunobegot/sounds/441881/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "'car passing by.wav' by brunobegot (Freesound), CC0 1.0"
+    }
+  ]
+}
