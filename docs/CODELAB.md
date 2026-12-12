@@ -35,7 +35,7 @@ The [mixer](../core/pipeline.c) runs downstream. Its warning input comes from th
 
 **Predict before checking**
 
-When QNX reports the main thread dead, must the very next finished block be SMALL? Write down your answer.
+When QNX reports the main thread dead, must the very next finished block be SMALL? Write down your answer. If the listening room is open, [try three questions on the source log](../site/trace.html?take=word#quiz). Each answer moves the cursor to the corresponding block or explains how to check the whole recording. You can [repeat the exercise during a pause](../site/trace.html?take=pause#quiz).
 
 ## 2. Follow the last BIG block
 

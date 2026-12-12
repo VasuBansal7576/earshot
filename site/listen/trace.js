@@ -115,6 +115,9 @@ window.addEventListener('resize',draw);
     $('caption').textContent='Worker '+r.pids[0]+' exited. The supervisor started '+r.pids[1]+'. Across the full capture, '+r.received.toLocaleString('en-US')+' blocks returned and '+r.silent_blocks+' were entirely zero.';
     $('clock').textContent='The kernel logged the worker’s main thread death '+r.death_us.toFixed(1)+' µs after the request timestamp. Clock offset changed by '+Math.abs(r.drift_ns).toFixed(1)+' ns across the trace.';
     draw();
+    traceLesson(take,trace,track,seek).catch(()=>{
+      $('quiz').hidden=true;
+    });
     player.set([await EarshotAudio.evidence(take.files.out)]);
     $('run').disabled=false;
     $('sound-status').textContent='QNX output · '+(track.length*.006).toFixed(3)+' s';
