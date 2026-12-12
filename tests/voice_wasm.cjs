@@ -4,7 +4,9 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 require('../site/listen/separator.js');
 const {load,sha}=EarshotSeparator;
 const read=p=>fs.readFileSync(p);
-const models='site/listen/models/',w=read('site/listen/voice.wasm');
+const variant=process.argv.find(x=>x.startsWith('--variant='))?.split('=')[1];
+if(variant!==undefined)assert(['A','B'].includes(variant));
+const models='site/listen/models/',w=read(variant?'core/out/voice-speed/'+variant+'.wasm':'site/listen/voice.wasm');
 const m=JSON.parse(read(models+'manifest.json'));
 const floats=p=>{const b=read(p);return new Float32Array(b.buffer,b.byteOffset,b.length/4)};
 function compare(a,b) {
@@ -60,7 +62,10 @@ async function trial(name,blocks) {
     check(qnx);
   }
   ticks.sort((a,b)=>a-b);
-  return {blocks,model_sha256:net.sha256,pytorch:raw,first_360ms:softIntro,restored,qnx,
+  const evidence={blocks,model_sha256:net.sha256,pytorch:raw,first_360ms:softIntro,restored,qnx,
+    estimate_sha256:await sha(result),audio_sha256:await sha(speech)};
+  if(variant)return evidence;
+  return {...evidence,
     raw_step_ms:{p50:ticks[blocks>>1],p99:ticks[Math.floor(blocks*.99)],maximum:ticks.at(-1),
       average:ticks.reduce((a,b)=>a+b,0)/blocks}};
 }

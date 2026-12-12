@@ -6,7 +6,13 @@
 #include <string.h>
 
 #define PUBLIC(name) __attribute__((export_name(#name)))
-static _Alignas(16) unsigned char blob[4500000], work[160000], model[8192];
+#ifdef EAR_TILED_BROWSER
+/* One 64 by 256 float matrix per layer and direction, copied once. */
+#define MODEL_BYTES (8192 + 6 * 2 * 64 * 256 * sizeof(float))
+#else
+#define MODEL_BYTES 8192
+#endif
+static _Alignas(16) unsigned char blob[4500000], work[160000], model[MODEL_BYTES];
 static float state[110000], input[192], output[96];
 static EarshotAGC agc;
 static float previous_gain;
