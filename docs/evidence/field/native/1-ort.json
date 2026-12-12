@@ -1,0 +1,414 @@
+{
+  "source_blocks": 105000,
+  "output_ticks": 105010,
+  "session": 1,
+  "held_ticks": 10,
+  "source_to_result": "Input tick to post-limiter finish. Held frames excluded. Signal delay, playback and transport are separate.",
+  "worker_population": "Completed, traceable steps including late results. Warm-up and skipped inputs have no worker result.",
+  "model_compute": {
+    "SMALL": {
+      "n": 100000,
+      "over_6ms": 16,
+      "median_ms": 0.994584,
+      "p99_ms": 1.782962739999998,
+      "max_ms": 15.676
+    },
+    "BIG": {
+      "n": 100000,
+      "over_6ms": 91,
+      "median_ms": 2.065542,
+      "p99_ms": 3.0620838399999992,
+      "max_ms": 24.207833
+    }
+  },
+  "model_compute_all": {
+    "SMALL": {
+      "n": 104900,
+      "over_6ms": 16,
+      "median_ms": 0.99875,
+      "p99_ms": 1.8161716699999755,
+      "max_ms": 15.676
+    },
+    "BIG": {
+      "n": 104884,
+      "over_6ms": 93,
+      "median_ms": 2.074084,
+      "p99_ms": 3.0715765299999997,
+      "max_ms": 24.207833
+    }
+  },
+  "without_worker_result": {
+    "SMALL": 100,
+    "BIG": 116
+  },
+  "arrival_to_worker_start": {
+    "SMALL": {
+      "n": 104900,
+      "over_6ms": 6,
+      "median_ms": 0.046625,
+      "p99_ms": 0.14558341999999977,
+      "max_ms": 9.60925
+    },
+    "BIG": {
+      "n": 104884,
+      "over_6ms": 3,
+      "median_ms": 0.043458,
+      "p99_ms": 0.13800713999999992,
+      "max_ms": 10.075875
+    }
+  },
+  "arrival_to_worker_ready": {
+    "SMALL": {
+      "n": 104900,
+      "over_6ms": 36,
+      "median_ms": 1.0494795,
+      "p99_ms": 2.0598829199999957,
+      "max_ms": 16.530667
+    },
+    "BIG": {
+      "n": 104884,
+      "over_6ms": 155,
+      "median_ms": 2.124209,
+      "p99_ms": 3.197911529999999,
+      "max_ms": 24.257209
+    }
+  },
+  "arrival_to_output_finish": {
+    "RAW": {
+      "n": 106,
+      "over_6ms": 61,
+      "median_ms": 6.0136665,
+      "p99_ms": 15.579012200000008,
+      "max_ms": 16.502667
+    },
+    "SMALL": {
+      "n": 180,
+      "over_6ms": 122,
+      "median_ms": 6.035792,
+      "p99_ms": 14.570445750000001,
+      "max_ms": 24.203
+    },
+    "BIG": {
+      "n": 104714,
+      "over_6ms": 90762,
+      "median_ms": 6.009167,
+      "p99_ms": 6.19366687,
+      "max_ms": 24.599416
+    }
+  },
+  "safety": {
+    "n": 105000,
+    "over_6ms": 0,
+    "median_ms": 0.021083,
+    "p99_ms": 0.058375,
+    "max_ms": 2.099083
+  },
+  "unstamped_safety": 0,
+  "finish_interval": {
+    "n": 105009,
+    "over_6ms": 50945,
+    "median_ms": 5.999917,
+    "p99_ms": 6.18454192,
+    "max_ms": 24.581458
+  },
+  "output_work": {
+    "n": 105010,
+    "over_6ms": 0,
+    "median_ms": 0.008083,
+    "p99_ms": 0.022375,
+    "max_ms": 0.815125
+  },
+  "next_input_tick_to_finish": {
+    "n": 104990,
+    "over_6ms": 0,
+    "median_ms": 0.00925,
+    "p99_ms": 0.028292,
+    "max_ms": 0.824208
+  },
+  "intervals_over_12ms": 19,
+  "late": [
+    {
+      "tick": 1592,
+      "seq": 1592,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 16.491667,
+      "trigger_interval_ms": 16.458917,
+      "trigger_to_finish_us": 43.75,
+      "work_us": 25.708,
+      "monitor_us": 22.375
+    },
+    {
+      "tick": 12700,
+      "seq": 12698,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.707375,
+      "trigger_interval_ms": 12.741417,
+      "trigger_to_finish_us": 19.041,
+      "work_us": 12.583,
+      "monitor_us": 95.292
+    },
+    {
+      "tick": 12712,
+      "seq": 12709,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.108417,
+      "trigger_interval_ms": 12.121792,
+      "trigger_to_finish_us": 20.625,
+      "work_us": 13.584,
+      "monitor_us": 84.958
+    },
+    {
+      "tick": 14789,
+      "seq": 14786,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.746375,
+      "trigger_interval_ms": 12.743625,
+      "trigger_to_finish_us": 28.5,
+      "work_us": 21.084,
+      "monitor_us": 51.458
+    },
+    {
+      "tick": 24199,
+      "seq": 24195,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.748042,
+      "trigger_interval_ms": 12.759875,
+      "trigger_to_finish_us": 16.834,
+      "work_us": 11.167,
+      "monitor_us": 59.709
+    },
+    {
+      "tick": 29846,
+      "seq": 29842,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 14.694166,
+      "trigger_interval_ms": 14.658584,
+      "trigger_to_finish_us": 44.416,
+      "work_us": 35.375,
+      "monitor_us": 19.125
+    },
+    {
+      "tick": 35921,
+      "seq": 35916,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.869542,
+      "trigger_interval_ms": 12.884917,
+      "trigger_to_finish_us": 20.875,
+      "work_us": 12.917,
+      "monitor_us": 71.125
+    },
+    {
+      "tick": 37379,
+      "seq": 37374,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 15.429792,
+      "trigger_interval_ms": 15.411084,
+      "trigger_to_finish_us": 28.708,
+      "work_us": 21.875,
+      "monitor_us": 22.375
+    },
+    {
+      "tick": 39268,
+      "seq": 39263,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 15.687292,
+      "trigger_interval_ms": 15.687,
+      "trigger_to_finish_us": 32.708,
+      "work_us": 25.833,
+      "monitor_us": 69.833
+    },
+    {
+      "tick": 58521,
+      "seq": 58514,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.351625,
+      "trigger_interval_ms": 12.159834,
+      "trigger_to_finish_us": 208.666,
+      "work_us": 200.083,
+      "monitor_us": 34.625
+    },
+    {
+      "tick": 67513,
+      "seq": 67504,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 13.435458,
+      "trigger_interval_ms": 13.137417,
+      "trigger_to_finish_us": 328.583,
+      "work_us": 322.708,
+      "monitor_us": 69.917
+    },
+    {
+      "tick": 73584,
+      "seq": 73575,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 24.581458,
+      "trigger_interval_ms": 24.5815,
+      "trigger_to_finish_us": 17.916,
+      "work_us": 12.416,
+      "monitor_us": 37.208
+    },
+    {
+      "tick": 73885,
+      "seq": 73876,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 13.051375,
+      "trigger_interval_ms": 13.050875,
+      "trigger_to_finish_us": 9.708,
+      "work_us": 8.583,
+      "monitor_us": 19.208
+    },
+    {
+      "tick": 76930,
+      "seq": 76921,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 14.651125,
+      "trigger_interval_ms": 14.671167,
+      "trigger_to_finish_us": 33.875,
+      "work_us": 26.959,
+      "monitor_us": 87.208
+    },
+    {
+      "tick": 82472,
+      "seq": 82463,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.643833,
+      "trigger_interval_ms": 12.215,
+      "trigger_to_finish_us": 437.916,
+      "work_us": 430.833,
+      "monitor_us": 26.125
+    },
+    {
+      "tick": 84465,
+      "seq": 84456,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 13.793208,
+      "trigger_interval_ms": 13.976375,
+      "trigger_to_finish_us": 18.333,
+      "work_us": 12.708,
+      "monitor_us": 238.625
+    },
+    {
+      "tick": 90467,
+      "seq": 90458,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 24.192791,
+      "trigger_interval_ms": 24.183125,
+      "trigger_to_finish_us": 19.875,
+      "work_us": 15.458,
+      "monitor_us": 21.75
+    },
+    {
+      "tick": 96185,
+      "seq": 96175,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 14.503,
+      "trigger_interval_ms": 14.345833,
+      "trigger_to_finish_us": 188.834,
+      "work_us": 182.125,
+      "monitor_us": 67.333
+    },
+    {
+      "tick": 97644,
+      "seq": 97634,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 17.075625,
+      "trigger_interval_ms": 17.055917,
+      "trigger_to_finish_us": 29.875,
+      "work_us": 22.792,
+      "monitor_us": 22.417
+    }
+  ],
+  "peak": 0.5011872053146362,
+  "guest_delacktime_ms": 1,
+  "stream": {
+    "received": 105000,
+    "silent_blocks": 0,
+    "seq_errors": 0
+  },
+  "host_delivery": {
+    "blocks": 105000,
+    "timing_sha256": "68e062efe2eef0e6966aa6a8951bf985ecb193b8b7e80aaa97286d5332a8bb9a",
+    "return_interval_p50_p99_max_ms": [
+      5.999084,
+      6.20637582,
+      28.404959
+    ],
+    "over_12ms": 57,
+    "over_24ms": 8,
+    "over_48ms": 0,
+    "round_trip_p50_p99_max_ms": [
+      23.967125,
+      24.18358384,
+      46.36425
+    ],
+    "sent_first_to_last_return_s": 630.318742084,
+    "physical_playback": false
+  },
+  "capture_sha256": {
+    "after.json": "5410c4ab9a96d6be1cf35edec741d71bfdb01f0ee0b894db2112ac8bb2fc6b2d",
+    "before.json": "0c56836e526c5c4ed887cdf702a64f27e105ac9d56a98a4606f44d599cabb5f5",
+    "identity.json": "7f5b3e3fae87261948ddfc3f11325cdb1124e617a963ae05ea8f870c3f4cc802",
+    "in.wav": "a23022e57856c4efd25899eb09ee5280ad7a2b1c49a686285d74b09f6182c0d7",
+    "out.wav": "bbcfb7a3f4f04e3e987af7880b7bcc688e248a60a497843e65a72ab1df00eba8",
+    "summary.json": "bf509bcf64324fd4ec2584ae26c933da117deffb6ce141718a6f4dc25bb44b07",
+    "timing.csv": "68e062efe2eef0e6966aa6a8951bf985ecb193b8b7e80aaa97286d5332a8bb9a",
+    "trace.jsonl.gz": "9995e0484a4baeb61a1c40914cdbc2a9114a9046dfa3b73b688db6ca44ea3979",
+    "trace.jsonl.previous.gz": "9ad759eed49c14fff3996b6bbd1c53eb949d39971a131cf49ce9f36253728cd6",
+    "trace.jsonl.workers.jsonl.gz": "dfa4d481b0e87515cd54c3ee2c04aa5160c72cdc5355963b389deb7ece3347f0",
+    "trace.jsonl.workers.jsonl.previous.gz": "64246402940f80a1edb83f3dbe15216fc9610ac701b30d0afe08db782f9450b7"
+  },
+  "run": {
+    "variant": "ort",
+    "files": {},
+    "verified": 123,
+    "elapsed_s": 630.4617767080199,
+    "emulator_cpu_s": 1284.54,
+    "mean_cores": 2.0374589665170095,
+    "identity": {
+      "profile": "A",
+      "stock": true,
+      "spin_us": 250,
+      "requested": false,
+      "emulator_sha256": "31ffeb9f555d8ceee48643148ab4ea28f5b1a2a22ee2ecd87597284bfb4644c8",
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "verified_files": 123,
+      "guest": "QNX 8.0.0 QEMU_virt"
+    }
+  },
+  "pcm": {
+    "reference": "talk_with_friend",
+    "source_loops": 21,
+    "reference_pcm_sha256": "dd3fd419f600042b4030cfde3e95ee149aafb80d1e045b0b8307ccd4696e4341",
+    "sent_pcm_sha256": "3077e9f9219b07ec53b379c67d4137379e797367950ff182b1aa37928d66b3ba",
+    "returned_pcm_sha256": "e81e986cf001276fd460760e9b06773a3673fd27ae4824c8e749a785203790f5",
+    "frames": 10080000,
+    "identical_input": true,
+    "all_zero": 0,
+    "unexpected_zero": 0,
+    "near_silence": 0,
+    "definition": "Input RMS above -60 dBFS and output RMS below -100 dBFS, per stereo block."
+  },
+  "replay": {
+    "format": "earshot-stream-v1",
+    "sha256": "fe5504754121c17546dc6cdb794f3afbafa95b94cf5e578170eeca3f806a4fa7"
+  }
+}

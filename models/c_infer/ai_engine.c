@@ -6,7 +6,7 @@
 #include <math.h>
 #include <errno.h>
 #include <ctype.h>
-/* Adapter owns a single production-big stream. Only ai_init allocates/reads. */
+/* One stream per worker. Only ai_init allocates or reads from disk. */
 static void *g_blob,*g_model,*g_work;
 static float *g_state;
 int ai_init(const char*dir){
@@ -18,7 +18,9 @@ int ai_init(const char*dir){
    size_t len=strlen(line);if(len==sizeof(line)-1&&line[len-1]!='\n'){valid=0;break;}
    char*p=line;while(isspace((unsigned char)*p))p++;if(!*p||*p=='#')continue;
    char*eq=strchr(p,'=');if(!eq){valid=0;break;}*eq++=0;char*end=p+strlen(p);while(end>p&&isspace((unsigned char)end[-1]))*--end=0;
-   while(isspace((unsigned char)*eq))eq++;end=eq+strlen(eq);while(end>eq&&isspace((unsigned char)end[-1]))*--end=0;
+   while(isspace((unsigned char)*eq))eq++;
+   end=eq+strlen(eq);
+   while(end>eq&&isspace((unsigned char)end[-1]))*--end=0;
    if(!strcmp(p,"model")){if(strcmp(eq,"big")&&strcmp(eq,"small")){valid=0;break;}strcpy(selected,eq);}
    /* Other route settings (e.g. ORT threads) do not create C worker threads. */
   }if(ferror(config))valid=0;fclose(config);if(!valid)return -4;

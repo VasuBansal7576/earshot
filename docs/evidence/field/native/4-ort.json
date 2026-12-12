@@ -1,0 +1,403 @@
+{
+  "source_blocks": 105000,
+  "output_ticks": 105015,
+  "session": 1,
+  "held_ticks": 15,
+  "source_to_result": "Input tick to post-limiter finish. Held frames excluded. Signal delay, playback and transport are separate.",
+  "worker_population": "Completed, traceable steps including late results. Warm-up and skipped inputs have no worker result.",
+  "model_compute": {
+    "SMALL": {
+      "n": 100000,
+      "over_6ms": 19,
+      "median_ms": 1.013792,
+      "p99_ms": 2.178127079999999,
+      "max_ms": 11.857375
+    },
+    "BIG": {
+      "n": 100000,
+      "over_6ms": 161,
+      "median_ms": 2.1103125,
+      "p99_ms": 3.363388329999993,
+      "max_ms": 20.0035
+    }
+  },
+  "model_compute_all": {
+    "SMALL": {
+      "n": 104892,
+      "over_6ms": 20,
+      "median_ms": 1.0140205,
+      "p99_ms": 2.1320032199999965,
+      "max_ms": 11.987917
+    },
+    "BIG": {
+      "n": 104890,
+      "over_6ms": 163,
+      "median_ms": 2.110625,
+      "p99_ms": 3.3432678700000005,
+      "max_ms": 20.0035
+    }
+  },
+  "without_worker_result": {
+    "SMALL": 108,
+    "BIG": 110
+  },
+  "arrival_to_worker_start": {
+    "SMALL": {
+      "n": 104892,
+      "over_6ms": 14,
+      "median_ms": 0.049584,
+      "p99_ms": 0.16608768999999984,
+      "max_ms": 17.292083
+    },
+    "BIG": {
+      "n": 104890,
+      "over_6ms": 9,
+      "median_ms": 0.044041,
+      "p99_ms": 0.153958,
+      "max_ms": 11.415
+    }
+  },
+  "arrival_to_worker_ready": {
+    "SMALL": {
+      "n": 104892,
+      "over_6ms": 51,
+      "median_ms": 1.062292,
+      "p99_ms": 2.3239049699999987,
+      "max_ms": 20.242542
+    },
+    "BIG": {
+      "n": 104890,
+      "over_6ms": 258,
+      "median_ms": 2.153125,
+      "p99_ms": 3.50611139,
+      "max_ms": 24.941834
+    }
+  },
+  "arrival_to_output_finish": {
+    "RAW": {
+      "n": 135,
+      "over_6ms": 83,
+      "median_ms": 6.011416,
+      "p99_ms": 15.000160719999991,
+      "max_ms": 17.786792
+    },
+    "SMALL": {
+      "n": 257,
+      "over_6ms": 177,
+      "median_ms": 6.031458,
+      "p99_ms": 13.09792796,
+      "max_ms": 16.543209
+    },
+    "BIG": {
+      "n": 104608,
+      "over_6ms": 92706,
+      "median_ms": 6.009542,
+      "p99_ms": 6.194125,
+      "max_ms": 17.49225
+    }
+  },
+  "safety": {
+    "n": 105000,
+    "over_6ms": 0,
+    "median_ms": 0.02175,
+    "p99_ms": 0.060792,
+    "max_ms": 3.045084
+  },
+  "unstamped_safety": 0,
+  "finish_interval": {
+    "n": 105014,
+    "over_6ms": 51045,
+    "median_ms": 5.999917,
+    "p99_ms": 6.185541,
+    "max_ms": 17.758792
+  },
+  "output_work": {
+    "n": 105015,
+    "over_6ms": 0,
+    "median_ms": 0.008333,
+    "p99_ms": 0.027166,
+    "max_ms": 0.517416
+  },
+  "next_input_tick_to_finish": {
+    "n": 104986,
+    "over_6ms": 0,
+    "median_ms": 0.009542,
+    "p99_ms": 0.03204814999999976,
+    "max_ms": 2.994375
+  },
+  "intervals_over_12ms": 18,
+  "late": [
+    {
+      "tick": 377,
+      "seq": 377,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 12.293833,
+      "trigger_interval_ms": 12.360458,
+      "trigger_to_finish_us": 18.875,
+      "work_us": 12.625,
+      "monitor_us": 140.208
+    },
+    {
+      "tick": 4350,
+      "seq": 4349,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.91675,
+      "trigger_interval_ms": 12.900792,
+      "trigger_to_finish_us": 45.125,
+      "work_us": 21.917,
+      "monitor_us": 57.042
+    },
+    {
+      "tick": 17532,
+      "seq": 17529,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 17.4825,
+      "trigger_interval_ms": 17.464917,
+      "trigger_to_finish_us": 27.333,
+      "work_us": 21.292,
+      "monitor_us": 23.125
+    },
+    {
+      "tick": 23608,
+      "seq": 23605,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.19425,
+      "trigger_interval_ms": 12.179209,
+      "trigger_to_finish_us": 47.583,
+      "work_us": 40.083,
+      "monitor_us": 65.0
+    },
+    {
+      "tick": 26956,
+      "seq": 26951,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.845041,
+      "trigger_interval_ms": 12.841292,
+      "trigger_to_finish_us": 31.791,
+      "work_us": 24.916,
+      "monitor_us": 64.667
+    },
+    {
+      "tick": 38680,
+      "seq": 38675,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 13.344417,
+      "trigger_interval_ms": 13.340375,
+      "trigger_to_finish_us": 33.75,
+      "work_us": 26.333,
+      "monitor_us": 65.042
+    },
+    {
+      "tick": 40140,
+      "seq": 40135,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 13.411042,
+      "trigger_interval_ms": 13.349,
+      "trigger_to_finish_us": 72.083,
+      "work_us": 64.875,
+      "monitor_us": 33.541
+    },
+    {
+      "tick": 46215,
+      "seq": 46210,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 15.781167,
+      "trigger_interval_ms": 15.611375,
+      "trigger_to_finish_us": 202.25,
+      "work_us": 12.417,
+      "monitor_us": 67.333
+    },
+    {
+      "tick": 53751,
+      "seq": 53745,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 13.386208,
+      "trigger_interval_ms": 13.389666,
+      "trigger_to_finish_us": 28.25,
+      "work_us": 21.5,
+      "monitor_us": 64.166
+    },
+    {
+      "tick": 57690,
+      "seq": 57684,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.175,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 22.125,
+      "monitor_us": 169.209
+    },
+    {
+      "tick": 61080,
+      "seq": 61072,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 16.5105,
+      "trigger_interval_ms": 16.5095,
+      "trigger_to_finish_us": 33.709,
+      "work_us": 26.5,
+      "monitor_us": 65.834
+    },
+    {
+      "tick": 70276,
+      "seq": 70266,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 12.392208,
+      "trigger_interval_ms": 12.372792,
+      "trigger_to_finish_us": 29.916,
+      "work_us": 22.458,
+      "monitor_us": 22.25
+    },
+    {
+      "tick": 77709,
+      "seq": 77698,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.427208,
+      "trigger_interval_ms": 12.420833,
+      "trigger_to_finish_us": 33.5,
+      "work_us": 26.167,
+      "monitor_us": 59.375
+    },
+    {
+      "tick": 77813,
+      "seq": 77802,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 13.417208,
+      "trigger_interval_ms": 13.405583,
+      "trigger_to_finish_us": 23.125,
+      "work_us": 17.542,
+      "monitor_us": 25.166
+    },
+    {
+      "tick": 79887,
+      "seq": 79875,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 17.758792,
+      "trigger_interval_ms": 17.75675,
+      "trigger_to_finish_us": 30.042,
+      "work_us": 22.042,
+      "monitor_us": 63.959
+    },
+    {
+      "tick": 79888,
+      "seq": 79876,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.033833,
+      "trigger_interval_ms": 12.03775,
+      "trigger_to_finish_us": 26.125,
+      "work_us": 20.041,
+      "monitor_us": 61.792
+    },
+    {
+      "tick": 79889,
+      "seq": 79877,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.605667,
+      "trigger_interval_ms": 12.611167,
+      "trigger_to_finish_us": 20.625,
+      "work_us": 13.833,
+      "monitor_us": 49.042
+    },
+    {
+      "tick": 83883,
+      "seq": 83871,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.855375,
+      "trigger_interval_ms": 12.85625,
+      "trigger_to_finish_us": 24.666,
+      "work_us": 18.458,
+      "monitor_us": 55.791
+    }
+  ],
+  "peak": 0.5011872053146362,
+  "guest_delacktime_ms": 1,
+  "stream": {
+    "received": 105000,
+    "silent_blocks": 0,
+    "seq_errors": 0
+  },
+  "host_delivery": {
+    "blocks": 105000,
+    "timing_sha256": "86d14cea33e6ac5a16dc462c1a262f0c723ed37344725e7dac5a8ca91958d284",
+    "return_interval_p50_p99_max_ms": [
+      5.998833,
+      6.21737582,
+      32.0035
+    ],
+    "over_12ms": 61,
+    "over_24ms": 7,
+    "over_48ms": 0,
+    "round_trip_p50_p99_max_ms": [
+      23.967125,
+      24.201125419999997,
+      51.205917
+    ],
+    "sent_first_to_last_return_s": 630.291798542,
+    "physical_playback": false
+  },
+  "capture_sha256": {
+    "after.json": "fa0d925c32e6f4ea8ea7e2d58c4523c19a90ae419bbfd779e4e3574488a799b2",
+    "before.json": "ef106a2b0ab5bb60624393f19dadd1cf9756e2b6f44335ab67a220e37b65cbd7",
+    "identity.json": "29fcdc22530273967840de48bb7d0c9001b1cc76f586d44d1c4d42762a5dc309",
+    "in.wav": "96f25e4b899740d5c00500370b79b7317a17d9bf1f960af8f0b7112f46fc391a",
+    "out.wav": "3aff4b7f0bf6c6cc23ba64bb9d2bfea741016651dc19da58ae3c866b71fa0d1c",
+    "summary.json": "b43b9df2a487fb1af15bcafd61ee127d0556a2e0c9cbf676657c3098a626ee42",
+    "timing.csv": "86d14cea33e6ac5a16dc462c1a262f0c723ed37344725e7dac5a8ca91958d284",
+    "trace.jsonl.gz": "cbdcf4a9a7002aa23dc626c30d8676a49c9a67346cd40cb5d366d591971a4b0f",
+    "trace.jsonl.previous.gz": "df62ad65afb420830b6137638d5add82bf3ca138f75a7cd047d467e96aa57e54",
+    "trace.jsonl.workers.jsonl.gz": "32768a660265750c490d041e19e7d2ce30dc9d26c538e238f662426a0cf7eb6a",
+    "trace.jsonl.workers.jsonl.previous.gz": "8c3e660b7f01ebb49bd94dc77dc39a4150ec7ee0abda6c6fc605d9f018cd2ec3"
+  },
+  "run": {
+    "variant": "ort",
+    "files": {},
+    "verified": 123,
+    "elapsed_s": 630.4257027080748,
+    "emulator_cpu_s": 1152.8500000000001,
+    "mean_cores": 1.8286849585094396,
+    "identity": {
+      "profile": "A",
+      "stock": true,
+      "spin_us": 250,
+      "requested": false,
+      "emulator_sha256": "31ffeb9f555d8ceee48643148ab4ea28f5b1a2a22ee2ecd87597284bfb4644c8",
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "verified_files": 123,
+      "guest": "QNX 8.0.0 QEMU_virt"
+    }
+  },
+  "pcm": {
+    "reference": "talk_with_friend",
+    "source_loops": 21,
+    "reference_pcm_sha256": "dd3fd419f600042b4030cfde3e95ee149aafb80d1e045b0b8307ccd4696e4341",
+    "sent_pcm_sha256": "3077e9f9219b07ec53b379c67d4137379e797367950ff182b1aa37928d66b3ba",
+    "returned_pcm_sha256": "117ef6b24caa20c70034526afbb6111f2602ce239dab7d732da06b921f4e8ca1",
+    "frames": 10080000,
+    "identical_input": true,
+    "all_zero": 0,
+    "unexpected_zero": 0,
+    "near_silence": 0,
+    "definition": "Input RMS above -60 dBFS and output RMS below -100 dBFS, per stereo block."
+  },
+  "replay": {
+    "format": "earshot-stream-v1",
+    "sha256": "b913cd2cf4ffae343d75d69adc9f8f827626d47738ea1b52fad5a2e299b19762"
+  }
+}

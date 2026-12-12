@@ -1,0 +1,433 @@
+{
+  "source_blocks": 105000,
+  "output_ticks": 105006,
+  "session": 1,
+  "held_ticks": 6,
+  "source_to_result": "Input tick to post-limiter finish. Held frames excluded. Signal delay, playback and transport are separate.",
+  "worker_population": "Completed, traceable steps including late results. Warm-up and skipped inputs have no worker result.",
+  "model_compute": {
+    "SMALL": {
+      "n": 100000,
+      "over_6ms": 13,
+      "median_ms": 0.87275,
+      "p99_ms": 1.2525609999999896,
+      "max_ms": 14.737625
+    },
+    "BIG": {
+      "n": 100000,
+      "over_6ms": 98,
+      "median_ms": 1.951833,
+      "p99_ms": 2.4875012499999993,
+      "max_ms": 21.03025
+    }
+  },
+  "model_compute_all": {
+    "SMALL": {
+      "n": 104914,
+      "over_6ms": 15,
+      "median_ms": 0.87275,
+      "p99_ms": 1.268451249999998,
+      "max_ms": 14.737625
+    },
+    "BIG": {
+      "n": 104946,
+      "over_6ms": 106,
+      "median_ms": 1.952125,
+      "p99_ms": 2.49125,
+      "max_ms": 21.03025
+    }
+  },
+  "without_worker_result": {
+    "SMALL": 86,
+    "BIG": 54
+  },
+  "arrival_to_worker_start": {
+    "SMALL": {
+      "n": 104914,
+      "over_6ms": 9,
+      "median_ms": 0.047792,
+      "p99_ms": 0.1563276699999998,
+      "max_ms": 10.067208
+    },
+    "BIG": {
+      "n": 104946,
+      "over_6ms": 5,
+      "median_ms": 0.044083,
+      "p99_ms": 0.1304391000000001,
+      "max_ms": 20.469208
+    }
+  },
+  "arrival_to_worker_ready": {
+    "SMALL": {
+      "n": 104914,
+      "over_6ms": 34,
+      "median_ms": 0.923375,
+      "p99_ms": 1.4403844999999988,
+      "max_ms": 15.236666
+    },
+    "BIG": {
+      "n": 104946,
+      "over_6ms": 156,
+      "median_ms": 2.0005,
+      "p99_ms": 2.595956250000001,
+      "max_ms": 22.91625
+    }
+  },
+  "arrival_to_output_finish": {
+    "RAW": {
+      "n": 84,
+      "over_6ms": 51,
+      "median_ms": 6.0094375,
+      "p99_ms": 14.248052720000013,
+      "max_ms": 20.510333
+    },
+    "SMALL": {
+      "n": 150,
+      "over_6ms": 103,
+      "median_ms": 6.03625,
+      "p99_ms": 15.073185089999985,
+      "max_ms": 19.677041
+    },
+    "BIG": {
+      "n": 104766,
+      "over_6ms": 87777,
+      "median_ms": 6.008625,
+      "p99_ms": 6.20129135,
+      "max_ms": 20.534625
+    }
+  },
+  "safety": {
+    "n": 105000,
+    "over_6ms": 0,
+    "median_ms": 0.019166,
+    "p99_ms": 0.059208,
+    "max_ms": 1.394083
+  },
+  "unstamped_safety": 0,
+  "finish_interval": {
+    "n": 105005,
+    "over_6ms": 51038,
+    "median_ms": 5.999958,
+    "p99_ms": 6.192583,
+    "max_ms": 20.526042
+  },
+  "output_work": {
+    "n": 105006,
+    "over_6ms": 0,
+    "median_ms": 0.007625,
+    "p99_ms": 0.030333,
+    "max_ms": 1.339166
+  },
+  "next_input_tick_to_finish": {
+    "n": 104994,
+    "over_6ms": 0,
+    "median_ms": 0.008584,
+    "p99_ms": 0.0345,
+    "max_ms": 1.343416
+  },
+  "intervals_over_12ms": 20,
+  "late": [
+    {
+      "tick": 4826,
+      "seq": 4826,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.94525,
+      "trigger_interval_ms": 12.948042,
+      "trigger_to_finish_us": 17.375,
+      "work_us": 11.333,
+      "monitor_us": 35.792
+    },
+    {
+      "tick": 6179,
+      "seq": 6179,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 20.526042,
+      "trigger_interval_ms": 20.516916,
+      "trigger_to_finish_us": 17.709,
+      "work_us": 12.25,
+      "monitor_us": 19.083
+    },
+    {
+      "tick": 8172,
+      "seq": 8172,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.819458,
+      "trigger_interval_ms": 12.5955,
+      "trigger_to_finish_us": 242.125,
+      "work_us": 237.083,
+      "monitor_us": 36.25
+    },
+    {
+      "tick": 15707,
+      "seq": 15706,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.631834,
+      "trigger_interval_ms": 12.631375,
+      "trigger_to_finish_us": 32.75,
+      "work_us": 25.834,
+      "monitor_us": 64.791
+    },
+    {
+      "tick": 17343,
+      "seq": 17342,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 12.042333,
+      "trigger_interval_ms": 12.040542,
+      "trigger_to_finish_us": 10.541,
+      "work_us": 9.291,
+      "monitor_us": 20.833
+    },
+    {
+      "tick": 17888,
+      "seq": 17887,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 12.266167,
+      "trigger_interval_ms": 12.265458,
+      "trigger_to_finish_us": 20.625,
+      "work_us": 14.958,
+      "monitor_us": 42.541
+    },
+    {
+      "tick": 19464,
+      "seq": 19463,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 12.036,
+      "trigger_interval_ms": 12.036667,
+      "trigger_to_finish_us": 8.166,
+      "work_us": 7.25,
+      "monitor_us": 28.792
+    },
+    {
+      "tick": 38754,
+      "seq": 38753,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 15.147125,
+      "trigger_interval_ms": 15.147375,
+      "trigger_to_finish_us": 8.125,
+      "work_us": 7.292,
+      "monitor_us": 18.583
+    },
+    {
+      "tick": 43853,
+      "seq": 43852,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.348834,
+      "trigger_interval_ms": 12.357709,
+      "trigger_to_finish_us": 24.5,
+      "work_us": 19.417,
+      "monitor_us": 67.209
+    },
+    {
+      "tick": 50034,
+      "seq": 50033,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.759833,
+      "trigger_interval_ms": 12.764166,
+      "trigger_to_finish_us": 27.625,
+      "work_us": 20.833,
+      "monitor_us": 63.25
+    },
+    {
+      "tick": 60919,
+      "seq": 60918,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 13.665208,
+      "trigger_interval_ms": 13.662458,
+      "trigger_to_finish_us": 33.167,
+      "work_us": 26.167,
+      "monitor_us": 67.042
+    },
+    {
+      "tick": 72368,
+      "seq": 72364,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 12.40425,
+      "trigger_interval_ms": null,
+      "trigger_to_finish_us": null,
+      "work_us": 21.833,
+      "monitor_us": 72.916
+    },
+    {
+      "tick": 72641,
+      "seq": 72636,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 15.81175,
+      "trigger_interval_ms": 15.829666,
+      "trigger_to_finish_us": 17.209,
+      "work_us": 12.042,
+      "monitor_us": 73.75
+    },
+    {
+      "tick": 75989,
+      "seq": 75984,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 19.639625,
+      "trigger_interval_ms": 19.555375,
+      "trigger_to_finish_us": 121.666,
+      "work_us": 73.958,
+      "monitor_us": 96.5
+    },
+    {
+      "tick": 81635,
+      "seq": 81630,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 15.374292,
+      "trigger_interval_ms": 15.366875,
+      "trigger_to_finish_us": 19.5,
+      "work_us": 13.208,
+      "monitor_us": 24.75
+    },
+    {
+      "tick": 83523,
+      "seq": 83518,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 14.235041,
+      "trigger_interval_ms": 13.994375,
+      "trigger_to_finish_us": 273.541,
+      "work_us": 266.333,
+      "monitor_us": 66.666
+    },
+    {
+      "tick": 87708,
+      "seq": 87703,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 14.316,
+      "trigger_interval_ms": 14.328167,
+      "trigger_to_finish_us": 18.042,
+      "work_us": 12.5,
+      "monitor_us": 179.667
+    },
+    {
+      "tick": 94323,
+      "seq": 94318,
+      "held": false,
+      "lane": "BIG",
+      "interval_ms": 13.20725,
+      "trigger_interval_ms": 13.207041,
+      "trigger_to_finish_us": 8.334,
+      "work_us": 7.292,
+      "monitor_us": 17.083
+    },
+    {
+      "tick": 95242,
+      "seq": 95237,
+      "held": false,
+      "lane": "SMALL",
+      "interval_ms": 12.736916,
+      "trigger_interval_ms": 12.752666,
+      "trigger_to_finish_us": 16.625,
+      "work_us": 11.333,
+      "monitor_us": 63.75
+    },
+    {
+      "tick": 104520,
+      "seq": 104514,
+      "held": false,
+      "lane": "RAW",
+      "interval_ms": 20.481791,
+      "trigger_interval_ms": 20.419542,
+      "trigger_to_finish_us": 90.791,
+      "work_us": 85.5,
+      "monitor_us": 60.042
+    }
+  ],
+  "peak": 0.5011872053146362,
+  "guest_delacktime_ms": 1,
+  "stream": {
+    "received": 105000,
+    "silent_blocks": 0,
+    "seq_errors": 0
+  },
+  "host_delivery": {
+    "blocks": 105000,
+    "timing_sha256": "bb5023bb6337f65c214992b362737c7f6f33556caee09ebd4bf7867aec8894fc",
+    "return_interval_p50_p99_max_ms": [
+      5.999416,
+      6.23041602,
+      28.63075
+    ],
+    "over_12ms": 53,
+    "over_24ms": 2,
+    "over_48ms": 0,
+    "round_trip_p50_p99_max_ms": [
+      23.973208,
+      24.222083419999997,
+      46.631666
+    ],
+    "sent_first_to_last_return_s": 630.277569333,
+    "physical_playback": false
+  },
+  "capture_sha256": {
+    "after.json": "147484c87814d819c95951354573513920e7816887c356e01bc978f9a4ba437e",
+    "before.json": "8f68b715255ac766dbb5254c57aad5ec0b9e317968b41d19afe9976679d802f2",
+    "identity.json": "d304c5fabfe4b94f67f1528ba34d7ef9e5224a3f7f364acd9b83785dd42aa668",
+    "in.wav": "6aba1c3bbb916eee54083b43f3e1118eafccae213ee289da96ce2936893ab7a2",
+    "out.wav": "0f269feee6f0ea2a92fd6e1a60ef2c2cb4bb75fbc5e6298a2e6aaeac522b0267",
+    "summary.json": "1673ee2238cde1f4e4015e94a58e5a0573f97cdd6b816788134268716672292d",
+    "timing.csv": "bb5023bb6337f65c214992b362737c7f6f33556caee09ebd4bf7867aec8894fc",
+    "trace.jsonl.gz": "eba20ac5b178c1d02e75d84554e63c5b904c9346c909e89d3051c0eff70bed03",
+    "trace.jsonl.previous.gz": "ef87ee69fd8fd929353de533cb8ff400028f6bac9cd1aad2e9c5bf2b90f2e4c9",
+    "trace.jsonl.workers.jsonl.gz": "1f84a5e6d2498a2d997914481b633ae0635d15a7b3627abbc82ee77beffd7d5a",
+    "trace.jsonl.workers.jsonl.previous.gz": "8b3549afc45b2d0d10c902ceb10a717219eb12b1a01e8f2382e626afc11ac7c4"
+  },
+  "run": {
+    "variant": "neon",
+    "files": {
+      "lib/libai_neon.so": "f7938858aa4e87683e37b6deebd61b325ba9847cbce6428d20ce5bc503da20bb",
+      "earshot-ctl": "7d32b1c69301c7062efe24d91a5f87663a50906619806ba6766ac9dbb4569e0b",
+      "earshot-ai": "91a4395250d7947cb5c56246da4cac8879334c00501a42e200f0044ac7fe7e52",
+      "earshot-ai-big": "91a4395250d7947cb5c56246da4cac8879334c00501a42e200f0044ac7fe7e52",
+      "earshot-ai-small": "91a4395250d7947cb5c56246da4cac8879334c00501a42e200f0044ac7fe7e52",
+      "models/small/small.weights": "8ea8aba277e608a7d3d7009c13041b443b9db16a428dfdbe8401a102aecddc36",
+      "models/big/big.weights": "b6eca115562fa9b1715caf51eca18e913f04ae7e71778a336607ef25b59142d8"
+    },
+    "verified": 126,
+    "elapsed_s": 630.437934334157,
+    "emulator_cpu_s": 915.35,
+    "mean_cores": 1.4519272241553096,
+    "identity": {
+      "profile": "A",
+      "stock": true,
+      "spin_us": 250,
+      "requested": false,
+      "emulator_sha256": "31ffeb9f555d8ceee48643148ab4ea28f5b1a2a22ee2ecd87597284bfb4644c8",
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "verified_files": 123,
+      "guest": "QNX 8.0.0 QEMU_virt"
+    }
+  },
+  "pcm": {
+    "reference": "talk_with_friend",
+    "source_loops": 21,
+    "reference_pcm_sha256": "dd3fd419f600042b4030cfde3e95ee149aafb80d1e045b0b8307ccd4696e4341",
+    "sent_pcm_sha256": "3077e9f9219b07ec53b379c67d4137379e797367950ff182b1aa37928d66b3ba",
+    "returned_pcm_sha256": "a3abb8bb7c90cadac22dc8abcc488ee513360cbcaa7a757eb604381a831dd4c2",
+    "frames": 10080000,
+    "identical_input": true,
+    "all_zero": 0,
+    "unexpected_zero": 0,
+    "near_silence": 0,
+    "definition": "Input RMS above -60 dBFS and output RMS below -100 dBFS, per stereo block."
+  },
+  "replay": {
+    "format": "earshot-stream-v1",
+    "sha256": "b5b0b12f2852808ba4e57a8454a65fb6a5c0913982348c5811cdbd5155d3d321"
+  }
+}

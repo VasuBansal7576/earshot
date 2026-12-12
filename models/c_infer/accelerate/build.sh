@@ -8,9 +8,9 @@ flags=(-O3 -std=c11 -ffp-contract=off -Wall -Wextra)
 case "${1:-host}" in
   host)
     for k in original native; do
-      extra=()
+      extra=(-Werror)
       if [[ "$k" = native ]]; then extra+=(-DEAR_FAST_NEON); fi
-      clang "${flags[@]}" -Werror "${extra[@]}" "$src/earshot.c" "$src/accelerate/capture.c" -o "$out/$k" -lm
+      clang "${flags[@]}" "${extra[@]}" "$src/earshot.c" "$src/accelerate/capture.c" -o "$out/$k" -lm
     done
     ;;
   guest)

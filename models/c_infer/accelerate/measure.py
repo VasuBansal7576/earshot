@@ -23,7 +23,7 @@ import timing_archive
 from build_record import RECORD, verify_guest
 from cold_boot import SSH, stats
 from low_delay import audio_network
-from schedule_trial import cpu_seconds, isolated, remote, save
+from schedule_trial import SOURCE, audit_pcm, cpu_seconds, isolated, remote, save
 from timing_run import BLOCKS, OUTPUT, WORKERS, analyze_capture, digest
 
 BIN = ROOT / "qnx/build/native"
@@ -268,6 +268,9 @@ def capture(folder, variant, identity, *, smoke=False):
         flush=True,
     )
     if smoke:
+        pcm = audit_pcm(folder, SOURCE, 5000)
+        assert not pcm["all_zero"] and not pcm["near_silence"]
+        save(folder / "smoke.json", pcm)
         return
     for name in (OUTPUT, WORKERS):
         for suffix in (".previous", ""):
@@ -284,6 +287,7 @@ def analyze(folder):
     archive = timing_archive.pack(report, folder)
     timing_archive.replay(gzip.decompress(archive), report)
     report["run"] = trial
+    report["pcm"] = audit_pcm(folder, SOURCE, BLOCKS)
     report["replay"] = {"format": timing_archive.FORMAT, "sha256": hashlib.sha256(archive).hexdigest()}
     assert report["source_blocks"] == BLOCKS
     save(folder / "comparison.json", report)

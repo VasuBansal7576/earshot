@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Move a time limit across four Earshot recordings. Count model steps, missing results and slow audio intervals separately.">
+<link rel="icon" href="data:,">
+<title>One thread for speech · Earshot</title>
+<style>@@css@@</style>
+</head><body>
+<header>
+<strong class="wordmark"><svg width="40" height="39" viewBox="0 0 40 39" fill="none" stroke="#1747ce" stroke-linecap="round" stroke-width="4" aria-hidden="true"><path d="M4 17v5M12 10v19M20 4v31M28 13v13M36 17v5"/></svg>Earshot</strong>
+<!-- navigation --><nav><a href="index.html">Listen</a><a href="results.html#stream-report">Results</a></nav><!-- /navigation -->
+</header>
+<main>
+<section class="intro">
+  <div>
+    <p class="kicker">QNX 8.0 &nbsp; / &nbsp; Speech processing</p>
+    <h1>Can one thread <em>keep up?</em></h1>
+  </div>
+  <div class="story">
+    <p>Every six milliseconds, Earshot needs another piece of speech. We gave the main model one thread instead of two and rewrote its calculations for Arm.</p>
+    <p class="note">Four fresh QNX boots. The same model weights and 10½-minute conversation in each. We ran the shipping engine first and last to help check for an effect of order.</p>
+  </div>
+</section>
+<noscript>This interactive report requires JavaScript.</noscript>
+<section id="playground" aria-labelledby="experiment">
+  <div class="controls">
+    <div>
+      <h2 id="experiment">How long can you wait?</h2>
+      <p>Move the line to count calls that took longer.</p>
+    </div>
+    <div class="options">
+      <label>Speech model
+        <select id="role"><option value="BIG">Main</option><option value="SMALL">Backup</option></select>
+      </label>
+      <label>Measured calls
+        <select id="window">
+          <option value="first">First 100,000</option>
+          <option value="all">All completed</option>
+          <option value="ready">Include dispatch</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="limits">
+    <label for="budget" class="tag">Time limit</label>
+    <output id="budget-value" for="budget">4.50 ms</output>
+    <div class="presets"><button type="button" data-stop="60">3 ms</button>
+      <button type="button" data-stop="90">4.5 ms</button>
+      <button type="button" data-stop="120">6 ms</button></div>
+  </div>
+  <div class="compare">
+    <div class="ruler">
+      <input type="range" id="budget" min="0" max="120" value="90" step="1" aria-describedby="basis">
+      <div class="axis" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 ms</span></div>
+    </div>
+    <div class="head"><span>Boot / engine</span><span>99th percentile</span><span>Over limit</span></div>
+    <div id="plots"></div>
+  </div>
+  <p class="explain" id="basis">Each bar ends at the 99th percentile. Its lighter segment ends at the median. An arrow marks a value beyond the six-millisecond axis. A call exactly at the line counts as on time.</p>
+  <p id="announce" class="insight" role="status"></p>
+</section>
+<section class="meaning">
+  <div><p class="kicker">01 &nbsp; / &nbsp; Measurement</p>
+    <h2>What did the clock <em>include?</em></h2>
+    <p id="definition"></p>
+    <p class="note">“Missing” counts inputs without a recorded worker completion across all 105,000 blocks in each boot. Those inputs include startup and skipped work. They are excluded from every percentile. Moving the slider recounts the same measurements.</p>
+  </div>
+  <div id="tails"></div>
+</section>
+<section>
+  <p class="kicker">02 &nbsp; / &nbsp; All four recordings</p>
+  <h2>Who supplied the <em>sound?</em></h2>
+  <p class="lede">The output process can use the backup or the room when the main result is unavailable. A faster model can still share a machine with a late audio clock.</p>
+  <div id="decisions"></div>
+  <div class="legend"><span>Main</span><span>Backup</span><span>Room</span></div>
+  <p class="note">Each strip covers every source block. Counts below show even the changes too small to see in a bar. A long output interval is over 12 ms, including held ticks. CPU counts the whole QEMU process, in CPU seconds per elapsed second.</p>
+</section>
+<section>
+  <p class="kicker">03 &nbsp; / &nbsp; Decision</p>
+  <h2>Would you <em>switch?</em></h2>
+  <p class="lede" id="verdict"></p>
+  <ul id="criteria"></ul>
+  <div class="meaning">
+    <div><h3>What changed</h3>
+      <p>In the shipping configuration, ONNX Runtime uses two threads for the main speech model and one for the backup. The C implementation uses Arm vector instructions and packs the recurrent weights ahead of time. Each model has one execution thread.</p>
+      <p id="memory"></p>
+    </div>
+    <div><h3>What stayed the same</h3>
+      <p>The two models run in separate processes. The QNX output owner, digital limiter and warning detector are unchanged. The optional class banks were off. The guest ran in QEMU on Apple Silicon, with playback off.</p>
+      <p id="error"></p>
+    </div>
+  </div>
+  <p class="note">These timings describe Earshot in this virtual machine. Neither a model step nor a guest interval measures microphone-to-ear delay. The public 18-test scorecard still describes the shipping build.</p>
+</section>
+<!-- references --><section class="source">
+<h3>Inspect the records</h3>
+<p><a href="../models/c_infer/accelerate/PROTOCOL.md">Study design</a>
+   <a href="../docs/evidence/field/native/summary.json">Measured comparisons</a>
+   <a href="../docs/evidence/field/native/steps.json">Isolated controls</a></p>
+<p>Download one complete timing archive</p>
+<p><a download href="../docs/evidence/field/native/1-ort.ns.gz">01 ONNX</a>
+   <a download href="../docs/evidence/field/native/2-neon.ns.gz">02 Arm</a>
+   <a download href="../docs/evidence/field/native/3-neon.ns.gz">03 Arm</a>
+   <a download href="../docs/evidence/field/native/4-ort.ns.gz">04 ONNX</a></p>
+</section><!-- /references -->
+</main>
+<footer>Earshot &nbsp; / &nbsp; QNX 8.0 &nbsp; / &nbsp; Research prototype</footer>
+<script id="records" type="application/json">@@data@@</script>
+<script>@@js@@</script>
+</body></html>
