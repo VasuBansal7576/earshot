@@ -4,7 +4,12 @@ from pathlib import Path
 from source_trace import last_session
 root=Path(__file__).resolve().parents[1]
 capture=sys.argv[1] if len(sys.argv)>1 else 'field-timing'
+lesson=bool(re.fullmatch('lesson-[0-9a-f]{12}',capture))
+if not lesson and capture not in ('field-timing','field-kill','field-word'):
+    raise ValueError('Unknown trace capture')
 d=root/'bridge/out'/capture
+if d.resolve()!=d:
+    raise ValueError('Unexpected trace directory')
 source=(d/'scheduler.txt').read_text(errors='replace')
 hz=int(re.search(r'TRACE_CYCLES_PER_SEC:: (\d+)',source)[1])
 names={int(pid):name for pid,name in re.findall(r'\n +pid:(\d+)\s+name:[^\n]*?/(earshot-[\w-]+)',source)}
@@ -29,7 +34,7 @@ for start,end,cpu,name,thread in sorted(records):
     events.append(dict(name=name,cat='QNX scheduler',ph='X',ts=round((start-origin)*1e6/hz,3),
         dur=round((end-start)*1e6/hz,3),pid=1,tid=cpu,args={'thread':thread}))
 dest=root/'docs/evidence/field/kernel.json'
-if capture in ('field-kill','field-word'):
+if capture in ('field-kill','field-word') or lesson:
     sync=json.loads((d/'sync.json').read_text())
     old=sync['action']['pid']
     newer=sync['new_pid']
@@ -66,8 +71,11 @@ if capture in ('field-kill','field-word'):
         spans=[[round(e['ts']-1e6,2),e['dur'],e['tid'],e['name'].removeprefix('earshot-')]
             for e in events if e['ph']=='X' and -300000<=e['ts']-1e6<=900000])
     plotted='word-dispatch.json' if capture=='field-word' else 'field-dispatch.json'
-    (root/'site/listen'/plotted).write_text(json.dumps(timeline,separators=(',',':'))+'\n')
+    path=d/'dispatch.json' if lesson else root/'site/listen'/plotted
+    path.write_text(json.dumps(timeline,separators=(',',':'))+'\n')
     print('kill timeline',len(data),len(timeline['spans']),timeline['drift_ns'],timeline['death_us'])
     dest=dest.with_name('word_kernel.json' if capture=='field-word' else 'crash_kernel.json')
+    if lesson:
+        dest=d/'kernel.json'
 dest.write_text(json.dumps({'traceEvents':events},separators=(',',':'))+'\n')
 print('Dispatched spans',collections.Counter(r[3] for r in records))

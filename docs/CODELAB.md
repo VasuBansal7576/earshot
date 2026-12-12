@@ -1,81 +1,122 @@
-# Put a neural network in a 6 ms audio loop on QNX 8.0
+# Keep audio moving when a neural network stops on QNX 8.0
 
-You will run Earshot, stop the process producing speech estimates and check whether the audio process kept delivering data. All playback in this exercise is muted. A supplied six-second kitchen recording provides every input sample. Allow about 15 minutes with a prepared guest.
+If the speech model dies during the word “sail”, which process produces the next syllable?
 
-## 1. Decide who can delay whom
+You’ll inspect a real QNX kernel trace, find the exact samples that crossed a process restart, and test whether audio delivery stayed on time. If you have a QNX 8 development guest, you’ll repeat the failure yourself.
 
-At 16 kHz, 96 frames last 6 milliseconds. If an audio callback blocks on a neural network, a slow model can take the sound with it. Give one process ownership of the output buffer. Let two workers publish candidates tagged with an input ID and completion timestamp.
+| Path | Time | What you need |
+| --- | --- | --- |
+| Replay | About 10 minutes | Earshot source checkout and Python 3.9 or newer. No packages, account, VM or sound device required. |
+| Live experiment | About 10 minutes after setup | Apple Silicon Mac, licensed QNX SDP 8.0, qcc, QEMU/HVF, prepared Docker image and the [build instructions](../BUILD.md). |
 
-In [io.c](../qnx/src/io.c), a kernel timer sends pulses to a FIFO 61 thread. The next tick releases the previous block to the output process. Look at [out.c](../qnx/src/out.c). It is a FIFO 62 process and has no blocking wait for an inference result. Its decision in pseudocode is
+Use a terminal in the repository root. All commands in this lesson run with playback off. To listen, use the [restart player](../site/index.html#fault) via [Listen.command](../Listen.command) or the hosted listening room. Start at a low volume.
+
+## 1. Find the process that owns the deadline
+
+Each microphone has a sample rate of 16,000 Hz. The processing block is 96 stereo frames. Divide 96 by 16,000 to get **6 ms**. A speech estimate arriving after the deadline belongs to an earlier moment. Playing it on the next tick could displace a consonant.
+
+Read the short path through these files, in order.
+
+1. In [io.c](../qnx/src/io.c), find `timer_create`. A periodic timer on `CLOCK_MONOTONIC` delivers QNX pulses. The FIFO 61 input thread releases work for the next block and wakes the FIFO 62 output thread for the prior block. The timer requests [high-resolution wakeups](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/timing_tolerance.html). The request cannot guarantee when the host schedules a virtual CPU.
+2. In [ai.c](../qnx/src/ai.c), find `warmup`. The two independent workers publish estimates in their own rings. On a restart, the first four steps rebuild recurrent state before estimates can be used. [workers.plms](../qnx/workers.plms) instructs the QNX Process Launch and Monitor Service to restart the failed process.
+3. In [out.c](../qnx/src/out.c), find `candidate_ok`, `big_status` and `small_status`. The output thread reads the already available slots. It checks the original block identity, completion stamp and finite values. In ordinary speech mode the choice is equivalent to the following pseudocode.
 
 ```text
-deadline = input.arrival + 6 ms
-if BIG has this input ID and finished by deadline, use BIG
-else if SMALL has this input ID and finished by deadline, use SMALL
-else use delayed stereo input
-crossfade on a change, apply the alarm override, fit and limit
+deadline = arrival + 6 ms
+if current BIG estimate is valid and ready by deadline
+    use BIG
+else if current SMALL estimate is valid and ready by deadline
+    use SMALL
+else
+    use aligned room audio
 ```
 
-A worker result can be late even if it was ready when the output thread eventually woke. Comparing to the input timestamp keeps that distinction visible. The [ladder](../core/ladder.c) delays the raw path by 64 samples for alignment. The optional FIR contributes 110 more samples. These are signal delays in addition to transport and scheduling.
+The [mixer](../core/pipeline.c) runs downstream. Its warning input comes from the stereo room, independently of either model. Its final limiter belongs to the output process. The model processes cannot open the output mapping for writing. [See the actual denial codes](../qnx/SECURE_STATUS.md).
 
-## 2. Start a private development guest
+**Predict before checking**
 
-Use an Apple Silicon Mac with the [licensed QNX host, QEMU/HVF, standard image inputs and verified SSH key](../BUILD.md). From the repository root run
+When QNX reports the main thread dead, must the very next finished block be SMALL? Write down your answer.
+
+## 2. Follow the last BIG block
+
+```sh
+python3 qnx/lesson.py
+```
+
+[The checker](../qnx/lesson.py) reads the original [float WAV](../site/listen/crash/word-out.wav), [1,400-row mixer log](evidence/field/word-blocks.csv), [dispatch map](../site/listen/word-dispatch.json) and [kernel events](evidence/field/word_kernel.json). It verifies the hashes of the audio, checks every block’s absolute peak against the trace and matches the process identifiers to the recording. The kernel event is `THDEAD` for the original BIG worker’s main thread. In the converted trace the request is at 1,000,000 microseconds.
+
+| Source block | Finish relative to request | Signal |
+| ---: | ---: | --- |
+| 663 | +4.187 ms | BIG |
+| 664 | +10.042 ms | SMALL |
+| 687 | +148.202 ms | SMALL |
+| 688 | +154.082 ms | BIG |
+
+The old worker’s thread died about **54 µs** after the request. Block 663 still used BIG because the estimate was already available. A completed estimate survives in shared memory. The output thread never has to join the worker or wait for the replacement.
+
+Start of fallback in the returned WAV is frame `664 × 96 = 63,744`. The end is frame `688 × 96 = 66,048`, exclusive. The difference is 2,304 frames or **144 ms of audio**. The restart interval on the guest clock and the duration of backup audio answer different questions.
+
+## 3. Check the arithmetic yourself
+
+This short exercise uses only the CSV so you can compare your own result with the checker.
+
+```sh
+python3 - <<'PY'
+import csv
+from pathlib import Path
+
+with Path("docs/evidence/field/word-blocks.csv").open() as f:
+    rows = list(csv.DictReader(f))
+assert [int(row["sequence"]) for row in rows] == list(range(1400))
+backup = rows[664:688]
+assert {row["lane"] for row in backup} == {"SMALL"}
+assert rows[663]["lane"] == rows[688]["lane"] == "BIG"
+gaps = [(int(b["finish_ns"]) - int(a["finish_ns"])) / 1e6
+        for a, b in zip(rows, rows[1:])]
+print(len(backup) * 6, "ms covered by the backup")
+print(sum(g > 12 for g in gaps), "source intervals over 12 ms")
+print(round(max(gaps), 3), "ms longest source interval")
+PY
+```
+
+You should get 144, 3 and 16.308. The three intervals are from the whole 8.4-second recording. The CSV represents completed source blocks. A QNX tick holding the previous input while waiting for the host does not advance the source sequence. The [million-block timing test](evidence/field/RESULTS.md) checks consecutive output ticks, including holds. Neither measurement is a physical microphone-to-earbud delay.
+
+## 4. Challenge the explanation
+
+```sh
+python3 qnx/lesson.py --take pause
+python3 tests/lesson_evidence.py
+```
+
+In the second recording the request fell in a pause. SMALL covered blocks 428 through 449. All 1,400 returns are present, no block is entirely zero, and the longest source interval was 11.992 ms. Compare with the first run. Does zero silent audio prove that every deadline was met?
+
+The negative controls make ten changes in memory, including a duplicated sequence number, a wrong lane, damaged WAV data and a missing thread-death event. The checker should reject all ten. These tests never change the source files.
+
+## 5. Repeat on your QNX guest
+
+Complete [host setup](../BUILD.md) first. Use the dedicated development VM and leave other streams stopped. This part selects the café preset, disables the 20-channel mixer, chooses the normal profile and intentionally terminates **one Earshot BIG worker**. It leaves QPLMS responsible for recovery.
 
 ```sh
 make setup
 curl -fsS http://127.0.0.1:7001/stats
-```
-
-If you already had earlier Earshot services active, finish any existing recording and run `make deploy` to replace them on your own development guest. Check for `onnxruntime`, `core_real`, a main worker PID and a separate small worker PID. Keep control ports on loopback. Do not use a shared or production target for this exercise.
-
-## 3. Record a baseline
-
-```sh
-world/.venv/bin/python qnx/acceptance.py --name tutorial-clean --seconds 12 \
-  --wav site/listen/kitchen.wav
-```
-
-The bridge repeats the input to fill 12 seconds. The folder `bridge/out/tutorial-clean` contains input, output, sequence timing and a summary. The expected result is 2,000 returned packets. An exact-zero block here means that all 192 output samples are zero. This particular source has continuous background sound. A quiet gap in arbitrary speech could be perfectly legitimate.
-
-## 4. Stop the main worker in the middle of a recording
-
-```sh
 make trace
 ```
 
-[The capture script](../qnx/kill_trace.py) invokes `tracelogger` in the guest and writes `kill_ai` to the QNX resource manager at `/dev/earshot/chaos`. The [fault injector](../qnx/src/chaos.c) signals the registered AI worker. The [supervisor](../qnx/src/supervisor.c) starts a replacement. The replacement must build new recurrent history, including four warm-up blocks. Neither the supervisor nor the browser writes audio.
+Check the stats for `onnxruntime`, both ready worker PIDs and an idle stream. The [capture script](../qnx/kill_trace.py) feeds 8.4 seconds of a generated room, starts `tracelogger`, and writes `kill_ai` to the QNX resource manager at `/dev/earshot/chaos`. It confirms a different, ready PID and retrieves the kernel and application records. [traceprinter and the converter](../qnx/kernel_trace.sh) align hardware cycles with the application clock using bracketed [ClockCycles samples](../qnx/src/clock.c).
 
-Open `Listen.command` and follow **Follow a second crash across four CPUs**. Move the time slider past zero. The request and the kernel thread death are distinct events. Each dot represents one completed output block. Inspect the source sequence and output choice around the transition. You may see SMALL or RAW even before the kill on a busy host.
-
-For independent inspection, import [crash_kernel.json](evidence/full/crash_kernel.json) in a Chrome trace viewer. The [converter](../qnx/kernel_trace.py) pairs dispatch records with the next observed scheduling boundary on the same CPU. It aligns timestamps using a [cycle counter calibration](../qnx/src/clock.c). Gaps in the filtered thread rows can contain unrelated OS activity.
-
-## 5. Check the stream independently
+The command prints a new directory under `bridge/out/lesson-*`. Keep it for review. Its `kernel.json` is a Chrome trace file. Import it into a compatible trace viewer to examine the four virtual CPUs and the output markers. Its `dispatch.json` gives the same events around the request. The returned audio is `out.wav`. To recheck the latest lesson without touching the guest, run
 
 ```sh
-world/.venv/bin/python - <<'PY'
-import json, numpy as np, soundfile as sf
+python3 qnx/lesson.py --capture "$(python3 -c '
 from pathlib import Path
-d = Path("bridge/out/kill-trace")
-s = json.loads((d/"summary.json").read_text())
-x, sr = sf.read(d/"out.wav", always_2d=True)
-assert sr == 16000 and x.shape == (1400*96, 2)
-assert s["received"] == 1400 and s["seq_errors"] == 0
-assert np.isfinite(x).all()
-print("all-zero blocks", int((abs(x.reshape(-1,192)).max(axis=1) == 0).sum()))
-print("peak", abs(x).max())
-print("return intervals", s["host_return_interval_ms"])
-PY
+print(max(Path("bridge/out").glob("lesson-*"), key=lambda p: p.stat().st_mtime))
+')"
 ```
 
-A complete file can still contain late blocks. Compare host return intervals with guest completion timestamps. The time spent using backup audio, the time the main worker took to restart, and the longest interval between outputs answer different questions.
+Expect different PIDs, trigger position and timings. Compare contiguous source blocks, changes in lane, absolute peak and the longest interval. Retain a late run. If the trace lacks a death event, inspect `sync.json`, `scheduler.txt` and the capture log before interpreting the output. If the original process is still present, check which guest is listening. Leave the outcome open until all three records agree.
 
-## 6. Try to disprove the design
+## Where to go next
 
-On the dedicated test guest, `make load` replays a fixed recording with increasing synthetic CPU contention. Its final control lowers the output thread from FIFO 62 to FIFO 10, then restores it. Review [the results](evidence/full/load.json) and check for longer return intervals, more RAW blocks, and missed deadlines. A VM host can deschedule the entire guest. Report observed stalls separately from an explanation of their cause.
+Try the [priority experiment](../site/priority.html) and [virtual sound device](../site/device.html). The first isolates the cost of demoting output under load. The second separates model selection from the problem of keeping a device supplied. For the project’s next timing problem, inspect the [host scheduler experiment](../infra/hvf/README.md).
 
-Run `make gate` to audit the saved plan evidence. It deliberately returns failure while any original target is missed or unmeasured. See [the measurement guide](evidence/full/README.md) for the scope of each sample. Passing an audio continuity exercise would establish neither clinical benefit nor dependable alarm audibility.
-
-## Credits
-
-This lab uses UW Aurchestra, the QNX 8.0 SDP and ONNX Runtime, QEMU through qnx-hvf, Clarity, LibriSpeech and the [listed audio sources](../CREDITS.md). It was developed with AI coding assistance. The linked C files and runnable exercises are part of Earshot.
+Earshot is a research prototype on QNX 8.0 AArch64 in QEMU. The speech estimates use the University of Washington’s Aurchestra research. [Credits](../CREDITS.md) · [Audio sources](../ASSETS.md) · [Known limitations](../LIMITS.md)

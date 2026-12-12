@@ -48,6 +48,7 @@ contract:
 	cat docs/evidence/field/warnings.log
 test: contract
 	$(PY) tests/qualification.py
+	$(PY) tests/lesson_evidence.py
 	clang -O3 tests/confirmation.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/confirm
 	core/out/confirm
 	$(PY) tests/transitions.py
@@ -124,7 +125,11 @@ benchmark:
 mixer:
 	$(PY) qnx/mixer_check.py
 trace:
-	$(PY) qnx/kill_trace.py
+	$(PY) qnx/low_delay.py $(PY) qnx/kill_trace.py --lesson --word
+.PHONY: lesson
+lesson:
+	python3 qnx/lesson.py
+	python3 qnx/lesson.py --take pause
 studio:
 	$(PY) bridge/studio.py
 .PHONY: restart detector-time output-time

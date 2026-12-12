@@ -1,12 +1,18 @@
 """Record a real process death in a QNX scheduler trace and synchronous output log."""
 from acceptance import SSH, ROOT, stats
 import argparse,json,subprocess,time,sys
+import secrets
 def guest(script):
     return subprocess.check_output(SSH+['cd /data/earshot && { '+script+'; }'],timeout=30)
-def run(word=False):
-    name='field-word' if word else 'field-kill'
+def run(word=False,lesson=False):
+    name='lesson-'+secrets.token_hex(6) if lesson else ('field-word' if word else 'field-kill')
     D=ROOT/'bridge/out'/name
     if stats()['streaming']:raise RuntimeError('Another stream is running.')
+    if lesson:
+        # Check the local trace decoder before stopping any process.
+        subprocess.run(['bash','-ec','source infra/env.sh; docker image inspect "$QNX_HVF_IMAGE" >/dev/null'],
+                       cwd=ROOT,check=True)
+        print("Private capture",D,flush=True)
     D.mkdir(parents=True,exist_ok=False)
     guest('echo off > /dev/earshot/tracks; echo cafe > /dev/earshot/preset; echo normal >/dev/earshot/fit')
     before=stats()
@@ -41,8 +47,13 @@ def run(word=False):
     (D/'output.jsonl').write_bytes(guest('if test -f trace.jsonl.previous; then tail -n 1500 trace.jsonl.previous; fi; tail -n 1500 trace.jsonl'))
     (D/'sync.json').write_text(json.dumps(dict(before=start,after=end,action=action,new_pid=after['ai_pid'])))
     subprocess.run(['bash','qnx/kernel_trace.sh',name],cwd=ROOT,check=True)
-    subprocess.run([sys.executable,'web/crash_demo.py'],cwd=ROOT,check=True)
+    if lesson:
+        subprocess.run([sys.executable,'qnx/lesson.py','--capture',D],cwd=ROOT,check=True)
+    else:
+        subprocess.run([sys.executable,'web/crash_demo.py'],cwd=ROOT,check=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--word',action='store_true',help='Target the spoken word “sail” in the deterministic source')
-    run(p.parse_args().word)
+    p.add_argument('--lesson',action='store_true',help='Keep all new measurements under bridge/out')
+    args=p.parse_args()
+    run(args.word,args.lesson)
