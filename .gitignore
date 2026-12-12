@@ -45,6 +45,7 @@ core/out/
 models/ref_vectors/
 models/qnx_ort/private*/
 *.weights
+/models/c_infer/big5.weights.json
 *.dylib
 **/build/
 

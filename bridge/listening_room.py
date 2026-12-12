@@ -88,7 +88,7 @@ class Room:
         return web.Response(status=204)
 
     async def model(self, request):
-        # Only the two public checkpoints are available, never arbitrary paths.
+        # Only the three public checkpoints are available, never arbitrary paths.
         if request.headers.get("X-Earshot-Model") != "1":
             raise web.HTTPForbidden()
         name = request.match_info["name"]
@@ -209,7 +209,7 @@ class Room:
         app.router.add_get("/control", self.control, allow_head=False)
         app.router.add_get("/listen", self.stream, allow_head=False)
         app.router.add_get("/status", self.status)
-        app.router.add_get("/model/{name:small|big}", self.model)
+        app.router.add_get("/model/{name:small|big|big5}", self.model)
         for route in ("/process", "/studio", "/focus", "/follow", "/delay"):
             app.router.add_post(route, self.post)
         if self.target is live.Guest.ARM:

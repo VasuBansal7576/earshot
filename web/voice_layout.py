@@ -24,11 +24,19 @@ def sha(data):
 def layout(name):
     relative = f'downloads/{name}/checkpoints/last.pt'
     source = MODELS / relative
-    checkpoint = source.read_bytes()
-    assert sha(checkpoint) == CHECKPOINTS[name]
     flavor = 'large' if name == 'big' else 'small'
     tag = f'tfgridnet_{flavor}_snr_ctl_v2_1ch_1spk_1out_20000samples_20sounds_16000sr_96chunk_film_all_except_first_onflight'
     url = PUBLISHER + REVISION + '/' + tag + '/checkpoints/last.pt'
+    meta,blob,_ = describe(name, source, url, CHECKPOINTS[name])
+    head = int.from_bytes(blob[40:44], 'little')
+    (DEST / 'fourier.dft').write_bytes(blob[meta['constants_at']:])
+    (DEST / (name+'.layout')).write_bytes(blob[:head])
+    return meta
+
+
+def describe(name, source, url, expected):
+    checkpoint = source.read_bytes()
+    assert sha(checkpoint) == expected
     # Read only the stored numeric arrays. Ignore the Python pickle entirely.
     arrays, stored = {}, []
     with zipfile.ZipFile(source) as z:
@@ -49,12 +57,9 @@ def layout(name):
     tensors = desc['tensors']
     assert [t['name'] for t in tensors[-5:]] == ['dft_r','dft_i','idft_r','idft_i','window']
     head = 64 + len(tensors)*160
-    header = blob[:head]  # descriptors and shapes, no weights
     constants_at = head + 4*tensors[-5]['float_offset']
     constants = blob[constants_at:]
     assert sha(constants) == FOURIER
-    (DEST / 'fourier.dft').write_bytes(constants)
-    (DEST / (name+'.layout')).write_bytes(header)
     direct, transpose = [], []
     visited = {}
     for t in tensors[:-5]:
@@ -76,7 +81,7 @@ def layout(name):
     meta = dict(url=url, bytes=len(checkpoint), sha256=sha(checkpoint), blob_bytes=len(blob),
                 blob_sha256=sha(blob), constants_at=constants_at, direct=direct, transpose=transpose)
     print(name, len(direct), 'source arrays and', len(transpose), 'matrix transposes')
-    return meta
+    return meta,blob,tensors
 
 
 if __name__ == '__main__':

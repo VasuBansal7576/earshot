@@ -106,11 +106,12 @@ async def checks(guest):
         for path in ("/.env", "/docs/evidence/", "/listen/", "/infra/state", "/qnx/src/ai.c",
                      "/docs/evidence/field/unlisted.gz", "/bridge/out/field-timing/trace.jsonl.gz"):
             assert (await client.get(path)).status == 404
-        assert (await client.get("/model/small")).status == 403
+        for model in ("small", "big", "big5"):
+            assert (await client.get("/model/"+model)).status == 403
         outside = {"X-Earshot-Model":"1"}
-        for path in ("/model/big5", "/model/weights", "/model/small/last.pt"):
+        for path in ("/model/big20", "/model/weights", "/model/small/last.pt"):
             assert (await client.get(path, headers=outside)).status == 404
-        for name in ("small", "big"):
+        for name in ("small", "big", "big5"):
             file = ROOT / "models/downloads" / name / "checkpoints/last.pt"
             async with client.get("/model/"+name, headers=outside) as r:
                 if file.is_file():

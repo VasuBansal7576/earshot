@@ -269,6 +269,14 @@ reference-audio:
 	@test -s models/out/input_mix.wav || models/.venv/bin/python models/make_audio.py --prepare-only
 	models/.venv/bin/python models/generate_ref_vectors.py
 	models/.venv/bin/python models/long_reference.py
+.PHONY: browser-studio
+browser-studio:
+	models/.venv/bin/python models/c_infer/export_weights.py big5
+	python3 -B web/stems/layout.py
+	bash web/stems/build.sh
+	node web/stems/render.cjs --controls
+	$(PY) web/stems/study.py --controls
+
 browser-ai:
 	python3 web/voice_layout.py
 	bash web/build_voice.sh
