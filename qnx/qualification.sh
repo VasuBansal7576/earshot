@@ -35,7 +35,7 @@ make mixer
 make restart
 make load
 make fitting
-"$py" qnx/hearing_trial.py
+"$py" qnx/hearing_trial.py --packets 10
 hearing/.venv/bin/python hearing/score_field.py --workers 2
 "$py" qnx/stop_appliance.py --recheck-development
 "$py" qnx/local_soak.py --staged

@@ -46,5 +46,6 @@ done
 if [[ ! -s world/out/talk_with_friend/mix_binaural.wav || ! -s world/out/eval/index.json ]]; then
     (cd world && .venv/bin/python scenes.py --demo --eval-count 200 --seed 42 --target-speech-dbfs -21.0)
 fi
+world/.venv/bin/python world/recipes.py --verify-inputs
 if [[ ! -f infra/vm/a64-secure/.earshot-ready ]]; then bash qnx/secure/build.sh; fi
 world/.venv/bin/python qnx/cold_boot.py --development

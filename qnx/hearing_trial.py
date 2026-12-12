@@ -166,11 +166,11 @@ def trace(before,after,n):
     return rows,source
 
 
-def capture(scene,profile,ai):
+def capture(scene,profile,ai,window=4):
     folder,source=paths(scene,profile,ai)
     condition=folder.name
     if (folder/'meta.json').exists():
-        return validate(scene,profile,ai)
+        return validate(scene,profile,ai,window)
     if folder.exists():
         raise RuntimeError(f'Incomplete trial retained. Inspect before retrying {folder}')
     n={'_calibration':334}.get(scene,5000 if scene in DEMOS else 1000)
@@ -181,7 +181,7 @@ def capture(scene,profile,ai):
     folder.mkdir(parents=True,exist_ok=False)
     print('Recording',scene,condition,flush=True)
     cmd=[sys.executable,ROOT/'bridge/earshot_world.py','--wav',source,'--seconds',str(len(original)/rate),
-         '--capture',folder,'--no-play']
+         '--capture',folder,'--no-play','--in-flight',str(window)]
     with (folder/'bridge.log').open('w') as f:
         subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,timeout=n*.006+25,check=True)
     after=ready()
@@ -193,6 +193,7 @@ def capture(scene,profile,ai):
     data=''.join(json.dumps(r,separators=(',',':'))+'\n' for r in records).encode()
     (folder/'trace.jsonl').write_bytes(data)
     sm=read(folder/'summary.json')
+    assert sm['packet_window']==window and not sm['mic']
     assert sm['received']==n and not (sm['seq_errors'] or sm['error'] or sm['playback_enabled'])
     x,sr=sf.read(folder/'in.wav',dtype='float32')
     y,sy=sf.read(folder/'out.wav',dtype='float32')
@@ -211,6 +212,7 @@ def capture(scene,profile,ai):
     else:
         delays=read(paths('_calibration',profile,False)[0]/'meta.json')['latency_samples_per_ear']
     item=dict(scene=scene,profile=profile,condition=condition,preset=preset,
+              packet_window=window,
               midstream_repeats=sum(bool(r['host_repeat']) and r['seq']<n-1 for r in records),
               ai_enabled=ai,effective_fit=before['profile'],voice_gain_db=before['g_voice_db'],
               room_gain_db=before['g_rest_db'],input_frames=len(x),output_frames=len(y),rate=rate,
@@ -229,13 +231,16 @@ def capture(scene,profile,ai):
     return item
 
 
-def aligned_trial(scene,profile,ai):
+def aligned_trial(scene,profile,ai,window=4):
     """Repeat only for a held source inside the input. Retain every excluded trial."""
     folder=paths(scene,profile,ai)[0]
     prior=D/'alignment-retries'/scene/folder.name
     previous=sorted(prior.glob('*/meta.json'))
+    assert all(read(p).get('packet_window',4)==window and read(p)['midstream_repeats']>0 for p in previous)
+    if len(previous)==2 and (folder/'meta.json').is_file() and read(folder/'meta.json')['midstream_repeats']:
+        raise RuntimeError(f'{folder} exhausted all three aligned recording attempts.')
     for attempt in range(len(previous),3):
-        item=capture(scene,profile,ai)
+        item=capture(scene,profile,ai,window)
         if not item['midstream_repeats']:
             return item
         if attempt==2:
@@ -246,9 +251,11 @@ def aligned_trial(scene,profile,ai):
     raise RuntimeError('Unexpected retry count')
 
 
-def validate(scene,profile,ai):
+def validate(scene,profile,ai,window=4):
     folder,source=paths(scene,profile,ai)
     item=read(folder/'meta.json')
+    assert item.get('packet_window',4)==window
+    assert read(folder/'summary.json').get('packet_window',4)==window
     assert item['scene']==scene and item['profile']==profile and item['ai_enabled']==ai
     assert item['build_sha256']==sha((E/'build.json').read_bytes())
     assert item['trace_sha256']==sha((folder/'trace.jsonl').read_bytes())
@@ -260,7 +267,7 @@ def validate(scene,profile,ai):
     return item
 
 
-def main(only):
+def main(only,window=4):
     assert not verify_build()
     ready()
     D.mkdir(parents=True,exist_ok=True)
@@ -281,17 +288,17 @@ def main(only):
                 continue
             meta=paths(scene,profile,False)[0]/'meta.json'
             if ai or (meta.exists() and not read(meta)['midstream_repeats']):
-                aligned_trial(scene,profile,ai)
+                aligned_trial(scene,profile,ai,window)
             else:
                 with pause_models(ready()):
-                    aligned_trial(scene,profile,ai)
+                    aligned_trial(scene,profile,ai,window)
         if only:
             return
-        rows=[validate(*job) for job in jobs()]
+        rows=[validate(*job,window=window) for job in jobs()]
         assert len(rows)==81
         save(E/'profile_captures.json',dict(
             method='Exact 16 kHz QNX PCM. Same fit, preset and input. RAW control pauses both workers. Warning override stays active.',
-            guest_delacktime_ms=1,
+            guest_delacktime_ms=1,packet_window=window,
             delay='Peak of a stereo impulse through fitted RAW, applied to both model and RAW paths. Warning bypass has lower delay.',
             retry_policy='Allow two retries only for held input before the final source block. Never select by score.',
             excluded=[read(f) for f in sorted((D/'alignment-retries').glob('*/*/*/meta.json'))],
@@ -303,12 +310,14 @@ def main(only):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--packets',type=int,choices=(4,10),default=4,
+                        help='Read-ahead for these prerecorded inputs only.')
     parser.add_argument('--only',choices=['calibration','demo','short','empathy'])
     args=parser.parse_args()
     if not __debug__:
         parser.error('Run with assertions enabled')
-    if args.only=='empathy' and recorded_empathy():
+    if args.only=='empathy' and args.packets==4 and recorded_empathy():
         print('Validated the six 30-second recordings and calibration. No guest contacted.')
     else:
         with audio_network():
-            main(args.only)
+            main(args.only,args.packets)

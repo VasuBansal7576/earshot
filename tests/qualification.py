@@ -140,6 +140,13 @@ def checks():
             assert "ssh -p 12222" in lines and "scp -O -P 12222" in lines
             assert "ssh -p 2222 " not in lines and "scp -O -P 2222 " not in lines
         snapshot = json.loads((base / "inputs.json").read_text())
+        steps = (base / "qnx/qualification.sh").read_text()
+        setup = (base / "qnx/prepare.sh").read_text()
+        assert "world/recipes.py --verify-inputs" in setup
+        assert steps.count("qnx/hearing_trial.py --packets 10") == 1
+        assert steps.index("make setup") < steps.index("make classes") < steps.index("qnx/hearing_trial.py")
+        assert not (base / "world/out/input_proof.json").exists()
+        assert json.loads((base / "world/source_manifest.json").read_bytes())["room_hashes"]["scenes"] == 206
         assert sorted(k for k in snapshot if k.startswith("docs/")) == [
             "docs/evidence/field/alarm_plan.json"
         ]

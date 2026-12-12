@@ -1,0 +1,236 @@
+{
+  "rebuild_attempt": {
+    "build": "20237d580101a76ba01a0e786cf4fa3ff46cab685e7f4034a398b4714c6f3754",
+    "trial_count": 47,
+    "midstream_count": 7
+  },
+  "kitchen_retries": [
+    {
+      "packets": 4,
+      "held": [
+        4959
+      ],
+      "trailing": 1,
+      "host_gaps": 3,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 23.947271,
+      "big": 4982
+    },
+    {
+      "packets": 4,
+      "held": [
+        4077
+      ],
+      "trailing": 0,
+      "host_gaps": 2,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 23.9307295,
+      "big": 4993
+    },
+    {
+      "packets": 4,
+      "held": [
+        2361
+      ],
+      "trailing": 1,
+      "host_gaps": 3,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 23.9390625,
+      "big": 4987
+    }
+  ],
+  "paired": [
+    {
+      "packets": 4,
+      "input": "71f7ef189b58ed292576f84a2a784e5d1094fcd6c08f69aa87dd16ce130de124",
+      "output": "e1d8ba2d51a4ad552eab5cdb904b61ab9e2cb1e0655d2d1699149b8dbb3c2f12",
+      "held": [],
+      "trailing": 1,
+      "host_gaps": 2,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 23.973083,
+      "big": 4989
+    },
+    {
+      "packets": 10,
+      "input": "71f7ef189b58ed292576f84a2a784e5d1094fcd6c08f69aa87dd16ce130de124",
+      "output": "fcbfd82777ea6d5ac781ab6790d1a9bf28d4f4dd60a50dc026130549ef740602",
+      "held": [],
+      "trailing": 0,
+      "host_gaps": 2,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 59.9719585,
+      "big": 4987
+    },
+    {
+      "packets": 10,
+      "input": "71f7ef189b58ed292576f84a2a784e5d1094fcd6c08f69aa87dd16ce130de124",
+      "output": "4b2ae818692d234e19e4ecea504e4a3dd29750c2fd8e9c0c3ed51c63bb5f951f",
+      "held": [],
+      "trailing": 0,
+      "host_gaps": 1,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 59.972625,
+      "big": 4990
+    },
+    {
+      "packets": 4,
+      "input": "71f7ef189b58ed292576f84a2a784e5d1094fcd6c08f69aa87dd16ce130de124",
+      "output": "da07ea7d2c584b8d0d7a15ad0e7a7040fc12f05d193788771df931f1946015e9",
+      "held": [],
+      "trailing": 0,
+      "host_gaps": 2,
+      "guest_gaps": 1,
+      "round_trip_median_ms": 23.972041,
+      "big": 4981
+    },
+    {
+      "packets": 10,
+      "input": "71f7ef189b58ed292576f84a2a784e5d1094fcd6c08f69aa87dd16ce130de124",
+      "output": "4ad2bafa462f5ebcc4d9af5e1c344eb2094cc0cc088c8c62179e6fb8c4986190",
+      "held": [],
+      "trailing": 1,
+      "host_gaps": 0,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 59.969167,
+      "big": 4985
+    },
+    {
+      "packets": 4,
+      "input": "71f7ef189b58ed292576f84a2a784e5d1094fcd6c08f69aa87dd16ce130de124",
+      "output": "6e342c666b388a6f05e24ef41482baabfcee53d1782196f3669c635226977d95",
+      "held": [],
+      "trailing": 1,
+      "host_gaps": 2,
+      "guest_gaps": 1,
+      "round_trip_median_ms": 23.9713955,
+      "big": 4991
+    },
+    {
+      "packets": 4,
+      "input": "71f7ef189b58ed292576f84a2a784e5d1094fcd6c08f69aa87dd16ce130de124",
+      "output": "fa7827f93e603598514686790828ff3b427247c9c353577ae06d8e9db2a82056",
+      "held": [],
+      "trailing": 1,
+      "host_gaps": 3,
+      "guest_gaps": 2,
+      "round_trip_median_ms": 23.968917,
+      "big": 4987
+    },
+    {
+      "packets": 10,
+      "input": "71f7ef189b58ed292576f84a2a784e5d1094fcd6c08f69aa87dd16ce130de124",
+      "output": "8f764d3fa471159b2408a028cdd4621c20017e3574c80a05490663f9c0ddcf16",
+      "held": [],
+      "trailing": 0,
+      "host_gaps": 4,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 59.967417,
+      "big": 4975
+    }
+  ],
+  "midstream": {
+    "4": 0,
+    "10": 0
+  },
+  "untrimmed": [
+    {
+      "packets": 4,
+      "input": "c3d3127c726d584de5dc12b0e2e0e7df764b2eacb1691803cf5212f674a699c5",
+      "output": "0bbf51cb479aae8d23d4b44a6669d7ff7ca8509782658c83769ee004aecd5275",
+      "held": [],
+      "trailing": 0,
+      "host_gaps": 2,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 23.9721665,
+      "big": 4989
+    },
+    {
+      "packets": 10,
+      "input": "c3d3127c726d584de5dc12b0e2e0e7df764b2eacb1691803cf5212f674a699c5",
+      "output": "703d25809339dbc98084e1982529d1f08656671c826fdf98bdf10322a4ccfdf4",
+      "held": [],
+      "trailing": 1,
+      "host_gaps": 5,
+      "guest_gaps": 2,
+      "round_trip_median_ms": 59.972875,
+      "big": 4982
+    },
+    {
+      "packets": 10,
+      "input": "c3d3127c726d584de5dc12b0e2e0e7df764b2eacb1691803cf5212f674a699c5",
+      "output": "f8913464f708cd240ed020e8818c204b9b1d3464b29f2edf3f303015d169cdea",
+      "held": [],
+      "trailing": 1,
+      "host_gaps": 2,
+      "guest_gaps": 1,
+      "round_trip_median_ms": 59.973125,
+      "big": 4989
+    },
+    {
+      "packets": 4,
+      "input": "c3d3127c726d584de5dc12b0e2e0e7df764b2eacb1691803cf5212f674a699c5",
+      "output": "d5a8ebb9aa4ae3fcca22b8db0c1b2bec05e1e98b4cdb6bf03f77e384c410e0cd",
+      "held": [],
+      "trailing": 0,
+      "host_gaps": 3,
+      "guest_gaps": 1,
+      "round_trip_median_ms": 23.9723955,
+      "big": 4990
+    },
+    {
+      "packets": 10,
+      "input": "c3d3127c726d584de5dc12b0e2e0e7df764b2eacb1691803cf5212f674a699c5",
+      "output": "f45522450e7d62ae5f5b867f757694c9bce7c0c681b50ce7894e8d6812499821",
+      "held": [],
+      "trailing": 2,
+      "host_gaps": 1,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 59.973791,
+      "big": 4986
+    },
+    {
+      "packets": 4,
+      "input": "c3d3127c726d584de5dc12b0e2e0e7df764b2eacb1691803cf5212f674a699c5",
+      "output": "3200f406fe62248783c88551daf8ce7e47fae4b1da76c56c0e6555da00119b7f",
+      "held": [
+        1194
+      ],
+      "trailing": 2,
+      "host_gaps": 3,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 23.970083,
+      "big": 4981
+    },
+    {
+      "packets": 4,
+      "input": "c3d3127c726d584de5dc12b0e2e0e7df764b2eacb1691803cf5212f674a699c5",
+      "output": "3cb706f7b996a65c550da4bb411ff4768664694df1be22af237d0e8558cfade4",
+      "held": [
+        1784
+      ],
+      "trailing": 1,
+      "host_gaps": 2,
+      "guest_gaps": 0,
+      "round_trip_median_ms": 23.9712705,
+      "big": 4987
+    },
+    {
+      "packets": 10,
+      "input": "c3d3127c726d584de5dc12b0e2e0e7df764b2eacb1691803cf5212f674a699c5",
+      "output": "96f88462621808bd1e78cf1e2dc0550e47d5ffafb2d3216128059a5b37f32ea6",
+      "held": [],
+      "trailing": 0,
+      "host_gaps": 2,
+      "guest_gaps": 1,
+      "round_trip_median_ms": 59.970208,
+      "big": 4987
+    }
+  ],
+  "untrimmed_midstream": {
+    "4": 2,
+    "10": 0
+  },
+  "chosen": 10,
+  "clock_sha256": "3d674beec2746695928a286a3c3dbc58aef4623a99a5e10923196e2de0f4a141"
+}

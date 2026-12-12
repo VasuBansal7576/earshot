@@ -33,6 +33,7 @@ MEMBERS = {
     "site/listen/local/events.json",
     "site/listen/local/ticks.u32",
     "inputs.json",
+    "world/out/input_proof.json",
     pinned_downloads.RECEIPT,
     str(SELECTION),
 }
@@ -56,6 +57,15 @@ REPLAY = {
     "qnx/trial_paths.py",
     "qnx/build_record.py",
     "qnx/qualification.sh",
+    "qnx/hearing_trial.py",
+    "qnx/prepare.sh",
+    "world/bootstrap.py",
+    "world/recipes.py",
+    "world/source_manifest.json",
+    "world/scenes.py",
+    "world/spatial.py",
+    "world/sources.py",
+    "world/synth.py",
     "qnx/pinned_downloads.py",
     "qnx/qualify.py",
     "qnx/local_soak.py",
@@ -146,6 +156,11 @@ def report(stage, inputs, archive):
     assert build["utc"] > old["utc"] and build["verified_guests"] == old["verified_guests"]
     assert build["deployed"]["index.html"] == inputs["phone/index.html"]
     boot = read(stage / LOCAL / "boot.json")
+    captures = read(stage / FIELD / "profile_captures.json")
+    room_hashes = read(stage / "world/out/input_proof.json")
+    assert room_hashes == read(stage / "world/source_manifest.json")["room_hashes"]
+    assert captures["packet_window"] == 10 and len(captures["records"]) == 81
+    assert all(row["packet_window"] == 10 for row in captures["records"] + captures["excluded"])
     assert boot["trial"] == "local" and boot["ifs_sha256"] == build["appliance_ifs"]
     for source in ("soak", "quiet"):
         previous = read(ROOT / FIELD / source / "endurance.json")
@@ -166,6 +181,9 @@ def report(stage, inputs, archive):
         "guest": build["verified_guests"]["appliance"],
         "scorecard": [{k: r[k] for k in ["id", "title", "result", "detail"]} for r in outcomes],
         "boot_seconds": boot["cold_boot_to_first_nonzero_s"],
+        "verified_audio": room_hashes,
+        "hearing_packets_in_flight": captures["packet_window"],
+        "excluded_hearing_takes": len(captures["excluded"]),
         "benchmark": read(stage / FIELD / "benchmark.json"),
         "recording": {
             k: run[k]

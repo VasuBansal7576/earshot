@@ -175,5 +175,60 @@
     "assets/cipic/read_me.txt": "38e6f9662c9f2c95868b42063949fb63b1028a5bfc01bdddb4bed470738cd55c",
     "assets/cipic/hrir_165.mat": "a8ad19dd02610505701aad8e8fea8927d5d35f8671ec59bffb2a3b714aa572ce",
     "test-clean.tar.gz": "39fde525e59672dc6d1551919b1478f724438a95aa55f874b576be21967e6c23"
+  },
+  "decoded": {
+    "dishes_316643": {
+      "frames": 250166,
+      "pcm_s16le": "f5a51170ecc69dbef0c18c1ff034a533fcdb737e57b9be628e312c99af71a8fc"
+    },
+    "dishes_426875": {
+      "frames": 1440000,
+      "pcm_s16le": "8b73a7f253abcff8da1dfbda9d705ecc983c9970f5c48d474c7db1bc36e2f487"
+    },
+    "street_723607": {
+      "frames": 1405440,
+      "pcm_s16le": "7b37d8babf7fd3ada2c80e36495e08450d9dc797b990eaa269487f3eadd4297d"
+    },
+    "street_608158": {
+      "frames": 1440000,
+      "pcm_s16le": "25ecb970c5c3ba73cbe340002b87f6311ab82572d562716ca54eedf135003497"
+    },
+    "car_441881": {
+      "frames": 813184,
+      "pcm_s16le": "56cad34dc02027853b22fbc7100f7097fb44703c3fdbb2e1a53ef2424ff29b82"
+    },
+    "car_268865": {
+      "frames": 56000,
+      "pcm_s16le": "266fe9811ebc83ba0786228714f5d228b2cd3b6bbd0d22d664a39fbd7a6df0e1"
+    },
+    "horn_83465": {
+      "frames": 72191,
+      "pcm_s16le": "74e37b2ced0faf87a9e7bf46f00f656e86fc9de178b4fb9df01021cac190c47f"
+    },
+    "horn_371833": {
+      "frames": 32000,
+      "pcm_s16le": "50e16f411b2c57ea65bbab0bf62a366eee6b9ec4540f6d2b97ec0a0ca1a1996b"
+    },
+    "kitchen_862603": {
+      "frames": 408791,
+      "pcm_s16le": "a285d24c5058fffbbca6b2857c94331fc8cd8e424b0d0c93f34d37f0c36b61ff"
+    },
+    "kitchen_693965": {
+      "frames": 1440000,
+      "pcm_s16le": "331480352b35697e1a6eae6664746d2676c010a47e8cf456fc8781c5b189aa4d"
+    },
+    "park_861427": {
+      "frames": 1440000,
+      "pcm_s16le": "59032e10d0da3178a0fb0cddef8158e1674c5f676cf601e10dc8a536af22d728"
+    },
+    "birds_852999": {
+      "frames": 370496,
+      "pcm_s16le": "6b661a27218d59482823327dad3d3118be23a973478bc86e1e9d1fa137cbae3e"
+    }
+  },
+  "room_hashes": {
+    "scenes": 206,
+    "wav_files": 1524,
+    "sha256": "e9a5530003245166944f5c98b18015dd6ec65f31529bed5f55d150e2baa3b034"
   }
 }

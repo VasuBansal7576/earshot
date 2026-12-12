@@ -86,7 +86,18 @@ def summary(rows):
     return output.getvalue()
 
 
+def verify_inputs(rows):
+    """Check frozen input identities only. No QNX result is needed for this comparison."""
+    actual = {r["scene"]["scene_id"]: [r["input_pcm_sha256"], r["wav_sha256"]] for r in rows}
+    data = json.dumps(actual, sort_keys=True, separators=(",", ":")).encode()
+    measured = {"scenes": len(actual), "wav_files": sum(len(v[1]) for v in actual.values()), "sha256": sha(data)}
+    if len(rows) != 206 or measured != read(WORLD / "source_manifest.json")["room_hashes"]:
+        raise ValueError(f"Generated audio differs from the original room set. Preserved files. Got {measured}")
+    return measured
+
+
 def check(rows):
+    verify_inputs(rows)
     source = read(WORLD / "source_manifest.json")
     clips = {row["id"]: row for row in source["clips"]}
     pairs = {}
@@ -144,11 +155,22 @@ def main():
         "--record", action="store_true", help="Create reports from locally generated mixes"
     )
     mode.add_argument("--check", action="store_true", help="Replay the public evidence only")
+    mode.add_argument("--verify-inputs", action="store_true", help="Check all generated mixes and stems before scoring")
     mode.add_argument("--compare", action="store_true", help="Also compare every local stem and mix")
     a = p.parse_args()
     if not __debug__:
         raise RuntimeError("Enable assertions for the evidence checks")
-    if a.record:
+    if a.verify_inputs:
+        receipt = verify_inputs(list(gather()))
+        path = WORLD / "out/input_proof.json"
+        if path.exists():
+            if read(path) != receipt:
+                raise ValueError("Preserved mismatching room identity")
+        else:
+            with path.open("x") as f:
+                f.write(json.dumps(receipt, indent=2) + "\n")
+        print("PASS fresh audio identities", receipt)
+    elif a.record:
         if ROWS.exists() or INDEX.exists():
             raise FileExistsError("Use --compare for existing results")
         rows = list(gather())
