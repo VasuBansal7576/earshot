@@ -3,12 +3,13 @@ These proxy scores are before guest mixing. The conversations are scripted.
 """
 import csv,json
 from voice_demo import Voice,Uncertain,ROOT,RAW,RATE,mono,normalized,snr,sf,np,tukey
-E=ROOT/'docs/evidence/full'
+E=ROOT/'docs/evidence/field'
 def enrollment(who,meta,n=1):
     paths=[p for p in sorted((RAW/who).glob('*/*.flac')) if p.name not in meta and sf.info(p).duration>4.6][:n]
     assert len(paths)==n
     return [(p.stem,normalized(mono(p)[4000:4000+4*RATE])) for p in paths]
 def main():
+    E.mkdir(parents=True,exist_ok=True)
     model=Voice()
     scenes=sorted((ROOT/'world/out/eval').glob('scene_*'))
     ids=sorted(p.name for p in RAW.iterdir() if p.is_dir())

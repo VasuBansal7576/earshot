@@ -44,7 +44,7 @@ def demo(samples_only=False):
         report['results'][name]={**details,**sel}
     print(report,flush=True)
     if not samples_only:
-        (ROOT/'docs/evidence/full/voice.json').write_text(json.dumps(report,indent=2)+'\n')
+        (ROOT/'docs/evidence/field/voice.json').write_text(json.dumps(report,indent=2)+'\n')
     if any(name not in report['results'] or report['results'][name].get('rejected')
            for name in ('a','b','auto')):
         raise RuntimeError("Two-reader demo could not produce all voices")

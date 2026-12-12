@@ -9,7 +9,7 @@ def run():
         paths=[p for p in sorted((RAW/who).glob('*/*.flac')) if sf.info(p).duration>4.6][:2]
         return [normalized(mono(p)[4000:68000]) for p in paths],[p.stem for p in paths]
     saved={i:clips(i) for i in ids}
-    with (ROOT/'docs/evidence/full/voice_pairs.csv').open('w') as file:
+    with (ROOT/'docs/evidence/field/voice_pairs.csv').open('w') as file:
         w=csv.writer(file,lineterminator="\n")
         w.writerow(['room_a','room_b','enrollment','absent','accepted','si_snri_db','intended_source_wins'])
         for i in range(0,len(ids),2):
