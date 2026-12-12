@@ -20,6 +20,37 @@ const assert=require('node:assert/strict'),path=require('node:path');
     }
   };
   const manifest=await (await p.request.get(origin+'listen/crash/index.json')).json();
+  // Move directly from the matched pair to a blind restart. The clip label
+  // must not give away whether the stop is mid-word or in a pause.
+  await p.goto(origin+'index.html');
+  await p.click('#play');
+  await p.waitForFunction(()=>main.playing);
+  await p.click('#reveal summary');
+  await p.click('#next-fault');
+  await p.waitForSelector('#mark-spot:enabled');
+  assert.ok(await p.evaluate(()=>location.hash==='#fault'&&!main.playing));
+  assert.deepEqual(await p.locator('#take option').allTextContents(),['1','2']);
+  const first=manifest.takes[0];
+  const markAt=async pos=>{
+    await p.fill('#block',String(pos));
+    await p.focus('#mark-spot');await p.keyboard.press('Space');
+    assert.equal(await text('spot-text'),'Marked '+(pos*.006).toFixed(3)+' s');
+    assert.ok(await p.isVisible('#pin'));
+  };
+  await markAt(first.first-100);
+  await layout([320,375,390,510,640,720,840,960,1280]);
+  await p.click('#lift');
+  assert.match(await text('spot-result'),/600 ms before/);
+  assert.ok(await p.isVisible('#your-spot'));
+  await p.click('#your-spot');
+  await p.waitForFunction(()=>document.getElementById('hear-fail').textContent.includes('Pause'));
+  assert.ok(Number(await p.inputValue('#block'))<first.first-60);
+  await p.selectOption('#take',manifest.takes[1].id);
+  await p.waitForSelector('#mark-spot:enabled');
+  assert.ok(!await p.isVisible('#pin'));
+  assert.equal(await text('spot-text'),'');
+  await p.click('#lift');
+  assert.ok(!await p.isVisible('#spot-result'));
   for(const t of manifest.takes){
     await p.goto(origin+'index.html?take='+t.id+'#fault');
     await p.waitForSelector('#hear-fail:enabled');
@@ -30,8 +61,17 @@ const assert=require('node:assert/strict'),path=require('node:path');
     await p.waitForFunction(()=>Number(document.getElementById('block').value)>65);
     await p.click('#hear-in');
     assert.ok(Number(await p.inputValue('#block'))>=65);
+    assert.ok(await p.isDisabled('#mark-spot'));
     await p.click('#hear-out');await p.click('#hear-fail');
-    await p.click('#lift');await p.click('#quarter');
+    await markAt(t.first-30);
+    await p.click('#heard-none');
+    assert.ok(!await p.isVisible('#pin'));
+    if(t.id==='word')await markAt(t.first);
+    await p.click('#lift');
+    assert.match(await text('spot-result'),t.id==='word'?/inside the handoff/:/no change/);
+    assert.equal(await p.isVisible('#your-spot'),t.id==='word');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'cover');
+    await p.click('#quarter');
     await p.waitForFunction(()=>document.getElementById('active-stage').textContent.includes('Backup'));
     await shot('handoff-'+t.id);
     await p.waitForFunction(()=>document.getElementById('hear-fail').textContent.includes('Resume'));

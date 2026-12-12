@@ -6,6 +6,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="listen/room.css">
 <link rel="stylesheet" href="listen/handoff.css">
+<link rel="stylesheet" href="listen/spot.css">
 <link rel="stylesheet" href="listen/repeat.css">
 </head><body>
 <header><a class="brand" href="#"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
@@ -24,7 +25,7 @@
 <div class="tabs" id="modes"><button>Original</button><button>Earshot</button><button>Fit only</button></div>
 <div class="row actions"><button class="primary" id="play">▶ Play both</button><button class="plain" id="again-two">−2 s</button><button class="plain" id="replay">↺ Both</button></div>
 <div class="row tail"><label id="simlabel"><input id="sim" type="checkbox" checked> Simulate moderate loss</label><span>Matched loudness</span></div>
-<details id="reveal"><summary>Reveal the words</summary><p id="answer"></p></details>
+<details id="reveal"><summary>Reveal the words</summary><p id="answer"></p><a id="next-fault" href="#fault" hidden>Can you hear the AI stop? ↓</a></details>
 </div>
 </section>
 <div class="under"><span>Start quietly. Headphones help.</span><span><a class="try-file" href="front.html">Follow a voice in front ↗</a></span><span><a href="focus.html">Your recording ↗</a></span><span><a href="compare.html#words">Catch six details ↗</a></span><span><a href="compare.html">Compare blind ↗</a></span><span><a download="Earshot.html" href="offline.html">Offline demo ↓</a></span></div>
@@ -74,10 +75,10 @@
 <div class="duet-row"><button data-hear="exchange">▷ Exchange</button><button data-hear="focus-auto">Hear its pick</button></div>
 <p>One staged success. Background chatter and short replies can confuse it.</p>
 </details></div></section>
-<section id="fault">
+<section id="fault" aria-labelledby="restart-title">
   <div class="handoff-intro">
-    <div><span class="eyebrow">02 / A real QNX restart</span><h2>Can you hear the <em>handoff?</em></h2></div>
-    <p>We stopped the main AI during this conversation. Listen once, then reveal exactly when the backup took over.</p>
+    <div><span class="eyebrow">02 / A real QNX restart</span><h2 id="restart-title" tabindex="-1">Can you hear the <em>handoff?</em></h2></div>
+    <p>We stopped the main AI during this conversation. Mark the spot where you hear a change, then see when the backup took over.</p>
   </div>
   <div class="handoff">
     <div class="handoff-stage">
@@ -88,7 +89,7 @@
       <div id="words" aria-label="Approximate word positions. Choose a word to jump to it.">Preparing the recording…</div>
       <div class="record">
         <canvas id="roll" aria-hidden="true"></canvas>
-        <i id="needle"></i>
+        <i id="needle"></i><i id="pin" hidden aria-hidden="true"></i>
         <input type="range" id="block" min="0" max="1399" step="1" value="0" aria-label="Inspect output block">
       </div>
       <div class="row" id="clock-line"><span id="played">0.000 s</span><span id="active-stage">Reveal to inspect</span></div>
@@ -100,22 +101,29 @@
         </div>
         <button id="hear-reset" aria-label="Back to start" title="Back to start" disabled>↺</button>
       </div>
+      <div id="spot-controls">
+        <button id="mark-spot" disabled>Mark this spot</button>
+        <button id="heard-none" aria-pressed="false" disabled>No change heard</button>
+        <span role="status" id="spot-text"></span>
+      </div>
     </div>
     <div class="examine">
       <span class="micro">Inside the recording</span>
       <div id="conceal">
-        <p>Tap a word to go back to it. The recording and the kernel trace come from the same run.</p>
+        <p>Tap a word or drag the playhead to listen again. You can move your mark until you reveal.</p>
         <button id="lift" disabled>Reveal the handoff ↗</button>
         <p class="note" id="clip-message" role="status">Loading…</p>
       </div>
       <div id="answer-handoff" hidden>
-        <strong id="cover"></strong>
+        <strong id="cover" tabindex="-1"></strong>
+        <p id="spot-result" hidden></p>
         <p id="covered"></p>
         <div id="narrow" aria-hidden="true"></div>
         <div class="row" id="narrow-key"><span>Main</span><span>Backup</span><span>Main</span></div>
         <div class="row zoom-actions">
           <button id="quarter">Play at ¼ speed</button>
           <button id="normal">Play at 1×</button>
+          <button id="your-spot" hidden>Your mark at ¼ speed</button>
         </div>
         <p class="note" id="clip-details"></p>
         <a id="from-clip" href="trace.html">Watch the same crash across four CPUs ↗</a>
@@ -210,6 +218,7 @@
 <p>Separation by UW Aurchestra. Modified LibriSpeech test-clean recordings by Vassil Panayotov et al. <a href="https://www.openslr.org/12/">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CIPIC HRTFs © 2001 The Regents of the University of California. All Rights Reserved. <a href="../world/ASSETS.md">Notices and ambience credits</a>.</p></footer>
 <script src="listen/audio.js"></script><script src="listen/transport.js"></script>
 <script src="listen/data.js"></script><script src="listen/phrases.js"></script><script src="listen/waves.js"></script><script src="listen/room.js"></script>
+<script src="listen/spot.js"></script>
 <script src="listen/handoff.js"></script>
 <script src="listen/slow.js"></script><script src="listen/repeat.js"></script>
 <script src="listen/meeting-words.js"></script><script src="listen/meeting.js"></script>

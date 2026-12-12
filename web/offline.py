@@ -198,7 +198,9 @@ def notices():
 def render():
     data = make_payload()
     values = {
-        "style": (T / "style.css").read_text() + "\n" + (S / "repeat.css").read_text(),
+        "style": "\n".join(
+            p.read_text() for p in [T / "style.css", S / "repeat.css", S / "spot.css"]
+        ),
         "payload": json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace(
             "<", "\\u003c"
         ),
@@ -207,6 +209,7 @@ def render():
             p.read_text()
             for p in [
                 S / "transport.js",
+                S / "spot.js",
                 S / "dsp.js",
                 S / "recorded-core.js",
                 S / "front-core.js",

@@ -18,6 +18,8 @@
  let mode='',revision=0,pair=false,alert=null,opening=-1,decode=null,dsp=null,front=null;
  let choice=0,previous='',windowEnd=0;
  const take=data.crash;
+ const spot=EarshotSpot(()=>take,()=>player.time());
+ let revealed=false;
  const playing=$('play').querySelector('span'), playIcon=$('play').querySelector('path');
  const repeat=EarshotRepeat({
    tracks:()=>player.data?.slice(mode==='listen'&&!$('simulate').checked?2:0).slice(0,2),
@@ -32,6 +34,7 @@
  }
  function reset(){
    repeat.clear();
+   spot.clear();revealed=false;$('lane').hidden=true;
    player.clear();
    player.speed=1;
    alert=null;pair=false;windowEnd=0;opening=-1;
@@ -55,6 +58,7 @@
  function setChannel(i){
    repeat.stop();
    choice=i;
+   spot.enable(mode==='crash'&&i===1);
    for(const [j,id] of ['a','b'].entries())$(id).setAttribute('aria-pressed',String(j===i));
    if(player.data){
      player.select(mode==='listen'&&!$('simulate').checked?i+2:i);
@@ -69,7 +73,7 @@
      player.seek(t,1);
      return;
    }
-   const i=Math.min(Math.floor(t/.006),take.received-1);
+   const i=spot.blockAt(t);
    const progress=t/player.duration;
    seek.value=String(Math.round(progress*10000));
    $('needle').style.left=100*progress+'%';
@@ -80,7 +84,7 @@
      const block=Math.min(Math.floor((t+(alert.original ? .004 : 0))/.006),alert.classes.length-1);
      label=EarshotDSP.names[alert.classes[block]];
    }
-   if(mode==='crash'&&choice===1)label=['Room','Backup','Main'][Number(take.sequence[i])]+' · block '+i;
+   if(mode==='crash'&&choice===1&&revealed)label=['Room','Backup','Main'][Number(take.sequence[i])]+' · block '+i;
    if(mode==='crash'&&player.speed!==1)label+=' · ¼×';
    txt('state',label);
    const position=label+' at '+t.toFixed(1)+' seconds';
@@ -104,7 +108,7 @@
      ctx.fillStyle=peaks[j]?(choice?'#baffde':'#dce8ff'):'#668087';
      ctx.fillRect(j*step,.465*h-y,step*.65,y*2);
    }
-   if(mode==='crash'){
+   if(mode==='crash'&&revealed){
      ctx.fillStyle='#ff996f';
      ctx.fillRect(take.marker_s*w/player.duration,0,2*d,h);
    }
@@ -133,7 +137,8 @@
    }else if(mode==='alarm'){
      setChannel(1);rewind(Math.max(0,opening*.006-.21));
    }else{
-     setChannel(1);rewind(take.first*.006-.35,.25,take.last*.006+.35);
+     if(!revealed)reveal();
+     else replayAt(take.first);
    }
  }
  player.addEventListener('ended',()=>{
@@ -145,6 +150,11 @@
  };
  $('again').onclick=()=>rewind();
  $('jump').onclick=jump;
+ function replayAt(block){
+   setChannel(1);
+   rewind(Math.max(0,block*.006-.35),.25,Math.min(player.duration,(block+take.last-take.first)*.006+.35));
+ }
+ $('your-spot').onclick=()=>replayAt(spot.block);
  $('a').onclick=()=>{pair=false;setChannel(0)};
  $('b').onclick=()=>{pair=false;setChannel(1)};
  $('simulate').onchange=()=>{setChannel(choice);if(player.data)repeat.set('Earshot')};
@@ -246,14 +256,21 @@
    txt('facts',r.detected+' of '+r.events+' scripted warnings identified. Some onsets were lost.');
  }
  function crash(){
+   txt('source','QNX output · 8.4 s');txt('jump','Reveal');
+   txt('question','When did the backup take over?');
+   txt('crash-note','Play the QNX output. Mark a change as you hear it or drag the playhead back. Choose Reveal to see the recorded switch.');
+   prepared('Input','QNX output',take.clips.map(floats),1);
+   txt('facts',take.received.toLocaleString('en-US')+' blocks returned · '+take.silent+' silent · '+take.over_12ms+' intervals over 12 ms');
+ }
+ function reveal(){
+   revealed=true;spot.reveal();$('lane').hidden=false;
    txt('source','Word 15 · Process restart');txt('jump','Sail at ¼×');
    $('question').replaceChildren('“…why do we yet leave that ');
    const mark=document.createElement('mark');mark.textContent='sail';
    $('question').append(mark,' loose…”');
    txt('crash-note','The backup carried '+take.small+' blocks, or '+take.small*6+' ms of audio. The orange line marks the stop. Replay at quarter speed to follow the switch.');
-   band(take.sequence,k=>colors[Number(k)]);
-   prepared('Input','QNX return',take.clips.map(floats),1);
-   txt('facts',take.received.toLocaleString('en-US')+' blocks returned · '+take.silent+' silent · '+take.over_12ms+' intervals over 12 ms');
+   band(take.sequence,k=>colors[Number(k)]);draw();
+   tick(player.time(),player.playing);
  }
  async function show(next,file=null){
    if(!order.includes(next))return;
@@ -263,7 +280,7 @@
      const active=b.dataset.mode===mode;
      b.setAttribute('aria-pressed',String(active));$(b.dataset.mode).hidden=!active;
    }
-   for(const [key,ids] of Object.entries({listen:['simbox','scene-label'],front:['filebox'],alarm:['tone-label','earbox'],crash:['lane']})){
+   for(const [key,ids] of Object.entries({listen:['simbox','scene-label'],front:['filebox'],alarm:['tone-label','earbox'],crash:['pinbox']})){
      for(const id of ids)$(id).hidden=key!==mode;
    }
    txt('next',mode==='crash'?'Back to the start ↺':'Next · '+slides[order.indexOf(mode)+1].lastChild.textContent.trim()+' →');

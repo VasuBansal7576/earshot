@@ -9,9 +9,10 @@
   const btns=['hear-fail','hear-in','hear-out','hear-reset','lift'];
   let catalog,record,pcm,version=0,visible=false,revealed=false,playingWindow=false;
   let loaded=-1,word=-1,replayEnd=0,animationState,letterFrames=[],bars=[];
+  const spot=EarshotSpot(()=>record,()=>player.time());
   const player=new EarshotPlayer((t,playing)=>{
     if(!record||!pcm)return;
-    const b=Math.min(record.received-1,Math.floor(t/.006));
+    const b=spot.blockAt(t);
     if(playing&&playingWindow&&t>=replayEnd){
       playingWindow=false;player.pause();return;
     }
@@ -38,6 +39,7 @@
 
   function select(i){
     player.select(i);
+    spot.enable(i===1);
     by('hear-in').setAttribute('aria-pressed',String(i===0));
     out.setAttribute('aria-pressed',String(i===1));
     set('clip-place',(i?'QNX output':'Original room')+' · 8.4 s');
@@ -72,18 +74,20 @@
   function go(t,rate=1){
     playingWindow=false;player.seek(t,rate);
   }
-  function selectedWindow(speed) {
+  function selectedWindow(speed,at=record.first) {
     if(!pcm)return;
     player.pause();select(1);
-    const from=Math.max(0,record.first*.006-(speed===1 ? .62 : .21));
-    replayEnd=Math.min(player.duration,record.last*.006+(speed===1 ? .62 : .21));
+    const from=Math.max(0,at*.006-(speed===1 ? .62 : .21));
+    replayEnd=Math.min(player.duration,(at+record.last-record.first)*.006+(speed===1 ? .62 : .21));
     go(from,speed);playingWindow=true;start();
   }
   function reveal(){
     if(!record||!pcm)return;
     revealed=true;by('conceal').hidden=true;by('answer-handoff').hidden=false;
+    spot.reveal();
     const at=record.word_index!==null?'during “'+catalog.words[record.word_index][0]+'”':'in the pause after “advance”';
     set('cover',record.small*6+' ms on backup.');
+    by('cover').focus({preventScroll:true});
     set('covered','The stop came '+at+'. '+record.small+' backup blocks'+(record.raw?' and '+record.raw+' direct blocks':'')+' carried the conversation until the main model returned.');
     set('clip-details','Blocks '+record.first+'–'+(record.last-1)+' · '+record.received.toLocaleString('en-US')+' returned · '+record.silent+' entirely zero. Longest output interval '+record.max_interval_ms.toFixed(2)+' ms.');
     by('narrow').replaceChildren();
@@ -106,7 +110,7 @@
     const take=catalog.takes.find(t=>t.id===id)||catalog.takes[0];
     player.clear();player.speed=1;
     loaded=word=-1;playingWindow=revealed=false;
-    pcm=record=null;
+    pcm=record=null;spot.clear();spot.enable(false);
     by('answer-handoff').hidden=true;by('conceal').hidden=false;
     btns.forEach(k=>by(k).disabled=true);
     set('words','Preparing the recording…');
@@ -146,7 +150,7 @@
       if(!r.ok)throw Error();
       catalog=await r.json();
       const select=by('take');
-      for(const t of catalog.takes)select.add(new Option(t.id==='word'?'Midword':'Pause',t.id));
+      catalog.takes.forEach((t,i)=>select.add(new Option(String(i+1),t.id)));
       by('take-choice').hidden=catalog.takes.length<2;
       select.onchange=()=>choose(select.value);
       const id=new URLSearchParams(location.search).get('take');
@@ -167,6 +171,13 @@
   by('hear-reset').onclick=()=>go(0);
   by('hear-in').onclick=()=>select(0);out.onclick=()=>select(1);
   by('lift').onclick=reveal;
+  by('your-spot').onclick=()=>selectedWindow(.25,spot.block);
+  by('next-fault').hidden=location.protocol==='file:';
+  by('next-fault').onclick=e=>{
+    if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return;
+    pauseRoom();stopOther();load();
+    by('restart-title').focus({preventScroll:true});
+  };
   by('block').oninput=()=>go(+by('block').value*.006);
   for(const a of [main,fault])a.addEventListener('play',()=>player.pause());
   document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')player.pause()},true);

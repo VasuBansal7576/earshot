@@ -1,0 +1,8 @@
+#pin{position:absolute;inset-block:0;border-left:2px dashed #ffe288;pointer-events:none}
+#pin:before{content:"";position:absolute;top:-10px;left:-6px;width:10px;height:10px;background:#ffe288;transform:rotate(45deg)}
+#spot-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:16px}
+#spot-controls button{min-height:44px;border:1px solid #93aab1;border-radius:24px;padding:8px 13px;font-size:15px}
+#spot-controls button:enabled:hover{border-color:#fff}
+#spot-controls button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#spot-controls button:disabled{opacity:.64;cursor:default}
+#spot-text{color:#ffe288;font:13px/1.5 ui-monospace,Menlo,monospace}
