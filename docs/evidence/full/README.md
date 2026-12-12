@@ -1,4 +1,6 @@
-# What Earshot measured
+# Previous full run
+
+This archived build predates the current measurements. See the [current results](../field/RESULTS.md) to evaluate the release.
 
 [Listen](../../../site/index.html) · [Results](../../../site/results.html) · [Fault explorer](../../../site/faults.html) · [Machine-readable audit](gate.jsonl) · [How to reproduce](../../../BUILD.md)
 
