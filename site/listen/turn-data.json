@@ -1,0 +1,160 @@
+{
+  "clips": [
+    {
+      "id": "better",
+      "seed": 733940,
+      "title": "A stays in the room",
+      "description": "Two voices overlap. Face forward follows the direction of your head. Follow A uses the opening sample instead.",
+      "rotation": 51.20003700225412,
+      "angles": [
+        4.38540299135298,
+        54.48075654034549
+      ],
+      "first": 48000,
+      "blocks": 1500,
+      "files": {
+        "room": {
+          "path": "audio/turn/better-room.wav",
+          "sha256": "c7e37d07930636028e8131bae600130dc3543aa287b7f2f2ead00bf09147bc55"
+        },
+        "target": {
+          "path": "audio/turn/better-target.wav",
+          "sha256": "6e98dce0a5e7f9b841ec696846156be5695f8139afe3952e7205ce32e2253a00"
+        },
+        "ahead": {
+          "path": "audio/turn/better-ahead.wav",
+          "sha256": "aa69b6840a94e85799cfcc69a3e2f50c3e02a7979e7664a0a0cbb7ae8008432f"
+        },
+        "follow": {
+          "path": "audio/turn/better-follow.wav",
+          "sha256": "481977b5508871f837197f1602de4fc2d4c9cfcf4d262d90901f9a2da94eb720"
+        }
+      },
+      "absent": false,
+      "helped": true
+    },
+    {
+      "id": "declined",
+      "seed": 733942,
+      "title": "No clear match",
+      "description": "A is present but the matcher declined to choose. The room and directional versions remain available.",
+      "rotation": 56.250376536019814,
+      "angles": [
+        1.5885697736599007,
+        60.606019753805015
+      ],
+      "first": 80000,
+      "blocks": 1834,
+      "files": {
+        "room": {
+          "path": "audio/turn/declined-room.wav",
+          "sha256": "108be9e4d7992f99f138d4d33f995fd98b6b2393e7468ebed645e22307e2857a"
+        },
+        "target": {
+          "path": "audio/turn/declined-target.wav",
+          "sha256": "81ded25428619235f2acf2ebd6783d0a6c2b1c1985af60ee372f96f716995770"
+        },
+        "ahead": {
+          "path": "audio/turn/declined-ahead.wav",
+          "sha256": "d77fa1ecc70722f42aee6597abf28979e08bb83fcc63283b9be3e3d0924613d7"
+        }
+      },
+      "absent": false,
+      "helped": false
+    },
+    {
+      "id": "wrong",
+      "seed": 733962,
+      "title": "A leaves \u00b7 false match",
+      "description": "A stops speaking at the turn and C takes their seat. Earshot incorrectly picked a voice anyway.",
+      "rotation": 42.684463879785575,
+      "angles": [
+        -8.050700004760838,
+        37.038997805946565
+      ],
+      "first": 64000,
+      "blocks": 1667,
+      "files": {
+        "room": {
+          "path": "audio/turn/wrong-room.wav",
+          "sha256": "6dc2d57f251ef60252749db2f4f3f6563c84c9aa3288e16db1b391d66fcb17ae"
+        },
+        "target": {
+          "path": "audio/turn/wrong-target.wav",
+          "sha256": "f2cd9f4f06ae924e55828ce0fe5ee51a7d122bc59dd56ce8f1fe745de4d1cf42"
+        },
+        "ahead": {
+          "path": "audio/turn/wrong-ahead.wav",
+          "sha256": "df8d086c3f1b1fe5479d076f12ea4a4cdd8365960884b72215c59bca09ee2c53"
+        },
+        "follow": {
+          "path": "audio/turn/wrong-follow.wav",
+          "sha256": "0d927239900fdfaf794cc5e27fe1740c1e047f598a83025cb23d8301168d7bcf"
+        }
+      },
+      "absent": true,
+      "helped": false
+    },
+    {
+      "id": "left",
+      "seed": 733940,
+      "title": "A leaves \u00b7 no match",
+      "description": "A leaves at the turn and C takes their seat. This time Earshot makes no match.",
+      "rotation": 51.20003700225412,
+      "angles": [
+        4.38540299135298,
+        54.48075654034549
+      ],
+      "first": 48000,
+      "blocks": 1500,
+      "files": {
+        "room": {
+          "path": "audio/turn/left-room.wav",
+          "sha256": "362310d8afd352f52f7517e390dd80bd38cf02647a4c68553cdae22509566e84"
+        },
+        "target": {
+          "path": "audio/turn/left-target.wav",
+          "sha256": "8b3765116e6fb1307470323adecdeda40073102b28935898b0cdb5b8b20b50e6"
+        },
+        "ahead": {
+          "path": "audio/turn/left-ahead.wav",
+          "sha256": "b2af44b25137c92143354fe6602330abccd3e55f1586c83c2624461de49c09eb"
+        }
+      },
+      "absent": true,
+      "helped": false
+    }
+  ],
+  "summary": {
+    "room": {
+      "n": 160,
+      "selected": 96,
+      "helped": 72,
+      "other_louder": 20,
+      "declined": 64,
+      "false_match": 32,
+      "mean_change_when_selected_db": 0.0037325719061682984,
+      "median_change_when_selected_db": 6.541838676762078
+    },
+    "forward": {
+      "n": 160,
+      "selected": 131,
+      "helped": 122,
+      "other_louder": 1,
+      "declined": 29,
+      "false_match": 2,
+      "mean_change_when_selected_db": 8.488719866996538,
+      "median_change_when_selected_db": 9.063255874822515
+    },
+    "follow": {
+      "n": 160,
+      "selected": 104,
+      "helped": 104,
+      "other_louder": 0,
+      "declined": 56,
+      "false_match": 2,
+      "mean_change_when_selected_db": 10.179260522756007,
+      "median_change_when_selected_db": 10.295604000013084
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "plan": {
+    "split": "test",
+    "native": {
+      "app": "9bf4e882fe59a760ab664f5c5db048b1480178b939188bda53a046ae7cc0d70d",
+      "model": "3955447b0499dc9e0a4541a895df08b03c69098eba4e56c02b5603e9f7f4fcbb",
+      "sources": {
+        "direction/front.h": "6babd1ec757d1bbe9f0341c52de4daa6ccc0de7e26b2deb1917c2308bfbd2c93",
+        "direction/front.c": "b0702b9a3c48160bb50b77071a12cb7e062cc47aaf9f929b6ec2672544b2c19d",
+        "direction/parameters.inc": "ef65fd5a1a486cbda54f7cf42a2fa3fedac82c0ac2027db375bd23dfc35286f3",
+        "direction/talker/main.c": "22e9e498b8146f003a134d65b2b0a5073da89d711f53dbdee0f3560853870232",
+        "direction/talker/features.c": "5620b722a885582ed795f18e56c3ce2a2079a215429c276679a322ad9847deab",
+        "direction/talker/features.h": "cd9cf1ad3c893349dd29f737da6461a35ce5e36d0e9adbe6675098f9fef54c43",
+        "direction/talker/speaker.c": "d45bd1ec2ffd8bd9a201488a49cc781914e77f29257846e499ebf6093a06417b",
+        "direction/talker/speaker.h": "94837196cbeae8b5da8ec6a349fb29658f8187086f6b33228bff3d3c8d3e81b6",
+        "direction/talker/thresholds.h": "0f03a247e7f5343ca3aa027d7023d6a9f98381c9aab4ca09587ad994b4aba5a9",
+        "direction/talker/build.sh": "cb79ea4b0f467a677bd2a26d0a96b0d42565bc9d652e43d94a46f26b62c2f072"
+      }
+    },
+    "source": {
+      "direction/turn_bench.py": "f7b30bfa08e1b1d9132a53829a5889e553c4289fb39a07f0e87aad4be11bc885",
+      "direction/turn_scenes.py": "96d2468db7d149e8ce2273cfc4ca4a6022311c5de7dd5b3678ab0301a15b8fdd",
+      "direction/turn_pcm.py": "8984658f460e159a02b5406daa1e0b4939409e9c6316d610d28a4c29c752380c",
+      "direction/talker/guest_voice.py": "e9c42eda9be817683967451f8fa45aad15424a49b2c9977bcab8210dd6de8246",
+      "direction/scenes.py": "bf31b1b9e44aa2ef0adea2213bb07ba12b499ca9981c6799e123265e5211783f",
+      "direction/guest.py": "db5e07d287f6c7838e599f89a95da947463f421071550859fdd650941fcfdb5b",
+      "direction/front.c": "b0702b9a3c48160bb50b77071a12cb7e062cc47aaf9f929b6ec2672544b2c19d",
+      "direction/parameters.inc": "ef65fd5a1a486cbda54f7cf42a2fa3fedac82c0ac2027db375bd23dfc35286f3",
+      "models/follow.py": "9acdca06d49d28ba2e15a3d5eedcfd2464ff071e28ba0653372b505296ce5f9d",
+      "models/follow_rule.py": "3f8ecc014608e00aedd3adb216bdd551232e4f9c46ffbf0f43ed417ad8c3d846",
+      "models/voice.py": "859aa6758e0d5dc7fdc243fdd99044ed5890f43533623acbf3bc6a17b68088f3"
+    },
+    "voice": {
+      "speaker.onnx": "3955447b0499dc9e0a4541a895df08b03c69098eba4e56c02b5603e9f7f4fcbb",
+      "sepformer.onnx": "57c178deed0aa6001a17d28f69178f0d8fdec730abb46b7cc6fbcc8e62f0df64"
+    },
+    "spatial": "3929d300256a0b03a8c0bebdfc634a470ae084a53ecfa13eaab777eae9f7a798",
+    "device": "QNX"
+  },
+  "native": {
+    "requests": 320,
+    "agreement": 320,
+    "valid": 320,
+    "max_cosine_error": 8.583411560070253e-06,
+    "load_s_p50_p99_max": [
+      0.4357608125,
+      0.80879286273,
+      0.909167833
+    ],
+    "filter_s_p50_p99_max": [
+      0.2370181255,
+      0.35991677705999997,
+      0.37312875
+    ],
+    "speaker_s_p50_p99_max": [
+      1.282556979,
+      2.05741108069,
+      2.244733667
+    ],
+    "host_request_s_p50_p99_max": [
+      2.0976606039330363,
+      3.3812213446968236,
+      3.783953999867663
+    ]
+  },
+  "trials_sha256": "04a526f38eda3ded49b3671dca23365cd79bf43b692bfb54c511563137b65ea7",
+  "protocol_sha256": "b5f5fd10ee1fd91381439790a459de8bdca3a199e237ebbea1750a6d5870de52",
+  "summary": {
+    "room": {
+      "n": 160,
+      "selected": 96,
+      "helped": 72,
+      "other_louder": 20,
+      "declined": 64,
+      "false_match": 32,
+      "mean_change_when_selected_db": 0.0037325719061682984,
+      "median_change_when_selected_db": 6.541838676762078
+    },
+    "forward": {
+      "n": 160,
+      "selected": 131,
+      "helped": 122,
+      "other_louder": 1,
+      "declined": 29,
+      "false_match": 2,
+      "mean_change_when_selected_db": 8.488719866996538,
+      "median_change_when_selected_db": 9.063255874822515
+    },
+    "follow": {
+      "n": 160,
+      "selected": 104,
+      "helped": 104,
+      "other_louder": 0,
+      "declined": 56,
+      "false_match": 2,
+      "mean_change_when_selected_db": 10.179260522756007,
+      "median_change_when_selected_db": 10.295604000013084
+    }
+  },
+  "paired_helped_room_follow": {
+    "01": 51,
+    "00": 37,
+    "11": 53,
+    "10": 19
+  },
+  "groups": [
+    {
+      "snr_db": [
+        -3,
+        -3
+      ],
+      "summary": {
+        "room": {
+          "n": 40,
+          "selected": 16,
+          "helped": 9,
+          "other_louder": 7,
+          "declined": 24,
+          "false_match": 9,
+          "mean_change_when_selected_db": -5.070342599888109,
+          "median_change_when_selected_db": 7.5761757069759
+        },
+        "forward": {
+          "n": 40,
+          "selected": 33,
+          "helped": 32,
+          "other_louder": 1,
+          "declined": 7,
+          "false_match": 0,
+          "mean_change_when_selected_db": 11.516638213242814,
+          "median_change_when_selected_db": 12.572015102750967
+        },
+        "follow": {
+          "n": 40,
+          "selected": 21,
+          "helped": 21,
+          "other_louder": 0,
+          "declined": 19,
+          "false_match": 1,
+          "mean_change_when_selected_db": 11.26779377442061,
+          "median_change_when_selected_db": 11.188172893220091
+        }
+      }
+    },
+    {
+      "snr_db": [
+        3,
+        3
+      ],
+      "summary": {
+        "room": {
+          "n": 40,
+          "selected": 28,
+          "helped": 24,
+          "other_louder": 1,
+          "declined": 12,
+          "false_match": 1,
+          "mean_change_when_selected_db": 4.926795286663768,
+          "median_change_when_selected_db": 5.947456825832827
+        },
+        "forward": {
+          "n": 40,
+          "selected": 32,
+          "helped": 27,
+          "other_louder": 0,
+          "declined": 8,
+          "false_match": 1,
+          "mean_change_when_selected_db": 5.510435749172717,
+          "median_change_when_selected_db": 5.232604699441725
+        },
+        "follow": {
+          "n": 40,
+          "selected": 32,
+          "helped": 32,
+          "other_louder": 0,
+          "declined": 8,
+          "false_match": 0,
+          "mean_change_when_selected_db": 9.444508933827445,
+          "median_change_when_selected_db": 10.023833381594052
+        }
+      }
+    },
+    {
+      "snr_db": [
+        -3,
+        3
+      ],
+      "summary": {
+        "room": {
+          "n": 40,
+          "selected": 20,
+          "helped": 9,
+          "other_louder": 10,
+          "declined": 20,
+          "false_match": 19,
+          "mean_change_when_selected_db": -15.538236953475266,
+          "median_change_when_selected_db": -14.131491894177644
+        },
+        "forward": {
+          "n": 40,
+          "selected": 29,
+          "helped": 26,
+          "other_louder": 0,
+          "declined": 11,
+          "false_match": 0,
+          "mean_change_when_selected_db": 5.881514556840786,
+          "median_change_when_selected_db": 6.098751237091234
+        },
+        "follow": {
+          "n": 40,
+          "selected": 30,
+          "helped": 30,
+          "other_louder": 0,
+          "declined": 10,
+          "false_match": 0,
+          "mean_change_when_selected_db": 9.501554733842633,
+          "median_change_when_selected_db": 9.746339048834088
+        }
+      }
+    },
+    {
+      "snr_db": [
+        3,
+        -3
+      ],
+      "summary": {
+        "room": {
+          "n": 40,
+          "selected": 32,
+          "helped": 30,
+          "other_louder": 2,
+          "declined": 8,
+          "false_match": 3,
+          "mean_change_when_selected_db": 7.946821235753803,
+          "median_change_when_selected_db": 10.207219469794838
+        },
+        "forward": {
+          "n": 40,
+          "selected": 37,
+          "helped": 37,
+          "other_louder": 0,
+          "declined": 3,
+          "false_match": 1,
+          "mean_change_when_selected_db": 10.407442578854699,
+          "median_change_when_selected_db": 10.570550958025608
+        },
+        "follow": {
+          "n": 40,
+          "selected": 21,
+          "helped": 21,
+          "other_louder": 0,
+          "declined": 19,
+          "false_match": 1,
+          "mean_change_when_selected_db": 11.178499866954033,
+          "median_change_when_selected_db": 11.729215295796497
+        }
+      }
+    }
+  ],
+  "readers": [
+    "1089",
+    "1188",
+    "121",
+    "1221",
+    "1284",
+    "1320",
+    "1580",
+    "1995",
+    "2094",
+    "2300",
+    "237",
+    "260",
+    "2830",
+    "2961",
+    "3570",
+    "3575",
+    "3729",
+    "4077",
+    "4446",
+    "4507",
+    "4970",
+    "4992",
+    "5105",
+    "5142",
+    "5639",
+    "5683",
+    "61",
+    "672",
+    "6829",
+    "6930",
+    "7021",
+    "7127",
+    "7176",
+    "7729",
+    "8224",
+    "8230",
+    "8455",
+    "8463",
+    "8555",
+    "908"
+  ],
+  "host_guest_max_abs": 1.1920928955078125e-07,
+  "definition": "Positive change in target SI-SNR and at least 3 dB advantage over the other reader. Pre-mix estimates only."
+}

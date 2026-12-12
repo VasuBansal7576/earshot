@@ -68,6 +68,8 @@ test: contract
 	$(PY) tests/shortcut_scores.py --check
 	$(PY) tests/voice_evidence.py
 	$(PY) tests/direction_evidence.py --player
+	$(PY) tests/turn_evidence.py
+	$(PY) tests/site_links.py
 	$(PY) bridge/loop_delay.py --self-test
 	hearing/.venv/bin/python hearing/verify_reference.py
 gate: test
@@ -156,6 +158,7 @@ follow-study: evaluation-inputs front-guest follow-guest follow-check
 	$(PY) web/turn.py
 	$(PY) direction/turn_results.py --check
 	$(PY) web/turn.py --check
+	$(PY) tests/turn_evidence.py
 front-guest:
 	bash direction/build.sh guest
 front:

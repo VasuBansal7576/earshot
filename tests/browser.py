@@ -16,7 +16,7 @@ sys.path.insert(0,str(ROOT/'bridge'))
 from listening_room import Room
 
 STANDARD=('room','blind','questions','studio','focus','guard','warnings','priority','handoff',
-          'device','front','results','phone')
+          'device','front','turn','results','offline','phone')
 GUEST=('live','experience')
 
 
@@ -46,6 +46,8 @@ async def run(args):
             argv=[url,folder]
             if name=='phone':
                 argv.append('--guided')
+            elif name=='turn' and args.guest:
+                argv.append('--guest')
             elif name=='experience':
                 argv=['http://127.0.0.1:7001/',url]
             t=time.monotonic()

@@ -76,18 +76,20 @@ def speaker(o):
 
 def check_inputs(r, i):
     scene = r["scene"]
-    assert scene["seed"] == START + i and scene["condition"] == i // 40
-    assert scene["head"] == "subject_" + ("012", "015", "017", "018")[(i + i // 40) % 4]
+    condition, reader = divmod(i, 40)
+    assert scene["seed"] == START + i and scene["condition"] == condition
+    assert scene["head"] == "subject_" + ("012", "015", "017", "018")[(reader + condition) % 4]
+    assert (scene["rotation_deg"] < 0) == bool((reader + condition) % 2)
     assert 42 <= abs(scene["rotation_deg"]) <= 66
     assert 0 < scene["wet"] < 0.35 and 0.9 <= scene["bias"] <= 1.1
     views = ("first", "present", "absent")
     first, present, absent = [scene[k] for k in views]
     assert (
-        first["frames"] == 16000 * (3 + (i + i // 40) % 3)
+        first["frames"] == 16000 * (3 + (reader + condition) % 3)
         and present["frames"] == absent["frames"] == 96000
     )
     assert present["snr_db"] == absent["snr_db"]
-    assert (first["snr_db"], present["snr_db"]) == SCORES[i // 40]
+    assert (first["snr_db"], present["snr_db"]) == SCORES[condition]
     assert abs(first["angles_deg"][0]) <= 9 and abs(present["angles_deg"][1]) <= 6
     assert (
         [a - scene["rotation_deg"] for a in first["angles_deg"]]
@@ -179,8 +181,12 @@ def report(plan, rows, encoded):
     assert valid_sha(plan["native"]["app"]) and plan["native"]["model"] == FILES["speaker.onnx"][1]
     assert len(rows) == 160
     targets = Counter()
+    roster = sorted({speaker(r["scene"]["first"]["utterances"][0]) for r in rows[:40]})
+    assert len(roster) == 40
     for i, r in enumerate(rows):
-        targets[check_inputs(r, i)] += 1
+        target = check_inputs(r, i)
+        assert target == roster[i % 40]
+        targets[target] += 1
         for k in ("present", "absent"):
             check_picks(r[k])
     assert len(targets) == 40 and set(targets.values()) == {4}

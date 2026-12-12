@@ -58,5 +58,7 @@ models/qnx_ort/private*/
 !site/listen/meeting/*.wav
 !site/listen/device/*.wav
 !site/audio/front/*.flac
+!site/audio/studio/*.flac
 !site/audio/front/*.wav
+!site/audio/turn/*.wav
 tests/node_modules/

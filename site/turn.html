@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Face one person for a few seconds. Can Earshot keep their voice when you look away? Listen to the QNX recordings, including a missed match.">
+<title>Follow a voice · Earshot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/turn.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+  <nav><a href="#study">All trials</a><a href="index.html">Listening room</a><a href="front.html">Face forward ↗</a></nav>
+</header>
+<main>
+<section class="split" id="listen">
+  <div>
+    <span class="eyebrow">Voice focus / After a turn</span>
+    <h1>Look away.<br><em>Keep listening.</em></h1>
+    <p class="lead" id="intro">Two people are talking. Listen for A, then turn toward B. Can you still pick out A’s words?</p>
+    <div id="examples">
+      <label class="micro" for="which">Recording</label>
+      <select id="which" disabled><option>Loading examples…</option></select>
+    </div>
+    <p id="detail">The first few seconds are the only voice sample. Both readers are speaking.</p>
+    <p class="note" id="hint">Start quietly. Use headphones if you can.</p>
+    <a href="#personal" class="more" id="open-local" hidden>Try my own recording ↘</a>
+  </div>
+  <div class="console" id="console" aria-busy="true">
+    <div class="row micro"><span id="stage">Facing A</span><span id="degrees">Opening…</span></div>
+    <svg id="map" viewBox="0 0 448 222" role="img" aria-label="Where the two readers sit">
+      <defs>
+        <linearGradient id="field" x1="0" x2="0" y1="1" y2="0">
+          <stop offset="0" stop-color="#eff6f5" stop-opacity=".4"/>
+          <stop offset="1" stop-color="#eff6f5" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="#87a4b1" stroke-width="1" opacity=".33">
+        <path d="M36 188a188 188 0 0 1 376 0 M82 188a142 142 0 0 1 284 0 M129 188a95 95 0 0 1 190 0"/>
+        <path d="M21 188h406M224 188V0M224 188 83 47m141 141L365 47" stroke-dasharray="2 5"/>
+      </g>
+      <g id="heading" fill="none">
+        <path fill="url(#field)" d="M224 188 159 12H289Z"/>
+        <path d="M224 181V27" stroke="#d7e1e4" stroke-dasharray="3 4" stroke-width="1.4"/>
+        <ellipse cx="224" cy="188" rx="21" ry="21.5" fill="#132834" stroke="#d8e8ec" stroke-width="2"/>
+        <path d="m218 168 6-9 6 9" fill="#d8e8ec"/>
+        <path d="M198 183v11m52-11v11" stroke="#fff" stroke-linecap="round" stroke-width="5"/>
+      </g>
+      <g id="speakers">
+        <path id="trail" stroke="#baffde" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+        <g id="first" color="#baffde">
+          <circle r="32" fill="currentColor" opacity=".1"/><circle r="25" stroke="currentColor" opacity=".44" fill="none"/>
+          <circle r="19" fill="currentColor"/><text y="6">A</text>
+        </g>
+        <g id="second" color="#ffb388">
+          <circle r="32" fill="currentColor" opacity=".1"/><circle r="25" stroke="currentColor" opacity=".44" fill="none"/>
+          <circle r="19" fill="currentColor"/><text y="6">B</text>
+        </g>
+      </g>
+      <text id="private-caption" x="224" y="77" style="fill:#fff" visibility="hidden">Your recording</text>
+    </svg>
+    <div class="marks">
+      <div id="progress" aria-hidden="true"><div id="fill"></div></div>
+      <span id="break" aria-hidden="true"></span>
+      <input type="range" min="0" max="1" value="0" step=".01" aria-label="Playback time" id="time" disabled>
+    </div>
+    <div class="row micro"><span id="elapsed">0.0 s</span><button id="jump" disabled>Jump to the turn ↗</button><span id="duration">0.0 s</span></div>
+    <div id="routes" role="group" aria-label="Hear a different mix">
+      <button data-route="room" aria-pressed="true" disabled>Room</button>
+      <button data-route="ahead" aria-pressed="false" disabled>Face forward</button>
+      <button data-route="follow" aria-pressed="false" disabled>Follow A</button>
+      <button data-route="target" aria-pressed="false" disabled>A alone</button>
+    </div>
+    <div class="row control">
+      <button id="play" disabled>Play</button>
+      <button id="again" disabled>Start over</button>
+      <span id="source">Stereo</span>
+    </div>
+    <p id="readout" role="status">Loading the recorded room…</p>
+  </div>
+</section>
+<section id="personal" class="split" hidden>
+  <div>
+    <span class="eyebrow">On this Mac / QNX guest</span>
+    <h2>Try <em>one take.</em></h2>
+    <p>Start facing your partner. Turn toward the other person after three to five seconds. Keep talking for up to twelve more seconds.</p>
+    <p class="note">Use a stereo recording with a microphone at each ear. Ordinary phone recordings may have too little separation. Use audio you have permission to process.</p>
+  </div>
+  <div class="form">
+    <label for="when">When did you turn?</label>
+    <select id="when"><option value="3">After 3 seconds</option><option value="4" selected>After 4 seconds</option><option value="5">After 5 seconds</option></select>
+    <label for="file">Stereo recording, up to 25 MB</label>
+    <input id="file" type="file" accept="audio/*">
+    <p class="note">Run sends the clip only to Earshot on this Mac and its QNX guest. No voice profile or recording is saved by the app. A match can be wrong.</p>
+    <div class="buttons"><button id="run" disabled>Run on QNX</button><button id="erase" hidden>Clear recording</button></div>
+    <p id="private-status" role="status"></p>
+  </div>
+</section>
+<section id="study">
+  <div class="split">
+    <div>
+      <span class="eyebrow">What changed / 40 readers</span>
+      <h2>Did it follow <em>the right person?</em></h2>
+    </div>
+    <div>
+      <p>For every conversation, we made a second ending where A left and someone else took their seat. The other reader kept talking. Any match after A left counts as a mistake.</p>
+      <p id="outcomes" class="note"></p>
+    </div>
+  </div>
+  <div class="scroller" tabindex="0" role="region" aria-label="Results by matching method">
+    <table>
+      <thead><tr><th>Voice cue</th><th>Helped A</th><th>Other picks</th><th>Declined</th><th>Picked after A left</th></tr></thead>
+      <tbody id="outcome-rows"></tbody>
+    </table>
+  </div>
+  <p id="method" class="note">These are model tests with simulated head positions, reflections and overlapping recordings. A useful pick must raise A’s signal relative to interference and favor A over the other talker by at least 3 dB. Other picks include distortions and matches to the wrong reader. These counts describe the estimate before mixing.</p>
+  <details>
+    <summary>How the room was made</summary>
+    <p>Separate LibriSpeech sentences play through measured ear responses. The first view puts A within nine degrees of center. In the second view the listener has turned 42–66° toward B. The angle changes between utterances. There is no head sensor.</p>
+    <p>A restricted QNX program estimates the sound in front and what remains on each side of the turn. It compares each candidate with the first voice and with the competing voice. The original stereo recording goes to the QNX monitor either way. Its output process chooses whether to use the candidate, applies fitting and limits the result.</p>
+    <p>The examples use actual guest returns. We align their fixed signal delay and turn down louder versions for comparison. A alone is the isolated reference. The matcher never sees it.</p>
+  </details>
+  <div class="links"><a href="../direction/TURNS.md">Test protocol ↗</a><a href="../direction/FINDINGS.md">Findings ↗</a><a href="../docs/evidence/field/turn_trials.jsonl">Every decision ↓</a><a href="front.html">Try direction alone ↗</a></div>
+</section>
+</main>
+<footer><span>Research prototype · Recorded audio · No medical claims</span><a href="index.html#voices">Conversation mode ↗</a></footer>
+<script src="listen/audio.js"></script>
+<script src="listen/transport.js"></script>
+<script src="listen/front-core.js"></script>
+<script src="listen/turn.js"></script>
+</body>
+</html>

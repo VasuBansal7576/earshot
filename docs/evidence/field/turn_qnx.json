@@ -1,0 +1,172 @@
+{
+  "better": {
+    "ahead": {
+      "blocks": 1500,
+      "room": "0342ab60dfc9bb4de617732b36c572d3fec5489bd83a528b3a26546321500b16",
+      "hint": "31a68da3ec72cf216a6d85ffcbc6b95231df10b4ca722a2ab2e338e44074a655",
+      "lane": "ahead",
+      "example": "better",
+      "guest": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "trials": "3a1ac085841b35ac957fd0a0b0ac9993deb4da07678323903f706ac7592a0cb9",
+      "profile": "moderate",
+      "voice_db": 0,
+      "room_db": -14,
+      "delay": 174,
+      "output": "bb891c4456b4adc0134e12b639b1a27cb4a90455ffc1377dd368becbc15cbb87",
+      "trace": "8bae15d9adabdd2c79d555692bdfb6ad750a77631b6e4f2e36ead3fe7eb6e023",
+      "session": 2,
+      "candidates": {
+        "RAW": 4,
+        "SMALL": 0,
+        "BIG": 1496
+      },
+      "peak": 0.5011872053146362,
+      "zero": 0,
+      "holds": 0,
+      "late": 0,
+      "missing": 0,
+      "warning": 0
+    },
+    "follow": {
+      "blocks": 1500,
+      "room": "0342ab60dfc9bb4de617732b36c572d3fec5489bd83a528b3a26546321500b16",
+      "hint": "e6d1d70fd61a40312b34632ba130c15dd2fe34bca06725cc6cd8f517f5519903",
+      "lane": "follow",
+      "example": "better",
+      "guest": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "trials": "3a1ac085841b35ac957fd0a0b0ac9993deb4da07678323903f706ac7592a0cb9",
+      "profile": "moderate",
+      "voice_db": 0,
+      "room_db": -14,
+      "delay": 174,
+      "output": "300c565f86bdd92aa6322c1530e65b965df2b515dbb7eca5a061840b80e9a3ad",
+      "trace": "c42bd708e33a0e784318568897be22b1d3efbdd2c262a8b7347f793b03b1f5a0",
+      "session": 3,
+      "candidates": {
+        "RAW": 13,
+        "SMALL": 27,
+        "BIG": 1460
+      },
+      "peak": 0.5011872053146362,
+      "zero": 0,
+      "holds": 0,
+      "late": 0,
+      "missing": 0,
+      "warning": 0
+    }
+  },
+  "declined": {
+    "ahead": {
+      "blocks": 1834,
+      "room": "80ca5177ef32767f311401c27f96a72e3cf6663622acc74a428a63ef6e2b3d7a",
+      "hint": "93b6a5e8032a27b08f20fc17dd90a8b30c578a2ecc4b318356bc2e9ec96f0524",
+      "lane": "ahead",
+      "example": "declined",
+      "guest": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "trials": "3a1ac085841b35ac957fd0a0b0ac9993deb4da07678323903f706ac7592a0cb9",
+      "profile": "moderate",
+      "voice_db": 0,
+      "room_db": -14,
+      "delay": 174,
+      "output": "f90822c0536d4906b0d32c7fab54f4852d832bca1c68f2b7382993edfb624cca",
+      "trace": "72b1c58aa6acdee3463742a730382f5a60bda2fb52fcf7f811238e699cdee310",
+      "session": 4,
+      "candidates": {
+        "RAW": 9,
+        "SMALL": 43,
+        "BIG": 1782
+      },
+      "peak": 0.5011872053146362,
+      "zero": 0,
+      "holds": 0,
+      "late": 0,
+      "missing": 0,
+      "warning": 0
+    }
+  },
+  "wrong": {
+    "ahead": {
+      "blocks": 1667,
+      "room": "e35886b7002061b93a7adf02478094aef0af571282161922d736f5e39f232a35",
+      "hint": "5c2cfe52a93329162caa66e3b15e27dfa4f7287452701f0bdeb57cf3c92ad36d",
+      "lane": "ahead",
+      "example": "wrong",
+      "guest": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "trials": "3a1ac085841b35ac957fd0a0b0ac9993deb4da07678323903f706ac7592a0cb9",
+      "profile": "moderate",
+      "voice_db": 0,
+      "room_db": -14,
+      "delay": 174,
+      "output": "f383f03fd4d1e980fb4494f52f3fd1588d607d3bcb80bbb765e0ad77ba1060b4",
+      "trace": "a020b8fffcafa225add0931faf8692c29dac036010f74e9bed422b8a842e9bba",
+      "session": 5,
+      "candidates": {
+        "RAW": 21,
+        "SMALL": 91,
+        "BIG": 1555
+      },
+      "peak": 0.5011872053146362,
+      "zero": 0,
+      "holds": 0,
+      "late": 2,
+      "missing": 0,
+      "warning": 0
+    },
+    "follow": {
+      "blocks": 1667,
+      "room": "e35886b7002061b93a7adf02478094aef0af571282161922d736f5e39f232a35",
+      "hint": "1447bb03663e910fef86475913c5b903003316a61558e1c262d7dc4118b14bcb",
+      "lane": "follow",
+      "example": "wrong",
+      "guest": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "trials": "3a1ac085841b35ac957fd0a0b0ac9993deb4da07678323903f706ac7592a0cb9",
+      "profile": "moderate",
+      "voice_db": 0,
+      "room_db": -14,
+      "delay": 174,
+      "output": "46c5be26d7f77d9694d246e11796dea29d32bb89da09682956a34edcdeb20045",
+      "trace": "6dcc269c0bd923781ac7f814552e25ac2ed562a7d7a1be1d36c6b3822762add9",
+      "session": 6,
+      "candidates": {
+        "RAW": 4,
+        "SMALL": 39,
+        "BIG": 1624
+      },
+      "peak": 0.5011872053146362,
+      "zero": 0,
+      "holds": 0,
+      "late": 0,
+      "missing": 0,
+      "warning": 0
+    }
+  },
+  "left": {
+    "ahead": {
+      "blocks": 1500,
+      "room": "42619f89f4c89691d89cc1c8760c1237a7d8b7a91b3d54f7b9266686ed80cda1",
+      "hint": "6167971785eb99d70ddc5aadc16d3708226a60ec9f393ee3b0424a166ecb29c8",
+      "lane": "ahead",
+      "example": "left",
+      "guest": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "trials": "3a1ac085841b35ac957fd0a0b0ac9993deb4da07678323903f706ac7592a0cb9",
+      "profile": "moderate",
+      "voice_db": 0,
+      "room_db": -14,
+      "delay": 174,
+      "output": "b58efcabf2a6e38ca35e68c53f4ed7c223e69aec16ddc9bbd6d8c1e2bade8dd4",
+      "trace": "3ac35f8aea4bbbe8bb504d385badb33fe41d23f0a11b1ea6761bad2a49b2a808",
+      "session": 7,
+      "candidates": {
+        "RAW": 7,
+        "SMALL": 0,
+        "BIG": 1493
+      },
+      "peak": 0.5011872053146362,
+      "zero": 0,
+      "holds": 0,
+      "late": 0,
+      "missing": 0,
+      "warning": 0
+    }
+  }
+}

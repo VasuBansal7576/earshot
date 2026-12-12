@@ -428,6 +428,7 @@
       const t=data.timing;
       $('timing').textContent='QNX processed 180,000 calls on an Apple Silicon virtual machine. The median was '+t.p50_ms.toFixed(2)+' ms, the 99th percentile '+t.p99_ms.toFixed(2)+' ms. '+t.over_6ms+' calls exceeded 6 ms. The slowest took '+t.max_ms.toFixed(2)+' ms. Transfer and playback time are separate.';
       await load(chosen);
+      if(location.hash==='#listening'&&scrollY===0)$('listening').scrollIntoView({block:'start'});
     }catch{
       if(id!==clipId)return;
       busy(false);$('retry').hidden=false;
