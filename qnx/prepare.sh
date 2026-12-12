@@ -1,11 +1,12 @@
 #!/bin/bash
-# Requires the licensed host and provisioned QEMU foundation in BUILD.md.
+# Starts from the licensed SDK and host compiler container in BUILD.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source infra/env.sh
 for tool in docker uv ffmpeg git ssh node clang; do command -v "$tool" >/dev/null || { echo "Missing $tool"; exit 1; }; done
 if ! docker info >/dev/null 2>&1; then bash infra/start_colima.sh; fi
 docker image inspect "$QNX_HVF_IMAGE" >/dev/null
+if [[ -z ${EARSHOT_RECHECK:-} ]]; then python3 infra/foundation.py --prepare; fi
 for file in "$QNX_SDP/qnxsdp-env.sh" "$QNX_HVF_HOME/install/bin/qemu-system-aarch64" infra/state/ssh/{guest,guest.pub,known_hosts} infra/vm/a64/local/options; do
     test -f "$file" || { echo "Missing $file. Finish the licensed host setup and SSH verification in BUILD.md."; exit 1; }
 done

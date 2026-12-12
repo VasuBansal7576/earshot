@@ -64,6 +64,20 @@ def jobs():
         yield scene,'moderate',True
 
 
+def empathy_jobs():
+    # The long phone comparison uses only the six moderate, assisted scenes.
+    yield '_calibration', 'moderate', False
+    for scene in DEMOS:
+        yield scene, 'moderate', True
+
+
+def recorded_empathy():
+    for task in empathy_jobs():
+        if not (paths(*task)[0] / 'meta.json').is_file() or validate(*task)['midstream_repeats']:
+            return False
+    return True
+
+
 def ready():
     x=stats()
     assert SSH[2]==str(DEV.ssh) and not x['streaming'] and x['engine']=='onnxruntime'
@@ -262,8 +276,8 @@ def main(only):
         raise SystemExit('Capture stopped')
     signal.signal(signal.SIGTERM,terminate)
     try:
-        for scene,profile,ai in jobs():
-            if only and only!=('calibration' if scene=='_calibration' else 'demo' if scene in DEMOS else 'short'):
+        for scene,profile,ai in (empathy_jobs() if only=='empathy' else jobs()):
+            if only and only!='empathy' and only!=('calibration' if scene=='_calibration' else 'demo' if scene in DEMOS else 'short'):
                 continue
             meta=paths(scene,profile,False)[0]/'meta.json'
             if ai or (meta.exists() and not read(meta)['midstream_repeats']):
@@ -289,7 +303,12 @@ def main(only):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only',choices=['calibration','demo','short'])
+    parser.add_argument('--only',choices=['calibration','demo','short','empathy'])
     args=parser.parse_args()
-    with audio_network():
-        main(args.only)
+    if not __debug__:
+        parser.error('Run with assertions enabled')
+    if args.only=='empathy' and recorded_empathy():
+        print('Validated the six 30-second recordings and calibration. No guest contacted.')
+    else:
+        with audio_network():
+            main(args.only)

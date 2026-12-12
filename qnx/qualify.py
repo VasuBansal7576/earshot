@@ -47,6 +47,7 @@ INPUTS = [
     "hearing/nalr_gains.json",
     "hearing/nalr_fir.npz",
     "infra/env.sh",
+    "infra/foundation.py",
     "infra/start_colima.sh",
     "models/*.py",
     "models/requirements*.txt",

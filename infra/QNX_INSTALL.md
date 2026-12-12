@@ -1,10 +1,12 @@
 # QNX SDP 8.0 Linux tools on this Mac
 
-Prepared 2026-12-11. The authenticated steps below have **not** run.
+The compiler runs in an x86-64 Linux container. The AArch64 guest runs directly on the Mac. See [the recorded package identities](sdp8-packages.txt) and [build overview](../BUILD.md).
 
-## Continue after myQNX login is available
+## One-time licensed preparation
 
-From `/Users/vasu/Desktop/Earshot`:
+Skip installation if the correct SDK and private licence directory are already in place. Review the [installer](install_sdp.py) before using it. It signs in to myQNX, accepts Software Center terms and activates **all deployed licences** on the account. Only use it if those actions match your intent and licence. With several licences or a managed installation, use the vendor's procedure to select the appropriate key.
+
+From the repository root run
 
 ```sh
 infra/start_colima.sh
@@ -13,12 +15,7 @@ docker build --platform linux/amd64 -t earshot-qnx-host:22.04 -f infra/Dockerfil
 infra/install_sdp.sh /absolute/path/to/private-qnx-options
 ```
 
-The final command authenticates, accepts the Software Center installer terms,
-activates the account's deployed licences (`-syncLicenseKeys -activateAll`),
-downloads SDP packages, and installs to the Mac's `~/qnx800`.
-Use this with the stated single active non-commercial licence. An account with
-multiple deployed licences should select a particular key instead of activateAll.
-No login was attempted during preparation.
+The script mounts the SDK at `/root/qnx800` in the compiler container. It writes the SDK to `~/qnx800` on the Mac and uses `infra/state/license` for the private licence cache. The image builder needs aarch64le support, QEMU virt and VirtIO. The application also uses the QPLMS runtime and tools.
 
 The credentials file must be owned by you, mode 600 or 400, and have exactly four
 lines, in QNX's documented options-file format:
@@ -30,7 +27,7 @@ YOUR_MYQNX_USERNAME
 YOUR_MYQNX_PASSWORD
 ```
 
-Create it privately outside the repository with an editor; never paste its
+Create it privately outside the repository with an editor. Never paste its
 contents into a shell command, transcript or Git. The script validates it without
 sourcing it, sends it on Docker stdin, and uses an anonymous Linux memory file
 through `/proc/<pid>/fd/<fd>` for QSC's `@options_file`. It makes no second disk
@@ -51,16 +48,15 @@ identifies build **202501021438**, file
 
 <https://www.qnx.com/download/download/79441/qnx-setup-2.0.4-202501021438-linux.run>
 
-An unauthenticated request here returned 28,680 bytes of HTML, not the installer.
 The Python bootstrap uses QNX's login POST followed by this download, validates
 the official size and MD5 over HTTPS before saving or executing it, and refuses
-HTML. MD5 is the checksum QNX publishes here, not a modern signature. If the
+HTML. The vendor MD5 is an integrity check with no signature guarantee. If the
 website requires MFA or changes its login flow, download this exact installer
 through the authenticated official page into `infra/downloads/`, then rerun the
 script. Never substitute the old SDP 7.x macOS `.pkg`. New QSC builds need a
-fresh official URL, size and checksum; this script pins the verified page above.
+fresh official URL, size and checksum. This script pins the release above.
 
-The CLI is **part of QSC**, not a separate installer. QNX documents this
+The CLI comes with QSC. QNX documents this
 unattended bootstrap:
 
 ```sh
@@ -86,17 +82,9 @@ QSC -destination /root/qnx800 -listInstalled
 QSC -destination /root/qnx800 -verifyInstallation
 ```
 
-These are separate invocations, not repeated `-installPackage` arguments in one
-invocation. A full baseline resolves the target/toolchain dependencies, including
-aarch64. No unverified architecture-only package ID is assumed. After installing,
-the script requires `qcc -Vgcc_ntoaarch64le` to produce an AArch64 ELF, plus
-`startup-qemu-virt` and `devb-virtio` in `target/qnx/aarch64le`. It fails rather
-than declaring success if the account's current repository is missing dependencies.
-`conservative` installs available baseline updates initially; this is an 8.0
-family installation, not a frozen GA patch set. Save the installed package list
-and export a patch set after successful installation for reproducibility.
+The script requests these packages separately, verifies the installation and compiles an AArch64 smoke test. It skips the baseline installation if the SDK environment script already exists. Conservative updates may change the installed revisions. Compare your package list with the [recorded installation](sdp8-packages.txt).
 
-Official references:
+## Vendor references
 
 - [CLI syntax, @options_file, password logging and verification](https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/commandline_qsc.html).
 - [QNX's four-line credential file example](https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.target_images/topic/cti/getting_started.html).
@@ -107,16 +95,6 @@ Official references:
 - [Linux QSC requirements](https://www.qnx.com/developers/articles/rel_7160_5.html).
 - [SDP 8.0 GA requirements](https://qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/sdp8_rn.html).
 
-QNX supports x86 Linux hosts, not ARM Linux or macOS. Rosetta makes this a
-practical local development arrangement; it does not turn it into a QNX-supported
-ARM host. Ubuntu 22.04 matches both the GA SDP and QSC host lists. The Dockerfile
-provides the upstream qnx-hvf dependency set plus compatibility runtime libraries;
-QSC, qcc and mkqnximage runtime dependencies cannot be fully verified until the
-authenticated download succeeds. No Linux QEMU/libvirt/KVM is required to build
-the image and boot it separately on the Mac with HVF.
+Ubuntu 22.04 matches the documented x86-64 Linux host. Running those tools under Rosetta inside Colima on an Apple Silicon Mac is a local development arrangement outside the listed host configurations. The image builder creates the AArch64 guest from SDK packages. The separate x86 QEMU quick-start image is unnecessary.
 
-Do not install `com.qnx.qnx800.quickstart.qemu` for this workflow: the official
-[QEMU quick-start route](https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.target_images/topic/qsti_qemu/getting_started.html)
-is a separate reference-image workflow. Here mkqnximage creates aarch64 output
-from the installed SDK and QEMU board packages; the x86 quick-start image is not
-the HVF ARM guest.
+Once the private SDK, licence cache and compiler image are ready, return to [setup](../BUILD.md). No account material is needed for the public audio demos or for `make audit`.

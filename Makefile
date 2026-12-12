@@ -1,8 +1,11 @@
 SHELL := /bin/bash
+.DEFAULT_GOAL := offline
 PY := world/.venv/bin/python
 CONFIG := PIPELINE=real SAFETY=real AI=ort
 .PHONY: setup build deploy demo phone compare test gate timing endurance load classes voices guest-test
-.PHONY: contract audit qualify evaluation-inputs offline
+.PHONY: contract audit qualify evaluation-inputs offline doctor
+doctor:
+	python3 infra/foundation.py
 offline:
 	$(PY) web/offline.py
 	$(PY) web/offline.py --check
@@ -36,6 +39,7 @@ compare:
 compare-long:
 	$(PY) bridge/comparison.py --play --long --scene "$(SCENE)"
 empathy:
+	$(PY) qnx/hearing_trial.py --only empathy
 	hearing/.venv/bin/python hearing/empathy_qnx.py --workers 2
 	$(PY) bridge/comparison.py --long --check
 contract:
@@ -47,6 +51,7 @@ contract:
 	core/out/warnings > docs/evidence/field/warnings.log
 	cat docs/evidence/field/warnings.log
 test: contract
+	python3 tests/foundation.py
 	$(PY) tests/qualification.py
 	$(PY) tests/lesson_evidence.py
 	clang -O3 tests/confirmation.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/confirm

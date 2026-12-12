@@ -1,5 +1,5 @@
 #!/bin/bash
-# AUTHENTICATES: deliberately not run during pre-login preparation.
+# Optional licensed installation. Reads a private options file on stdin in the container.
 # Usage: infra/install_sdp.sh /absolute/path/to/private-qnx-options
 set +x
 set -euo pipefail

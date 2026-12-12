@@ -8,13 +8,17 @@ account recovery notes have been retired. No SDK, keys or VM images ship here.
 | Profile | SSH | Room and voice | Controller | Purpose |
 | --- | --- | --- | --- | --- |
 | a64-secure | 2222 | 7000 and 7002 | 7001 | Interactive work |
+| Private recheck of a64-secure | 12222 | 17000 and 17002 | 17001 | Fresh qualification |
 | a64-appliance | 2233 | 7100 | 7101 | Isolated, autostarted fault tests |
 | a64 | 2222 | 7000 and 7002 | 7001 | Initial toolchain check only |
 
-QEMU forwards to loopback. Starting a second development profile on the
-same ports is refused. The separate appliance never replaces its PID file.
+QEMU forwards to loopback. The interactive and recheck machines have separate disks and port ranges. The appliance ports are exclusive to one experiment at a time.
 The development image confines the AI workers. Other roles remain permissive
 for tracing and debugging. Keep the machine and its local accounts trusted.
+
+The [installed package list](sdp8-packages.txt) includes 238 SDP package and revision pairs from this Mac. The baseline was `8.0.0.00141T202311271501L`. In particular this build used GCC `12.2.0.01008T202610011452L`, mkqnximage `0.6.0.06031T202610011839L`, QEMU virt support `0.2.1.00087T202507241124L` and QPLMS `2.0.1.00009T202602121736L`. [The separately obtained ONNX Runtime libraries](../models/qnx_ort/PACKAGES.md) come from the QNX repository.
+
+Run `make doctor` to check this checkout’s local SDK paths, QEMU identity and SSH files. It does not contact a guest or activate a licence.
 
 ## First toolchain check on 11 December 2026
 
