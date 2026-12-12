@@ -4,7 +4,9 @@ import argparse,json,subprocess,time,sys
 import secrets
 def guest(script):
     return subprocess.check_output(SSH+['cd /data/earshot && { '+script+'; }'],timeout=30)
-def run(word=False,lesson=False):
+def run(word=False,lesson=False,*,preroll_block=None):
+    if preroll_block is not None and not (lesson and type(preroll_block) is int and 100 <= preroll_block <= 1150):
+        raise ValueError('Custom trigger requires an isolated lesson and a bounded source position.')
     name='lesson-'+secrets.token_hex(6) if lesson else ('field-word' if word else 'field-kill')
     D=ROOT/'bridge/out'/name
     if stats()['streaming']:raise RuntimeError('Another stream is running.')
@@ -23,8 +25,8 @@ def run(word=False,lesson=False):
         try:
             # Start the ~550 ms tracer pre-roll by source count. Host-side
             # process launch and module import times should not place the kill.
-            target=before['source_blocks']+(556 if word else 324)
-            timeout=time.monotonic()+7
+            target=before['source_blocks']+(preroll_block or (556 if word else 324))
+            timeout=time.monotonic()+10
             time.sleep((target-before['source_blocks'])*.006-.08)
             while stats()['source_blocks']<target:
                 if app.poll() is not None or time.monotonic()>timeout:
@@ -51,6 +53,7 @@ def run(word=False,lesson=False):
         subprocess.run([sys.executable,'qnx/lesson.py','--capture',D],cwd=ROOT,check=True)
     else:
         subprocess.run([sys.executable,'web/crash_demo.py'],cwd=ROOT,check=True)
+    return D
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--word',action='store_true',help='Target the spoken word “sail” in the deterministic source')
