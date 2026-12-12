@@ -3,7 +3,8 @@ import json,subprocess,hashlib,os
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
-e=root/'docs/evidence/full'
+e=root/'docs/evidence/field'
+e.mkdir(parents=True,exist_ok=True)
 def run(args,**kw):
     return subprocess.check_output(args,text=True,**kw)
 (e/'units.log').write_text('\n'.join(line for line in run(['make','-C','core','unit','heldout']).splitlines() if ' PASS ' in line or line.startswith('cached single'))+'\n')

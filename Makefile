@@ -20,7 +20,11 @@ phone:
 compare:
 	$(PY) bridge/comparison.py
 test:
+	mkdir -p core/out
 	$(PY) tests/audio_contract.py
+	clang -std=c11 -O3 -Wall -Wextra tests/warning_path.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/warnings
+	core/out/warnings > docs/evidence/field/warnings.log
+	cat docs/evidence/field/warnings.log
 	clang -O3 tests/confirmation.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/confirm
 	core/out/confirm
 	$(PY) tests/transitions.py
@@ -62,13 +66,18 @@ trace:
 	$(PY) qnx/kill_trace.py
 studio:
 	$(PY) bridge/studio.py
-.PHONY: restart detector-time
+.PHONY: restart detector-time output-time
+output-time:
+	mkdir -p core/out
+	clang -std=c11 -O3 -Wall -Wextra tests/output_bench.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/output-bench
+	core/out/output-bench
 restart:
 	$(PY) qnx/restart_check.py
 alarm:
-	$(PY) tests/decoys.py 82741
-	$(PY) tests/alarm_route.py 82741
+	$(PY) tests/decoys.py 982451
+	$(PY) tests/alarm_route.py 982451
+	$(PY) tests/alarm_route.py 982451 --unity
 detector-time:
-	mkdir -p core/out docs/evidence/revision
+	mkdir -p core/out docs/evidence/field
 	clang -O3 -Icore -o core/out/current_bench tests/time_detector.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c
 	core/out/current_bench

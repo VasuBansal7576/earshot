@@ -13,6 +13,8 @@ typedef struct {
 } pipeline_stats;
 void pipeline_init(const pipeline_cfg *cfg);
 void pipeline_configure(const pipeline_cfg *cfg);
+void pipeline_new_stream(void);
+#define ES_MONITOR_UNAVAILABLE 6
 void pipeline_process(const float raw[192], const float *ai_mono_or_NULL,
                       int ai_src, int safety_class, float out[192],
                       pipeline_stats *st);

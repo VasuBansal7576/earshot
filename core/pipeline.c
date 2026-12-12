@@ -6,8 +6,27 @@ int pipeline_state_init(Pipeline *s, const double *left, const double *right) {
     mixer_init(&s->mixer, .5);
     if (fit_init(&s->fit, left, right))
         return -1;
-    limiter_init(&s->limiter, es_gain(-6), 0, .1);
+    limiter_init(&s->limiter, es_gain(-6), ES_CUE_GAIN_DB, .1);
     return 0;
+}
+void pipeline_clear_history(Pipeline *s) {
+    ladder_init(&s->ladder);
+    s->previous_correction = 0;
+    s->correction = NULL;
+    s->monitor_unavailable = 0;
+    s->fit.pos = 0;
+    memset(s->fit.history, 0, sizeof(s->fit.history));
+    memset(s->fit.low, 0, sizeof(s->fit.low));
+    memset(s->fit.power, 0, sizeof(s->fit.power));
+    memset(s->fit.ref_state, 0, sizeof(s->fit.ref_state));
+    memset(s->fit.ref_db, 0, sizeof(s->fit.ref_db));
+    for (int e = 0; e < 2; e++)
+        for (int b = 0; b < 4; b++)
+            s->fit.comp_gain[e][b] = 1;
+    /* A mute applies from the first AI frame. Positive gains ramp up. */
+    s->mixer.speech = fmin(1, s->mixer.target_speech);
+    s->mixer.rest = fmin(1, s->mixer.target_rest);
+    s->limiter.command_gain_db = s->limiter.gain_db = fmin(0, s->limiter.max_gain_db);
 }
 void pipeline_state_process(Pipeline *s, const float *raw, const AIResult *big,
                             const AIResult *small, uint64_t seq, uint64_t deadline,
@@ -28,13 +47,7 @@ void pipeline_state_process(Pipeline *s, const float *raw, const AIResult *big,
     s->stats.safety_class = s->stats.safety_active ? safety->class_id : SAFETY_NONE;
     if (bad) {
         /* Clear contaminated state and force limiter's documented block fault path. */
-        s->correction = NULL;
-        s->previous_correction = 0;
-        ladder_init(&s->ladder);
-        memset(s->fit.history, 0, sizeof(s->fit.history));
-        memset(s->fit.low, 0, sizeof(s->fit.low));
-        memset(s->fit.ref_state,0,sizeof(s->fit.ref_state));
-        memset(s->fit.ref_db,0,sizeof(s->fit.ref_db));
+        pipeline_clear_history(s);
         limiter_process(&s->limiter, raw, out, 0);
         s->stats.faults++;
         s->stats.output_peak = 0;
@@ -66,19 +79,25 @@ void pipeline_state_process(Pipeline *s, const float *raw, const AIResult *big,
         if (b.switched)
             x = (float)(x * sin(phase) + s->previous_correction * cos(phase));
         for (int ear = 0; ear < 2; ear++)
-            ai_mix[2*i + ear] += x;
-        if (i == ES_FRAMES - 1) s->previous_correction = x;
+            ai_mix[2 * i + ear] += x;
+        if (i == ES_FRAMES - 1)
+            s->previous_correction = x;
     }
     s->correction = NULL;
     for (int i = 0; i < ES_SAMPLES; i++)
         normal[i] = ai_mix[i] + b.bypass[i];
-    ladder_danger(&s->ladder, s->stats.safety_active, &b, ai_mix, normal, danger);
-    fit_process(&s->fit, danger, fitted);
-    /* The mixer/fitter define the intended signal. A source-relative peak
-     * ratio is not a gain control: it varies with separation, phase and FIR
-     * history. Feeding it back through limiter gain ratchets valid AI audio
-     * toward silence. Only the current fitted waveform requests attenuation. */
-    limiter_process(&s->limiter, fitted, out, 0);
+    /* Run the prescription in the background. It can retain a long tail
+     * from a previous AI estimate. An open override must not inherit that
+     * tail, per-ear compression or a changed spatial image. */
+    fit_process(&s->fit, s->stats.safety_active && s->ladder.danger ? b.raw : normal, fitted);
+    ladder_danger(&s->ladder, s->stats.safety_active, &b, fitted, danger);
+    /* Bring quiet cues forward gradually, starting at the opening crossfade.
+     * No gain depends on an estimate of missing energy, a learned output or
+     * the prior peak attenuation. A peak can always force a lower gain. */
+    if (s->stats.safety_active)
+        limiter_cue(&s->limiter, danger, out, s->monitor_unavailable ? 0 : ES_CUE_GAIN_DB);
+    else
+        limiter_process(&s->limiter, danger, out, 0);
     s->stats.effective_gain_db = s->limiter.gain_db;
     s->stats.output_peak = s->limiter.output_peak;
     s->stats.gain_reduction_db = s->limiter.reduction_db;

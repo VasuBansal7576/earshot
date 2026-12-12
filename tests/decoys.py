@@ -7,8 +7,10 @@ import soundfile as sf
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'world'))
 from synth import synthesize_music
-E=ROOT/'docs/evidence/revision'
+E=ROOT/'docs/evidence/field'
+E.mkdir(parents=True,exist_ok=True)
 dll=ROOT/'core/out/decoys.dylib'
+dll.parent.mkdir(exist_ok=True)
 subprocess.run(['clang','-O3','-shared','qnx/src/extended_adapter.c',
                 *['core/'+k+'.c' for k in 'safety limiter fit ladder mixer pipeline'.split()],'-o',dll],cwd=ROOT,check=True)
 lib=ct.CDLL(str(dll))

@@ -57,22 +57,21 @@ void ladder_process(Ladder *s, const float *raw, const AIResult *big, const AIRe
             s->last[k] = track[k][ES_FRAMES - 1];
     s->step = next;
 }
-void ladder_danger(Ladder *s, int active, const LadderBlock *b, const float *ai,
-                   const float *normal, float *out) {
+void ladder_danger(Ladder *s, int active, const LadderBlock *b, const float *normal, float *out) {
+    /* Even a ducked, untrusted estimate can be antiphase or drive the
+     * limiter hard enough to obscure a warning. Once open, this lane must
+     * depend ONLY on the aligned stereo input. */
+    if (!!active == s->danger) {
+        memcpy(out, active ? b->raw : normal, ES_SAMPLES * sizeof(*out));
+        return;
+    }
     for (int i = 0; i < ES_FRAMES; i++) {
-        double t = (double)i / (ES_FRAMES - 1), a = active ? 0 : 1, c = active ? 1 : 0;
-        if (!!active != s->danger) {
-            a = cos(.5 * ES_PI * t);
-            c = sin(.5 * ES_PI * t);
-            if (!active) {
-                double z = a;
-                a = c;
-                c = z;
-            }
-        }
+        double t = (double)i / (ES_FRAMES - 1);
+        double angle = .5 * ES_PI * (active ? t : 1 - t);
+        double a = cos(angle), c = sin(angle);
         for (int e = 0; e < 2; e++) {
             int j = 2 * i + e;
-            out[j] = (float)(a * normal[j] + c * (b->raw[j] + es_gain(-12) * ai[j]));
+            out[j] = (float)(a * normal[j] + c * b->raw[j]);
         }
     }
     s->danger = !!active;

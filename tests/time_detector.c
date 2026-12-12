@@ -78,7 +78,7 @@ int main(void) {
            "elapsed_s=%.3f hits=%u\n",
            n, ns[n / 2] / 1000.0, ns[n * 99 / 100] / 1000.0, max / 1000.0, misses, elapsed / 1e9,
            hits);
-    FILE *f = fopen("docs/evidence/revision/safety_timing.json", "w");
+    FILE *f = fopen("docs/evidence/field/safety_timing.json", "w");
     if (!f) {
         free(ns);
         return 1;

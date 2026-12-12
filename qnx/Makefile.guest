@@ -38,7 +38,7 @@ CORE_SRC = safety limiter fit ladder mixer pipeline adapter
 CORE_OBJ = $(CORE_SRC:%=$(BUILD)/core-%.o)
 CORE_RENAMES =
 ifeq ($(PIPELINE),stub)
-CORE_RENAMES += -Dpipeline_init=unused_pipeline_init -Dpipeline_configure=unused_pipeline_configure -Dpipeline_process=unused_pipeline_process
+CORE_RENAMES += -Dpipeline_new_stream=unused_pipeline_new_stream -Dpipeline_init=unused_pipeline_init -Dpipeline_configure=unused_pipeline_configure -Dpipeline_process=unused_pipeline_process
 endif
 ifeq ($(SAFETY),stub)
 CORE_RENAMES += -Dsafety_init=unused_safety_init -Dsafety_process=unused_safety_process

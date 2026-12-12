@@ -14,6 +14,7 @@ void safety_init(void){}
 int safety_process(const float in[192]){(void)in;return 0;}
 #endif
 #ifdef STUB_PIPELINE
+void pipeline_new_stream(void){}
 void pipeline_init(const pipeline_cfg *c){(void)c;}
 void pipeline_configure(const pipeline_cfg *c){(void)c;}
 void pipeline_process(const float raw[192],const float *ai,int src,int safety,float out[192],pipeline_stats *s){(void)ai;(void)src;memset(s,0,sizeof(*s));s->safety_class=safety;memcpy(out,raw,192*sizeof(float));double en=0;for(int i=0;i<192;i++){en+=raw[i]*raw[i];s->peak=fmaxf(s->peak,fabsf(out[i]));}s->input_rms=s->output_rms=sqrt(en/192);}
