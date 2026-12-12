@@ -1,0 +1,326 @@
+{
+  "archive_sha256": "c2b20d5196a57b02831b2cfd7897d2177e6b4a5deecf542b450032db73e09089",
+  "downloads": {
+    "eligible": 120,
+    "reused": 120,
+    "bytes": 790465395
+  },
+  "entries": 56,
+  "inputs": 363,
+  "guest_files": 123,
+  "guest_files_with_new_digest": [
+    "index.html"
+  ],
+  "measured_build": "2026-12-12T19:32:58.049871+00:00",
+  "guest": "QNX 8.0.0 QEMU_virt",
+  "scorecard": [
+    {
+      "id": 1,
+      "title": "Model audio parity",
+      "result": "PASS",
+      "detail": "QNX vs PyTorch, 10,000 speech steps and 500 steps per 20-channel bank. Worst audio error 1.58e-06. Lowest output SNR 115.3 dB. The audio test excludes internal state drift."
+    },
+    {
+      "id": 2,
+      "title": "Separation and class coverage",
+      "result": "PASS",
+      "detail": "Speech SNR gain in dB for speech, studio and live over 200 scenes each was +7.32, +6.72, +7.09. Each must reach +6 dB. The 20-class development set includes negative SI-SNR gains."
+    },
+    {
+      "id": 3,
+      "title": "Paired HASPI",
+      "result": "PASS",
+      "detail": "Six 30-second scenes per profile. Mean HASPI changes were +0.014 mild, +0.042 moderate and +0.056 sloping. 12/18 pairs improved. This is a model score, without human listeners."
+    },
+    {
+      "id": 4,
+      "title": "100k model steps",
+      "result": "PASS",
+      "detail": "BIG p99 2.306 ms, SMALL 0.955 ms. BIG exceeded 6 ms on 34 steps. Isolated QNX model run, target p99 ≤3 ms."
+    },
+    {
+      "id": 5,
+      "title": "1,000 kills",
+      "result": "FAIL",
+      "detail": "1,000 verified replacements. 0 silent blocks. 58 half-second windows exceeded 12 ms between outputs. Worst window 22.917 ms."
+    },
+    {
+      "id": 6,
+      "title": "1,000 pauses",
+      "result": "PASS",
+      "detail": "1,000 verified stops and resumes of the same PID. 0 interrupted. Every counted pause lasted at least its requested duration. The original worker returned."
+    },
+    {
+      "id": 7,
+      "title": "QPLMS restart",
+      "result": "PASS",
+      "detail": "20/20 returns after warm-up. Request to ready median 150.1 ms, worst 168.3 ms. 0 edges exceeded twice the adjacent peak difference. Waveform proxy only."
+    },
+    {
+      "id": 8,
+      "title": "Alarm detection and level",
+      "result": "PASS",
+      "detail": "All sliders muted. 499/500 named correctly, p99 3.767 s. 496/500 also reached input RMS over the active event, 495 in both ears. With no extra warning gain, 0/500 met both conditions. A late opening can miss the onset."
+    },
+    {
+      "id": 9,
+      "title": "False alerts",
+      "result": "PASS",
+      "detail": "1 false opening(s) in one generated hour. 66 backgrounds reused. Original detector opened 10 times on its separate frozen hour."
+    },
+    {
+      "id": 10,
+      "title": "Peak and gain rise",
+      "result": "PASS",
+      "detail": "10,000 attacks per profile, plus the warning path. Digital sample peaks ≤−6 dBFS. Limiter rise at most 0.1 dB per block. This does not measure acoustic exposure."
+    },
+    {
+      "id": 11,
+      "title": "Priority under load",
+      "result": "FAIL",
+      "detail": "With priority-22 CPU load, FIFO 62 had 1 input-to-output delays above 12 ms. FIFO 10 blocked 833 ticks and its worst interval was 5003.9 ms. The network stack ran at 24 for both."
+    },
+    {
+      "id": 12,
+      "title": "Fallback under load",
+      "result": "PASS",
+      "detail": "Target SI-SNR in the quiet, contended and high-load captures was 7.87, 5.55, 1.67 dB. One fixed scene, 1,400 blocks per run."
+    },
+    {
+      "id": 13,
+      "title": "AI confinement",
+      "result": "FAIL",
+      "detail": "Every operation was denied for both workers. Four control operations returned EPERM. 3/3 memory operations returned EACCES. The original target requires EPERM throughout."
+    },
+    {
+      "id": 14,
+      "title": "Fitting and compression",
+      "result": "PASS",
+      "detail": "QNX reference mode vs PyClarity over 324 level measurements. Worst difference 3.5e-07 dB. The default filter met the six NAL-R gain targets within 3.2e-14 dB. Its compressor differs by up to 7.60 dB from PyClarity."
+    },
+    {
+      "id": 15,
+      "title": "Detector compute on host",
+      "result": "PASS",
+      "detail": "Maximum observed 61.0 µs over 1,000,000 inputs on the Mac. A finite measurement, without a worst-case guarantee."
+    },
+    {
+      "id": 16,
+      "title": "Delay inside QNX",
+      "result": "PASS",
+      "detail": "Input to output p99 in ms, BIG 6.037, SMALL 6.037, RAW 8.573. Counts exclude 137 held ticks. Transport and playback add delay."
+    },
+    {
+      "id": 17,
+      "title": "Million-block soak",
+      "result": "FAIL",
+      "detail": "1,000,000 returned, 0 sequence errors, 0 silent blocks. 205 intervals exceeded 12 ms. Worst 25.716 ms. All long intervals count, including VM stalls."
+    },
+    {
+      "id": 18,
+      "title": "Cold boot to first PCM",
+      "result": "PASS",
+      "detail": "8.44 s from host VM launch to first nonzero return. This includes the TCP connection. No physical speaker in the loop."
+    }
+  ],
+  "boot_seconds": 8.442166374996305,
+  "verified_audio": {
+    "scenes": 206,
+    "wav_files": 1524,
+    "sha256": "e9a5530003245166944f5c98b18015dd6ec65f31529bed5f55d150e2baa3b034"
+  },
+  "hearing_packets_in_flight": 10,
+  "excluded_hearing_takes": 0,
+  "benchmark": {
+    "small": {
+      "model": "small",
+      "runtime": "1.24.4",
+      "threads": 1,
+      "blocks": 100000,
+      "p50_ms": 0.907042,
+      "p99_ms": 0.955208,
+      "max_ms": 16.422334,
+      "mean_ms": 0.908911167,
+      "over_3ms": 13,
+      "over_6ms": 2,
+      "scheduling": "on -C 3 -p 21f"
+    },
+    "big": {
+      "model": "big",
+      "runtime": "1.24.4",
+      "threads": 2,
+      "blocks": 100000,
+      "p50_ms": 2.083833,
+      "p99_ms": 2.305709,
+      "max_ms": 13.579291,
+      "mean_ms": 2.07532344,
+      "over_3ms": 186,
+      "over_6ms": 34,
+      "scheduling": "on -R 6 -p 20f"
+    }
+  },
+  "recording": {
+    "blocks": 1000000,
+    "seq_errors": 0,
+    "kills": 1000,
+    "hangs": 1000,
+    "zero_pcm": 0,
+    "host_repeats": 137,
+    "intervals_over_12ms": 205,
+    "kill_windows_over_12ms": 58,
+    "finish_interval_ms_p50_p99_max": [
+      5.999958,
+      6.02725,
+      25.716416
+    ],
+    "ladder": {
+      "RAW": 17929,
+      "SMALL": 436045,
+      "BIG": 546026
+    }
+  },
+  "playback": {
+    "clock_sha256": "d86e72556fd66dcbe99febfe221e989d235ccab6d29e3710c1ac407f06d900b4",
+    "first_30s": {
+      "adaptive": {
+        "blocks": 5000,
+        "startup_ms": 24,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 24,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          19.625,
+          33.3125,
+          40.6875,
+          42.6875,
+          43.5
+        ],
+        "at_rate_bound_s": 4.464
+      },
+      "reserve": {
+        "blocks": 5000,
+        "startup_ms": 480,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 480,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          465.125,
+          473.5625,
+          478.125,
+          478.125,
+          478.125
+        ],
+        "at_rate_bound_s": 0
+      },
+      "short": {
+        "blocks": 5000,
+        "startup_ms": 120,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 120,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          105.1875,
+          113.625,
+          118.125,
+          118.125,
+          118.125
+        ],
+        "at_rate_bound_s": 0
+      },
+      "deep": {
+        "blocks": 5000,
+        "startup_ms": 720,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 720,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          705.125,
+          713.5,
+          718.125,
+          718.125,
+          718.125
+        ],
+        "at_rate_bound_s": 0
+      }
+    },
+    "full": {
+      "adaptive": {
+        "blocks": 1000000,
+        "startup_ms": 24,
+        "interruptions": 8,
+        "waiting_ms": 460.75,
+        "startup_plus_waiting_ms": 484.75,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          18.8125,
+          34.125,
+          42.5,
+          45.8125,
+          52.5
+        ],
+        "at_rate_bound_s": 441.992
+      },
+      "reserve": {
+        "blocks": 1000000,
+        "startup_ms": 480,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 480,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          278.125,
+          474.75,
+          478.0625,
+          479,
+          480
+        ],
+        "at_rate_bound_s": 403.104
+      },
+      "short": {
+        "blocks": 1000000,
+        "startup_ms": 120,
+        "interruptions": 1,
+        "waiting_ms": 278.125,
+        "startup_plus_waiting_ms": 398.125,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          97.4375,
+          114.875,
+          118.0625,
+          119,
+          120
+        ],
+        "at_rate_bound_s": 264.384
+      },
+      "deep": {
+        "blocks": 1000000,
+        "startup_ms": 720,
+        "interruptions": 0,
+        "waiting_ms": 0,
+        "startup_plus_waiting_ms": 720,
+        "overflow": 0,
+        "discarded_frames": 0,
+        "queue_p01_p50_p95_p99_max_ms": [
+          518.0625,
+          714.75,
+          718.0625,
+          719,
+          720
+        ],
+        "at_rate_bound_s": 403.104
+      }
+    }
+  },
+  "met_recording_goal": true
+}
