@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 import os
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -11,10 +12,11 @@ class Trial:
     name: str
     spin_us: int
     conditions: str
+    base: Path = ROOT
 
     @property
     def evidence(self):
-        return ROOT / 'docs/evidence/field' / self.folder
+        return self.base / 'docs/evidence/field' / self.folder
 
     @property
     def folder(self):
@@ -22,11 +24,11 @@ class Trial:
 
     @property
     def captures(self):
-        return ROOT / 'bridge/out' / ('endurance-' + self.name)
+        return self.base / 'bridge/out' / ('endurance-' + self.name)
 
     @property
     def timeline(self):
-        return ROOT / 'site/listen' / self.name
+        return self.base / 'site/listen' / self.name
 
 
 TRIALS = {
@@ -36,8 +38,20 @@ TRIALS = {
 }
 
 
+def arm_experiment(name):
+    """The optional engine cannot be used as the baseline of the 18 tests."""
+    if not re.fullmatch(r'[0-9]{8}T[0-9]{6}\.[0-9]{6}Z-arm', name):
+        raise ValueError('Expected a new timestamped Arm run directory')
+    path = ROOT / 'bridge/out/native' / name
+    if path.resolve() != path:
+        raise ValueError('Experiment path must be inside the work tree')
+    return Trial('arm', 1000, 'Dedicated single-core speech experiment on a private copy.', path)
+
+
 def selected():
     key = os.environ.get('EARSHOT_TRIAL', 'field')
+    if key == 'arm':
+        return arm_experiment(os.environ.get('EARSHOT_ARM_CASE', ''))
     if key not in TRIALS:
         raise ValueError('EARSHOT_TRIAL must be field, quiet or local')
     return TRIALS[key]

@@ -73,7 +73,8 @@ def run(defer=False):
     E.mkdir(parents=True,exist_ok=True)
     (D/'events.jsonl').touch()
     before=stats()
-    assert before['engine']=='onnxruntime' and before['ai_ready_pid']>0 and before['high_res_timer']
+    engine='neon-speech' if TRIAL.name=='arm' else 'onnxruntime'
+    assert before['engine']==engine and before['ai_ready_pid']>0 and before['high_res_timer']
     assert not before['streaming'] and before['action_serial']==0
     # Only the private test appliance is addressed, never development ports.
     assert SSH[2]=='2233'
