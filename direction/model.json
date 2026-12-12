@@ -1,0 +1,210 @@
+{
+  "parameters": 4027,
+  "seed": 7311,
+  "torch": "2.15.0",
+  "settings": {
+    "device": "mps",
+    "threads": 2,
+    "name": "front-v1",
+    "epochs": 10,
+    "quick": false
+  },
+  "training": "8ecd28fff8e5b2657ad8395bd1df388a1e76608f601865419b9f7d4cf98139a9",
+  "validation": "98b7089918c35c89e4569e081ec4b9cf011b647734d7ac77bf5fb5942824814f",
+  "curve": [
+    {
+      "epoch": 1,
+      "train": 0.013896621763706207,
+      "validation": 0.011589037254452705,
+      "duration_s": 9.107214832911268,
+      "lr": 0.002
+    },
+    {
+      "epoch": 2,
+      "train": 0.0119082722812891,
+      "validation": 0.011197691783308983,
+      "duration_s": 7.457450958201662,
+      "lr": 0.0019559508646656383
+    },
+    {
+      "epoch": 3,
+      "train": 0.011551949195563793,
+      "validation": 0.011171439662575722,
+      "duration_s": 8.383185874903575,
+      "lr": 0.0018281152949374524
+    },
+    {
+      "epoch": 4,
+      "train": 0.011368813924491405,
+      "validation": 0.01085644867271185,
+      "duration_s": 8.481011458206922,
+      "lr": 0.0016290067270632261
+    },
+    {
+      "epoch": 5,
+      "train": 0.011266039684414864,
+      "validation": 0.010753065347671509,
+      "duration_s": 8.137133665848523,
+      "lr": 0.0013781152949374528
+    },
+    {
+      "epoch": 6,
+      "train": 0.011193729005753994,
+      "validation": 0.010682204738259315,
+      "duration_s": 6.8331209579482675,
+      "lr": 0.0011000000000000003
+    },
+    {
+      "epoch": 7,
+      "train": 0.011129830963909626,
+      "validation": 0.010678209364414215,
+      "duration_s": 5.670340707991272,
+      "lr": 0.0008218847050625472
+    },
+    {
+      "epoch": 8,
+      "train": 0.011093429289758205,
+      "validation": 0.010607258416712284,
+      "duration_s": 5.511341749923304,
+      "lr": 0.0005709932729367743
+    },
+    {
+      "epoch": 9,
+      "train": 0.011059497483074665,
+      "validation": 0.010693720541894436,
+      "duration_s": 8.038165875012055,
+      "lr": 0.00037188470506254736
+    },
+    {
+      "epoch": 10,
+      "train": 0.011039664037525654,
+      "validation": 0.010545552708208561,
+      "duration_s": 7.352734208805487,
+      "lr": 0.0002440491353343618
+    }
+  ],
+  "best": 10,
+  "train_inputs": {
+    "split": "train",
+    "seed": 2601,
+    "rate": 16000,
+    "voices": [
+      "1272",
+      "1462",
+      "1673",
+      "174",
+      "1919",
+      "1988",
+      "1993",
+      "2035",
+      "2078",
+      "2086",
+      "2277",
+      "2412",
+      "2428",
+      "251",
+      "2803",
+      "2902",
+      "3000",
+      "3081",
+      "3170",
+      "3536",
+      "3576",
+      "3752",
+      "3853",
+      "422",
+      "5338",
+      "5536",
+      "5694",
+      "5895",
+      "6241",
+      "6295",
+      "6313",
+      "6319",
+      "6345",
+      "652",
+      "777"
+    ],
+    "heads": {
+      "subject_019": "dd692876b8d40cfaf86d3a2d27fc056a49fa56366c7ca27a76d1a6821e53d378",
+      "subject_020": "e740e28a610d6e60516415513af8d1ca9cd2619f6edfe1800df7c24094a05f57",
+      "subject_027": "47de423cdc0ca5f87446f343ea27962a3c4bc60f40c60c019c8e5f69a8b93b66",
+      "subject_028": "427e51163687eb0f9f2a406d294fabab131c669469832662f9c7a2a0594c3289",
+      "subject_033": "6e9857a90c0145ec01f7d2c0240d1f09e8f9fa71ff683a228275b3675cc760e9",
+      "subject_040": "31894b27fc26b538d0648be93c89b6b615078ee21a67540f15bfee28dea47424",
+      "subject_044": "18b4c29a3a3afc8d9647504d56d379c8acbc34f9bb9ab0aa4bfb1074ad829e3d",
+      "subject_048": "b25a5a5856513ca6b627bf343e32ce8a91797c8a07c0c682c5178fd7655de85e",
+      "subject_050": "220172033335ee5a4c63883e293d5c19ab04263fc6e6499e110191340e9bad86",
+      "subject_051": "3ad44e1014f1415cbd0475331494d1b11876434aece9860539c5a47c24da134d",
+      "subject_058": "6381c5ca8175e55bb396df301d63a315341e856a159d85cf922efc342f96fde4",
+      "subject_059": "5aa30fcdd5b8473b08aa3621bb71b1ca0eca5f805fc90780f5794517754f94c1",
+      "subject_060": "b4ba68d208afee6a939bc4123b29413b77260193353a81f01d07a531a82623a9",
+      "subject_061": "9fdb53f92ae1e644ccc5cdca50fd104eed386d63359ef41f1851a0014c979ded",
+      "subject_065": "9d64cc8556112e1aedc47cb181722d4dc746ae98d58c52fb348d9ae8dae25ef8",
+      "subject_119": "7e4726af4437bb278c1f89f96e57554365cb18ecb4435050fccdfe6562ece3cb",
+      "subject_124": "ba250caaf9766fa079714928f941c560b6011193e997c40673536958c7d7c4f8",
+      "subject_126": "2f94dcd06cdf8e3bee1103867f583333d21187345bbf2984dad8608d45f16a2b",
+      "subject_127": "b9f1da607aebbb4384685275ab58d57abebcbf74e019c14dfea657e99dda1b61",
+      "subject_131": "bf50450f3b38748ed36afbbd4eb4e450d0ab2deef9f761444ad4f2907c16f19b",
+      "subject_133": "75961998402defde6220b9fc68a8769ed1e56e0b1cc74f141e036fb647289e45",
+      "subject_134": "27bea572f5c785376441b5968349046d441fd7ef4287128a73f44f4bd370befc",
+      "subject_135": "904030a04d8531483400d9f70bb54869309fde7b5cd631e162bc74d90032f92d",
+      "subject_137": "4da1ff93b639853d9dd8b568bb3db36673f0a8b8a63447670f72dfa2d471c504",
+      "subject_147": "2e81d94d096201c599682ce62fb096906e28a5da92852f27af8bcbc85d75a3d8",
+      "subject_148": "92954b28a57385d5c6a8054086d4cce520578871e405bd83f04be16433d9936d",
+      "subject_152": "35b21ac56dba6a875480e71e2e5b04bd59045000ac955610d9335cbedea29cd7",
+      "subject_153": "4fcd568b56dd0d6319f2e5b776ff8ae84b3a538e812ec6cadbb90e15a6e4bf05",
+      "subject_154": "17ea970c13f20e076c985ea1c351175e0b454a63f6e3f7a45eb566cbc60c387e",
+      "subject_155": "af6a83c6cb53e86787750f40f4cd1d88219a7b056fdc70aed6161b5993a7b1e8",
+      "subject_156": "5c983697dbe8f009a5508fe897394605a83b40fb5d2144aa8aedc8dbfa2dd0c8",
+      "subject_158": "33ab63f5c8a602246b05deca2e2b6e7aac0889b5f7e0c7181a512e8af5701071",
+      "subject_162": "6033cc95be91eb0863f6c30bb278343e8ac51a25d66353b885f780f236677a57",
+      "subject_163": "9956e7302df5560e187f32bb6eac74401bacaba1ab4d8a7683490b46466e124a"
+    },
+    "sha256": "23eeb65d55d98ec3545e7e251572f555bf912acaff6f2cddc1723e4e53afcd70"
+  },
+  "validation_inputs": {
+    "split": "validation",
+    "seed": 8221,
+    "rate": 16000,
+    "voices": [
+      "7850",
+      "7976",
+      "8297",
+      "84",
+      "8842"
+    ],
+    "heads": {
+      "subject_008": "34a75d2434c4177fc55edce90b9b6bd336b2c6d49811e3d3ffa058fe685f90b6",
+      "subject_009": "c03fc51ba0e3f1643c0e3950debc51968592a11ebe7c4def24a596245a683517",
+      "subject_010": "39ede572a1a460191542be8ba9eca02bddea529fb0bbb6bc49e8db26503762e2",
+      "subject_011": "64efd33584833d392a95bd3d4d89e6964f1d9c07cbecaa8bbd9e8a85f0bf8bf8"
+    },
+    "sha256": "3d192e8858571c65954d3970dfbff82303ca2964cd8d3da397d82dd647418b60"
+  },
+  "reference": {
+    "max_abs": 1.1920928955078125e-07,
+    "snr_db": 137.43368764161534,
+    "validation": "98b7089918c35c89e4569e081ec4b9cf011b647734d7ac77bf5fb5942824814f",
+    "blocks": 4008,
+    "checkpoint": "b5604ba90648a608461356e1360c3d47246a6b11ca632574c1dd20356392eebf"
+  },
+  "source_sha256": {
+    "direction/filter.py": "822a9f774db74e45f81e3b8c298e453461ef57684848c8bc5561cfe50660f07b",
+    "direction/train.py": "ed2aa3f8221cf0d6dfa03e99240db06872446f87f57d5a1fda364a0bb4325214",
+    "direction/scenes.py": "bf31b1b9e44aa2ef0adea2213bb07ba12b499ca9981c6799e123265e5211783f",
+    "direction/evaluate.py": "d461e87df70dc75822f6524f2a6b82b440949a3a56b954b5ab08897fc5159160",
+    "direction/front.h": "6babd1ec757d1bbe9f0341c52de4daa6ccc0de7e26b2deb1917c2308bfbd2c93",
+    "direction/front.c": "b0702b9a3c48160bb50b77071a12cb7e062cc47aaf9f929b6ec2672544b2c19d",
+    "direction/parameters.inc": "ef65fd5a1a486cbda54f7cf42a2fa3fedac82c0ac2027db375bd23dfc35286f3",
+    "direction/prepare.py": "1a56b25fd88adb3047c8d73fa87aaf34dbbe0055d0972e0b4ffbab0563b6c6be",
+    "direction/export.py": "d73534478e27af5c7d3ba442ebb9ae2d0f71a95a007f883e07d626cfa2cdea98",
+    "direction/PROTOCOL.md": "775c75e467d08abfbcdbcbc8e1b891b040f929033f57de70278ef1ee9ad56725"
+  },
+  "assets": {
+    "dev-clean": "76f87d090650617fca0cac8f88b9416e0ebf80350acb97b343a85fa903728ab3",
+    "speech": "LibriSpeech ASR corpus, OpenSLR 12, CC BY 4.0. Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur. Derived training examples with simulated room acoustics.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "cipic": "CIPIC HRTF Database, University of California. See world/ASSETS.md and the distribution notice."
+  }
+}
