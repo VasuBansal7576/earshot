@@ -16,6 +16,7 @@ CHECKS = [
     ("tests/turn_evidence.py",),
     ("tests/site_links.py",),
     ("web/studio_pack.py", "--check"),
+    ("world/recipes.py", "--check"),
     ("bridge/comparison.py", "--check"),
     ("tests/audit_mutations.py",),
     ("web/offline.py", "--check"),
