@@ -1,0 +1,98 @@
+{
+  "mode": "wire",
+  "qemu": {
+    "micro": 3,
+    "minor": 1,
+    "major": 11
+  },
+  "device": {
+    "mmio": 2,
+    "rate": 16000,
+    "channels": 2,
+    "capture": 1900,
+    "playback": 1900,
+    "events": 0,
+    "xruns_reported": 0,
+    "max_backlog": 1348,
+    "empty_tx_observations": 1
+  },
+  "source": "Independent per-ear markers around the first 8.4 seconds of talk_with_friend.",
+  "method": "One joint stereo alignment per boundary. No speed, gain, filtering or gap corrections. Any missing or extra nonzero frame counts against exact transfer.",
+  "physical": false,
+  "audio_network": false,
+  "input": {
+    "reference_frames": 138496,
+    "received_frames": 182400,
+    "lag_frames": 0,
+    "per_ear_lag": [
+      0,
+      0
+    ],
+    "overlap_frames": 138496,
+    "discarded_nonzero": 0,
+    "outside_nonzero": 0,
+    "changed_frames": 0,
+    "max_abs_lsb": 0,
+    "rms_error_lsb": 0.0,
+    "cosine": [
+      0.9999999999999999,
+      0.9999999999999999
+    ]
+  },
+  "output": {
+    "reference_frames": 182400,
+    "received_frames": 182400,
+    "lag_frames": 0,
+    "per_ear_lag": [
+      0,
+      0
+    ],
+    "overlap_frames": 182400,
+    "discarded_nonzero": 0,
+    "outside_nonzero": 0,
+    "changed_frames": 0,
+    "max_abs_lsb": 0,
+    "rms_error_lsb": 0.0,
+    "cosine": [
+      0.9999999999999999,
+      0.9999999999999999
+    ]
+  },
+  "first_to_last_capture_s": 3.242023042,
+  "capture_intervals": {
+    "p50_ms": 0.003958,
+    "p99_ms": 9.990176159999999,
+    "max_ms": 11.421792,
+    "over_12ms": 0
+  },
+  "submit_intervals": {
+    "p50_ms": 7.534625,
+    "p99_ms": 10.04759134,
+    "max_ms": 11.420167,
+    "over_12ms": 0
+  },
+  "device_to_submit": {
+    "p50_ms": 4025.5690624999997,
+    "p99_ms": 7994.9499539299995,
+    "max_ms": 8079.040416,
+    "over_12ms": 1882
+  },
+  "exact_in": true,
+  "exact_out": true,
+  "peak_s16": 20159,
+  "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+  "volume": "Device capture to playback submission excludes both host buffers.",
+  "number_of_queued_periods": 8,
+  "loopback_sample_exact": true,
+  "sha256": {
+    "input.s16": "9144ba18cb6aeed8357b932200fa5b670b06c3ba4127167464d0f334218b842d",
+    "capture.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+    "playback.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+    "output.s16": "3d4d85362fe2a02d4dfe5834f05e65c51631f652f28537866a1de013c4808989",
+    "host.csv": "902b03962698bf4e4b5d6bdc697463a3b9fd211103cfff96d13e2bc8f8fd5ea0",
+    "device.csv": "a2766c2ac975a28fb2f2929f42bdd66c4703440fc90d1211410398ed355084ae",
+    "device.json": "212cf0e6ab14ee318a67e49fd894b99759f789f97350822bfc5fb4af8a0363cc"
+  },
+  "status": "Rejected before the controlled trials. The host listener filled every free input slot without pacing reads to 16 kHz. No uptime, playback or delay claim uses this run.",
+  "qemu_options": "D-Bus default nsamples, timer-period=6000. The 192-sample intermediate retest checked pacing. Final measurements use 96."
+}
