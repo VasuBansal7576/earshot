@@ -24,6 +24,12 @@ Use the [audio index](ASSETS.md) to find specific recordings, licences, changes 
 
 **World environmental sounds:** selected Freesound clips are **CC0**, with per-file title, creator, URL and verification in [world/ASSETS](world/ASSETS.md). Scene metadata embeds selected credits. Original music, sirens and home sounds are synthesized by [world/synth.py](world/synth.py); the removed external music/café assets listed in ASSETS are excluded.
 
+## Recorded warnings and the offline model
+
+Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font and Xavier Serra curated [FSD50K](https://zenodo.org/records/4060432) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We selected only recordings released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The [288 evaluation files](world/recordings/clips.json) and [717 development files](world/recordings/second/development.json) have individual Freesound credits. We regrouped labels, resampled the audio, normalized peaks and measured the response at two levels. Only the eight public examples and their processed versions are included here.
+
+The [second experiment](world/recordings/second/README.md) uses Google’s [YAMNet](https://github.com/tensorflow/models/tree/bdd08ddf6f23b0ee43f18dc3c531b0ca3daff9cd/research/audioset/yamnet) trained on AudioSet. The [pretrained model](https://www.kaggle.com/models/google/yamnet/) and reference implementation are available under Apache 2.0. We converted the network for inference and measured its outputs separately from the live audio path. The repository contains scores and the conversion procedure. Obtain the weights separately.
+
 ## FSD50K assets used by model listening demos
 
 FSD50K curation: Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font and Xavier Serra, **CC BY 4.0** dataset attribution. This does not replace each recording's licence. The demo ledger (local `models/out/demo/README.md`) and per-scene metadata establish actual reuse:

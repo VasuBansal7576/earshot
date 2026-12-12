@@ -8,6 +8,7 @@
 <title>Outside the generator · Earshot</title>
 <link rel="stylesheet" href="listen/room.css">
 <link rel="stylesheet" href="listen/recorded.css">
+<link rel="stylesheet" href="listen/second.css">
 </head>
 <body>
 <header>
@@ -57,6 +58,14 @@
     <h2 id="answer">Inspect the <em>response.</em></h2>
     <p id="detail"></p>
     <p class="note"><a id="creator" rel="noreferrer">Source recording</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0</a></p>
+<div id="model-clip" hidden>
+  <span class="eyebrow">Same file &nbsp; / &nbsp; YAMNet alone</span>
+  <p id="model-result"></p>
+  <div id="model-bits" aria-hidden="true"></div>
+  <p class="note" id="model-note"></p>
+  <button id="model-seek" class="link" hidden>Go to the flag in the original ↑</button>
+  <a class="more" href="#second">How the second detector did ↓</a>
+</div>
   </div>
   <div>
     <dl>
@@ -85,6 +94,51 @@
   <p id="finding"></p>
   <p class="note">“Quieter” reduces both channels to one eighth of their amplitude. “Horn on” keeps the original test level. It gave the horn response on two dishes and pans recordings and none of the 31 vehicle horn files. Other responses opened the room on 15 horn files. A short opening can pass only a small part of a recording.</p>
 </section>
+<section id="second" aria-labelledby="second-head">
+ <div class="about">
+  <div>
+   <span class="eyebrow">Offline QNX experiment &nbsp; / &nbsp; 331 new files</span>
+   <h2 id="second-head">Can we catch <em>more?</em></h2>
+   <p>We tried a second listener, Google’s YAMNet. We set its siren and horn thresholds on 386 other clips. Then we checked 331 files from different people. None of the model’s flags change the sound you hear here.</p>
+   <p id="model-verdict" role="status">Checking the comparison…</p>
+   <button id="model-retry" class="link" hidden>Reload the comparison</button>
+  </div>
+  <div id="model-panel" hidden>
+   <div class="row">
+    <label for="model-sample">Compare</label>
+    <select id="model-sample">
+     <option value="check-normal">New check · −12 dBFS</option>
+     <option value="check-quiet">New check · −30 dBFS</option>
+     <option value="eval-normal">Earlier 288 · −12 dBFS</option>
+     <option value="eval-quiet">Earlier 288 · −30 dBFS</option>
+    </select>
+   </div>
+   <table id="model-table">
+    <caption>Files with a response / files tested</caption>
+    <thead><tr><th scope="col">Files</th><th scope="col">Rules</th><th scope="col">Model</th><th scope="col">Both</th></tr></thead>
+    <tbody></tbody>
+   </table>
+   <p class="note" id="model-basis"></p>
+   <p class="note" id="model-changes"></p>
+   <p class="note">Sirens and horns need the matching label. On all other files we count any response. Even a correct label can come too late to help.</p>
+  </div>
+ </div>
+ <details id="model-details">
+   <summary>How we set the test and counted the flags</summary>
+   <div class="about">
+    <div>
+     <p>Every 240 ms, YAMNet hears the previous 975 ms. We allow 60 ms for each decision. We discard results over budget or due after the last sample. The bars under each recording mark these decision times.</p>
+     <p id="model-thresholds"></p>
+     <p>We kept the pretrained weights fixed. Different uploaders can still record the same event. Some sounds may overlap with model training.</p>
+    </div>
+    <div>
+     <p>We set five conditions before testing. The combined detector must name more sirens and more horns on the new, louder check. It can add at most one new response on other files. The model alone must start at most one episode in a generated hour with no alarms. Its 99th percentile processing time must stay within 60 ms.</p>
+     <ol id="model-criteria"></ol>
+    </div>
+   </div>
+   <p class="note"><a href="../world/recordings/second/README.md">Findings</a> · <a href="../world/recordings/second/PROTOCOL.md">Protocol</a> · <a href="../world/recordings/second/development.json">More FSD50K credits</a> · <a href="../docs/evidence/field/second/summary.json">Results</a> · <a href="../docs/evidence/field/second/clips.csv" download>2,010 measurements ↓</a> · <a href="../docs/evidence/field/second/windows.zip" download>Raw scores ↓</a></p>
+ </details>
+</section>
 <section class="about">
   <div>
     <h2>What’s in <em>the test?</em></h2>
@@ -94,12 +148,13 @@
   <div>
     <p>Each clip runs with a fresh detector in QNX, using one microphone signal in both ears, no hearing correction and a timely silent speech estimate. This is an offline experiment. It excludes scheduling, live microphones and playback devices.</p>
     <p class="note" id="agreement"></p>
-    <p class="note"><a href="../world/recordings/PROTOCOL.md">Test design</a> · <a href="../docs/evidence/field/recordings.csv" download>864 measurements ↓</a> · <a href="../docs/evidence/field/recordings.bin.gz" download>Decision logs ↓</a></p>
+    <p class="note"><a href="../world/recordings/README.md">Findings</a> · <a href="../world/recordings/PROTOCOL.md">Test design</a> · <a href="../docs/evidence/field/recordings.csv" download>864 measurements ↓</a> · <a href="../docs/evidence/field/recordings.bin.gz" download>Decision logs ↓</a></p>
     <p class="note"><a href="https://zenodo.org/records/4060432">FSD50K</a> by Eduardo Fonseca and colleagues, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We selected and grouped the labels, resampled and level-adjusted CC0 sounds and processed them in Earshot. <a href="../world/recordings/clips.json">Source list and credits</a>.</p>
   </div>
 </section>
 </main>
 <footer><span>Earshot · Research prototype</span><a href="guard.html">Try another clip ↗</a></footer>
 <script src="listen/transport.js"></script>
+<script src="listen/second.js"></script>
 <script src="listen/recorded.js"></script>
 </body></html>

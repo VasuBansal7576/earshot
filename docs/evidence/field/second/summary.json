@@ -1,0 +1,910 @@
+{
+  "parity": {
+    "max_abs": 2.3774802684783936e-05,
+    "mean_abs": 5.490245096135861e-08,
+    "rmse": 4.977838466240598e-07,
+    "count": 41680
+  },
+  "tune": {
+    "normal": {
+      "rules": {
+        "siren": {
+          "files": 19,
+          "uploaders": 16,
+          "named": 11,
+          "siren": 11,
+          "horn": 1,
+          "any": 12,
+          "uploaders_with_hit": 10,
+          "mean_uploader_fraction": 0.59375,
+          "median_ms": 684.0,
+          "median_energy_left": 0.962898337359604
+        },
+        "horn": {
+          "files": 44,
+          "uploaders": 16,
+          "named": 1,
+          "siren": 7,
+          "horn": 1,
+          "any": 26,
+          "uploaders_with_hit": 1,
+          "mean_uploader_fraction": 0.0625,
+          "median_ms": 1194.0,
+          "median_energy_left": 0.4245558979473102
+        },
+        "other": {
+          "files": 323,
+          "uploaders": 193,
+          "named": 65,
+          "siren": 19,
+          "horn": 4,
+          "any": 65,
+          "uploaders_with_hit": 53,
+          "mean_uploader_fraction": 0.21683937823834198,
+          "median_ms": 1014.0,
+          "median_energy_left": 0.6853181736439967
+        }
+      },
+      "learned": {
+        "siren": {
+          "files": 19,
+          "uploaders": 16,
+          "named": 12,
+          "siren": 12,
+          "horn": 0,
+          "any": 12,
+          "uploaders_with_hit": 10,
+          "mean_uploader_fraction": 0.609375,
+          "median_ms": 1500.0,
+          "median_energy_left": 0.9080774270726096
+        },
+        "horn": {
+          "files": 44,
+          "uploaders": 16,
+          "named": 26,
+          "siren": 0,
+          "horn": 26,
+          "any": 26,
+          "uploaders_with_hit": 10,
+          "mean_uploader_fraction": 0.6,
+          "median_ms": 780.0,
+          "median_energy_left": 0.30230567887860926
+        },
+        "other": {
+          "files": 323,
+          "uploaders": 193,
+          "named": 0,
+          "siren": 0,
+          "horn": 0,
+          "any": 0,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        }
+      },
+      "both": {
+        "siren": {
+          "files": 19,
+          "uploaders": 16,
+          "named": 14,
+          "siren": 14,
+          "horn": 0,
+          "any": 14,
+          "uploaders_with_hit": 12,
+          "mean_uploader_fraction": 0.734375,
+          "median_ms": 1005.0,
+          "median_energy_left": 0.9223905130167145
+        },
+        "horn": {
+          "files": 44,
+          "uploaders": 16,
+          "named": 26,
+          "siren": 7,
+          "horn": 26,
+          "any": 34,
+          "uploaders_with_hit": 10,
+          "mean_uploader_fraction": 0.6,
+          "median_ms": 780.0,
+          "median_energy_left": 0.30230567887860926
+        },
+        "other": {
+          "files": 323,
+          "uploaders": 193,
+          "named": 64,
+          "siren": 19,
+          "horn": 0,
+          "any": 64,
+          "uploaders_with_hit": 52,
+          "mean_uploader_fraction": 0.21580310880829018,
+          "median_ms": 987.0,
+          "median_energy_left": 0.6901022162432304
+        }
+      },
+      "added_other": [],
+      "removed_other": [
+        202009
+      ]
+    },
+    "quiet": {
+      "rules": {
+        "siren": {
+          "files": 19,
+          "uploaders": 16,
+          "named": 11,
+          "siren": 11,
+          "horn": 0,
+          "any": 12,
+          "uploaders_with_hit": 10,
+          "mean_uploader_fraction": 0.59375,
+          "median_ms": 684.0,
+          "median_energy_left": 0.962898337359604
+        },
+        "horn": {
+          "files": 44,
+          "uploaders": 16,
+          "named": 0,
+          "siren": 7,
+          "horn": 0,
+          "any": 26,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        },
+        "other": {
+          "files": 323,
+          "uploaders": 193,
+          "named": 64,
+          "siren": 19,
+          "horn": 0,
+          "any": 64,
+          "uploaders_with_hit": 52,
+          "mean_uploader_fraction": 0.21580310880829018,
+          "median_ms": 987.0,
+          "median_energy_left": 0.6901022162432304
+        }
+      },
+      "learned": {
+        "siren": {
+          "files": 19,
+          "uploaders": 16,
+          "named": 10,
+          "siren": 10,
+          "horn": 0,
+          "any": 10,
+          "uploaders_with_hit": 9,
+          "mean_uploader_fraction": 0.53125,
+          "median_ms": 1380.0,
+          "median_energy_left": 0.64829120876567
+        },
+        "horn": {
+          "files": 44,
+          "uploaders": 16,
+          "named": 15,
+          "siren": 0,
+          "horn": 15,
+          "any": 15,
+          "uploaders_with_hit": 5,
+          "mean_uploader_fraction": 0.27749999999999997,
+          "median_ms": 1260.0,
+          "median_energy_left": 0.03951249594437867
+        },
+        "other": {
+          "files": 323,
+          "uploaders": 193,
+          "named": 0,
+          "siren": 0,
+          "horn": 0,
+          "any": 0,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        }
+      },
+      "both": {
+        "siren": {
+          "files": 19,
+          "uploaders": 16,
+          "named": 12,
+          "siren": 12,
+          "horn": 0,
+          "any": 13,
+          "uploaders_with_hit": 11,
+          "mean_uploader_fraction": 0.65625,
+          "median_ms": 837.0,
+          "median_energy_left": 0.9377156858258227
+        },
+        "horn": {
+          "files": 44,
+          "uploaders": 16,
+          "named": 15,
+          "siren": 7,
+          "horn": 15,
+          "any": 32,
+          "uploaders_with_hit": 5,
+          "mean_uploader_fraction": 0.27749999999999997,
+          "median_ms": 1260.0,
+          "median_energy_left": 0.03951249594437867
+        },
+        "other": {
+          "files": 323,
+          "uploaders": 193,
+          "named": 64,
+          "siren": 19,
+          "horn": 0,
+          "any": 64,
+          "uploaders_with_hit": 52,
+          "mean_uploader_fraction": 0.21580310880829018,
+          "median_ms": 987.0,
+          "median_energy_left": 0.6901022162432304
+        }
+      },
+      "added_other": [],
+      "removed_other": []
+    }
+  },
+  "check": {
+    "normal": {
+      "rules": {
+        "siren": {
+          "files": 16,
+          "uploaders": 9,
+          "named": 14,
+          "siren": 14,
+          "horn": 1,
+          "any": 15,
+          "uploaders_with_hit": 7,
+          "mean_uploader_fraction": 0.7777777777777778,
+          "median_ms": 636.0,
+          "median_energy_left": 0.9619134953011538
+        },
+        "horn": {
+          "files": 20,
+          "uploaders": 13,
+          "named": 0,
+          "siren": 3,
+          "horn": 0,
+          "any": 12,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        },
+        "other": {
+          "files": 295,
+          "uploaders": 133,
+          "named": 63,
+          "siren": 21,
+          "horn": 4,
+          "any": 63,
+          "uploaders_with_hit": 39,
+          "mean_uploader_fraction": 0.20951990926712213,
+          "median_ms": 792.0,
+          "median_energy_left": 0.6931087489621197
+        }
+      },
+      "learned": {
+        "siren": {
+          "files": 16,
+          "uploaders": 9,
+          "named": 10,
+          "siren": 10,
+          "horn": 0,
+          "any": 10,
+          "uploaders_with_hit": 5,
+          "mean_uploader_fraction": 0.48148148148148157,
+          "median_ms": 1260.0,
+          "median_energy_left": 0.8706637912476154
+        },
+        "horn": {
+          "files": 20,
+          "uploaders": 13,
+          "named": 12,
+          "siren": 0,
+          "horn": 12,
+          "any": 12,
+          "uploaders_with_hit": 6,
+          "mean_uploader_fraction": 0.46153846153846156,
+          "median_ms": 1380.0,
+          "median_energy_left": 0.685369057825181
+        },
+        "other": {
+          "files": 295,
+          "uploaders": 133,
+          "named": 5,
+          "siren": 4,
+          "horn": 1,
+          "any": 5,
+          "uploaders_with_hit": 5,
+          "mean_uploader_fraction": 0.01761546723952739,
+          "median_ms": 1020.0,
+          "median_energy_left": 0.5154073427632352
+        }
+      },
+      "both": {
+        "siren": {
+          "files": 16,
+          "uploaders": 9,
+          "named": 14,
+          "siren": 14,
+          "horn": 0,
+          "any": 15,
+          "uploaders_with_hit": 7,
+          "mean_uploader_fraction": 0.7777777777777778,
+          "median_ms": 636.0,
+          "median_energy_left": 0.9619134953011538
+        },
+        "horn": {
+          "files": 20,
+          "uploaders": 13,
+          "named": 12,
+          "siren": 3,
+          "horn": 12,
+          "any": 16,
+          "uploaders_with_hit": 6,
+          "mean_uploader_fraction": 0.46153846153846156,
+          "median_ms": 1380.0,
+          "median_energy_left": 0.685369057825181
+        },
+        "other": {
+          "files": 295,
+          "uploaders": 133,
+          "named": 63,
+          "siren": 22,
+          "horn": 1,
+          "any": 63,
+          "uploaders_with_hit": 39,
+          "mean_uploader_fraction": 0.21008381904155823,
+          "median_ms": 792.0,
+          "median_energy_left": 0.6931087489621197
+        }
+      },
+      "added_other": [
+        350419
+      ],
+      "removed_other": [
+        374904
+      ]
+    },
+    "quiet": {
+      "rules": {
+        "siren": {
+          "files": 16,
+          "uploaders": 9,
+          "named": 14,
+          "siren": 14,
+          "horn": 0,
+          "any": 15,
+          "uploaders_with_hit": 7,
+          "mean_uploader_fraction": 0.7777777777777778,
+          "median_ms": 636.0,
+          "median_energy_left": 0.9619134953011538
+        },
+        "horn": {
+          "files": 20,
+          "uploaders": 13,
+          "named": 0,
+          "siren": 3,
+          "horn": 0,
+          "any": 12,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        },
+        "other": {
+          "files": 295,
+          "uploaders": 133,
+          "named": 62,
+          "siren": 21,
+          "horn": 0,
+          "any": 62,
+          "uploaders_with_hit": 39,
+          "mean_uploader_fraction": 0.20858005964306198,
+          "median_ms": 819.0,
+          "median_energy_left": 0.70030977593972
+        }
+      },
+      "learned": {
+        "siren": {
+          "files": 16,
+          "uploaders": 9,
+          "named": 9,
+          "siren": 9,
+          "horn": 0,
+          "any": 9,
+          "uploaders_with_hit": 4,
+          "mean_uploader_fraction": 0.4444444444444444,
+          "median_ms": 1500.0,
+          "median_energy_left": 0.7637665868780233
+        },
+        "horn": {
+          "files": 20,
+          "uploaders": 13,
+          "named": 6,
+          "siren": 0,
+          "horn": 6,
+          "any": 6,
+          "uploaders_with_hit": 5,
+          "mean_uploader_fraction": 0.2692307692307692,
+          "median_ms": 4020.0,
+          "median_energy_left": 0.7733072740486437
+        },
+        "other": {
+          "files": 295,
+          "uploaders": 133,
+          "named": 0,
+          "siren": 0,
+          "horn": 0,
+          "any": 0,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        }
+      },
+      "both": {
+        "siren": {
+          "files": 16,
+          "uploaders": 9,
+          "named": 15,
+          "siren": 15,
+          "horn": 0,
+          "any": 16,
+          "uploaders_with_hit": 8,
+          "mean_uploader_fraction": 0.8888888888888888,
+          "median_ms": 696.0,
+          "median_energy_left": 0.9449828569112195
+        },
+        "horn": {
+          "files": 20,
+          "uploaders": 13,
+          "named": 6,
+          "siren": 3,
+          "horn": 6,
+          "any": 14,
+          "uploaders_with_hit": 5,
+          "mean_uploader_fraction": 0.2692307692307692,
+          "median_ms": 4020.0,
+          "median_energy_left": 0.7733072740486437
+        },
+        "other": {
+          "files": 295,
+          "uploaders": 133,
+          "named": 62,
+          "siren": 21,
+          "horn": 0,
+          "any": 62,
+          "uploaders_with_hit": 39,
+          "mean_uploader_fraction": 0.20858005964306198,
+          "median_ms": 819.0,
+          "median_energy_left": 0.70030977593972
+        }
+      },
+      "added_other": [],
+      "removed_other": []
+    }
+  },
+  "eval": {
+    "normal": {
+      "rules": {
+        "siren": {
+          "files": 34,
+          "uploaders": 24,
+          "named": 20,
+          "siren": 20,
+          "horn": 0,
+          "any": 24,
+          "uploaders_with_hit": 11,
+          "mean_uploader_fraction": 0.4583333333333333,
+          "median_ms": 1467.0,
+          "median_energy_left": 0.9602909564306243
+        },
+        "horn": {
+          "files": 31,
+          "uploaders": 28,
+          "named": 0,
+          "siren": 3,
+          "horn": 0,
+          "any": 15,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        },
+        "other": {
+          "files": 223,
+          "uploaders": 143,
+          "named": 33,
+          "siren": 0,
+          "horn": 2,
+          "any": 33,
+          "uploaders_with_hit": 29,
+          "mean_uploader_fraction": 0.16596736596736594,
+          "median_ms": 636.0,
+          "median_energy_left": 0.7819253176428103
+        }
+      },
+      "learned": {
+        "siren": {
+          "files": 34,
+          "uploaders": 24,
+          "named": 19,
+          "siren": 19,
+          "horn": 2,
+          "any": 20,
+          "uploaders_with_hit": 12,
+          "mean_uploader_fraction": 0.46527777777777773,
+          "median_ms": 3180.0,
+          "median_energy_left": 0.9268162610782364
+        },
+        "horn": {
+          "files": 31,
+          "uploaders": 28,
+          "named": 10,
+          "siren": 0,
+          "horn": 10,
+          "any": 10,
+          "uploaders_with_hit": 10,
+          "mean_uploader_fraction": 0.32142857142857145,
+          "median_ms": 900.0,
+          "median_energy_left": 0.06847144025278634
+        },
+        "other": {
+          "files": 223,
+          "uploaders": 143,
+          "named": 0,
+          "siren": 0,
+          "horn": 0,
+          "any": 0,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        }
+      },
+      "both": {
+        "siren": {
+          "files": 34,
+          "uploaders": 24,
+          "named": 24,
+          "siren": 24,
+          "horn": 2,
+          "any": 27,
+          "uploaders_with_hit": 15,
+          "mean_uploader_fraction": 0.6041666666666666,
+          "median_ms": 1434.0,
+          "median_energy_left": 0.9466460471605123
+        },
+        "horn": {
+          "files": 31,
+          "uploaders": 28,
+          "named": 10,
+          "siren": 3,
+          "horn": 10,
+          "any": 18,
+          "uploaders_with_hit": 10,
+          "mean_uploader_fraction": 0.32142857142857145,
+          "median_ms": 900.0,
+          "median_energy_left": 0.06847144025278634
+        },
+        "other": {
+          "files": 223,
+          "uploaders": 143,
+          "named": 32,
+          "siren": 0,
+          "horn": 0,
+          "any": 32,
+          "uploaders_with_hit": 29,
+          "mean_uploader_fraction": 0.16456876456876457,
+          "median_ms": 738.0,
+          "median_energy_left": 0.7902222604948819
+        }
+      },
+      "added_other": [],
+      "removed_other": [
+        157157
+      ]
+    },
+    "quiet": {
+      "rules": {
+        "siren": {
+          "files": 34,
+          "uploaders": 24,
+          "named": 20,
+          "siren": 20,
+          "horn": 0,
+          "any": 24,
+          "uploaders_with_hit": 11,
+          "mean_uploader_fraction": 0.4583333333333333,
+          "median_ms": 1467.0,
+          "median_energy_left": 0.9602909564306243
+        },
+        "horn": {
+          "files": 31,
+          "uploaders": 28,
+          "named": 0,
+          "siren": 3,
+          "horn": 0,
+          "any": 16,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        },
+        "other": {
+          "files": 223,
+          "uploaders": 143,
+          "named": 32,
+          "siren": 0,
+          "horn": 0,
+          "any": 32,
+          "uploaders_with_hit": 29,
+          "mean_uploader_fraction": 0.16456876456876457,
+          "median_ms": 738.0,
+          "median_energy_left": 0.7902222604948819
+        }
+      },
+      "learned": {
+        "siren": {
+          "files": 34,
+          "uploaders": 24,
+          "named": 14,
+          "siren": 14,
+          "horn": 1,
+          "any": 15,
+          "uploaders_with_hit": 10,
+          "mean_uploader_fraction": 0.375,
+          "median_ms": 2700.0,
+          "median_energy_left": 0.9034859528510562
+        },
+        "horn": {
+          "files": 31,
+          "uploaders": 28,
+          "named": 4,
+          "siren": 0,
+          "horn": 4,
+          "any": 4,
+          "uploaders_with_hit": 4,
+          "mean_uploader_fraction": 0.14285714285714285,
+          "median_ms": 1860.0,
+          "median_energy_left": 0.03713713772201843
+        },
+        "other": {
+          "files": 223,
+          "uploaders": 143,
+          "named": 0,
+          "siren": 0,
+          "horn": 0,
+          "any": 0,
+          "uploaders_with_hit": 0,
+          "mean_uploader_fraction": 0.0,
+          "median_ms": null,
+          "median_energy_left": null
+        }
+      },
+      "both": {
+        "siren": {
+          "files": 34,
+          "uploaders": 24,
+          "named": 23,
+          "siren": 23,
+          "horn": 1,
+          "any": 27,
+          "uploaders_with_hit": 14,
+          "mean_uploader_fraction": 0.5625,
+          "median_ms": 1482.0,
+          "median_energy_left": 0.9449754848854613
+        },
+        "horn": {
+          "files": 31,
+          "uploaders": 28,
+          "named": 4,
+          "siren": 3,
+          "horn": 4,
+          "any": 17,
+          "uploaders_with_hit": 4,
+          "mean_uploader_fraction": 0.14285714285714285,
+          "median_ms": 1860.0,
+          "median_energy_left": 0.03713713772201843
+        },
+        "other": {
+          "files": 223,
+          "uploaders": 143,
+          "named": 32,
+          "siren": 0,
+          "horn": 0,
+          "any": 32,
+          "uploaders_with_hit": 29,
+          "mean_uploader_fraction": 0.16456876456876457,
+          "median_ms": 738.0,
+          "median_energy_left": 0.7902222604948819
+        }
+      },
+      "added_other": [],
+      "removed_other": []
+    }
+  },
+  "generated": {
+    "wail": {
+      "files": 100,
+      "siren": 33,
+      "horn": 0,
+      "before": 0,
+      "any_flag": 33
+    },
+    "yelp": {
+      "files": 100,
+      "siren": 94,
+      "horn": 0,
+      "before": 0,
+      "any_flag": 94
+    },
+    "hilo": {
+      "files": 100,
+      "siren": 0,
+      "horn": 0,
+      "before": 0,
+      "any_flag": 0
+    },
+    "T3": {
+      "files": 100,
+      "siren": 0,
+      "horn": 0,
+      "before": 0,
+      "any_flag": 0
+    },
+    "T4": {
+      "files": 100,
+      "siren": 0,
+      "horn": 0,
+      "before": 0,
+      "any_flag": 0
+    }
+  },
+  "hour": {
+    "detections": 0,
+    "episodes": 0,
+    "start_ms": [],
+    "sirens": 0,
+    "horns": 0,
+    "baseline": 1
+  },
+  "timing": {
+    "windows": 109720,
+    "p50_ns": 4630937,
+    "p99_ns": 7654210,
+    "max_ns": 47821250,
+    "expired": 0
+  },
+  "runs": {
+    "reference": {
+      "load_ns": 165455334,
+      "windows": 80,
+      "p50_ns": 6684750,
+      "p99_ns": 8984908,
+      "max_ns": 9512958,
+      "expired": 0
+    },
+    "tune": {
+      "load_ns": 122570542,
+      "windows": 27036,
+      "p50_ns": 4641625,
+      "p99_ns": 6564887,
+      "max_ns": 42516667,
+      "expired": 0
+    },
+    "check": {
+      "load_ns": 98492167,
+      "windows": 20190,
+      "p50_ns": 4451437,
+      "p99_ns": 6829392,
+      "max_ns": 27518458,
+      "expired": 0
+    },
+    "eval": {
+      "load_ns": 122013375,
+      "windows": 26994,
+      "p50_ns": 5314500,
+      "p99_ns": 8559479,
+      "max_ns": 47821250,
+      "expired": 0
+    },
+    "generated": {
+      "load_ns": 104022334,
+      "windows": 20500,
+      "p50_ns": 4508979,
+      "p99_ns": 6161910,
+      "max_ns": 26231083,
+      "expired": 0
+    },
+    "hour": {
+      "load_ns": 120531084,
+      "windows": 15000,
+      "p50_ns": 4498021,
+      "p99_ns": 6113192,
+      "max_ns": 25606000,
+      "expired": 0
+    }
+  },
+  "criteria": {
+    "siren": false,
+    "horn": true,
+    "other": true,
+    "hour": true,
+    "compute": true
+  },
+  "promising": false,
+  "thresholds": {
+    "siren": {
+      "single": 81,
+      "consecutive": 81,
+      "minimum_single": 80,
+      "minimum_pair": 76,
+      "uploader_weight": "73/64",
+      "hits": [
+        12,
+        10
+      ],
+      "uploaders": 16,
+      "files": 19,
+      "off_target": 367
+    },
+    "horn": {
+      "single": 90,
+      "consecutive": 79,
+      "minimum_single": 90,
+      "minimum_pair": 79,
+      "uploader_weight": "351/400",
+      "hits": [
+        26,
+        15
+      ],
+      "uploaders": 16,
+      "files": 44,
+      "off_target": 342
+    }
+  },
+  "worker": {
+    "program": "e70d8bc2a16a4ffda0019ce509ebe87b3b71f95c6deaf7196bc216440f0b231f",
+    "model": {
+      "source": "bdd08ddf6f23b0ee43f18dc3c531b0ca3daff9cd",
+      "onnx": "1.23.2",
+      "h5py": "3.14.0",
+      "numpy": "2.4.6",
+      "labels": [
+        "Police car (siren)",
+        "Ambulance (siren)",
+        "Fire engine, fire truck (siren)",
+        "Siren",
+        "Civil defense siren",
+        "Vehicle horn, car horn, honking",
+        "Air horn, truck horn"
+      ],
+      "weights_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+      "map_sha256": "cdf24d193e196d9e95912a2667051ae203e92a2ba09449218ccb40ef787c6df2",
+      "length": 15957976,
+      "sha256": "7d8fc9ed7f996a6cf76796a55615e73a11666743cab86bbbf449c1bf16a91952"
+    },
+    "role": "QNX earshot_ai_t uid=65534 gid=65534",
+    "ort_startup_sha256": "64d15f41163f2592e45865fa8e6f20de4b00dbf33cc920b161b7925877b51e7d",
+    "files": {
+      "classify.c": "9e037e074d86bbb2bb2f0722241722fca03c6b022dec386025f1754d6ae435c7",
+      "run.py": "de173cb6cb6b8c68e99d67d83c8df26dca647a918b5dbbb7b0a2297ab54097d8",
+      "build.sh": "e56d7db9b6262a7fa5c117355a3e83d8c36d61f3d96af54351e6ae28b8a18aaa",
+      "export.py": "963537b253ee28332a42b76dde707227f8382ae7dc1a37b9f42590fc98f6f4ae",
+      "weights.py": "d6a486fad5d4cb72918b5001252208b7d26cf60b18fcdfe2fd05d434dd0a74de",
+      "datasets.py": "37494d4d895a8607b239c498c9086641db8631f80e90cb7798850a2407982e8e",
+      "PROTOCOL.md": "8694450aaad6bb28eb95d49cf89f3b8b48a518646ff07f7be713b65a54ff761d",
+      "collection.py": "2bf32455b7efbe35a8240af4bd2131fef891072d619e23e587f4e897ae57c1d8",
+      "reference.py": "26d9c1b81b166b8d4a73ee443939b3b432a69aad4542d464d829bd76c401eef7",
+      "requirements-reference.txt": "147cdfa2b7ac7c0bbbf58600a3c129591fcfde4f5031e2200fe8f7b25dff6cab",
+      "development.json": "454b0415bef149a8018da2e96c423664d47704da76a3f39e4253bd9af8319ad3"
+    },
+    "baseline": "e380a31a6f2f1c6431399c44e8b9d4ee4859c0fe97d4c594338197736765d87e"
+  },
+  "archive_sha256": "fb80092f59559bf02b3bcc4c01bfe24f5a76d99a9aaa93c43647869c88c7b28e",
+  "clips_sha256": "34eb7aa5d4ab31c900312afaad2b6dad70b427845782c3bfd5a7db15add862fa"
+}

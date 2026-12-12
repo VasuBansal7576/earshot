@@ -43,7 +43,10 @@
         </div></div>
       </div>
       <p id="no-cue" class="note" hidden>The same music, without a warning. Listen for any accidental openings.</p>
-      <div class="row" id="hornbox" hidden><label><input type="checkbox" id="horn"> Detect sustained horns</label></div>
+      <div id="hornbox" hidden>
+        <div class="row"><label><input type="checkbox" id="horn"> Try the experimental horn detector</label></div>
+        <p class="note">The horn rule named none of 31 horn recordings and reacted to two kitchen clips. Never rely on it.</p>
+      </div>
       <div class="drop" id="drop">
         <input id="file" type="file" accept="audio/*" hidden>
         <button id="pick">Choose or drop audio</button>

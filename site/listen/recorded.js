@@ -81,6 +81,7 @@
  }
  function reset(){
    current=null;player.clear();opening=-1;
+   window.EarshotSecond?.(null);
    for(const b of [...$buttons,$('go'),$('point'),$('jump')])b.disabled=true;
    const c=$('signal');c.getContext('2d').clearRect(0,0,c.width,c.height);
    text('time','0.00 s');text('decision','');text('go','Play');
@@ -119,6 +120,10 @@
    for(const b of [...$buttons,$('go'),$('point')])b.disabled=false;
    $('jump').disabled=opening<0;
    select(route);paint(0);
+   window.EarshotSecond?.({id:clip.id,mode,frames:clip.frames,seek(t){
+     player.pause();select(0);player.seek(t);
+     $('go').focus();
+   }});
  }
  function choose(){
    ++request;reset();

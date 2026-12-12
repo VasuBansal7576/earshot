@@ -1,4 +1,5 @@
 'use strict';
+const second=require('../site/listen/recordings/second.json');
 const assert=require('node:assert/strict'),path=require('node:path');
 const {chromium}=require('playwright-core');
 const data=require('../docs/evidence/field/recordings.json');
@@ -21,6 +22,21 @@ const data=require('../docs/evidence/field/recordings.json');
    };
    await ready();
    assert.equal(await p.locator('#clip option').count(),8);
+   await p.locator('#model-panel:visible').waitFor();
+   await p.locator('#model-clip:visible').waitFor();
+   await p.click('#model-details summary');
+   assert.deepEqual(await p.locator('#model-criteria li').evaluateAll(items=>items.map(x=>x.textContent.endsWith('pass'))),
+     ['siren','horn','other','hour','compute'].map(k=>second.criteria[k]));
+   assert.match(await p.innerText('#model-verdict'),new RegExp('^'+Object.values(second.criteria).filter(Boolean).length+' of 5'));
+   for(const batch of ['check','eval']){
+     for(const level of ['normal','quiet']){
+       await p.selectOption('#model-sample',batch+'-'+level);
+       const a=second.summary[batch][level];
+       const counts=['siren','horn','other'].flatMap(k=>['rules','learned','both'].map(m=>a[m][k].named+' / '+a[m][k].files));
+       assert.deepEqual(await p.locator('#model-table td').allTextContents(),counts);
+     }
+   }
+   await p.selectOption('#model-sample','check-normal');
    assert.match(await p.innerText('#headline'),new RegExp(data.conditions.default.groups.Siren.siren+' of 34'));
    for(const width of [1440,1200,1070,970,951,940,829,700,610,581,440,390,356,320]){
      await p.setViewportSize({width,height:930});
@@ -36,6 +52,19 @@ const data=require('../docs/evidence/field/recordings.json');
      assert.equal(await p.getAttribute('#creator','href'),clip.original);
      for(const [i,test] of clip.trials.entries()){
        await select('#setting',i);
+       const event=second.examples[clip.id][i===1?1:0];
+       assert.equal(await p.locator('#model-bits i').count(),event.events.length);
+       assert.equal(await p.locator('#model-bits .flag').count(),event.events.filter(x=>x[3]).length);
+       const at=event.result.any.end_ms;
+       assert.equal(await p.locator('#model-seek').isVisible(),at!==null);
+       if(at!==null){
+         await p.click('[data-route="1"]');
+         await p.click('#model-seek');
+         assert.equal(await p.getAttribute('[data-route="0"]','aria-pressed'),'true');
+         assert.equal(await p.evaluate(()=>document.activeElement.id),'go');
+         assert.ok(Math.abs(+(await p.inputValue('#point'))-at/1000)<.008);
+         assert.equal(await p.innerText('#go'),'Resume');
+       }
        assert.equal(await p.isEnabled('#jump'),test.opened>0);
        assert.equal(+(await p.getAttribute('#point','max')),clip.frames/16000);
        assert.match(await p.innerText('#state'),/decisions agree|Browser and QNX differ/);
@@ -71,6 +100,18 @@ const data=require('../docs/evidence/field/recordings.json');
    assert.ok(await p.isDisabled('#go'));
    await p.unroute(url);
    await p.click('#retry');await ready();
+   const modelURL=base+'listen/recordings/second.json';
+   await p.route(modelURL,r=>r.fulfill({status:200,json:{...second,promising:!second.promising}}));
+   await p.goto(base+'recordings.html');
+   await ready();
+   await p.locator('#model-retry:visible').waitFor();
+   assert.equal(await p.locator('#model-clip').isVisible(),false);
+   assert.equal(await p.locator('#model-panel').isVisible(),false);
+   await p.unroute(modelURL);
+   await p.click('#model-retry');
+   await p.locator('#model-clip:visible').waitFor();
+   await p.locator('#model-panel:visible').waitFor();
+   console.log('PASS 24 independent flag timelines, 36 model counts, five criteria and a modified model result.');
    await p.goto(base+'recordings.html?clip=378257&test=default');await ready();
    assert.equal(await p.inputValue('#clip'),'378257');
    assert.equal(await p.innerText('#answer'),'Mute stayed on.');
