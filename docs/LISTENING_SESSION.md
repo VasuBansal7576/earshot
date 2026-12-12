@@ -1,0 +1,23 @@
+# Can someone catch a detail on the first listen?
+
+[The four forms](../web/session/forms.json) · [The 24 prompts](../web/session/items.json) · [Assignment code](../web/session/schedule.py) · [Guest recordings protocol](../direction/CONVERSATION.md)
+
+This is a listening exercise for testing the prototype. No participant results are claimed. A model score cannot tell us what a person heard. Playing both versions of one sentence can also give away its words. We want a simple way to let a listener make a first attempt without seeing the processing label, the transcript or the answer options.
+
+## What is fixed in advance
+
+We selected 24 openings from the LibriSpeech test-clean references, six to ten words or less, before collecting the four new guest conditions. We used scene numbers, transcripts and source metadata. There are four different targets in each of six background recipes and 24 distinct target readers. No target utterance matches a question in the original 30. The underlying corpus and recipes have appeared elsewhere in Earshot. The set is small, deliberately chosen for answerable English questions, and cannot represent all rooms or listeners.
+
+* Each trial uses the first 95,826 samples of the unprocessed 16 kHz stereo room, or the last 95,826 samples of a corresponding six-second QNX recording. The three guest choices use fitting only, standard UW speech with fitting, or the direction and speech combination with fitting. Use all selected recordings, even if the model score goes down.
+* Apply the same simulated moderate hearing loss and mix-derived level calibration to all four, as in [the original demonstration](../hearing/build_listening_room.py). Set one gain per version to match integrated loudness within each set, cap the peak before encoding and check the decoded MP3 spread is below 0.6 LU. This asks whether a detail survives at similar playback levels. It removes potential benefit from overall amplification. It does not simulate a specific individual or estimate thresholds.
+* Each form has four rounds of six, one item per room per round. Within a form, every processing choice appears once in each room. Across A, B, C and D, each item at the same position is heard once under each of the four conditions. Each of three answer positions is correct exactly twice per condition per form. The fourth choice always means “couldn’t tell”. The schedule was shuffled once and frozen. Inspecting the source can reveal the keys.
+* Use one form per listener. For a small demonstration, cycle A, B, C, D and finish a set of four before starting another. Use the same quiet setting, output device and a comfortable low volume selected with the separate practice clip. Offer breaks between rounds. Do not direct anyone to remove hearing equipment or change care. Let people stop at any time.
+* Read the question first. Listen once. The three options appear only when the clip ends. There is no speed bonus. Correct earns one, wrong or unsure earns zero. If interrupted or unable to finish a clip, permit a retry and flag the session. Show the correct openings and labels after all 24 answers. Keep an interrupted session for personal review only.
+
+## Reporting
+
+The only planned group summary is the number of correct answers and “couldn’t tell” responses out of six per condition per completed form, summed across equally represented A, B, C and D. Show no pooled scores for unbalanced sets. Reject incomplete, repeated, damaged, wrong-version and interrupted returns. Count exclusions. A random run code lets the local reader detect a repeat of the same file. It cannot identify repeat listeners or prevent editing. This is a descriptive pilot. There is no significance test, individual recommendation, pass mark or clinical inference.
+
+The exercise runs in one browser page. It has no sign-in, microphone, form submission, external scripts, tracking or persistent answer store. An optional local download contains the form, version, random run code, answer positions, interruption flags and a checksum. It has no name, clock or device details. Opening it elsewhere is a separate choice. Treat downloaded responses as private. Only combine files with the listener’s agreement. This exercise supplies neither research consent nor a recruitment channel.
+
+Browser fixtures use synthetic answers and muted playback. Never include them as participant data. Speaker position, accent, choice difficulty, previous exposure to the source, codec, listening device and the order of trials can all affect outcomes. A clinical study would need a different design, appropriate supervision and consent.

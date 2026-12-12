@@ -1,0 +1,290 @@
+[
+  {
+    "id": 54,
+    "utterance": "61-70970-0022",
+    "reader": "Paul-Gabriel Wiener",
+    "lead": "Robin entered the hut",
+    "question": "Where did Robin go?",
+    "answers": [
+      "Hut",
+      "Hall",
+      "Hills"
+    ]
+  },
+  {
+    "id": 84,
+    "utterance": "1188-133604-0032",
+    "reader": "Duncan Murrell",
+    "lead": "It is only a pencil outline",
+    "question": "What was used for the outline?",
+    "answers": [
+      "Pencil",
+      "Pastel",
+      "Pen"
+    ]
+  },
+  {
+    "id": 102,
+    "utterance": "8463-294828-0028",
+    "reader": "Michele Fry",
+    "lead": "I opened a line of credit",
+    "question": "What kind of line did the speaker open?",
+    "answers": [
+      "Credit",
+      "Contact",
+      "Trade"
+    ]
+  },
+  {
+    "id": 72,
+    "utterance": "260-123288-0001",
+    "reader": "Brad Bush",
+    "lead": "The weather, if we may use that term, will change before long",
+    "question": "What will change before long?",
+    "answers": [
+      "Weather",
+      "Water",
+      "Wind"
+    ]
+  },
+  {
+    "id": 79,
+    "utterance": "6930-76324-0018",
+    "reader": "Nolan Fout",
+    "lead": "He makes it sort of cozier",
+    "question": "How does he make it feel?",
+    "answers": [
+      "Cozier",
+      "Colder",
+      "Cleaner"
+    ]
+  },
+  {
+    "id": 91,
+    "utterance": "121-127105-0001",
+    "reader": "Nikolle Doolin",
+    "lead": "Someone else told a story",
+    "question": "What did someone else tell?",
+    "answers": [
+      "A story",
+      "A joke",
+      "A lie"
+    ]
+  },
+  {
+    "id": 115,
+    "utterance": "6829-68771-0029",
+    "reader": "LadyBug",
+    "lead": "Beth was a beautiful girl",
+    "question": "Which name comes first?",
+    "answers": [
+      "Beth",
+      "Meg",
+      "Jess"
+    ]
+  },
+  {
+    "id": 67,
+    "utterance": "7176-92135-0032",
+    "reader": "KalenXI",
+    "lead": "How, you may be wondering, are you to begin your masterpiece",
+    "question": "What are you about to begin?",
+    "answers": [
+      "Masterpiece",
+      "Manuscript",
+      "Memoir"
+    ]
+  },
+  {
+    "id": 86,
+    "utterance": "8555-284447-0018",
+    "reader": "Michelle Goode",
+    "lead": "At once the goat gave a leap",
+    "question": "Which animal moves first?",
+    "answers": [
+      "Goat",
+      "Horse",
+      "Dog"
+    ]
+  },
+  {
+    "id": 80,
+    "utterance": "2300-131720-0013",
+    "reader": "Mitchell L Leopard",
+    "lead": "Unless he could secure an engine",
+    "question": "What does he need to secure?",
+    "answers": [
+      "Engine",
+      "Anchor",
+      "Entrance"
+    ]
+  },
+  {
+    "id": 68,
+    "utterance": "908-31957-0000",
+    "reader": "Sam Stinson",
+    "lead": "All is said without a word",
+    "question": "What is everything said without?",
+    "answers": [
+      "A word",
+      "A sound",
+      "A smile"
+    ]
+  },
+  {
+    "id": 98,
+    "utterance": "4992-23283-0007",
+    "reader": "Joyce Martin",
+    "lead": "To ask any more questions of you",
+    "question": "What might the speaker ask next?",
+    "answers": [
+      "Questions",
+      "Details",
+      "Favors"
+    ]
+  },
+  {
+    "id": 117,
+    "utterance": "2094-142345-0000",
+    "reader": "amycsj",
+    "lead": "It is a very fine old place of red brick",
+    "question": "What color is the brick?",
+    "answers": [
+      "Red",
+      "Grey",
+      "White"
+    ]
+  },
+  {
+    "id": 111,
+    "utterance": "4970-29095-0029",
+    "reader": "airandwaters",
+    "lead": "Is he going to start a daily newspaper",
+    "question": "What might he start?",
+    "answers": [
+      "Newspaper",
+      "Newsletter",
+      "Notebook"
+    ]
+  },
+  {
+    "id": 93,
+    "utterance": "2961-960-0017",
+    "reader": "Leni",
+    "lead": "Nothing can exceed the beauty or art",
+    "question": "Which word comes just before “or art”?",
+    "answers": [
+      "Beauty",
+      "Duty",
+      "Skill"
+    ]
+  },
+  {
+    "id": 99,
+    "utterance": "5683-32879-0009",
+    "reader": "Rachael Lapidis",
+    "lead": "Ill and troubled, dear, troubled in mind",
+    "question": "Which feeling do you hear twice?",
+    "answers": [
+      "Troubled",
+      "Tired",
+      "Worried"
+    ]
+  },
+  {
+    "id": 40,
+    "utterance": "672-122797-0060",
+    "reader": "Taylor Burton-Edward",
+    "lead": "It is a very stupid story",
+    "question": "What does the speaker call the story?",
+    "answers": [
+      "Stupid",
+      "Spooky",
+      "Strange"
+    ]
+  },
+  {
+    "id": 82,
+    "utterance": "1221-135766-0010",
+    "reader": "Dianne",
+    "lead": "It was a look so intelligent",
+    "question": "What was the look like?",
+    "answers": [
+      "Intelligent",
+      "Innocent",
+      "Insistent"
+    ]
+  },
+  {
+    "id": 88,
+    "utterance": "1995-1826-0014",
+    "reader": "AJai Hilton",
+    "lead": "Cotton, she paused",
+    "question": "What is the first word?",
+    "answers": [
+      "Cotton",
+      "Cattle",
+      "Corner"
+    ]
+  },
+  {
+    "id": 112,
+    "utterance": "7729-102255-0015",
+    "reader": "Tim Bower",
+    "lead": "One of his militia generals suggested",
+    "question": "Who made a suggestion?",
+    "answers": [
+      "Generals",
+      "Captains",
+      "Colonels"
+    ]
+  },
+  {
+    "id": 47,
+    "utterance": "5142-33396-0025",
+    "reader": "Mary Ballard-Johansson",
+    "lead": "Come, come, I called",
+    "question": "Which word is called twice?",
+    "answers": [
+      "Come",
+      "Run",
+      "Help"
+    ]
+  },
+  {
+    "id": 59,
+    "utterance": "1320-122617-0035",
+    "reader": "number6",
+    "lead": "Then heaving a heavy sigh",
+    "question": "What was heavy?",
+    "answers": [
+      "Sigh",
+      "Step",
+      "Heart"
+    ]
+  },
+  {
+    "id": 89,
+    "utterance": "4446-2271-0006",
+    "reader": "Jen Maxwell",
+    "lead": "He’s been wanting to marry Hilda",
+    "question": "Who does he want to marry?",
+    "answers": [
+      "Hilda",
+      "Helen",
+      "Hazel"
+    ]
+  },
+  {
+    "id": 95,
+    "utterance": "237-134500-0024",
+    "reader": "rachelellen",
+    "lead": "I like to talk to Carl",
+    "question": "Who does the speaker like to talk to?",
+    "answers": [
+      "Carl",
+      "Paul",
+      "Tom"
+    ]
+  }
+]

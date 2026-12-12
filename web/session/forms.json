@@ -1,0 +1,874 @@
+{
+ "A": [
+  {
+   "item": 82,
+   "mode": "room",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 86,
+   "mode": "speech",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 115,
+   "mode": "fit",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 117,
+   "mode": "combined",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 89,
+   "mode": "fit",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 102,
+   "mode": "room",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 47,
+   "mode": "speech",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 99,
+   "mode": "room",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 54,
+   "mode": "fit",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 98,
+   "mode": "combined",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 91,
+   "mode": "speech",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 40,
+   "mode": "fit",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 72,
+   "mode": "speech",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 95,
+   "mode": "combined",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 88,
+   "mode": "speech",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 93,
+   "mode": "fit",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 79,
+   "mode": "combined",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 68,
+   "mode": "room",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 84,
+   "mode": "combined",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 111,
+   "mode": "speech",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 112,
+   "mode": "combined",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 59,
+   "mode": "room",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 80,
+   "mode": "fit",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 67,
+   "mode": "room",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  }
+ ],
+ "B": [
+  {
+   "item": 82,
+   "mode": "fit",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 86,
+   "mode": "combined",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 115,
+   "mode": "speech",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 117,
+   "mode": "room",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 89,
+   "mode": "speech",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 102,
+   "mode": "fit",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 47,
+   "mode": "combined",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 99,
+   "mode": "fit",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 54,
+   "mode": "speech",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 98,
+   "mode": "room",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 91,
+   "mode": "combined",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 40,
+   "mode": "speech",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 72,
+   "mode": "combined",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 95,
+   "mode": "room",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 88,
+   "mode": "combined",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 93,
+   "mode": "speech",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 79,
+   "mode": "room",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 68,
+   "mode": "fit",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 84,
+   "mode": "room",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 111,
+   "mode": "combined",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 112,
+   "mode": "room",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 59,
+   "mode": "fit",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 80,
+   "mode": "speech",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 67,
+   "mode": "fit",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  }
+ ],
+ "C": [
+  {
+   "item": 82,
+   "mode": "speech",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 86,
+   "mode": "room",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 115,
+   "mode": "combined",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 117,
+   "mode": "fit",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 89,
+   "mode": "combined",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 102,
+   "mode": "speech",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 47,
+   "mode": "room",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 99,
+   "mode": "speech",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 54,
+   "mode": "combined",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 98,
+   "mode": "fit",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 91,
+   "mode": "room",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 40,
+   "mode": "combined",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 72,
+   "mode": "room",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 95,
+   "mode": "fit",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 88,
+   "mode": "room",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 93,
+   "mode": "combined",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 79,
+   "mode": "fit",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 68,
+   "mode": "speech",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 84,
+   "mode": "fit",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 111,
+   "mode": "room",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 112,
+   "mode": "fit",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 59,
+   "mode": "speech",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 80,
+   "mode": "combined",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 67,
+   "mode": "speech",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "D": [
+  {
+   "item": 82,
+   "mode": "combined",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 86,
+   "mode": "fit",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 115,
+   "mode": "room",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 117,
+   "mode": "speech",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 89,
+   "mode": "room",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 102,
+   "mode": "combined",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 47,
+   "mode": "fit",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 99,
+   "mode": "combined",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 54,
+   "mode": "room",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 98,
+   "mode": "speech",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 91,
+   "mode": "fit",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 40,
+   "mode": "room",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 72,
+   "mode": "fit",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 95,
+   "mode": "speech",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 88,
+   "mode": "fit",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 93,
+   "mode": "room",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "item": 79,
+   "mode": "speech",
+   "choices": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "item": 68,
+   "mode": "combined",
+   "choices": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "item": 84,
+   "mode": "speech",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 111,
+   "mode": "fit",
+   "choices": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "item": 112,
+   "mode": "speech",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 59,
+   "mode": "combined",
+   "choices": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "item": 80,
+   "mode": "room",
+   "choices": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "item": 67,
+   "mode": "combined",
+   "choices": [
+    0,
+    2,
+    1
+   ]
+  }
+ ]
+}
