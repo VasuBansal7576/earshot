@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-time Mac/QNX bridge. Captures exact transmitted float32 samples.
 
-QNX owns pacing: four initial packets, then one sent per returned packet.
+QNX owns pacing: one new packet per return after the initial window of four by default.
 No waveform normalization. The WAV sample axes are source-aligned; real transport
 latency is saved separately in timing.csv and summary.json, without silent padding.
 """
@@ -32,6 +32,24 @@ def receive(sock, n):
             raise ConnectionError('QNX closed the audio connection')
         data.extend(piece)
     return bytes(data)
+
+def read_loop(wav, counters):
+    """Fill a complete packet even when the source is shorter than a period."""
+    data = wav.read(FRAMES, dtype='float32', always_2d=True)
+    if len(data)==FRAMES:
+        return data
+    out=np.empty((FRAMES,CHANNELS),dtype='<f4')
+    out[:len(data)] = data
+    used=len(data)
+    while used<FRAMES:
+        wav.seek(0)
+        counters['source_loops']+=1
+        more=wav.read(FRAMES-used,dtype='float32',always_2d=True)
+        if not len(more):
+            raise ValueError('Empty sound file')
+        out[used:used+len(more)]=more
+        used+=len(more)
+    return out
 
 class Audio:
     def __init__(self, mic=False, playback=True):
@@ -102,10 +120,14 @@ def main():
     p.add_argument('--seconds', type=float, default=60)
     p.add_argument('--host', default='127.0.0.1')
     p.add_argument('--port', type=int, default=7000)
+    p.add_argument('--in-flight',type=int,choices=(4,6,8,10),default=4,
+                   help='Recorded source window in 6 ms packets. Microphone sessions use four.')
     p.add_argument('--io-timeout',type=float,default=10,help='Socket timeout in seconds. Does not alter the block deadline.')
     p.add_argument('--capture', type=Path, default=ROOT/'bridge/out/latest')
     p.add_argument('--no-play', action='store_true', help='explicit headless capture mode')
     args = p.parse_args()
+    if args.mic and args.in_flight!=4:
+        p.error('Microphone capture uses a four-block window')
     if args.seconds <= 0:
         p.error('--seconds must be positive')
     source = args.wav or ROOT/'world/out'/args.scene/'mix_binaural.wav'
@@ -142,12 +164,7 @@ def main():
     def next_block():
         if args.mic:
             return audio.input.get(timeout=3)
-        a = wav.read(FRAMES, dtype='float32', always_2d=True)
-        if len(a) < FRAMES:
-            wav.seek(0)
-            counters['source_loops'] += 1
-            a = np.concatenate([a, wav.read(FRAMES-len(a), dtype='float32', always_2d=True)])
-        return np.asarray(a, dtype='<f4')
+        return read_loop(wav,counters)
     started = time.monotonic()
     error = None
     try:
@@ -172,7 +189,7 @@ def main():
                 fi.write(a)
                 sent_samples[seq] = payload
                 counters['sent'] += 1
-            for _ in range(min(4,blocks)):
+            for _ in range(min(args.in_flight,blocks)):
                 send_one()
             last = None
             while counters['received'] < blocks:
@@ -212,7 +229,7 @@ def main():
         audio.close()
         if wav:
             wav.close()
-        summary = dict(counters,seconds_captured=counters['received']*FRAMES/RATE,
+        summary = dict(counters,packet_window=args.in_flight,seconds_captured=counters['received']*FRAMES/RATE,
                        elapsed_s=time.monotonic()-started,playback_enabled=not args.no_play,
                        mic=args.mic,playback_drops=audio.play_drops,
                        playback_underruns=audio.play_underruns,mic_drops=audio.mic_drops,

@@ -7,10 +7,13 @@ direction. Little-endian `uint64_t seq`, `uint64_t host_monotonic_ns`, then
 at any uint64 value and increases by one per packet; discontinuities disconnect.
 Only one connection is active. Payloads have no gain normalization.
 
-The host primes four packets (bounded network pipeline), then sends one new
-packet per response. The FIFO 30 transport thread owns socket calls, retains
+The standard bridge and live microphone prime four packets, then send one
+new packet per response. The listening room can read ahead on prerecorded
+audio. It primes ten for files and virtual rooms. The FIFO 30 transport thread owns socket calls, retains
 partial packets and exchanges whole records with the FIFO 61 timer through two
-64-entry single-producer queues. Playback starts after two complete packets.
+64-entry single-producer queues. The normal start needs two complete packets.
+If the second packet has not arrived after one period, the first one is
+released anyway, so even a one-block client receives a response.
 Session IDs prevent queued responses crossing connections. Overflow increments
 `tx_drops` and discards that response. The next sequence mismatch stops the
 host capture. Kernel socket buffers are separate.
@@ -26,6 +29,41 @@ in the guest trace and do not create duplicate-sequence TCP responses. IO sends 
 tick. `arrival_ns` means publication into the input ring. Host send/receive
 monotonic timestamps in timing.csv measure the full application round trip,
 including jitter buffering, QEMU networking and host scheduling.
+
+## First packet on QEMU
+
+In this QEMU user network the first segment carried 1,460 bytes. Two
+packets need 1,568 bytes, or 2,336 for voice focus. The stock 40 ms
+acknowledgment timer left the second packet incomplete when the guest
+started processing the first. The first output acknowledged those bytes.
+The next tick had already repeated the first input. Combining the four
+writes did not fix this in [24 starts](../docs/evidence/field/prime.json).
+The per-socket `TCP_DELACK` option returned error 242 on this image.
+
+`Live.command`, `Room.command` and the paired capture tests shorten
+`net.inet.tcp.delacktime` from 40 ms to 1 ms on the dedicated QNX VM.
+This affects all of that VM's TCP connections for the duration of the
+session. [The guard](low_delay.py) checks the pinned SSH endpoint, machine
+and application, excludes a second owner, and restores the original value
+on pipe closure. It leaves a modified value alone if someone else changed it.
+The Mac's network settings are untouched. Use `./Live.command --no-low-delay`
+to leave the VM settings alone. A plain `Listen.command` also leaves them
+alone. With an idle development guest, `make network` exercises both ports
+under both timer settings and checks restoration after a simulated failure.
+Host stalls later in a recording can still cause repeated inputs.
+
+## File playback
+
+In the [file window test](../docs/evidence/field/file_buffer.json), each
+run introduced 12, 24, 30 and 42 ms pauses in the sending application.
+Four rotated runs per window produced 56, 28, 10 and 2 held inputs at
+depths of 4, 6, 8 and 10. The median packet round trips were about 24,
+36, 48 and 60 ms respectively. Median time to the first return remained
+between 12 and 15 ms. Only prerecorded sources can send future samples.
+The CLI keeps its four-packet default for comparisons. Use
+`--in-flight 10` for the listening room's file behavior.
+
+## Rings and sessions
 
 Every ring has one writer, versioned slots and release/acquire publication.
 Readers take bounded snapshots; an overwritten or currently-written slot is

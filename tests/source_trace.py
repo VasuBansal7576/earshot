@@ -2,7 +2,7 @@
 import sys,json
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'qnx'))
-from source_trace import source_rows
+from source_trace import source_rows,last_session
 
 def row(tick,seq,held=False):
     return json.dumps(dict(id=tick,seq=seq,host_repeat=held))
@@ -16,3 +16,11 @@ for bad in [new[1:],new[:1]+new[2:],[row(1,0),row(2,0)]]:
     except ValueError:continue
     raise AssertionError('Accepted missing or duplicate records')
 print('Trace rotation, restart, sequence and held-input cases passed.')
+stale=[json.loads(line) for line in old]
+active=[dict(json.loads(line),session=4) for line in new]
+assert last_session(stale+active,2)==active
+assert last_session([dict(stale[-1],session=4)]+active,2)==active
+for partial in (active[1:],active[:1]+active[2:],active[:-1],stale):
+    try:last_session(partial,2)
+    except ValueError:continue
+    raise AssertionError('Accepted partial or unversioned recording')

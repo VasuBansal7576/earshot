@@ -1,0 +1,126 @@
+{
+  "guest_delacktime_ms": 40,
+  "reason": "Startup repetitions excluded these three mild RAW calibration trials before scoring. All measurements use a new series with a shorter ACK timer.",
+  "records": [
+    {
+      "scene": "_calibration",
+      "profile": "mild",
+      "condition": "raw_mild",
+      "preset": "cafe",
+      "midstream_repeats": 1,
+      "ai_enabled": false,
+      "effective_fit": "mild",
+      "voice_gain_db": 6.0,
+      "room_gain_db": -20.0,
+      "input_frames": 32064,
+      "output_frames": 32064,
+      "rate": 16000,
+      "input_exact": true,
+      "latency_samples_per_ear": [
+        174,
+        174
+      ],
+      "latency_samples": 174,
+      "peak": 0.004281831439584494,
+      "silent_blocks": 330,
+      "quiet_after_startup": 0,
+      "sequence_errors": 0,
+      "trace_records": 335,
+      "repeats": 1,
+      "ladder": {
+        "RAW": 334,
+        "SMALL": 0,
+        "BIG": 0
+      },
+      "warning_blocks": 0,
+      "missing_monitor": 0,
+      "trace_sha256": "f8ab3a020c912f350685edc3734bf9b627e750a0d06bd2bcbacb0dd9aae97e32",
+      "input_pcm_sha256": "80d1b6d2201c62c4b741f04a9ef3aa19ffe94e44186cb8fbd4b19970111e7a9c",
+      "output_pcm_sha256": "09e281a149c07f9d0f97719a1020b101ca79ee01ddaf0b521c87e5a060e4e645",
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "held_after": [
+        0
+      ]
+    },
+    {
+      "scene": "_calibration",
+      "profile": "mild",
+      "condition": "raw_mild",
+      "preset": "cafe",
+      "midstream_repeats": 1,
+      "ai_enabled": false,
+      "effective_fit": "mild",
+      "voice_gain_db": 6.0,
+      "room_gain_db": -20.0,
+      "input_frames": 32064,
+      "output_frames": 32064,
+      "rate": 16000,
+      "input_exact": true,
+      "latency_samples_per_ear": [
+        174,
+        174
+      ],
+      "latency_samples": 174,
+      "peak": 0.004281831439584494,
+      "silent_blocks": 330,
+      "quiet_after_startup": 0,
+      "sequence_errors": 0,
+      "trace_records": 335,
+      "repeats": 1,
+      "ladder": {
+        "RAW": 334,
+        "SMALL": 0,
+        "BIG": 0
+      },
+      "warning_blocks": 0,
+      "missing_monitor": 0,
+      "trace_sha256": "931650fc9b908fabc5c076b2968f508737e203d01e927dee7172b013127bdc78",
+      "input_pcm_sha256": "80d1b6d2201c62c4b741f04a9ef3aa19ffe94e44186cb8fbd4b19970111e7a9c",
+      "output_pcm_sha256": "09e281a149c07f9d0f97719a1020b101ca79ee01ddaf0b521c87e5a060e4e645",
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "held_after": [
+        0
+      ]
+    },
+    {
+      "scene": "_calibration",
+      "profile": "mild",
+      "condition": "raw_mild",
+      "preset": "cafe",
+      "midstream_repeats": 1,
+      "ai_enabled": false,
+      "effective_fit": "mild",
+      "voice_gain_db": 6.0,
+      "room_gain_db": -20.0,
+      "input_frames": 32064,
+      "output_frames": 32064,
+      "rate": 16000,
+      "input_exact": true,
+      "latency_samples_per_ear": [
+        174,
+        174
+      ],
+      "latency_samples": 174,
+      "peak": 0.004281831439584494,
+      "silent_blocks": 330,
+      "quiet_after_startup": 0,
+      "sequence_errors": 0,
+      "trace_records": 335,
+      "repeats": 1,
+      "ladder": {
+        "RAW": 334,
+        "SMALL": 0,
+        "BIG": 0
+      },
+      "warning_blocks": 0,
+      "missing_monitor": 0,
+      "trace_sha256": "0377635366e116a540ed9356dd76d015a217a404bb000e008207c948bc00fa7a",
+      "input_pcm_sha256": "80d1b6d2201c62c4b741f04a9ef3aa19ffe94e44186cb8fbd4b19970111e7a9c",
+      "output_pcm_sha256": "09e281a149c07f9d0f97719a1020b101ca79ee01ddaf0b521c87e5a060e4e645",
+      "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+      "held_after": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "guest_delacktime": false,
+  "blocks": 64,
+  "runs": [
+    {
+      "batch": true,
+      "first_ms": 16.104625,
+      "first_pair_ms": 6.007417,
+      "held_after": []
+    },
+    {
+      "batch": false,
+      "first_ms": 17.274875,
+      "first_pair_ms": 6.017917,
+      "held_after": []
+    },
+    {
+      "batch": true,
+      "first_ms": 11.663583,
+      "first_pair_ms": 6.0035,
+      "held_after": []
+    },
+    {
+      "batch": false,
+      "first_ms": 13.968459,
+      "first_pair_ms": 5.999875,
+      "held_after": []
+    },
+    {
+      "batch": true,
+      "first_ms": 13.5245,
+      "first_pair_ms": 5.999084,
+      "held_after": []
+    },
+    {
+      "batch": false,
+      "first_ms": 13.662542,
+      "first_pair_ms": 6.001541,
+      "held_after": []
+    },
+    {
+      "batch": true,
+      "first_ms": 14.506583,
+      "first_pair_ms": 5.985708,
+      "held_after": []
+    },
+    {
+      "batch": false,
+      "first_ms": 10.619458,
+      "first_pair_ms": 6.026291,
+      "held_after": []
+    },
+    {
+      "batch": true,
+      "first_ms": 10.838375,
+      "first_pair_ms": 6.290167,
+      "held_after": []
+    },
+    {
+      "batch": false,
+      "first_ms": 12.569,
+      "first_pair_ms": 5.999458,
+      "held_after": []
+    },
+    {
+      "batch": true,
+      "first_ms": 12.056958,
+      "first_pair_ms": 5.94725,
+      "held_after": []
+    },
+    {
+      "batch": false,
+      "first_ms": 13.072791,
+      "first_pair_ms": 6.0,
+      "held_after": []
+    },
+    {
+      "batch": true,
+      "first_ms": 13.841208,
+      "first_pair_ms": 6.025791,
+      "held_after": []
+    },
+    {
+      "batch": false,
+      "first_ms": 17.218125,
+      "first_pair_ms": 5.984333,
+      "held_after": []
+    },
+    {
+      "batch": true,
+      "first_ms": 16.050375,
+      "first_pair_ms": 5.983042,
+      "held_after": []
+    },
+    {
+      "batch": false,
+      "first_ms": 14.849334,
+      "first_pair_ms": 6.074459,
+      "held_after": []
+    }
+  ]
+}

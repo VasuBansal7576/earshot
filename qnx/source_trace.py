@@ -19,3 +19,18 @@ def source_rows(lines,before,after,expected):
     if [x['seq'] for x in chosen]!=list(range(expected)):
         raise ValueError(f'Incomplete or mixed source trace: {len(chosen)} ticks, expected {expected}')
     return chosen
+
+
+def last_session(rows, expected):
+    """Extract the latest full source connection, including its held ticks."""
+    generation=current(rows)
+    if not generation or not generation[-1].get('session'):
+        raise ValueError('No session stamp')
+    session=generation[-1]['session']
+    start=len(generation)
+    while start and generation[start-1].get('session')==session:
+        start-=1
+    result=generation[start:]
+    if [r['seq'] for r in result if not r['host_repeat']]!=list(range(expected)):
+        raise ValueError('Partial or mixed source connection')
+    return result

@@ -16,4 +16,8 @@ if ! curl --fail --silent --max-time 2 http://127.0.0.1:7001/stats >/dev/null 2>
         done
     fi
 fi
+if [[ -s infra/state/ssh/known_hosts && -s infra/state/ssh/guest ]] &&
+    curl -fsS --max-time 2 http://127.0.0.1:7001/stats >/dev/null 2>&1; then
+    exec ./Listen.command --live --low-delay "$@"
+fi
 exec ./Listen.command --live "$@"

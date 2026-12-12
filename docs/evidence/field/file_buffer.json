@@ -1,0 +1,704 @@
+{
+  "runs": [
+    {
+      "window": 4,
+      "held_after": [
+        132,
+        132,
+        132,
+        132,
+        204,
+        204,
+        204,
+        204,
+        204,
+        276,
+        276,
+        276,
+        276,
+        276
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 14.970917,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 34.026041,
+          "held": 4
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 40.045958,
+          "held": 5
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 42.909709,
+          "held": 5
+        }
+      ],
+      "first_ms": 13.729416,
+      "median_ms": 23.992854,
+      "baseline_p99_ms": 24.0424675
+    },
+    {
+      "window": 6,
+      "held_after": [
+        206,
+        278,
+        278,
+        278
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 18.0175,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 25.879333,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 33.668708,
+          "held": 1
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 44.842834,
+          "held": 3
+        }
+      ],
+      "first_ms": 12.358875000000001,
+      "median_ms": 35.9912705,
+      "baseline_p99_ms": 39.20501557999999
+    },
+    {
+      "window": 8,
+      "held_after": [
+        280,
+        280
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 18.015916,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 25.743541,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 30.900625,
+          "held": 0
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 46.137833,
+          "held": 2
+        }
+      ],
+      "first_ms": 15.212875,
+      "median_ms": 47.992875,
+      "baseline_p99_ms": 54.121056999999986
+    },
+    {
+      "window": 10,
+      "held_after": [],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 12.898166,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 30.924,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 33.911875,
+          "held": 0
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 44.62725,
+          "held": 0
+        }
+      ],
+      "first_ms": 12.650459,
+      "median_ms": 59.9923125,
+      "baseline_p99_ms": 63.52355240999999
+    },
+    {
+      "window": 6,
+      "held_after": [
+        134,
+        134,
+        206,
+        206,
+        206,
+        278,
+        278,
+        278,
+        278
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 18.011459,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 34.013084,
+          "held": 2
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 40.018333,
+          "held": 3
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 52.025625,
+          "held": 4
+        }
+      ],
+      "first_ms": 15.633708,
+      "median_ms": 35.9929375,
+      "baseline_p99_ms": 40.87446232999998
+    },
+    {
+      "window": 8,
+      "held_after": [
+        208,
+        280,
+        280
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 18.015167,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 34.014292,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 40.087292,
+          "held": 1
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 49.199166,
+          "held": 2
+        }
+      ],
+      "first_ms": 13.708708,
+      "median_ms": 47.977792,
+      "baseline_p99_ms": 52.39954333999999
+    },
+    {
+      "window": 10,
+      "held_after": [],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 18.078459,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 29.026083,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 30.640375,
+          "held": 0
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 46.861042,
+          "held": 0
+        }
+      ],
+      "first_ms": 15.343874999999999,
+      "median_ms": 59.985271,
+      "baseline_p99_ms": 66.06990749999999
+    },
+    {
+      "window": 4,
+      "held_after": [
+        60,
+        132,
+        132,
+        132,
+        204,
+        204,
+        204,
+        204,
+        204,
+        276,
+        276,
+        276,
+        276,
+        276,
+        276
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 18.065042,
+          "held": 1
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 33.062125,
+          "held": 3
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 40.07675,
+          "held": 5
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 47.491042,
+          "held": 6
+        }
+      ],
+      "first_ms": 15.416500000000001,
+      "median_ms": 23.984375,
+      "baseline_p99_ms": 24.29702791
+    },
+    {
+      "window": 8,
+      "held_after": [
+        280
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 14.1105,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 24.848709,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 31.905208,
+          "held": 0
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 42.902,
+          "held": 1
+        }
+      ],
+      "first_ms": 11.719583,
+      "median_ms": 47.990187500000005,
+      "baseline_p99_ms": 51.12431507999999
+    },
+    {
+      "window": 10,
+      "held_after": [
+        282
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 16.864417,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 31.926417,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 40.015583,
+          "held": 0
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 52.020625,
+          "held": 1
+        }
+      ],
+      "first_ms": 14.983291999999999,
+      "median_ms": 59.9880415,
+      "baseline_p99_ms": 65.90587016999999
+    },
+    {
+      "window": 4,
+      "held_after": [
+        60,
+        132,
+        132,
+        132,
+        132,
+        204,
+        204,
+        204,
+        276,
+        276,
+        276,
+        276,
+        276,
+        276,
+        276
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 18.009958,
+          "held": 1
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 34.0105,
+          "held": 4
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 30.938,
+          "held": 3
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 52.013541,
+          "held": 7
+        }
+      ],
+      "first_ms": 12.5025,
+      "median_ms": 23.991542,
+      "baseline_p99_ms": 24.10765526
+    },
+    {
+      "window": 6,
+      "held_after": [
+        206,
+        206,
+        206,
+        278,
+        278,
+        278,
+        278,
+        278
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 13.907584,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 24.90675,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 40.078333,
+          "held": 3
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 52.0165,
+          "held": 5
+        }
+      ],
+      "first_ms": 13.864084,
+      "median_ms": 35.9944165,
+      "baseline_p99_ms": 39.94875124999999
+    },
+    {
+      "window": 10,
+      "held_after": [
+        282
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 16.895125,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 34.019459,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 30.915583,
+          "held": 0
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 52.015708,
+          "held": 1
+        }
+      ],
+      "first_ms": 12.454832999999999,
+      "median_ms": 59.9904165,
+      "baseline_p99_ms": 63.372483489999986
+    },
+    {
+      "window": 4,
+      "held_after": [
+        132,
+        132,
+        132,
+        204,
+        204,
+        204,
+        276,
+        276,
+        276,
+        276,
+        276,
+        276
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 12.909417,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 32.468917,
+          "held": 3
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 30.381625,
+          "held": 3
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 46.589625,
+          "held": 6
+        }
+      ],
+      "first_ms": 14.326457999999999,
+      "median_ms": 23.9920625,
+      "baseline_p99_ms": 24.05032774
+    },
+    {
+      "window": 6,
+      "held_after": [
+        134,
+        206,
+        278,
+        278,
+        278,
+        278,
+        278
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 18.027917,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 29.762792,
+          "held": 1
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 31.727541,
+          "held": 1
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 52.014417,
+          "held": 5
+        }
+      ],
+      "first_ms": 14.198542000000002,
+      "median_ms": 35.9918955,
+      "baseline_p99_ms": 40.17251241999998
+    },
+    {
+      "window": 8,
+      "held_after": [
+        208,
+        280,
+        280,
+        280
+      ],
+      "stalls": [
+        {
+          "after_return": 57,
+          "target_ms": 12,
+          "actual_ms": 16.911667,
+          "held": 0
+        },
+        {
+          "after_return": 129,
+          "target_ms": 24,
+          "actual_ms": 30.88425,
+          "held": 0
+        },
+        {
+          "after_return": 201,
+          "target_ms": 30,
+          "actual_ms": 40.017875,
+          "held": 1
+        },
+        {
+          "after_return": 273,
+          "target_ms": 42,
+          "actual_ms": 52.036916,
+          "held": 3
+        }
+      ],
+      "first_ms": 10.305665999999999,
+      "median_ms": 47.9909375,
+      "baseline_p99_ms": 50.14281799999999
+    }
+  ],
+  "summary": {
+    "4": {
+      "starts": 4,
+      "median_of_medians_ms": 23.99180225,
+      "first_ms": 14.027937,
+      "held": 56,
+      "held_per_stall": [
+        2,
+        14,
+        16,
+        24
+      ]
+    },
+    "6": {
+      "starts": 4,
+      "median_of_medians_ms": 35.9924165,
+      "first_ms": 14.031313,
+      "held": 28,
+      "held_per_stall": [
+        0,
+        3,
+        8,
+        17
+      ]
+    },
+    "8": {
+      "starts": 4,
+      "median_of_medians_ms": 47.9905625,
+      "first_ms": 12.7141455,
+      "held": 10,
+      "held_per_stall": [
+        0,
+        0,
+        2,
+        8
+      ]
+    },
+    "10": {
+      "starts": 4,
+      "median_of_medians_ms": 59.989229,
+      "first_ms": 13.816875499999998,
+      "held": 2,
+      "held_per_stall": [
+        0,
+        0,
+        0,
+        2
+      ]
+    }
+  },
+  "blocks": 368,
+  "input_sha256": "5c67096b04e0b5c4d42b26c25378b549c546772321fa4f70a063b91a0a6ca800",
+  "build_sha256": "1fc4a016c73b465524a9ff43ee7769e36f1cf3226e8e9c579aec4a7ef7cc7594",
+  "guest_delacktime_ms": 1,
+  "pauses_ms": [
+    12,
+    24,
+    30,
+    42
+  ],
+  "host_playback": false,
+  "method": "Four rotated orders. Pause reads and writes together at fixed sequences. One held output means the input missed a 6 ms tick. All distinct source packets still had to return."
+}

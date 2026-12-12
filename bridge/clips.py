@@ -8,7 +8,7 @@ import time
 import numpy as np
 
 from earshot_world import receive
-from live import BUFFER, DATA_SIZE, FRAMES, HEADER, PACKET_BYTES, PEAK, RATE, ROOT, check_frames
+from live import FILE_WINDOW, DATA_SIZE, FRAMES, HEADER, PACKET_BYTES, PEAK, RATE, ROOT, check_frames
 
 
 class Uncertain(Exception):
@@ -49,7 +49,7 @@ def focus_estimate(data, frames):
 
 
 def render(data, voice=None):
-    """Send four packets ahead, verify the timestamp and order of every reply."""
+    """Read ahead on a finite source. Verify the timestamp and order of every reply."""
     blocks = len(data) // DATA_SIZE
     if len(data) % DATA_SIZE or not blocks or (voice is not None and len(voice) != len(data)//2):
         raise ValueError("Incomplete audio")
@@ -67,7 +67,7 @@ def render(data, voice=None):
             extra = voice[start//2:end//2] if voice is not None else b""
             sock.sendall(HEADER.pack(seq, stamp) + data[start:end] + extra)
 
-        for i in range(min(blocks, BUFFER)):
+        for i in range(min(blocks, FILE_WINDOW)):
             send(i)
         for i in range(blocks):
             packet = receive(sock, PACKET_BYTES)
@@ -79,6 +79,6 @@ def render(data, voice=None):
             if not np.isfinite(x).all() or np.max(abs(x)) > PEAK:
                 raise ValueError("Unexpected output level")
             zero += int(not np.any(x))
-            if i + BUFFER < blocks:
-                send(i + BUFFER)
+            if i + FILE_WINDOW < blocks:
+                send(i + FILE_WINDOW)
     return bytes(out), zero

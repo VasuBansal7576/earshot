@@ -1,8 +1,10 @@
 """Private listening room. Only explicit in-page actions can send audio to QNX."""
 import argparse
 import asyncio
+from contextlib import nullcontext
 import re
 import subprocess
+import sys
 import webbrowser
 
 from aiohttp import web, ClientSession, ClientTimeout
@@ -27,7 +29,7 @@ HEADERS = {"Cache-Control": "no-store", "X-Frame-Options": "DENY",
 
 def evidence_path(url):
     if url in PUBLIC or re.fullmatch(
-        r"/docs/evidence/(?:full|revision(?:/soak)?|field(?:/(?:soak|982451(?:-unity)?))?)/"
+        r"/docs/evidence/(?:full|revision(?:/soak)?|field(?:/(?:soak|quiet|982451(?:-unity)?))?)/"
         r"[A-Za-z0-9_-]+\.(?:md|csv|json|jsonl|log)", url
     ):
         path = ROOT / url[1:]
@@ -205,8 +207,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-open", action="store_true")
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--low-delay", action=argparse.BooleanOptionalAction, default=False,
+                        help="Temporarily shorten the dedicated QNX VM's delayed ACK timer")
     args = parser.parse_args()
+    guard = nullcontext()
+    if args.low_delay:
+        sys.path.insert(0, str(ROOT / "qnx"))
+        from low_delay import audio_network
+        guard = audio_network()
     try:
-        asyncio.run(serve(args.no_open, args.live))
+        with guard:
+            asyncio.run(serve(args.no_open, args.live))
     except KeyboardInterrupt:
         pass
