@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "Earshot",
-    "headline": "Earshot audio lab",
-    "subtitle": "A research prototype running on QNX 8.0, demonstrated on simulated scenes; not a medical device.",
-    "repoBaseUrl": "https://github.com/VasuBansal7576/earshot/blob/main",
+    "headline": "First recordings",
+    "subtitle": "Hear six early QNX recordings through a hearing-loss simulation. Explore four Mac examples, three with separate voice controls. These results belong to the earlier build, before the new supervisor, fitting and alarm tests.",
+    "repoBaseUrl": null,
     "generatedAt": "2026-12-12"
   },
   "haspiSummary": {
@@ -755,7 +755,7 @@
           "value": "EPERM / EACCES",
           "unit": "earshot_ai_t enforced",
           "provenance": "qnx",
-          "source": "qnx/logs/security-probes.log#denial"
+          "source": "qnx/REPORT.md#startup probes on each worker"
         },
         {
           "label": "NaN/Inf blocks silenced (M4)",
@@ -790,7 +790,7 @@
       "value": "p99 2.051 ms · BIG share 99.92% (4,996/5,000)",
       "context": "Host non-QEMU CPU median 60.95% (max 107.4%); 4 SMALL, 0 RAW step-downs",
       "provenance": "qnx",
-      "source": "bridge/out/haspi/_quiet_probe/ai_moderate/meta.json#worker_timing.BIG.step_wall_ms.p99"
+      "source": "qnx/HASPI_CAPTURE_REPORT.md#Separate café probe"
     },
     {
       "category": "QNX Integrated Timing",
@@ -798,7 +798,7 @@
       "value": "p99 5.977 ms (~6.0 ms) · BIG share 97.9% (4,895/5,000)",
       "context": "Host non-QEMU CPU median 104.2% (max 150.5%); 66 SMALL, 39 RAW step-downs",
       "provenance": "qnx",
-      "source": "bridge/out/haspi/cafe/ai_moderate/meta.json#worker_timing.BIG.step_wall_ms.p99"
+      "source": "qnx/HASPI_CAPTURE_REPORT.md#BIG ai_step wall"
     },
     {
       "category": "QNX DSP Latency",
@@ -854,7 +854,7 @@
       "value": "target_type=2 (earshot_ai_t) · EPERM (socket, prio 63/100, uid0) · EACCES (out shm, mprotect)",
       "context": "Unprivileged priority up to 30 still permitted (procnto -P31); dev SSH roles remain permissive",
       "provenance": "qnx",
-      "source": "qnx/logs/security-probes.log#denial"
+      "source": "qnx/REPORT.md#startup probes on each worker"
     },
     {
       "category": "HASPI v2 (Eval)",

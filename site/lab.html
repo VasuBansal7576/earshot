@@ -1175,7 +1175,7 @@
       </div>
       <div>
         <div class="brand-title">Earshot</div>
-        <div class="brand-sub">QNX 8.0 · 6 ms loop · research prototype</div>
+        <div class="brand-sub">Audio archive · QNX 8.0</div>
       </div>
     </div>
     <nav class="nav-links" aria-label="Page sections">
@@ -1196,12 +1196,12 @@
       <span class="pill">6 ms block budget</span>
       <span class="pill amber">Research prototype · not a medical device</span>
     </div>
-    <h1 id="hero-headline">Earshot audio lab</h1>
-    <p id="hero-subtitle" class="hero-sub">A research prototype running on QNX 8.0, demonstrated on simulated scenes; not a medical device.</p>
+    <h1 id="hero-headline">First recordings</h1>
+    <p id="hero-subtitle" class="hero-sub">These recordings and measurements come from an earlier build of Earshot.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#listen">Try the audio mixer</a>
-      <a class="btn" href="#laws">See the fault tests</a>
-      <a class="btn" href="#how-it-works">Architecture &amp; priorities</a>
+      <a class="btn" href="results.html">Current results ↗</a>
+      <a class="btn" href="index.html#fault">Hear the latest restart ↗</a>
     </div>
   </section>
 
@@ -1342,16 +1342,16 @@
 
   <!-- 3. THE THREE LAWS -->
   <section id="laws">
-    <div class="sec-eyebrow">Deterministic Safety Invariants</div>
-    <h2 class="sec-title">The fault tests</h2>
-    <p class="sec-lead">Enforced in QNX priorities, <code>secpol</code>, and plain C11 code in <code>earshot-out</code> &amp; <code>earshot-safety</code> — never trusted to the neural network.</p>
+    <div class="sec-eyebrow">Archive · waitpid supervisor</div>
+    <h2 class="sec-title">Early fault tests</h2>
+    <p class="sec-lead">Listen for a change of voice when a model stops or an alarm takes priority. These captures predate <a href="index.html#fault">the current QPLMS restart test</a>.</p>
     <div id="laws-grid" class="laws-grid"></div>
   </section>
 
   <!-- 4. NUMBERS & HASPI -->
   <section id="numbers">
-    <div class="sec-eyebrow">Measured Evidence</div>
-    <h2 class="sec-title">Numbers &amp; HASPI v2</h2>
+    <div class="sec-eyebrow">Archive · earlier measurements</div>
+    <h2 class="sec-title">Original scores &amp; HASPI v2</h2>
     <p class="sec-lead">Every number below comes from <code>site/data.json</code> with a source link to the repo artifact that produced it. Timing figures measure Earshot's own application code only, never QNX as an OS benchmark.</p>
 
     <div id="haspi-summary-wrap" class="haspi-grid"></div>
@@ -1557,7 +1557,7 @@
         <h3 style="margin:0 0 6px;font-size:17px;">Honest limits</h3>
         <ul class="clean-list">
           <li><strong>Not a medical device or clinical trial:</strong> Earshot is a research prototype on simulated 16 kHz CIPIC HRTF scenes under QNX's non-commercial licence; no physical ear-level hardware validation or patient testing ran, and automated tests used <code>--no-play</code>.</li>
-          <li><strong>HASPI v2 outcomes vary by scene:</strong> On the 30-scene moderate eval set, Earshot beats unaided on mean (+0.090) and fitted RAW (+0.111), but scores <strong>worse than unaided on 6 of 30 scenes</strong> (and worse than fitted RAW on 2 of 30).</li>
+          <li><strong>HASPI v2 outcomes vary by scene:</strong> In the original 30-scene moderate evaluation, Earshot beats unaided on mean (+0.090) and fitted RAW (+0.111), but scores <strong>worse than unaided on 6 of 30 scenes</strong> (and worse than fitted RAW on 2 of 30).</li>
           <li><strong>Siren override misses 50 ms target:</strong> QNX injection runs flagged sirens 0.29–0.51 s after onset (287.9 ms pre-retune, 510.0 ms shipping), failing the 50 ms goal. Held-out M4 detection is 500/500 with 10 false alerts/h (396 unique seconds looped to 3,600 s; T4 CO p99 6.52 s).</li>
           <li><strong>Simulated hearing loss (MSBG):</strong> MSBG clips use pyclarity 0.9.0 (moderate L0004), never scored by HASPI; the default listening pair is level-matched (~−23 LUFS) so the ~20+ dB simulated loudness drop does not hide intelligibility differences.</li>
           <li><strong>Dual-mono speech &amp; supervisor:</strong> Aurchestra targets the mean of both ears (spatial cues stay on the residual and Law 2 override); these older recordings used a <code>waitpid</code> loop. The current build uses <a href="results.html">QPLMS</a>.</li>
@@ -1574,7 +1574,7 @@
           <li><strong>ONNX Runtime</strong> (<code>1.24.4</code> QNX aarch64 / <code>1.32.0</code> host) — MIT Licence.</li>
           <li><strong>LibriSpeech ASR (<code>test-clean</code>)</strong> — Vassil Panayotov et al., CC BY 4.0.</li>
           <li><strong>CIPIC HRTF Database (Rel. 1.1)</strong> — © 2001 The Regents of the University of California (copyright &amp; permission notice retained).</li>
-          <li><strong>FSD50K &amp; Freesound foley</strong> — CC BY 3.0 &amp; CC0 1.0 per source ledgers in <code>models/out/demo/README.md</code> and <code>world/ASSETS.md</code>.</li>
+          <li><strong>FSD50K &amp; Freesound foley</strong> — See the <a href="../CREDITS.md">full source and licence ledger</a>.</li>
         </ul>
       </div>
     </div>
@@ -1652,6 +1652,7 @@
     bufferCache: new Map(), // url -> AudioBuffer
     sceneResidualCache: new Map(), // sceneId -> AudioBuffer
     loadingToken: 0,
+    playbackRequest: 0,
     rafId: null
   };
 
@@ -1860,6 +1861,7 @@
       if (token === state.loadingToken) {
         console.error("[Earshot audio decode error]", err);
         $("decode-status").textContent = "Error";
+        $("play-btn").disabled = false;
       }
       return false;
     }
@@ -1868,11 +1870,14 @@
   async function startPlayback(fromOffset = state.offset) {
     const scene = currentScene();
     if (!scene) return;
+    const request = ++state.playbackRequest;
+    pauseExamples();
     const ctx = ensureAudioGraph();
     if (ctx.state === "suspended") await ctx.resume();
+    if (request !== state.playbackRequest) return;
 
     const ok = await ensureSceneDecoded(scene);
-    if (!ok) return;
+    if (!ok || request !== state.playbackRequest) return;
 
     stopSources();
     const clampedOffset = state.duration > 0 ? clamp(fromOffset, 0, Math.max(0, state.duration - 0.02)) : 0;
@@ -1928,6 +1933,7 @@
   }
 
   function pausePlayback() {
+    ++state.playbackRequest;
     if (!state.isPlaying) return;
     state.offset = getPlaybackOffset();
     stopSources();
@@ -2063,7 +2069,7 @@
 
   async function selectScene(sceneId) {
     const wasPlaying = state.isPlaying;
-    if (state.isPlaying) pausePlayback();
+    pausePlayback();
     state.sceneId = sceneId;
     state.offset = 0;
 
@@ -2128,9 +2134,10 @@
     updateNoticeBanner();
     updateTimeUI(0);
 
-    if (state.ctx) {
+    if (wasPlaying) {
+      await startPlayback(0);
+    } else if (state.ctx) {
       await ensureSceneDecoded(scene);
-      if (wasPlaying) startPlayback(0);
     } else {
       $("decode-status").textContent = "Click ▶ to load";
       $("play-btn").disabled = false;
@@ -2158,6 +2165,21 @@
       }
     }
   }
+
+  function pauseExamples(except) {
+    for (const audio of document.querySelectorAll(".law-audio-el")) {
+      if (audio !== except) audio.pause();
+    }
+  }
+
+  function stopAll() {
+    pausePlayback();
+    pauseExamples();
+  }
+  window.addEventListener("pagehide", stopAll);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAll();
+  });
 
   function renderLaws() {
     const grid = $("laws-grid");
@@ -2217,6 +2239,12 @@
         '<div class="law-metrics">' + metricsHtml + "</div>" +
         clipHtml;
 
+      const audio = card.querySelector("audio");
+      if (audio) audio.addEventListener("play", () => {
+        if (audio.paused) return;
+        pausePlayback();
+        pauseExamples(audio);
+      });
       grid.appendChild(card);
     }
   }

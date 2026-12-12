@@ -16,7 +16,7 @@ sys.path.insert(0,str(ROOT/'bridge'))
 from listening_room import Room
 
 STANDARD=('room','blind','questions','studio','focus','guard','warnings','priority','handoff',
-          'device','front','turn','results','offline','phone')
+          'device','front','turn','results','archive','offline','phone')
 GUEST=('live','experience')
 
 

@@ -1,6 +1,6 @@
-# Earshot Static Site Data Schema (`site/data.json`)
+# Earshot audio archive schema (`site/data.json`)
 
-`site/index.html` renders all scenes, audio tracks, HASPI summary tables, Three Laws cards, QNX charts, and the Numbers table dynamically from `site/data.json` with zero build step.
+The [audio archive](lab.html) reads the 10 earlier scenes, 3 fault demonstrations, source links and original measurements from `site/data.json`. For current experiments open the [results](results.html).
 
 ---
 
@@ -37,7 +37,7 @@ Every scene, track, law clip, and metric carries a `"provenance"` field:
 
 ### 3. `haspiSummary`
 
-Structured summary of HASPI v2 (0–1, CEC2 better-ear convention) scores from `hearing/out/qnx/summary.json` and `hearing/REPORT.md`:
+Structured summary of HASPI v2 (0–1, CEC2 better-ear convention) scores from [the original measurements](../docs/evidence/summary.json) and [hearing report](../hearing/REPORT.md):
 - `explanation`: one-sentence definition of HASPI v2.
 - `evalSet`: 30-scene moderate-profile means, medians, 95% CIs, and paired differences (`earshot - fitted_raw`, `earshot - unaided`, `fitted_raw - unaided`, including `nWorse` and `worseScenes`).
 - `demoSet`: 6-scene 30 s Earshot means, medians, 95% CIs, and BIG share per profile (`mild`, `moderate`, `sloping_hf`).
@@ -58,7 +58,7 @@ Each entry in `scenes` represents one selectable scene in the **Listen** section
 | `metrics` | `object` | Optional metrics (`speechSiSnriDb`, `speechSnriDb`, `haspiProcessed`, `haspiUnprocessed`, `haspiCeiling`, `ladderBigShare`, `profile`, `source`). |
 | `tracks` | `object` | Map of `"original"`, `"earshot"`, `"speech"` (optional), `"empathy"` (optional), `"empathyNatural"` (optional), `"empathyUnaided"` (optional), `"empathyUnaidedNatural"` (optional). |
 
-Each track object inside `tracks` contains `{ "url", "provenance", "label", "source" }` (with `source` recording the repo-relative path and JSON key or table row).
+Each track object inside `tracks` contains `{ "url", "provenance", "label", "source" }` (with `source` recording the source path and optional key in the original working directory. Generated paths under `out` are historical identifiers. Use `url` for the released audio).
 
 ### 5. `laws[]`
 

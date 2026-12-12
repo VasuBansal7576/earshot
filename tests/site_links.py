@@ -1,5 +1,6 @@
 """Check local release links including letter case and static section anchors."""
 
+import json
 import re
 from collections import Counter
 from functools import lru_cache
@@ -32,7 +33,7 @@ class Page(HTMLParser):
                 self.links.append((self.getpos()[0], attrs[key]))
 
 
-def file_path(path, url):
+def file_path(path, url, *, directories=False):
     parsed = urlparse(url)
     if (
         parsed.scheme in SCHEMES
@@ -43,9 +44,9 @@ def file_path(path, url):
     if parsed.scheme or parsed.netloc or parsed.path.startswith("/"):
         raise ValueError("expected a relative URL or HTTPS")
     dest = path if not parsed.path else (path.parent / unquote(parsed.path)).resolve()
-    if dest.is_dir():
+    if dest.is_dir() and not directories:
         dest /= "index.html"
-    if not dest.is_relative_to(ROOT) or not dest.is_file():
+    if not dest.is_relative_to(ROOT) or not (dest.is_file() or directories and dest.is_dir()):
         raise ValueError("file absent from release")
     parent = ROOT
     for part in dest.relative_to(ROOT).parts:
@@ -53,6 +54,83 @@ def file_path(path, url):
             raise ValueError(f"capitalization mismatch at {part}")
         parent /= part
     return dest, unquote(parsed.fragment)
+
+
+def documents():
+    # Restrict traversal to release material. Do not search SDKs, user
+    # recordings, generated environments or other isolated measurements.
+    yield from ROOT.glob("*.md")
+    yield from (ROOT / "docs").rglob("*.md")
+    for folder in (
+        "core",
+        "direction",
+        "infra",
+        "models",
+        "phone",
+        "qnx",
+        "site",
+        "world",
+        "hearing",
+        "web",
+        "qnx/audio",
+        "infra/hvf",
+        "models/qnx_ort",
+    ):
+        yield from (ROOT / folder).glob("*.md")
+
+
+def archive():
+    manifest = json.loads((SITE / "data.json").read_text())
+    if manifest["meta"]["repoBaseUrl"]:
+        raise ValueError("Audio archive must resolve evidence in this release")
+    assert len(manifest["scenes"]) == 10 and len(manifest["laws"]) == 3
+    for scene in manifest["scenes"]:
+        for item in scene["tracks"].values():
+            if item and item.get("url"):
+                yield item["url"]
+    for law in manifest["laws"]:
+        yield law["audioUrl"]
+        yield "../" + law["audioSource"]
+        for row in law["metrics"]:
+            yield "../" + row["source"]
+    for row in manifest["numbers"]:
+        yield "../" + row["source"]
+    for group in ("evalSet", "demoSet"):
+        yield "../" + manifest["haspiSummary"][group]["source"]
+
+
+def check_documents(pages, errors):
+    checked = 0
+    for path in documents():
+        for line, text in enumerate(path.read_text().splitlines(), 1):
+            for url in re.findall(r"\]\(([^) `]+)\)", text):
+                try:
+                    result = file_path(path, url, directories=True)
+                    if not result:
+                        continue
+                    target, anchor = result
+                    if anchor and target in pages and anchor not in pages[target].ids:
+                        raise ValueError("section missing")
+                    checked += 1
+                except ValueError as exc:
+                    errors.append(f"{path.relative_to(ROOT)}:{line} {url[:200]} ({exc})")
+    for url in set(archive()):
+        try:
+            if not file_path(SITE / "lab.html", url):
+                raise ValueError("remote file")
+            checked += 1
+        except ValueError as exc:
+            errors.append(f"site/data.json {url[:200]} ({exc})")
+    features = (ROOT / "docs/FEATURES.md").read_text()
+    got = re.findall(r"^\| ([A-I]\d+) \|", features, re.MULTILINE)
+    wants = [
+        f"{letter}{i + 1}"
+        for letter, n in zip("ABCDEFGHI", [6, 5, 5, 4, 8, 7, 6, 8, 7])
+        for i in range(n)
+    ]
+    if got != wants:
+        errors.append("docs/FEATURES.md missing, duplicated or unordered feature")
+    return checked
 
 
 @lru_cache(None)
@@ -63,7 +141,7 @@ def names(base):
 def check():
     pages = {p: Page(p) for p in (ROOT / "index.html", *sorted(SITE.rglob("*.html")))}
     errors = []
-    checked = 0
+    checked = check_documents(pages, errors)
     for path, page in pages.items():
         for key, count in page.ids.items():
             if count != 1:

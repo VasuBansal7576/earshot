@@ -110,7 +110,13 @@ after at most two retries, as recorded in `bridge/out/haspi/*/*/meta.json`.
 
 ## Optional voice candidate and guided tracks
 
-The 7000 protocol remains available. A separate loopback forward on **7002** accepts the same 784-byte input followed by 96 little-endian float32 mono samples. A request is 1168 bytes. Replies retain the original 784-byte layout. The two sockets share one input stream. Use only one at a time. The host inserts 64 samples of alignment delay for the candidate. The independent detector sees only the original stereo input. QNX accepts the candidate when the main worker is eligible and every supplied sample is finite and within ±1. Late main results fall back to the ordinary smaller speech model or raw input. The host performs separation and matching offline.
+The 7000 protocol remains available. A separate loopback forward on **7002** accepts the same 784-byte input followed by 96 little-endian float32 mono samples. A request is 1168 bytes. Replies retain the original 784-byte layout. The two sockets share one input stream. Use only one at a time. The candidate must include the 64-sample alignment delay. The host adds it for undelayed estimates. The native directional helper already supplies it. The independent detector sees only the original stereo input. QNX accepts the candidate when the main worker is eligible and every supplied sample is finite and within ±1. Late main results fall back to the ordinary smaller speech model or raw input. Who produces the extra channel depends on the mode.
+
+* **Pick a voice** uses the host for offline two-speaker separation and matching.
+* **Face forward** runs the [directional estimator](../direction/PROTOCOL.md) in a separate QNX process. Before playback the host sends two passes over the same finite stereo source. Repeats use the second pass to retain state across the loop boundary. This mode rejects live microphones and duplicated mono.
+* **Follow A** starts a separate QNX helper for a finite clip. The host sends a stereo opening (3–5 seconds) and a second view (1.5–12 seconds). The guest [compares candidates](../direction/TURNS.md) and can decline. A decline never substitutes an identity guess for the missing candidate. This path includes a second pass through the mixer. It cannot track a live conversation.
+
+In each case the host packages any candidate for port 7002. A candidate never writes to the output device or replaces the stereo feed to the detector.
 
 `/dev/earshot/tracks` accepts `on`, `off` or an index and dB value such as `2 4`. Indices follow [the 20-class order](../models/common.py). Index 17 controls speech. The range is −60 to +12, with −60 interpreted as mute. A background change resets the other gains. Recordings are estimates. A neutral channel can have an inactive meter. `/dev/earshot/horn` accepts `on` or `off`. The experimental detector defaults to off.
 
