@@ -1,0 +1,70 @@
+{
+  "high_res_timer": true,
+  "single_packet": true,
+  "normal_leaked_samples": 0,
+  "moderate_leaked_samples": 0,
+  "sloping_leaked_samples": 0,
+  "mild_leaked_samples": 0,
+  "repaired_invalid_blocks": 3,
+  "muted_blocks": 59,
+  "monitor_paused": {
+    "measured_blocks": 64,
+    "missing_decisions": 65,
+    "stereo_max_error": 0.0,
+    "output_sha256": "3d6df5b7462b70b448b2b0b817de8e54bd7dffed50fababbf67998e7681d9941"
+  },
+  "monitor_resumed": true,
+  "faults": [
+    {
+      "action": "hang",
+      "requested_s": 0.1,
+      "blocks": 445,
+      "pid": 761483294,
+      "serial": 1,
+      "after": 761483294,
+      "rc": 0,
+      "silent": 170,
+      "guest_ns": 35094121745083,
+      "resume_ns": 35094222280333,
+      "duration_s": 0.16347616608254611
+    },
+    {
+      "action": "hang",
+      "requested_s": 0.625,
+      "blocks": 445,
+      "pid": 761483294,
+      "serial": 2,
+      "after": 761483294,
+      "rc": 0,
+      "silent": 170,
+      "guest_ns": 35094285150875,
+      "resume_ns": 35094911060208,
+      "duration_s": 0.6996481248643249
+    },
+    {
+      "action": "kill_small",
+      "requested_s": 0,
+      "blocks": 445,
+      "pid": 761483296,
+      "serial": 3,
+      "after": 764395537,
+      "rc": 0,
+      "silent": 170,
+      "guest_ns": 35094986058000,
+      "duration_s": 0.19865087512880564
+    },
+    {
+      "action": "kill",
+      "requested_s": 0,
+      "blocks": 445,
+      "pid": 761483294,
+      "serial": 4,
+      "after": 764424211,
+      "rc": 0,
+      "silent": 170,
+      "guest_ns": 35095185645625,
+      "duration_s": 0.19896891596727073
+    }
+  ],
+  "sessions": 13
+}

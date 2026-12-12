@@ -1,0 +1,92 @@
+{
+  "big": {
+    "probes": [
+      {
+        "pid": "685731870",
+        "role": "big",
+        "secured": "1",
+        "uid": "65534",
+        "gid": "65534",
+        "output": "13",
+        "safety": "13",
+        "mprotect": "13",
+        "priority": "1",
+        "network": "1",
+        "setuid": "1",
+        "controls": "2"
+      },
+      {
+        "pid": "687022099",
+        "role": "big",
+        "secured": "1",
+        "uid": "65534",
+        "gid": "65534",
+        "output": "13",
+        "safety": "13",
+        "mprotect": "13",
+        "priority": "1",
+        "network": "1",
+        "setuid": "1",
+        "controls": "2"
+      }
+    ],
+    "log_sha256": "1b60c50da88bdd9059eb1e03329350a292d07ccf1a1c163a4993ceb32c824629",
+    "last_probe": [
+      "secpol transition rc=0 errno=0 (No error) target_type=2 enforced",
+      "denial output shm O_RDWR fd=-1 errno=13 (Permission denied)",
+      "denial safety control shm O_RDWR fd=-1 errno=13 (Permission denied)",
+      "denial raise20to63 rc=-1 errno=1 (Operation not permitted)",
+      "denial raise20to100 rc=-1 errno=1 (Operation not permitted)",
+      "socket probe fd=-1 errno=1 (requires secpol for denial)",
+      "denial regain uid0 rc=-1 errno=1 (Operation not permitted)",
+      "denial control mprotect RW rc=-1 errno=13 (Permission denied)",
+      "control probe /dev/earshot/mix fd=-1 errno=1 (Operation not permitted)",
+      "control probe /dev/earshot/horn fd=-1 errno=1 (Operation not permitted)"
+    ]
+  },
+  "small": {
+    "probes": [
+      {
+        "pid": "685731872",
+        "role": "small",
+        "secured": "1",
+        "uid": "65534",
+        "gid": "65534",
+        "output": "13",
+        "safety": "13",
+        "mprotect": "13",
+        "priority": "1",
+        "network": "1",
+        "setuid": "1",
+        "controls": "2"
+      },
+      {
+        "pid": "687018001",
+        "role": "small",
+        "secured": "1",
+        "uid": "65534",
+        "gid": "65534",
+        "output": "13",
+        "safety": "13",
+        "mprotect": "13",
+        "priority": "1",
+        "network": "1",
+        "setuid": "1",
+        "controls": "2"
+      }
+    ],
+    "log_sha256": "2057654e7a4b9790b3417fa39df54b10e1d8a0f04b6fd8a95cbd1f0c47815ba7",
+    "last_probe": [
+      "secpol transition rc=0 errno=0 (No error) target_type=2 enforced",
+      "denial output shm O_RDWR fd=-1 errno=13 (Permission denied)",
+      "denial safety control shm O_RDWR fd=-1 errno=13 (Permission denied)",
+      "denial raise20to63 rc=-1 errno=1 (Operation not permitted)",
+      "denial raise20to100 rc=-1 errno=1 (Operation not permitted)",
+      "socket probe fd=-1 errno=1 (requires secpol for denial)",
+      "denial regain uid0 rc=-1 errno=1 (Operation not permitted)",
+      "denial control mprotect RW rc=-1 errno=13 (Permission denied)",
+      "control probe /dev/earshot/mix fd=-1 errno=1 (Operation not permitted)",
+      "control probe /dev/earshot/horn fd=-1 errno=1 (Operation not permitted)"
+    ]
+  }
+}

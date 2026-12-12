@@ -8,6 +8,7 @@ profile="$root/infra/vm/a64-appliance"
 if ps -axo command= | grep '[q]emu-system-aarch64' | grep -Fq "$profile/output/disk-qemu"; then
     echo "Appliance is running" >&2; exit 1
 fi
+rm -f "$profile/.earshot-ready"
 mkdir -p "$profile/local/snippets"
 cp infra/vm/a64/local/options "$profile/local/options"
 cp -R infra/vm/a64/local/misc_files "$profile/local/"
@@ -34,3 +35,4 @@ docker run --rm --platform linux/amd64 -v "$QNX_SDP:/root/qnx800:ro" -v "$QNX_LI
  secpolcompile -o secpol.bin /work/qnx/secure/earshot.policy
  mkqnximage --clean --force --noprompt --arch=aarch64le --type=qemu --part-sizes=full --data-size=512 --ssh-ident=/work/infra/state/ssh/guest.pub --secpol=no --policy=none --slm=no
 '
+shasum -a 256 "$profile/output/ifs.bin" > "$profile/.earshot-ready"

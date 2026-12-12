@@ -2,8 +2,8 @@
 from acceptance import ROOT,SSH,stats
 import json,subprocess
 from pathlib import Path
-D=ROOT/'bridge/out/bench100k'
-E=ROOT/'docs/evidence/full'
+D=ROOT/'bridge/out/bench100k-field'
+E=ROOT/'docs/evidence/field'
 D.mkdir(parents=True,exist_ok=True)
 def remote(cmd,**kw):
     return subprocess.run(SSH+[cmd],check=True,**kw)

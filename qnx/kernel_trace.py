@@ -2,7 +2,7 @@
 import collections, json, re, sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-capture=sys.argv[1] if len(sys.argv)>1 else 'long-timing'
+capture=sys.argv[1] if len(sys.argv)>1 else 'field-timing'
 d=root/'bridge/out'/capture
 source=(d/'scheduler.txt').read_text(errors='replace')
 hz=int(re.search(r'TRACE_CYCLES_PER_SEC:: (\d+)',source)[1])
@@ -27,8 +27,8 @@ for cpu in range(4):
 for start,end,cpu,name,thread in sorted(records):
     events.append(dict(name=name,cat='QNX scheduler',ph='X',ts=round((start-origin)*1e6/hz,3),
         dur=round((end-start)*1e6/hz,3),pid=1,tid=cpu,args={'thread':thread}))
-dest=root/'docs/evidence/full/kernel.json'
-if capture=='kill-trace':
+dest=root/'docs/evidence/field/kernel.json'
+if capture=='field-kill':
     sync=json.loads((d/'sync.json').read_text())
     old=sync['action']['pid']
     newer=sync['new_pid']
@@ -37,7 +37,7 @@ if capture=='kill-trace':
         return clock['ns']-(clock['lo']+clock['hi'])*5e8/hz
     drift=offset(sync['after'])-offset(sync['before'])
     base_ns=origin*1e9/hz+offset(sync['before'])
-    marker=sync['action']['at_ns']
+    marker=sync['action'].get('requested_ns',sync['action']['at_ns'])
     stop_us=(marker-base_ns)/1000
     assert abs(drift)<50000 and 0<stop_us<max(e.get('ts',0) for e in events), (drift,stop_us)
     dead=re.search(r'^t:0x([a-fA-F0-9]+) CPU:\d+ THREAD +:THDEAD +pid:'+str(old)+r' tid:1 ',source,re.M)
@@ -64,7 +64,7 @@ if capture=='kill-trace':
         received=summary['received'],silent_blocks=summary['silent_blocks'],blocks=data,
         spans=[[round(e['ts']-1e6,2),e['dur'],e['tid'],e['name'].removeprefix('earshot-')]
             for e in events if e['ph']=='X' and -300000<=e['ts']-1e6<=900000])
-    (root/'site/listen/dispatch.json').write_text(json.dumps(timeline,separators=(',',':'))+'\n')
+    (root/'site/listen/field-dispatch.json').write_text(json.dumps(timeline,separators=(',',':'))+'\n')
     print('kill timeline',len(data),len(timeline['spans']),timeline['drift_ns'],timeline['death_us'])
     dest=dest.with_name('crash_kernel.json')
 dest.write_text(json.dumps({'traceEvents':events},separators=(',',':'))+'\n')

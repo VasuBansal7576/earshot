@@ -6,7 +6,7 @@ from acceptance import ROOT,SSH,stats
 import soundfile as sf
 import numpy as np
 import time
-D=ROOT/'bridge/out/mixer-v4';E=ROOT/'docs/evidence/full'
+D=ROOT/'bridge/out/mixer-field';E=ROOT/'docs/evidence/field'
 def remote(cmd):
     return subprocess.check_output(SSH+[cmd],text=True,timeout=12)
 def run():
@@ -22,6 +22,16 @@ def run():
         hit=re.search(item+r' fd=-1 errno=(\d+)',log)
         if not hit:raise RuntimeError(item+' was not denied')
         denials[item]=int(hit[1])
+    roles={}
+    for role,file in [('big','earshot-supervisor'),('small','earshot-supervisor-small')]:
+        text=remote('cat /data/earshot/logs/'+file+'.log')
+        probes=[dict(pair.split('=',1) for pair in line.split()[1:]) for line in text.splitlines() if line.startswith('probe_summary ')]
+        assert probes and all(p['role']==role and p['secured']=='1' and p['uid']==p['gid']=='65534' and
+            p['network']==p['priority']==p['setuid']=='1' and p['controls']=='2' and
+            all(p[k] in ('1','13') for k in ('mprotect','safety','output')) for p in probes)
+        roles[role]=dict(probes=probes,log_sha256=hashlib.sha256(text.encode()).hexdigest(),
+                         last_probe=[line for line in text.splitlines() if line.startswith(('denial ','secpol transition','socket probe','control probe '))][-10:])
+    (E/'worker_checks.json').write_text(json.dumps(roles,indent=2)+'\n')
     (E/'denials.json').write_text(json.dumps(denials,indent=2)+'\n')
     rows=[];safety=[]
     remote('echo normal >/dev/earshot/fit; echo on >/dev/earshot/tracks')
@@ -49,6 +59,8 @@ def run():
             r=dict(mode=name,returned=sm['received'],zero=sm['silent_blocks'],sequence_errors=sm['seq_errors'],
                    big=sum(t['ai_candidate']==2 for t in tr),small=sum(t['ai_candidate']==1 for t in tr),
                    raw=sum(t['ai_candidate']==0 for t in tr),safety_stamped=sum(bool(t['safety_ready_ns']) for t in tr),
+                   measured_channels=sum(float(v)>-120 for v in peak_meters),
+                   complete_meter_polls=sum(r['meter_mask']==(1<<20)-1 for r in data),
                    active_polls=len(active),polls=len(data),peak=float(abs(y).max()),rms=float(np.std(y)),
                    meters_dbfs=peak_meters.tolist(),sha256=hashlib.sha256(y.astype('<f4').tobytes()).hexdigest())
             print(name,r['big'],r['small'],r['raw'],r['active_polls'],r['rms'],flush=True)

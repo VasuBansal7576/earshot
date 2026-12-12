@@ -1,0 +1,142 @@
+[
+  {
+    "name": "quiet",
+    "priority": 62,
+    "hog_priority": 0,
+    "received": 1400,
+    "all_zero": 0,
+    "blocked_ticks": 0,
+    "max_finish_interval_ms": 11.994209,
+    "sequence_errors": 0,
+    "host_repeat": 2,
+    "drops": 0,
+    "trace_records": 1400,
+    "ladder": {
+      "RAW": 4,
+      "BIG": 1396
+    },
+    "max_rtt_ms": 39.470625,
+    "peak": 0.5011872053146362,
+    "elapsed_over_12ms": 0,
+    "output_hash": "f6ddb85e6478e6ccca2a89fd11e0ba665c70d368516a6542a29c415c812bd1af",
+    "target_si_snr_db": 7.8726405509111785,
+    "guest_network_priority": 24
+  },
+  {
+    "name": "replay",
+    "priority": 62,
+    "hog_priority": 0,
+    "received": 1400,
+    "all_zero": 0,
+    "blocked_ticks": 0,
+    "max_finish_interval_ms": 11.88175,
+    "sequence_errors": 0,
+    "host_repeat": 2,
+    "drops": 0,
+    "trace_records": 1400,
+    "ladder": {
+      "RAW": 4,
+      "BIG": 1396
+    },
+    "max_rtt_ms": 40.789291,
+    "peak": 0.5011872053146362,
+    "elapsed_over_12ms": 0,
+    "output_hash": "f6ddb85e6478e6ccca2a89fd11e0ba665c70d368516a6542a29c415c812bd1af",
+    "target_si_snr_db": 7.8726405509111785,
+    "guest_network_priority": 24
+  },
+  {
+    "name": "low",
+    "priority": 62,
+    "hog_priority": 12,
+    "received": 1400,
+    "all_zero": 0,
+    "blocked_ticks": 0,
+    "max_finish_interval_ms": 11.971417,
+    "sequence_errors": 0,
+    "host_repeat": 2,
+    "drops": 0,
+    "trace_records": 1400,
+    "ladder": {
+      "RAW": 4,
+      "BIG": 1396
+    },
+    "max_rtt_ms": 44.540792,
+    "peak": 0.5011872053146362,
+    "elapsed_over_12ms": 0,
+    "output_hash": "f6ddb85e6478e6ccca2a89fd11e0ba665c70d368516a6542a29c415c812bd1af",
+    "target_si_snr_db": 7.8726405509111785,
+    "guest_network_priority": 24
+  },
+  {
+    "name": "contended",
+    "priority": 62,
+    "hog_priority": 20,
+    "received": 1400,
+    "all_zero": 0,
+    "blocked_ticks": 0,
+    "max_finish_interval_ms": 30.0035,
+    "sequence_errors": 0,
+    "host_repeat": 10,
+    "drops": 0,
+    "trace_records": 1400,
+    "ladder": {
+      "RAW": 4,
+      "BIG": 558,
+      "SMALL": 838
+    },
+    "max_rtt_ms": 54.277,
+    "peak": 0.5011872053146362,
+    "elapsed_over_12ms": 0,
+    "output_hash": "bbbbdec48230a61263900ed6c45ffdafc58611eedbab906203783f45928e15af",
+    "target_si_snr_db": 5.547984083164313,
+    "guest_network_priority": 24
+  },
+  {
+    "name": "high",
+    "priority": 62,
+    "hog_priority": 22,
+    "received": 1400,
+    "all_zero": 0,
+    "blocked_ticks": 0,
+    "max_finish_interval_ms": 11.991,
+    "sequence_errors": 0,
+    "host_repeat": 2,
+    "drops": 0,
+    "trace_records": 1400,
+    "ladder": {
+      "RAW": 840,
+      "BIG": 560
+    },
+    "max_rtt_ms": 42.228958,
+    "peak": 0.5011872053146362,
+    "elapsed_over_12ms": 0,
+    "output_hash": "17d2ba151b00b77bf2bcdcb1309afc9b953f65e256fbbff63179ce66536db84e",
+    "target_si_snr_db": 1.6706126884075045,
+    "guest_network_priority": 24
+  },
+  {
+    "name": "inverted",
+    "priority": 10,
+    "hog_priority": 22,
+    "received": 1400,
+    "all_zero": 0,
+    "blocked_ticks": 834,
+    "max_finish_interval_ms": 5007.078333,
+    "sequence_errors": 0,
+    "host_repeat": 3,
+    "drops": 0,
+    "trace_records": 1400,
+    "ladder": {
+      "RAW": 6,
+      "BIG": 1393,
+      "SMALL": 1
+    },
+    "max_rtt_ms": 5021.78625,
+    "peak": 0.5011872053146362,
+    "elapsed_over_12ms": 3,
+    "output_hash": "ccde92dc3c0b8c21842e935ebd1cfb34b9c1e8044702a530fb3c8025933ef0da",
+    "target_si_snr_db": 7.34686903050341,
+    "guest_network_priority": 24
+  }
+]

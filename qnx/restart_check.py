@@ -5,8 +5,8 @@ import numpy as np
 import soundfile as sf
 from acceptance import ROOT,SSH,stats
 from source_trace import source_rows
-D=ROOT/'bridge/out/plms-restarts'
-E=ROOT/'docs/evidence/revision'
+D=ROOT/'bridge/out/plms-field'
+E=ROOT/'docs/evidence/field'
 def guest(cmd):
     return subprocess.check_output(SSH+['cd /data/earshot && '+cmd],text=True,timeout=12)
 def worker():

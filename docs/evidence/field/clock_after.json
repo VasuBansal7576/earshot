@@ -1,0 +1,37 @@
+{
+  "blocks": 10000,
+  "held": 1,
+  "sequence_errors": 0,
+  "zero_blocks": 0,
+  "ladder": {
+    "RAW": 7,
+    "SMALL": 444,
+    "BIG": 9549
+  },
+  "request_to_ready_ms": {
+    "median": 156.0715415,
+    "min": 146.065542,
+    "max": 172.852708,
+    "definition": "host SSH kill request start to HTTP observation of replacement AI initialized"
+  },
+  "kills": 20,
+  "pcm_sha256": "ff880d7e8d3e55b592760bf4213f05c0fa64b392f3b0e2639ce1e7ef2f4adb41",
+  "output_work_us": {
+    "median": 8.417,
+    "p99": 34.917,
+    "maximum": 93.583
+  },
+  "finish_interval_ms": {
+    "median": 5.999917,
+    "p99": 6.091125,
+    "maximum": 14.408
+  },
+  "over_12ms": 1,
+  "round_trip_ms": {
+    "median": 23.9662705,
+    "p99": 24.140500409999998,
+    "max": 42.167458,
+    "min": 13.853042
+  },
+  "trace_sha256": "73a73385617e294a2ccbc39f2a9232f6bb9f3a8a5fe1fe74574e576d23443d13"
+}

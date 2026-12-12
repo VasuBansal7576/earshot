@@ -1,7 +1,7 @@
 """Record a real process death in a QNX scheduler trace and synchronous output log."""
 from acceptance import SSH, ROOT, stats
 import json,subprocess,time,sys
-D=ROOT/'bridge/out/kill-trace'
+D=ROOT/'bridge/out/field-kill'
 def guest(script):
     return subprocess.check_output(SSH+['cd /data/earshot && { '+script+'; }'],timeout=30)
 def run():
@@ -29,5 +29,5 @@ def run():
     assert after['ai_ready_pid']==after['ai_pid']>1
     (D/'output.jsonl').write_bytes(guest('tail -n 1500 trace.jsonl'))
     (D/'sync.json').write_text(json.dumps(dict(before=start,after=end,action=action,new_pid=after['ai_pid'])))
-    subprocess.run(['bash','qnx/kernel_trace.sh','kill-trace'],cwd=ROOT,check=True)
+    subprocess.run(['bash','qnx/kernel_trace.sh','field-kill'],cwd=ROOT,check=True)
 if __name__=='__main__':run()

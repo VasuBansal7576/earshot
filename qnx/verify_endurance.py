@@ -1,10 +1,40 @@
 """Join every archived trace segment, delivered PCM and guest signal log by clock/sequence."""
 from transitions import metrics
+from complete_trials import confirmed as acknowledged
+from fault_session import ACTIONS
 from timeline import publish
 from endurance import D,E,SSH,ROOT,summarize
 import collections,csv,hashlib,json,subprocess
 import numpy as np
 import soundfile as sf
+
+def verified_trials(attempts,signals):
+    """Only count exact guest records, with both stop and resume where applicable."""
+    actions={}
+    resumes={}
+    for row in signals:
+        index=resumes if row["action"]=="resume_ai" else actions
+        if row["serial"] in index:
+            raise ValueError("Duplicate guest event")
+        index[row["serial"]]=row
+    used=set()
+    for event in attempts:
+        if not acknowledged(event):continue
+        key=event['serial']
+        signal=actions.get(key)
+        if (not signal or signal['rc'] or signal['pid']!=event['pid'] or
+            signal['action']!=ACTIONS[event['action']] or signal['at_ns']!=event['guest_ns']):
+            continue
+        if event['action']=='hang':
+            finish=resumes.get(key)
+            if (not finish or finish['rc'] or finish['pid']!=signal['pid'] or
+                finish['at_ns']!=event['resume_ns'] or
+                signal['hold_us']!=round(event['requested_s']*1_000_000) or
+                finish['at_ns']-signal['at_ns']<signal['hold_us']*1000):continue
+        if key in used:raise ValueError("Duplicate confirmed trial")
+        used.add(key)
+        yield event
+
 
 def verify():
     if not (D/'chaos.jsonl').is_file():
@@ -88,13 +118,18 @@ def verify():
     result.update(original_kills=result['kills'],original_hangs=result['hangs'],retries=len(retries))
     rows=[]
     locations=[]
-    clean=lambda r:r.get('rc')==0 and 'pid' in r and r['after']>1
+    verified=list(verified_trials(requests,signals))
+    valid={r["i"] for r in verified}
+    clean=lambda r:r.get("i") in valid
+    durations=[(x['resume_ns']-x['guest_ns'])/1e9 for x in verified if x['action']=='hang']
+    result.update(verified_pauses=len(durations),pause_seconds_p50_p99_max=measures(durations),
+                  guest_action_count=len(signals),verified_actions=len(verified))
     times=[r['duration_s'] for r in requests if clean(r) and r['action']=='kill' and r['pid']!=r['after'] and r['pid'] in killed]
     confirmed={r['pid'] for r in requests if clean(r) and r['action']=='kill' and r['pid']!=r['after'] and r['pid'] in killed}
     assert len(confirmed)==len(times), 'duplicate confirmed PIDs'
     pauses=[r['requested_s'] for r in requests if clean(r) and r['action']=='hang' and r['pid']==r['after']]
     result.update(kills=len(times),hangs=len(pauses),guest_kills_confirmed=len(killed),
-        request_to_new_ready_seconds=measures(times),hold_requested_range=[min(pauses),max(pauses)],
+        request_to_new_ready_seconds=measures(times),hold_requested_range=[min(pauses),max(pauses)] if pauses else [],
         interrupted_pauses=sum(r.get('action')=='hang' and (not clean(r) or r['pid']!=r['after']) for r in requests),
         unconfirmed_restart_polls=sum(r.get('action')=='kill' and (not clean(r) or r['pid']==r['after']) for r in requests))
     with (E/'attempts.jsonl').open('w') as fp:
@@ -103,25 +138,26 @@ def verify():
             if 'archive_error' in event:public['archive_error']=True
             fp.write(json.dumps(public,separators=(',',':'))+'\n')
     for event in requests:
-        if event.get('rc')!=0 or (event['action']=='hang' and event['pid']!=event['after']):continue
-        i=max(0,event['blocks']-start-1)
-        if event['action']=='kill':
-            if not clean(event) or event['pid']==event['after'] or event['pid'] not in killed:continue
-            i=max(0,int(time.searchsorted(killed[event['pid']]))-1)
-        # A fixed half second from kill. Pauses include their requested hold and 250 ms of recovery.
-        j=int(time.searchsorted(time[i]+max(.5,event['requested_s']+.25)*1e9))
+        if not clean(event):continue
+        stamp=event['guest_ns']
+        if not time[0]<=stamp<time[-1]:continue
+        i=max(0,int(time.searchsorted(stamp))-1)
+        # Include both intervals straddling the observation window, so a
+        # scheduling pause spanning its far edge cannot disappear.
+        end=event['resume_ns']+250000000 if event['action']=='hang' else stamp+500000000
+        j=min(n,int(time.searchsorted(end))+1)
         if j<=i+1:continue
         counts=ladder(step[i:j])
         locations.append([event['i'],event['action'],i,j,int(event['requested_s']*1000+.5)])
         rows.append(dict(index=event['i'],action=event['action'],seq=int(seq[i]),duration_s=event['duration_s'],
-            requested_s=event['requested_s'],**counts,alert_blocks=int(np.count_nonzero(alert[i:j])),
+            requested_s=event['requested_s'],**counts,alert_blocks=int(np.count_nonzero((alert[i:j]>0)&(alert[i:j]<6))),
             max_finish_interval_ms=float(np.max(delta[i:j-1]))))
     rows.sort(key=lambda x:x['index'])
     locations.sort(key=lambda x:x[0])
     assert rows
-    target=ROOT/'site/listen/qplms'
+    target=ROOT/'site/listen/field'
     target.mkdir(parents=True,exist_ok=True)
-    publish(target,time,step,alert,repeated,locations)
+    publish(target,time,step,np.where(alert==6,0,alert),repeated,locations)
     with (E/'faults.csv').open('w') as f:
         writer=csv.DictWriter(f,lineterminator="\n",fieldnames=rows[0].keys())
         writer.writeheader();writer.writerows(rows)
@@ -135,7 +171,10 @@ def verify():
         max_any_gap_blocks=max(0,int(max(delta)//6)-1),
         kill_pid_matches=len(window),actions=dict(collections.Counter(x['action'] for x in rows)),
         guest_action_failures=sum(x.get('rc',0)!=0 for x in signals),
-        alarm_active_blocks=int(np.count_nonzero(alert)),segments=dict(sorted(checksums.items())))
+        alarm_active_blocks=int(np.count_nonzero((alert>0)&(alert<6))),monitor_unavailable_blocks=int((alert==6).sum()),
+        source_intervals_over_12ms=int((np.diff(arrival[~repeated])>12_000_000).sum()),
+        intervals_over_12ms_after_late_tick=int(((delta>12)&(np.diff(arrival)>12_000_000)).sum()),
+        segments=dict(sorted(checksums.items())))
     with (D/'out.wav').open('rb') as f:
         digest=hashlib.sha256()
         while block:=f.read(2**20):digest.update(block)

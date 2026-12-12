@@ -5,8 +5,8 @@ from collections import defaultdict
 import numpy as np
 from acceptance import SSH,ROOT,stats
 
-D=ROOT/'bridge/out/long-timing'
-E=ROOT/'docs/evidence/full'
+D=ROOT/'bridge/out/field-timing'
+E=ROOT/'docs/evidence/field'
 def remote(cmd):
     return subprocess.check_output(SSH+[cmd],timeout=45)
 def timing(x):
@@ -53,7 +53,7 @@ def analyze(start):
     (E/'timing.json').write_text(json.dumps(report,indent=2)+'\n')
     print(report)
 def run():
-    if D.exists():D.rename(D.with_name('long-timing-'+str(time.time_ns())))
+    if D.exists():D.rename(D.with_name('field-timing-'+str(time.time_ns())))
     D.mkdir(parents=True,exist_ok=False)
     remote('echo off >/dev/earshot/tracks; echo cafe >/dev/earshot/preset; echo normal >/dev/earshot/fit')
     start=stats()['blocks']

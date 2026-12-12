@@ -1,0 +1,28 @@
+{
+  "small": {
+    "model": "small",
+    "runtime": "1.24.4",
+    "threads": 1,
+    "blocks": 100000,
+    "p50_ms": 0.904542,
+    "p99_ms": 1.274833,
+    "max_ms": 5.308917,
+    "mean_ms": 0.927087971,
+    "over_3ms": 44,
+    "over_6ms": 0,
+    "scheduling": "on -C 3 -p 21f"
+  },
+  "big": {
+    "model": "big",
+    "runtime": "1.24.4",
+    "threads": 2,
+    "blocks": 100000,
+    "p50_ms": 1.937625,
+    "p99_ms": 2.657792,
+    "max_ms": 11.31175,
+    "mean_ms": 2.00291587,
+    "over_3ms": 638,
+    "over_6ms": 60,
+    "scheduling": "on -R 6 -p 20f"
+  }
+}

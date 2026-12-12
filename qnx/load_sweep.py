@@ -5,8 +5,8 @@ from acceptance import SSH, ROOT, stats
 import collections,hashlib,json,subprocess,sys,time
 import numpy as np
 import soundfile as sf
-D=ROOT/'bridge/out/load-sweep'
-DEST=ROOT/'docs/evidence/full'
+D=ROOT/'bridge/out/load-field'
+DEST=ROOT/'docs/evidence/field'
 def guest(cmd,timeout=18):
     return subprocess.check_output(SSH+[cmd],timeout=timeout,text=True)
 def priority(value):
@@ -39,6 +39,9 @@ def trial(label,load,prio=62):
     truth=ref[:len(y)]
     project=truth*((y@truth)/(truth@truth))
     result=dict(name=label,priority=prio,hog_priority=load,received=summary['received'],all_zero=summary['silent_blocks'],
+        blocked_ticks=after['blocked_ticks']-before['blocked_ticks'],
+        max_finish_interval_ms=float(max(np.diff([r['finish_ns'] for r in tr]))/1e6),
+        sequence_errors=summary['seq_errors'],
         host_repeat=after['miss_host']-before['miss_host'],drops=after['tx_drops']-before['tx_drops'],trace_records=len(tr),
         ladder=dict(collections.Counter(['RAW','SMALL','BIG'][r['ladder']] for r in tr)),
         max_rtt_ms=summary['host_round_trip_ms']['max'],peak=float(abs(out).max()),

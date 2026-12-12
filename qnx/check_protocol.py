@@ -14,5 +14,9 @@ for cmd,key,value in tests:
     print('ACK',json.dumps(cmd),key,m[key])
 ws.ws_send_text(s,json.dumps({'t':'set','g_voice_db':100}));ws.wait_for(s,lambda m:m.get('t')=='event' and 'Rejected' in m.get('msg',''));print('Invalid gain100 rejected')
 ws.ws_send_text(s,json.dumps({'t':'chaos','action':'shell_injection'}));ws.wait_for(s,lambda m:m.get('t')=='event' and 'Rejected' in m.get('msg',''));print('Unknown chaos action rejected')
-frames=[ws.ws_recv_json(s) for _ in range(5)];assert any(m.get('t')=='stats' and len(m['slack_ms'])==20 for m in frames);print('Live stats contain last20 real slack samples');s.close()
+frames=[ws.ws_recv_json(s) for _ in range(5)]
+samples=[m for m in frames if m.get('t')=='stats']
+assert samples and any(len(m['slack_ms'])==min(20,m['blocks']) for m in samples)
+print('Verified actual slack history, up to 20 completed blocks')
+s.close()
 print('PASS real HTTP/WebSocket controls (empathy is stored state, no MSBG audio path claimed)')

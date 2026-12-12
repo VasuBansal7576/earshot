@@ -1,0 +1,13 @@
+{
+  "sent": 173,
+  "received": 169,
+  "error": "RuntimeError('nonconsecutive returned seq=172, expected=169')",
+  "seq_errors": 1,
+  "elapsed_s": 6.040362041909248,
+  "playback_enabled": false,
+  "priority": 10,
+  "hog_priority": 22,
+  "hog_seconds": 5,
+  "guest_worst_interval_ms": 5002.235042,
+  "source_sha256": "18b0149eda99666e79ffca196dbc953e0af76cade7900abfed492defbe6df8b4"
+}

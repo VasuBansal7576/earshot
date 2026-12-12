@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 PY := world/.venv/bin/python
 CONFIG := PIPELINE=real SAFETY=real AI=ort
-.PHONY: setup build deploy demo phone compare test gate timing endurance load classes voices
+.PHONY: setup build deploy demo phone compare test gate timing endurance load classes voices guest-test
 setup:
 	bash qnx/prepare.sh
 	@$(MAKE) build
@@ -21,6 +21,8 @@ compare:
 	$(PY) bridge/comparison.py
 test:
 	mkdir -p core/out
+	clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined tests/controller_policy.c -o core/out/controller-policy
+	core/out/controller-policy
 	$(PY) tests/audio_contract.py
 	clang -std=c11 -O3 -Wall -Wextra tests/warning_path.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/warnings
 	core/out/warnings > docs/evidence/field/warnings.log
@@ -34,13 +36,18 @@ test:
 	hearing/.venv/bin/python hearing/verify_reference.py
 gate: test
 	@status=0; $(PY) tests/gate.py || status=$$?; $(PY) tests/publish_metrics.py || exit 1; exit $$status
+guest-test:
+	$(PY) qnx/guest_contract.py
+	$(PY) qnx/check_protocol.py
+	hearing/.venv/bin/python tests/remote.py
 timing:
 	$(PY) qnx/timing_run.py
 	qnx/kernel_trace.sh
 endurance:
-	@test ! -e bridge/out/endurance-v2 || { echo 'Archive the existing bridge/out/endurance-v2 directory first.'; exit 1; }
+	@test ! -e bridge/out/endurance-field || { echo 'Archive the existing bridge/out/endurance-field directory first.'; exit 1; }
 	bash qnx/secure/appliance.sh
 	$(PY) qnx/cold_boot.py
+	$(PY) qnx/build_record.py --record
 	$(PY) qnx/endurance.py
 	$(PY) qnx/verify_endurance.py
 load:

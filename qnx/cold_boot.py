@@ -20,7 +20,9 @@ def stats():
             time.sleep(.04)
 def boot(vm,tag,net):
     disk=vm/'disk-qemu'
-    assert disk.is_file()
+    if not disk.is_file():raise SystemExit('Missing image disk')
+    if hashlib.sha256((vm/'ifs.bin').read_bytes()).hexdigest()!=(vm.parent/'.earshot-ready').read_text().split()[0]:
+        raise SystemExit('Boot image differs from build manifest')
     if any(str(disk) in line and 'qemu-system-aarch64' in line for line in subprocess.check_output(['ps','-axo','command='],text=True).splitlines()):
         raise SystemExit('Guest already running')
     (INFRA/'logs').mkdir(exist_ok=True)
@@ -42,7 +44,7 @@ def development():
     if not any(image in line and 'qemu-system-aarch64' in line for line in subprocess.check_output(['ps','-axo','command='],text=True).splitlines()):
         for port in [2222,*range(7000,7011)]:
             with socket.socket() as s:s.bind(('127.0.0.1',port))
-        os.environ.update(QEMU_HVF_LATENCY_QOS='1',QEMU_HVF_WFI_SPIN_US='200')
+        os.environ.update(QEMU_HVF_LATENCY_QOS='1',QEMU_HVF_VCPU_QOS='1',QEMU_HVF_WFI_SPIN_US='250')
         net='user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22'+''.join(f',hostfwd=tcp:127.0.0.1:{p}-:{p}' for p in range(7000,7011))
         boot(vm,'development',net)
     from acceptance import SSH as dev_ssh
@@ -56,23 +58,25 @@ def development():
     raise SystemExit('SSH unavailable. Check the verified host key in BUILD.md.')
 
 def run():
+    for port in (2233,7100,7101):
+        with socket.socket() as s:s.bind(('127.0.0.1',port))
     net='user,id=net0,hostfwd=tcp:127.0.0.1:2233-:22,hostfwd=tcp:127.0.0.1:7100-:7000,hostfwd=tcp:127.0.0.1:7101-:7001'
     x,sr=sf.read(ROOT/'site/listen/kitchen.wav',dtype='float32')
     assert sr==16000 and x.shape[1]==2
-    dest=ROOT/'docs/evidence/revision/soak'
+    dest=ROOT/'docs/evidence/field/soak'
     dest.mkdir(parents=True,exist_ok=True)
-    os.environ.update(QEMU_HVF_LATENCY_QOS='1',QEMU_HVF_WFI_SPIN_US='200')
+    os.environ.update(QEMU_HVF_LATENCY_QOS='1',QEMU_HVF_VCPU_QOS='1',QEMU_HVF_WFI_SPIN_US='250')
     start,child=boot(VM,'appliance',net)
     while time.monotonic()-start<100:
         if child.poll() is not None:raise RuntimeError('QEMU stopped')
         try:
             info=stats()
-            if not info['ai_ready_pid'] or not info['small_ready_pid']:time.sleep(.03);continue
+            if not info['ai_ready_pid'] or not info['small_ready_pid'] or not info['high_res_timer']:time.sleep(.03);continue
             with socket.create_connection(('127.0.0.1',7100),timeout=1) as sock:
                 for i in range(4):
                     sock.sendall(struct.pack('<QQ',i,time.monotonic_ns())+x[96*i:96*i+96].tobytes())
                 data=sock.makefile('rb').read(784)
-                if len(data)!=784 or not any(data[16:]):continue
+                if len(data)!=784 or struct.unpack_from('<Q',data)[0]!=0 or not any(data[16:]):continue
                 result={'cold_boot_to_first_nonzero_s':time.monotonic()-start,'engine':info['engine'],'ifs_sha256':hashlib.sha256((VM/'ifs.bin').read_bytes()).hexdigest(),'physical_playback':False}
                 print(result,flush=True)
                 (dest/'boot.json').write_text(json.dumps(result,indent=2)+'\n')
