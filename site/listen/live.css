@@ -144,3 +144,5 @@ dd{margin:0;color:var(--blue);font-size:15px}
 .fader input::-moz-range-track,.track input::-moz-range-track{height:6px;border-radius:4px;background:linear-gradient(to right,var(--blue) var(--fill,0%),#d4d9d3 var(--fill,0%))}
 .fader input::-moz-range-thumb,.track input::-moz-range-thumb{border-radius:50%;height:16px;width:16px;border:2px solid var(--paper);background:var(--blue);box-shadow:0 0 0 1px var(--blue)}
 @media(hover:none){.primary:hover,.localbtn:hover{transform:none}}
+.steady{display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:10px;font-size:14px;color:var(--muted)}
+.steady input{accent-color:var(--blue);width:17px;height:17px;margin:0}

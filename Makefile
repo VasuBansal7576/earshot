@@ -33,6 +33,7 @@ test:
 	$(PY) tests/source_trace.py
 	$(PY) tests/endurance_controls.py
 	$(PY) tests/live_room.py
+	node tests/playout.cjs > core/out/playout.json
 	$(PY) bridge/loop_delay.py --self-test
 	hearing/.venv/bin/python hearing/verify_reference.py
 gate: test

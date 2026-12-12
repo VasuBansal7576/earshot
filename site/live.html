@@ -95,6 +95,7 @@
             <input type="range" id="volume" min="0" max="70" value="22" aria-label="Listening volume">
             <output id="volume-label" for="volume">22%</output>
           </div>
+          <label class="steady"><input type="checkbox" id="adaptive" checked> Smooth clock drift during playback</label>
           <div class="receipt" id="receipt" hidden>
             <div class="toprow"><strong id="receipt-title">Last phrase</strong><button id="forget">Erase</button></div>
             <div class="duet-row"><button id="listen-in">Room</button><button id="listen-out" aria-pressed="true">Earshot</button></div>
@@ -153,12 +154,14 @@
         <dl>
           <div><dt>Blocks received</dt><dd id="count">0</dd></div>
           <div><dt>Guest round trip</dt><dd id="rtt">—</dd></div>
+          <div><dt>Browser queue</dt><dd id="queue">—</dd></div>
+          <div><dt>Time waiting on audio</dt><dd id="pause-ms">—</dd></div>
           <div><dt>Playback underruns</dt><dd id="shorts">0</dd></div>
           <div><dt>Output gaps over 12 ms</dt><dd id="gaps">—</dd></div>
           <div><dt>Worker restarts</dt><dd id="restarts">—</dd></div>
           <div><dt>Peak after limiting</dt><dd id="peak">—</dd></div>
         </dl>
-        <p class="note">Current session only. The round trip excludes the browser’s playback buffer, your sound device and Bluetooth. A digital level cannot predict earphone loudness.</p>
+        <p class="note">Current session only. The guest round trip excludes this browser, the sound device and Bluetooth. The browser queue starts at 30 ms. With smoothing, playback speed adjusts by up to 0.25% and the target can reach 60 ms after a stall. WAVs keep the original samples. A digital level cannot predict earphone loudness.</p>
         <a href="faults.html">Explore a million-block test ↗</a>
       </div>
     </section>

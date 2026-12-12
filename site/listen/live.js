@@ -13,7 +13,10 @@
   const db = n => n <= -60 ? 'Muted' : (n > 0 ? '+' : '') + n + ' dB';
   const formatLevel = n => n > 0 ? (20*Math.log10(n)).toFixed(1) + ' dBFS' : '—';
   const sim = source => !['recording', 'microphone'].includes(source);
-  const clock = sec => String(Math.floor(sec/60)).padStart(2,'0') + ':' + (sec%60).toFixed(1).padStart(4,'0');
+  const clock = sec => {
+    const tenths = Math.round(sec*10);
+    return String(Math.floor(tenths/600)).padStart(2,'0') + ':' + (tenths%600/10).toFixed(1).padStart(4,'0');
+  };
   let control, reconnect, last, session, trial, pageActive = true;
   let muted = false, replayURLs = [], savedURLs = [], savedSamples = [], replayChoice = 1;
   const rows = [];
@@ -68,7 +71,7 @@
     const ready = !!last && !!last.ai_ready_pid && !!last.small_ready_pid;
     $('start').disabled = !session && (!ready || !!last?.streaming || mic && !$('headphones').checked || file && !$('file').files.length);
     $('source').disabled = !!session;
-    for (const key of ['file','headphones','remember']) $(key).disabled = !!session;
+    for (const key of ['file','headphones','remember','adaptive']) $(key).disabled = !!session;
     $('start').classList.toggle('running', !!session);
     set('start-label', session ? (session.count ? 'Stop' : 'Cancel') : mic ? 'Start microphone' : 'Start listening');
     $('trials').disabled = !session?.count || !sim(session.source) || !!trial || !ready;
@@ -233,6 +236,8 @@
       set('count', number(s.count));
       set('clock',clock(s.count*frames/rate));
       set('rtt',s.delay.toFixed(1)+' ms');
+      set('queue',s.queued===undefined?'—':(s.queued/32).toFixed(1)+' ms');
+      set('pause-ms',s.gap===undefined?'—':(s.gap/16).toFixed(1)+' ms');
       set('peak',formatLevel(s.peak));
       set('shorts', number(s.under) + (s.over ? ' · ' + s.over + ' overruns' : ''));
       for (let i = 0; i < 2; i++) {
@@ -254,12 +259,13 @@
     const output = new Float32Array(buffer, 8+samples*4, samples);
     s.delay = new DataView(buffer).getFloat32(4,true);
     s.history?.add(room,output);
-    s.node.port.postMessage(output);
     for (let i=0; i<samples; i++){
       s.level[0] = Math.max(s.level[0], Math.abs(room[i]));
       s.level[1] = Math.max(s.level[1], Math.abs(output[i]));
     }
     s.peak = Math.max(s.peak,s.level[1]);
+    // Transfer after copying the history and calculating both peak meters.
+    s.node.port.postMessage(output,[buffer]);
     if (++s.count % 4 === 0) {
       bars.forEach((b,i)=>{ b.copyWithin(0,1); b[b.length-1] = s.level[i] });
     }
@@ -322,7 +328,7 @@
     set('event', sim(source) ? 'Choose a trial while the scene is running.' : 'Trials are disabled for personal audio.');
     bars.forEach(b=>b.fill(0));
     for (const key of ['count', 'shorts', 'restarts', 'gaps']) set(key, '0');
-    set('clock', '00:00.0'); set('peak','—'); set('rtt','—');
+    set('clock', '00:00.0'); set('peak','—'); set('rtt','—');set('queue','—');set('pause-ms','—');
     changeState();
     msg(mic ? 'Waiting for microphone permission…' : 'Opening the local audio connection…');
     try {
@@ -350,7 +356,7 @@
         if (session !== s) return;
       }
       s.node = new AudioWorkletNode(s.ctx,'earshot-monitor',{
-        numberOfInputs:mic?1:0, numberOfOutputs:1, outputChannelCount:[2],processorOptions:{mic}
+        numberOfInputs:mic?1:0, numberOfOutputs:1, outputChannelCount:[2],processorOptions:{mic,adaptive:$('adaptive').checked}
       });
       s.node.onprocessorerror = ()=>{ if(session === s) stop('The audio device stopped. Try restarting your browser.') };
       s.gain = s.ctx.createGain();
@@ -365,7 +371,7 @@
           if (ws.readyState !== WebSocket.OPEN) return;
           if (ws.bufferedAmount > 768*32) { stop('The microphone fell behind. Start again.'); return }
           ws.send(data);
-        } else { s.under = data.under; s.over = data.over }
+        } else { s.under=data.under; s.over=data.over; s.queued=data.queued; s.gap=data.gapFrames }
       };
       ws.onopen = () => {
         if (session !== s) { ws.close(); return }

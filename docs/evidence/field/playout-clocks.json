@@ -1,0 +1,131 @@
+{
+  "method": "128 frames at 16 kHz, simulated AudioWorklet clock, one callback every 8 ms, no browser or hardware delay",
+  "0ppm": {
+    "exact": {
+      "blocks": 20000,
+      "under": 0,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 28,
+      "rebuffer_ms": 0,
+      "discarded_frames": 0,
+      "peak": 0.3199999928474426,
+      "rms": 0.2262741671281154
+    },
+    "adaptive": {
+      "blocks": 20000,
+      "under": 0,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 27.875,
+      "rebuffer_ms": 0,
+      "discarded_frames": 0,
+      "peak": 0.3200167417526245,
+      "rms": 0.2262632665190899
+    }
+  },
+  "900ppm": {
+    "exact": {
+      "blocks": 20000,
+      "under": 5,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 26,
+      "rebuffer_ms": 90,
+      "discarded_frames": 0,
+      "peak": 0.3199999928474426,
+      "rms": 0.22618935495162917
+    },
+    "adaptive": {
+      "blocks": 20000,
+      "under": 0,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 26,
+      "rebuffer_ms": 0,
+      "discarded_frames": 0,
+      "peak": 0.3200167417526245,
+      "rms": 0.22624343849806355
+    }
+  },
+  "-900ppm": {
+    "exact": {
+      "blocks": 20000,
+      "under": 0,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 136,
+      "rebuffer_ms": 0,
+      "discarded_frames": 0
+    },
+    "adaptive": {
+      "blocks": 20000,
+      "under": 0,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 32,
+      "rebuffer_ms": 0,
+      "discarded_frames": 0
+    }
+  },
+  "1800ppm": {
+    "exact": {
+      "blocks": 20000,
+      "under": 11,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 26,
+      "rebuffer_ms": 198,
+      "discarded_frames": 0
+    },
+    "adaptive": {
+      "blocks": 20000,
+      "under": 0,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 26,
+      "rebuffer_ms": 0,
+      "discarded_frames": 0
+    }
+  },
+  "-1800ppm": {
+    "exact": {
+      "blocks": 20000,
+      "under": 0,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 242,
+      "rebuffer_ms": 0,
+      "discarded_frames": 0
+    },
+    "adaptive": {
+      "blocks": 20000,
+      "under": 0,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 35.0625,
+      "rebuffer_ms": 0,
+      "discarded_frames": 0
+    }
+  },
+  "stalled": {
+    "exact": {
+      "blocks": 3000,
+      "under": 1,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 174,
+      "rebuffer_ms": 146,
+      "discarded_frames": 0
+    },
+    "adaptive": {
+      "blocks": 3000,
+      "under": 1,
+      "over": 0,
+      "first_ms": 32,
+      "max_queue_ms": 173,
+      "rebuffer_ms": 147.375,
+      "discarded_frames": 0
+    }
+  }
+}
