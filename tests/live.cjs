@@ -71,6 +71,10 @@ const fs = require('node:fs');
       await p.click('#start');
       await count(100);
       assert.ok(await p.isDisabled('#reserve'));
+      assert.equal(await p.getAttribute('#ab-qnx','aria-pressed'),'true');
+      await p.click('#ab-room');
+      assert.match(await text('ab-note'),/half amplitude/);
+      await p.click('#ab-qnx');
       await p.waitForFunction(()=>document.getElementById('startup').textContent.endsWith(' ms'));
       assert.ok(parseFloat(await text('startup'))<200);
       await p.click('[data-preset="nature"]');
@@ -102,6 +106,7 @@ const fs = require('node:fs');
       await count(1375);
       console.log('playback underruns',await text('shorts'),'peak',await text('peak'));
       await p.click('#rewind');
+      assert.equal(await p.isVisible('#ab'),false);
       assert.match(await text('receipt-title'),/8.0/);
       await p.click('#listen-in');
       await p.waitForFunction(()=>document.getElementById('replay').currentTime>.18);
@@ -216,6 +221,8 @@ const fs = require('node:fs');
           await p.click('[data-speaker="b"]'); await p.click('[data-speaker="auto"]');
           await p.waitForFunction(()=>document.getElementById('lane').textContent==='Voice focus');
         }
+        assert.equal(await p.isVisible('#ab'),name!=='microphone',name);
+        if(name!=='microphone')assert.equal(await p.getAttribute('#ab-qnx','aria-pressed'),'true');
         const disabled=['recording','microphone'].includes(name);
         if(disabled||name==='readers'||name.startsWith('meeting_')||name.startsWith('front_')){
           assert(await p.isHidden('#inspect'));

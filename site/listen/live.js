@@ -348,6 +348,18 @@
     s.frame = requestAnimationFrame(()=>display(s));
   }
 
+  function monitor(original) {
+    if (!session?.ab || !session.count) return;
+    session.ab.original = original;
+    $('ab-qnx').setAttribute('aria-pressed',String(!original));
+    $('ab-room').setAttribute('aria-pressed',String(original));
+    set('ab-note',original ?
+      'Original at half amplitude. QNX keeps processing. Meters and saved tracks stay unchanged.' :
+      'QNX return. Switch to the original at the same word. Changes follow the playback buffer.');
+  }
+  $('ab-qnx').onclick=()=>monitor(false);
+  $('ab-room').onclick=()=>monitor(true);
+
   function received(s, buffer) {
     if (buffer.byteLength !== 8 + 2*samples*4 ||
         new DataView(buffer).getUint32(0,true) !== s.count) {
@@ -363,12 +375,14 @@
       s.level[1] = Math.max(s.level[1], Math.abs(output[i]));
     }
     s.peak = Math.max(s.peak,s.level[1]);
-    // Transfer after copying the history and calculating both peak meters.
+    // Modify only the listening copy, after saving both tracks and meters.
+    s.ab?.render(room,output);
     s.node.port.postMessage(output,[buffer]);
     if (++s.count % 4 === 0) {
       bars.forEach((b,i)=>{ b.copyWithin(0,1); b[b.length-1] = s.level[i] });
     }
     if (s.count === 1) {
+      if (s.ab) { monitor(false); $('ab').hidden = false }
       clearTimeout(s.timeout);
       display(s);
       changeState();
@@ -396,6 +410,9 @@
     s.ctx?.close().catch(()=>{});
     if (save && s.history?.count >= 80) showPhrase(s.history.read());
     s.history?.clear();
+    s.ab?.clear();
+    $('ab').hidden = true;
+    set('ab-note','');
     if (s.source === 'microphone') {
       $('headphones').checked = false;
       $('remember').checked = false;
@@ -425,6 +442,7 @@
       source, forward:$('forward').checked, before:last, missing:last.safety_missing, count:0, delay:0, peak:0,
       combined:$('forward').checked && $('combined').checked,
       level:[0,0], under:0, over:0,
+      ab:mic ? null : new EarshotAB(),
       history:(!mic || $('remember').checked) ? new History() : null
     };
     set('event', sim(source) ? 'Choose a trial while the scene is running.' : 'Trials are disabled for personal audio.');

@@ -12,6 +12,34 @@ const {inspect,saved}=require('./inspect_helpers.cjs');
     const context=await browser.newContext({viewport:{width:1270,height:920},reducedMotion:'reduce'});
     const p=await context.newPage();
     const audio=[],meta=[];
+    await p.addInitScript(()=>{
+      const original=MessagePort.prototype.postMessage;
+      let unchanged=0,selected=0,compared=0,wrong=0,was=0;
+      const input=[];
+      window.abCounts=()=>({unchanged,selected,compared,wrong});
+      MessagePort.prototype.postMessage=function(data,...args){
+        if(data instanceof Float32Array&&data.length===192&&data.byteOffset===776&&data.buffer.byteLength===1544){
+          const room=new Float32Array(data.buffer,8,192),requested=document.getElementById('ab-room').getAttribute('aria-pressed')==='true';
+          const valid=input.length===2;
+          if(was===(requested?1:0)&&valid&&requested){
+            for(let i=0;i<192;i++){
+              const offset=36+i;
+              if(data[i]!==input[Math.floor(offset/192)][offset%192]*.5)wrong++;
+            }
+            compared++;
+          }
+          if(valid&&requested&&was>=0){
+            selected++;
+            was=was===0?2:1;
+          }else if(!requested){
+            if(was===0)unchanged++;
+            was=0;
+          }
+          input.push(room.slice());if(input.length>2)input.shift();
+        }
+        return original.call(this,data,...args);
+      };
+    });
     p.on('websocket',socket=>{
       if(!socket.url().includes('/listen?source=talk_with_friend'))return;
       assert(socket.url().endsWith('&take=1'));
@@ -31,13 +59,22 @@ const {inspect,saved}=require('./inspect_helpers.cjs');
     await p.waitForFunction(()=>document.getElementById('fit').value==='normal'&&!document.getElementById('multi').checked);
     await p.click('#start');
     await count(150);
+    assert.equal(await p.getAttribute('#ab-qnx','aria-pressed'),'true');
+    await p.click('#ab-room');
+    await count(240);
+    await p.click('#ab-qnx');
     await p.click('[data-test="hang_ai"]');
     await p.waitForFunction(()=>document.getElementById('event').textContent.includes('resumed'));
+    const ab=await p.evaluate(()=>abCounts());
+    assert.ok(ab.unchanged>=150&&ab.selected>15&&ab.compared>10,JSON.stringify(ab));
+    assert.equal(ab.wrong,0);
+    console.log('PASS original room samples to the worklet,',JSON.stringify(ab));
     await count(870);
     await p.click('[data-test="kill_ai"]');
     await p.waitForFunction(()=>document.getElementById('event').textContent.includes('Confirmed restart'));
     await count(1400);
     const record=await inspect(p,folder,'onnxruntime');
+    assert.equal(await p.isVisible('#ab'),false);
     assert.equal(meta.length,2);
     assert.equal(meta[0].can_inspect,true);
     const {info,room,out}=saved(path.join(folder,record.name+'.html'));

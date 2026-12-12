@@ -186,3 +186,10 @@ dd{margin:0;color:var(--blue);font-size:15px}
 .carry-buttons button{font-size:15px;font-weight:650;border-radius:24px;color:var(--ink);padding:10px 18px;border:1px solid var(--ink)}
 #carry-apply{color:white;background:var(--blue);border-color:var(--blue)}
 #carry-state:empty{display:none}
+
+#ab{margin:16px 0 0}
+.ab-buttons{display:flex;gap:4px;padding:4px;border-radius:13px;background:#071d28}
+.ab-buttons button{color:var(--paper);font-size:15px;min-height:42px;flex:1;border-radius:10px;padding:5px}
+.ab-buttons button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#ab-note{margin:9px 0 0;line-height:1.4;font-size:14px;color:#d9e7eb;max-width:55ch}
+@media(max-width:410px){.ab-buttons button{font-size:14px}}
