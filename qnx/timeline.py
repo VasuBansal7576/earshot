@@ -5,7 +5,7 @@ import json
 import numpy as np
 
 
-def publish(folder, ns, steps, alert, held, events):
+def publish(folder, ns, steps, alert, held, events, late=None):
     folder = Path(folder)
     n = len(ns)
     assert n == len(steps) == len(alert) == len(held)
@@ -18,4 +18,9 @@ def publish(folder, ns, steps, alert, held, events):
     (folder/'ticks.u32').write_bytes(packed)
     data = dict(ticks=n, blocks=int(n-np.count_nonzero(held)), sha256=hashlib.sha256(packed).hexdigest(),
                 elapsed_s=float((ns[-1]-ns[0])/1e9), slowest=int(np.argmax(us)), events=events)
+    if late is not None:
+        # Rounded microseconds cannot resolve 12.000001 ms. Preserve the
+        # exact boundary and the associated trigger measurements here.
+        assert [r['tick'] for r in late] == (np.flatnonzero(np.diff(ns)>12_000_000)+1).tolist()
+        data['late'] = late
     (folder/'events.json').write_text(json.dumps(data, separators=(',',':'))+'\n')

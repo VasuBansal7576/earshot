@@ -4,10 +4,40 @@ from complete_trials import confirmed as acknowledged
 from fault_session import ACTIONS
 from timeline import publish
 from delivery import late_intervals,host_delivery
-from endurance import D,E,SSH,ROOT,summarize
+from endurance import D,E,ROOT,SSH,TRIAL,summarize
 import collections,csv,hashlib,json,subprocess
 import numpy as np
 import soundfile as sf
+
+
+def audit_pcm(folder,reference,blocks):
+    """Compare the full transmitted signal against the seeded scene, then count low-energy returns."""
+    original,rate=sf.read(reference,dtype='float32',always_2d=True)
+    assert rate==16000 and original.shape==(480000,2) and np.isfinite(original).all()
+    assert blocks%5000==0
+    source_digest=hashlib.sha256()
+    output_digest=hashlib.sha256()
+    zeros=near=lost=0
+    with sf.SoundFile(folder/'in.wav') as source, sf.SoundFile(folder/'out.wav') as output:
+        for file in (source,output):
+            assert file.samplerate==rate and file.channels==2 and file.frames==blocks*96 and file.subtype=='FLOAT'
+        for i in range(blocks//5000):
+            x,y=[f.read(480000,dtype='float32') for f in (source,output)]
+            if not np.array_equal(x,original):
+                raise ValueError(f'Transmitted input differs from source scene on loop {i+1}')
+            assert np.isfinite(y).all()
+            source_digest.update(x.astype('<f4',copy=False).tobytes())
+            output_digest.update(y.astype('<f4',copy=False).tobytes())
+            xx,yy=[a.reshape(-1,192) for a in (x,y)]
+            empty=np.max(abs(yy),axis=1)==0
+            zeros+=int(empty.sum())
+            lost+=int((empty & (np.max(abs(xx),axis=1)>0)).sum())
+            near+=int(((np.mean(xx**2,axis=1)>1e-6) & (np.mean(yy**2,axis=1)<1e-10)).sum())
+    return dict(reference='talk_with_friend',source_loops=blocks//5000,
+                reference_pcm_sha256=hashlib.sha256(original.astype('<f4').tobytes()).hexdigest(),
+                sent_pcm_sha256=source_digest.hexdigest(),returned_pcm_sha256=output_digest.hexdigest(),
+                frames=blocks*96,identical_input=True,all_zero=zeros,unexpected_zero=lost,
+                near_silence=near,definition='Input RMS above -60 dBFS and output RMS below -100 dBFS, per stereo block.')
 
 def verified_trials(attempts,signals):
     """Only count exact guest records, with both stop and resume where applicable."""
@@ -78,6 +108,7 @@ def verify():
                 values[i]=x.get(key.lower()+'_ready_ns',0)
             time[i],step[i],alert[i],seq[i],repeated[i]=x['finish_ns'],x['ladder'],x['safety'],x['seq'],x['host_repeat']
     assert time.min()>0 and np.all(time[1:]>=time[:-1]),f'{np.sum(time==0)} missing stamps'
+    assert not repeated[0] and np.all(seq[1:][repeated[1:]]==seq[:-1][repeated[1:]])
     delivered=seq[~repeated]
     assert np.array_equal(delivered,np.arange(result['blocks']))
     transitions=metrics(D/'out.wav', step[~repeated], alert[~repeated], np.flatnonzero(~repeated))
@@ -161,9 +192,9 @@ def verify():
     rows.sort(key=lambda x:x['index'])
     locations.sort(key=lambda x:x[0])
     assert rows
-    target=ROOT/'site/listen/field'
+    target=TRIAL.timeline
     target.mkdir(parents=True,exist_ok=True)
-    publish(target,time,step,np.where(alert==6,0,alert),repeated,locations)
+    publish(target,time,step,np.where(alert==6,0,alert),repeated,locations,misses)
     with (E/'faults.csv').open('w') as f:
         writer=csv.DictWriter(f,lineterminator="\n",fieldnames=rows[0].keys())
         writer.writeheader();writer.writerows(rows)
@@ -183,6 +214,8 @@ def verify():
         intervals_over_12ms_without_tick_stamp=sum(x['trigger_interval_ms'] is None for x in misses),
         worst_output_work_us=float(np.max(work_us)),
         segments=dict(sorted(checksums.items())))
+    result['pcm']=audit_pcm(D,ROOT/'world/out/talk_with_friend/mix_binaural.wav',len(delivered))
+    assert result['zero_pcm']==result['pcm']['all_zero']
     with (D/'out.wav').open('rb') as f:
         digest=hashlib.sha256()
         while block:=f.read(2**20):digest.update(block)

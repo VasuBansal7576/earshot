@@ -64,18 +64,25 @@ function compare(stamps,key,quality=false) {
 if(args.includes('--timing')){
   const from=args[args.indexOf('--timing')+1];
   const limit=+(args[args.indexOf('--timing')+2]||1e6);
-  const times=[];
-  let base;
-  const lines=fs.readFileSync(from,'utf8').trimEnd().split('\n',limit+1);
-  for(let i=1;i<lines.length;i++){
-    const fields=lines[i].split(',');
-    assert.equal(+fields[0],i-1);
-    const ns=+fields[2];
+  assert.ok(Number.isInteger(limit)&&limit>0&&limit<=1000000);
+  const times=new Float64Array(limit);
+  const bytes=fs.readFileSync(from);
+  let offset=bytes.indexOf(10)+1,base;
+  assert.equal(bytes.toString('ascii',0,offset).trim(),'seq,host_send_ns,host_receive_ns,round_trip_ms');
+  for(let i=0;i<limit;i++){
+    const end=bytes.indexOf(10,offset);
+    assert.ok(end>=0,'Short or unfinished timing row '+i);
+    const row=bytes.toString('ascii',offset,end).split(',');
+    assert.equal(+row[0],i);
+    const ns=+row[2];
+    assert.ok(Number.isSafeInteger(ns));
     base??=ns;
-    times.push((ns-base)/1e6);
+    times[i]=(ns-base)/1e6;
+    assert.ok(i===0||times[i]>=times[i-1]);
+    offset=end+1;
   }
-  assert.equal(times.length,limit);
-  report.input_sha256=require('node:crypto').createHash('sha256').update(lines.join('\n')).digest('hex');
+  report.full_recording=offset===bytes.length;
+  report.input_sha256=require('node:crypto').createHash('sha256').update(bytes.subarray(0,offset)).digest('hex');
   compare(times,'recorded');
 }else{
   for(const ppm of [0,900,-900,1800,-1800]){

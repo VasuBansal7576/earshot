@@ -82,3 +82,52 @@ with TemporaryDirectory() as d:
     else:
         raise AssertionError('short recording accepted')
 print('Matched output pulses to the next input tick and checked both host timing stamps.')
+
+# Booting the same disk leaves a previous rotation behind. Do not ingest its
+# overlapping tick IDs, retransmit it or drop the final active fragments.
+import gzip
+with TemporaryDirectory() as d, patch.object(endurance,'D',Path(d)):
+    pulled=[]
+    archive=endurance.TraceArchive
+    versions={name+'.previous':b'old' for name in archive.names}
+    def fake_guest(script):
+        name=script.split()[-1]
+        pulled.append(name)
+        return gzip.compress(name.encode()+versions[name])
+    with patch.object(archive,'identity',side_effect=lambda path:versions.get(path,b'')), \
+         patch.object(archive,'guest',side_effect=fake_guest):
+        stream=archive()
+        stream.pull()
+        assert not pulled
+        versions['trace.jsonl.previous']=b'next'
+        stream.pull()
+        stream.pull()
+        assert pulled==['trace.jsonl.previous']
+        versions.update({k:b'active' for k in archive.names})
+        stream.pull(True)
+        assert pulled[1:]==list(archive.names)
+        assert {f.read_bytes() for f in Path(d).glob('trace*')}=={p.encode()+versions[p] for p in pulled}
+print('Excluded stale rotations. Archived each new segment once, including both final pieces.')
+
+import soundfile as sf
+from verify_endurance import audit_pcm
+with TemporaryDirectory() as d:
+    p=Path(d)
+    x=np.full((480000,2),.03,dtype='float32')
+    y=x.copy()
+    y[96:192]=0
+    y[384:480]=1e-7
+    sf.write(p/'reference.wav',x,16000,subtype='FLOAT')
+    sf.write(p/'in.wav',x,16000,subtype='FLOAT')
+    sf.write(p/'out.wav',y,16000,subtype='FLOAT')
+    r=audit_pcm(p,p/'reference.wav',5000)
+    assert r['unexpected_zero']==r['all_zero']==1 and r['near_silence']==2
+    x[-1,1]=.01
+    sf.write(p/'in.wav',x,16000,subtype='FLOAT')
+    try:
+        audit_pcm(p,p/'reference.wav',5000)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Changed final sample accepted')
+print('Distinguished silence, low-level returns and a one-sample input mismatch.')

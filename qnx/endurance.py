@@ -1,5 +1,5 @@
 """Paced endurance test on the isolated guest. Never signal the development VM."""
-import hashlib,json,random,subprocess,time,threading,sys
+import gzip,hashlib,json,random,subprocess,time,threading,sys
 from http.client import HTTPException
 from fault_session import FaultSession
 from complete_trials import finish, confirmed
@@ -7,8 +7,10 @@ from cold_boot import ROOT,SSH,stats as query_stats
 import soundfile as sf
 import numpy as np
 
-D=ROOT/'bridge/out/endurance-field'
-E=ROOT/'docs/evidence/field/soak'
+from trial_paths import selected
+TRIAL=selected()
+D=TRIAL.captures
+E=TRIAL.evidence
 clock=time.monotonic
 def stats():
     # Heartbeat polling must not tear down an independent PCM stream.
@@ -20,17 +22,40 @@ def stats():
 
 def log(record):
     with (D/'events.jsonl').open('a') as f:f.write(json.dumps(record)+'\n')
-def pull(final=False):
-    for name in ('trace.jsonl','trace.jsonl.workers.jsonl'):
-        for suffix in (['.previous',''] if final else ['.previous']):
-            path=name+suffix
-            data=subprocess.check_output(SSH+[f'cd /data/earshot && if test -s {path}; then cat {path}; fi'],timeout=40)
-            if not data:continue
-            target=D/(name+'-'+hashlib.sha256(data).hexdigest()[:12])
-            if not target.exists():target.write_bytes(data)
-def archive(stop):
+class TraceArchive:
+    """Skip previous-boot rotations and avoid moving an unchanged 24 MiB file every poll."""
+    names=('trace.jsonl','trace.jsonl.workers.jsonl')
+
+    def guest(self, script):
+        return subprocess.check_output(SSH+['cd /data/earshot && { '+script+'; }'],timeout=40)
+
+    def identity(self, path):
+        return self.guest(f'if test -s {path}; then stat -c "%i-%s-%Y" {path}; fi').strip()
+
+    def __init__(self):
+        self.seen={name:self.identity(name+'.previous') for name in self.names}
+        (D/'prior-rotations.json').write_text(json.dumps({k:v.decode() for k,v in self.seen.items()})+'\n')
+
+    def pull(self,final=False):
+        for name in self.names:
+            for suffix in (['.previous',''] if final else ['.previous']):
+                path=name+suffix
+                tag=self.identity(path)
+                if not tag or (suffix and tag==self.seen[name]):
+                    continue
+                # Read each immutable rotation once. The digest names the uncompressed bytes.
+                # Recheck stat in case a rename landed between the size check and open.
+                raw=self.guest('on -p 5 gzip -1c '+path)
+                data=gzip.decompress(raw)
+                target=D/(name+'-'+hashlib.sha256(data).hexdigest()[:12])
+                if not target.exists():
+                    target.write_bytes(data)
+                if suffix and tag==self.identity(path):
+                    self.seen[name]=tag
+
+def archive(stop,segments):
     while not stop.wait(160):
-        try:pull()
+        try:segments.pull()
         except Exception as exc:log({'archive_error':str(exc)})
 def wait_for(proc,t):
     while clock()<t:
@@ -52,8 +77,9 @@ def run():
     pauses=[rng.uniform(.1,5) if a=='hang' else 0 for a in schedule]
     gaps=[rng.uniform(.65,2.1) for _ in schedule]
     scale=(5820-sum(pauses))/sum(gaps)
+    segments=TraceArchive()
     stop=threading.Event()
-    thread=threading.Thread(target=archive,args=(stop,),daemon=True);thread.start()
+    thread=threading.Thread(target=archive,args=(stop,segments),daemon=True);thread.start()
     base=clock()
     stream=subprocess.Popen([sys.executable,ROOT/'bridge/earshot_world.py','--port','7100','--io-timeout','120','--no-play','--scene','talk_with_friend','--seconds','6000','--capture',D],stdout=(D/'bridge.log').open('w'),stderr=subprocess.STDOUT)
     control=FaultSession(7101)
@@ -86,7 +112,7 @@ def run():
         stop.set();thread.join()
         control.close()
         if stream.poll() is None:stream.terminate();stream.wait()
-        pull(True)
+        segments.pull(True)
         (D/'after.json').write_text(json.dumps(stats()))
     summarize()
 
@@ -96,6 +122,9 @@ def summarize():
     before,after=[json.loads((D/(n+'.json')).read_text()) for n in ['before','after']]
     delta={k:after[k]-before[k] for k in ['restarts','silent_blocks','tx_drops','trace_lost','miss_host','miss_ai','late_ticks','alarms','safety_missing','invalid_input','source_blocks','blocked_ticks','protected_blocks','intervals_over_12ms']}
     peak=0;silent=0;nonfinite=0
+    info=sf.info(D/'out.wav')
+    if info.frames!=summary['received']*96 or info.channels!=2 or info.samplerate!=16000:
+        raise ValueError('Capture format differs from the returned block count')
     for x in sf.blocks(D/'out.wav',blocksize=96000):
         nonfinite+=int((~np.isfinite(x)).sum())
         peak=max(peak,float(np.max(abs(x))))
@@ -103,6 +132,7 @@ def summarize():
     kills=[r['duration_s'] for r in events if r.get('action')=='kill' and confirmed(r)]
     hangs=[r['requested_s'] for r in events if r.get('action')=='hang' and confirmed(r)]
     result=dict(blocks=summary['received'],seq_errors=summary['seq_errors'],peak=peak,nonfinite=nonfinite,zero_pcm=silent,counters=delta,
+        trial=TRIAL.name,host_conditions=TRIAL.conditions,wfi_spin_us=TRIAL.spin_us,
         kills=len(kills),hangs=len(hangs),request_to_new_ready_seconds=np.percentile(kills,[50,99,100]).tolist() if kills else [],
         hold_requested_range=[min(hangs),max(hangs)] if hangs else [],archive_errors=sum('archive_error' in x for x in events))
     (E/'endurance.json').write_text(json.dumps(result,indent=2)+'\n')

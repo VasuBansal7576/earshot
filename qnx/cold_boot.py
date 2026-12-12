@@ -2,6 +2,7 @@
 import sys, json, socket, time, subprocess, struct, urllib.request, os, hashlib
 from pathlib import Path
 import soundfile as sf
+from trial_paths import selected
 
 ROOT=Path(__file__).resolve().parents[1]
 INFRA=ROOT/'infra'
@@ -63,9 +64,12 @@ def run():
     net='user,id=net0,hostfwd=tcp:127.0.0.1:2233-:22,hostfwd=tcp:127.0.0.1:7100-:7000,hostfwd=tcp:127.0.0.1:7101-:7001'
     x,sr=sf.read(ROOT/'site/listen/kitchen.wav',dtype='float32')
     assert sr==16000 and x.shape[1]==2
-    dest=ROOT/'docs/evidence/field/soak'
+    trial=selected()
+    dest=trial.evidence
+    if trial.captures.exists() or (dest/'boot.json').exists():
+        raise SystemExit('Previous trial retained. Use an unused target or a clean reproduction directory.')
     dest.mkdir(parents=True,exist_ok=True)
-    os.environ.update(QEMU_HVF_LATENCY_QOS='1',QEMU_HVF_VCPU_QOS='1',QEMU_HVF_WFI_SPIN_US='250')
+    os.environ.update(QEMU_HVF_LATENCY_QOS='1',QEMU_HVF_VCPU_QOS='1',QEMU_HVF_WFI_SPIN_US=str(trial.spin_us))
     start,child=boot(VM,'appliance',net)
     while time.monotonic()-start<100:
         if child.poll() is not None:raise RuntimeError('QEMU stopped')
@@ -78,6 +82,7 @@ def run():
                 data=sock.makefile('rb').read(784)
                 if len(data)!=784 or struct.unpack_from('<Q',data)[0]!=0 or not any(data[16:]):continue
                 result={'cold_boot_to_first_nonzero_s':time.monotonic()-start,'engine':info['engine'],'ifs_sha256':hashlib.sha256((VM/'ifs.bin').read_bytes()).hexdigest(),'physical_playback':False}
+                result.update(wfi_spin_us=trial.spin_us,trial=trial.name)
                 print(result,flush=True)
                 (dest/'boot.json').write_text(json.dumps(result,indent=2)+'\n')
                 return
