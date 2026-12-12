@@ -17,6 +17,8 @@ for name in a.models:
    if (i+1)%1000==0:print(name,i+1,flush=True)
  out.tofile(dest/'neural_output.f32');np.concatenate([s.numpy().reshape(-1) for s in state]).astype('<f4').tofile(dest/'final_state.f32')
  records={}
- for f in dest.glob('*.f32'):records[f.name]={'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+ # Never include an earlier QNX comparison in the independent PyTorch manifest.
+ for f in (dest/'neural_output.f32',dest/'final_state.f32'):
+  records[f.name]={'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
  m={'blocks':a.blocks,'model':name,'checkpoint':'last.pt','source_manifest':str(src.relative_to(ROOT)/'manifest.json'),'input':'loop network_input.f32 modulo2000; initial state zero once; never reset at loop boundaries','canonical':'PyTorch fixedDFT StreamingStep, speech17','files':records}
  (dest/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')

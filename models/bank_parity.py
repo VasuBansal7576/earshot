@@ -35,4 +35,4 @@ for name in ['mlp5','big5']:
     reports[name]=dict(blocks=len(x)//96,channels=len(result),max_abs=float(np.max(abs(err))),
                        snr_db=float(snr),max_abs_by_channel=np.max(abs(err),axis=1).tolist())
     print(name,snr,abs(err).max(),flush=True)
-    (ROOT.parent/'docs/evidence/full/bank_parity.json').write_text(json.dumps(reports,indent=2)+'\n')
+    (ROOT.parent/'docs/evidence/field/bank_parity.json').write_text(json.dumps(reports,indent=2)+'\n')

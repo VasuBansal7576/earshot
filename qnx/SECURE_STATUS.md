@@ -15,6 +15,8 @@ Both inference workers enter `earshot_ai_t` as UID and GID 65534. They open thei
 
 The original test requires `EPERM` for every operation. QNX returned a different denial code for three memory operations. Test 13 retains that failure. The worker also has a separate startup check. It refuses to start on a successful forbidden operation, a failed type transition or an unexpected error.
 
+The QNX 8.0 library reference specifies `EACCES` when [shm_open](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/shm_open.html) denies the requested permissions on a shared object. [mprotect](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/mprotect.html) also specifies `EACCES` when a process tries to add write access to a shared mapping opened read-only. The checks retain the kernel’s error numbers. An application wrapper that changed the reported number would conceal what the system enforced.
+
 ## Scope
 
 File permissions protect the root-owned 0600 shared objects. The security policy restricts new connections to the public resource managers. Raising a worker to the protected priorities also requires a privilege that its role lacks. The `procnto -P31` threshold still allows unprivileged priority changes up to 30.

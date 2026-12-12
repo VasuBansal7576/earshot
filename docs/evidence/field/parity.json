@@ -1,0 +1,34 @@
+[
+  {
+    "model": "small",
+    "threads": 1,
+    "blocks": 10000,
+    "state_floats": 104872,
+    "reset_count": 1,
+    "max_abs": 2.7939677238464355e-08,
+    "snr_db": 123.72419352148641,
+    "input_sha256": "0e9934cac03c1bea35a2550522b39a6d51f8324af0f0385eef520edc8f4b8210",
+    "model_sha256": "4f52d64f7a6b3ca71d204239f51cd4c0f1290ca9a86947179c4a7d992a8a0311",
+    "runner_sha256": "9672bef2005be39b8899900d72f0cdff3a4059d36b6ab5873bb976b1c03c7e03",
+    "qnx_sha256": "b08f4faeb49b8a4d839f49c125cadff98ec7256bd112d720133f3c46eff8bf10",
+    "pytorch_sha256": "9b0006be1238a211b0f1652bfc45650e4d97e53055c1d0bd640415963c84c7e2",
+    "final_state_max_abs": 0.0002689361572265625,
+    "state_within_1e_4": false
+  },
+  {
+    "model": "big",
+    "threads": 2,
+    "blocks": 10000,
+    "state_floats": 109000,
+    "reset_count": 1,
+    "max_abs": 8.568167686462402e-08,
+    "snr_db": 121.78935054592841,
+    "input_sha256": "0e9934cac03c1bea35a2550522b39a6d51f8324af0f0385eef520edc8f4b8210",
+    "model_sha256": "7b055800f02f1d8e3d98f13b95abb53431427150cbed7fdef96bd7909ae7b164",
+    "runner_sha256": "9672bef2005be39b8899900d72f0cdff3a4059d36b6ab5873bb976b1c03c7e03",
+    "qnx_sha256": "fd5557936612ea99fedd5a82c7cc25163a08488a656f946e88461a6f8bb232b3",
+    "pytorch_sha256": "e8dffd6c07650e1fb44e62f43897559d6c6d11cce0b79ee067ca9c196ffef0de",
+    "final_state_max_abs": 0.000392913818359375,
+    "state_within_1e_4": false
+  }
+]
