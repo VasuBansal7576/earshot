@@ -18,6 +18,10 @@ sed -i '' 's|/work/qnx/secure/secpol.bin|/work/infra/vm/a64-appliance/secpol.bin
   for f in qnx/build/real-real-ort/earshot-* qnx/{start,stop}.sh; do
     echo "[uid=0 gid=0 perms=755] earshot/${f##*/}=/work/$f"
   done
+  for f in usr/sbin/plms usr/sbin/plmsctrl usr/lib/libplms.so.1; do
+    echo "[uid=0 gid=0 perms=755] earshot/plms/$f=/root/qnx800/target/qnx/aarch64le/$f"
+  done
+  echo "[uid=0 gid=0 perms=644] earshot/workers.plms=/work/qnx/workers.plms"
   echo "[uid=0 gid=0 perms=644] earshot/index.html=/work/phone/index.html"
   echo "[uid=0 gid=0 perms=644] earshot/production.tar=/work/models/qnx_ort/production.tar"
   echo "[uid=0 gid=0 perms=644] earshot/runtime.conf=/work/qnx/build/real-real-ort/runtime.conf"

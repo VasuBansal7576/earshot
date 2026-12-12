@@ -1,7 +1,7 @@
 """Join every archived trace segment, delivered PCM and guest signal log by clock/sequence."""
 from transitions import metrics
 from timeline import publish
-from endurance import D,E,SSH,summarize
+from endurance import D,E,SSH,ROOT,summarize
 import collections,csv,hashlib,json,subprocess
 import numpy as np
 import soundfile as sf
@@ -21,6 +21,9 @@ def verify():
     assert paths
     n=stop-start
     time=np.zeros(n,'i8')
+    arrival=np.zeros(n,'i8')
+    safety_ns=np.zeros(n,'i8')
+    worker_ns={key:np.zeros(n,'i8') for key in ['BIG','SMALL']}
     step=np.zeros(n,'i1')
     alert=np.zeros(n,'i1')
     seq=np.full(n,-1,'i8')
@@ -36,6 +39,10 @@ def verify():
             i=x['id']-1-start
             if not 0<=i<n:continue
             assert time[i]==0 or time[i]==x['finish_ns']
+            arrival[i]=x['arrival_ns']
+            safety_ns[i]=x.get('safety_ready_ns',0)
+            for key,values in worker_ns.items():
+                values[i]=x.get(key.lower()+'_ready_ns',0)
             time[i],step[i],alert[i],seq[i],repeated[i]=x['finish_ns'],x['ladder'],x['safety'],x['seq'],x['host_repeat']
     assert time.min()>0 and np.all(time[1:]>=time[:-1]),f'{np.sum(time==0)} missing stamps'
     delivered=seq[~repeated]
@@ -44,6 +51,18 @@ def verify():
     (E/'transitions.json').write_text(json.dumps(transitions,indent=2)+'\n')
     delta=np.diff(time)/1e6
     measures=lambda x:np.percentile(x,[50,99,100]).tolist() if len(x) else []
+    # Include every non-held output and report missing stamps explicitly.
+    def delay(values,mask):
+        present=mask & (values>0)
+        elapsed=(values[present]-arrival[present])/1e6
+        assert np.all(elapsed>=0)
+        return dict(n=len(elapsed),unstamped=int(mask.sum())-len(elapsed),
+                    **dict(zip(('median_ms','p99_ms','max_ms'),measures(elapsed))))
+    timing=dict(arrival_to_output_finish={k:delay(time,(step==i)&~repeated)
+                                          for i,k in enumerate(['RAW','SMALL','BIG'])},
+                arrival_to_worker_ready={k:delay(v,~repeated) for k,v in worker_ns.items()},
+                safety=delay(safety_ns,~repeated),repeats_excluded=int(repeated.sum()))
+    (E/'timing.json').write_text(json.dumps(timing,indent=2)+'\n')
     ladder=lambda steps:dict(zip(['RAW','SMALL','BIG'],np.bincount(steps,minlength=3).tolist()))
     requests=[json.loads(x) for x in (D/'events.jsonl').read_text().splitlines()]
     extra=D/'retries.jsonl'
@@ -60,6 +79,11 @@ def verify():
     with (E/'signals.jsonl').open('w') as f:
         for item in signals:
             f.write(json.dumps(item,separators=(',',':'))+'\n')
+    sirens=[x['at_ns'] for x in signals if x['action']==5 and x['rc']==0]
+    result['siren_requests']=len(sirens)
+    # A pre-existing alert can be from the scene's own passing siren.
+    result['preexisting_sirens']=sum(bool(alert[max(0,time.searchsorted(t)-1)]==1) for t in sirens)
+    result['siren_windows_active']=sum(bool((alert[time.searchsorted(t):time.searchsorted(t+3000000000)]==1).any()) for t in sirens)
     killed={x['pid']:x['at_ns'] for x in signals if x['action']==1 and x['rc']==0}
     result.update(original_kills=result['kills'],original_hangs=result['hangs'],retries=len(retries))
     rows=[]
@@ -95,7 +119,9 @@ def verify():
     rows.sort(key=lambda x:x['index'])
     locations.sort(key=lambda x:x[0])
     assert rows
-    publish(E.parents[2]/'site/listen',time,step,alert,repeated,locations)
+    target=ROOT/'site/listen/qplms'
+    target.mkdir(parents=True,exist_ok=True)
+    publish(target,time,step,alert,repeated,locations)
     with (E/'faults.csv').open('w') as f:
         writer=csv.DictWriter(f,lineterminator="\n",fieldnames=rows[0].keys())
         writer.writeheader();writer.writerows(rows)

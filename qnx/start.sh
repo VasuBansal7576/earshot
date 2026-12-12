@@ -24,11 +24,22 @@ launch earshot-trace /data/earshot/trace.jsonl
 launch earshot-ctl /data/earshot/index.html
 sleep 1
 if [ "$PIPELINE_MODE" = real ]; then echo cafe > /dev/earshot/preset; fi
+if [ "$AI_MODE" = ort ] && [ "${AI_COMPUTE_US:-0}" = 0 ]; then
+  : >logs/earshot-supervisor.log
+  : >logs/earshot-supervisor-small.log
+  launch earshot-supervisor --observe
+  cp run/earshot-supervisor.pid run/supervisor.pid
+  export LD_LIBRARY_PATH=/data/earshot/plms/usr/lib:$LD_LIBRARY_PATH
+  ./plms/usr/sbin/plms -d -i earshot-plms /data/earshot/workers.plms
+  nohup ./plms/usr/sbin/plms -i earshot-plms -s workers /data/earshot/workers.plms >logs/plms.log 2>&1 </dev/null &
+  echo $! >run/plms.pid
+else
 launch earshot-supervisor "${AI_COMPUTE_US:-$default_compute}" big
 cp run/earshot-supervisor.pid run/supervisor.pid
 if [ "$AI_MODE" = ort ]; then
   nohup ./earshot-supervisor "${AI_COMPUTE_US:-$default_compute}" small > logs/earshot-supervisor-small.log 2>&1 < /dev/null &
   echo $! > run/earshot-supervisor-small.pid
+fi
 fi
 sleep 1
 launch earshot-io

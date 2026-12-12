@@ -12,7 +12,12 @@ SSH=['ssh','-p','2233','-i',str(INFRA/'state/ssh/guest'),'-o','BatchMode=yes','-
      '-o','HostKeyAlias=[127.0.0.1]:2222','-o','StrictHostKeyChecking=yes','-o',f'UserKnownHostsFile={INFRA}/state/ssh/known_hosts','root@127.0.0.1']
 
 def stats():
-    with urllib.request.urlopen('http://127.0.0.1:7101/stats',timeout=1) as r:return json.load(r)
+    for trial in range(5):
+        try:
+            with urllib.request.urlopen('http://127.0.0.1:7101/stats',timeout=1) as r:return json.load(r)
+        except (OSError, ValueError):
+            if trial==4:raise
+            time.sleep(.04)
 def boot(vm,tag,net):
     disk=vm/'disk-qemu'
     assert disk.is_file()
@@ -54,6 +59,9 @@ def run():
     net='user,id=net0,hostfwd=tcp:127.0.0.1:2233-:22,hostfwd=tcp:127.0.0.1:7100-:7000,hostfwd=tcp:127.0.0.1:7101-:7001'
     x,sr=sf.read(ROOT/'site/listen/kitchen.wav',dtype='float32')
     assert sr==16000 and x.shape[1]==2
+    dest=ROOT/'docs/evidence/revision/soak'
+    dest.mkdir(parents=True,exist_ok=True)
+    os.environ.update(QEMU_HVF_LATENCY_QOS='1',QEMU_HVF_WFI_SPIN_US='200')
     start,child=boot(VM,'appliance',net)
     while time.monotonic()-start<100:
         if child.poll() is not None:raise RuntimeError('QEMU stopped')
@@ -67,7 +75,7 @@ def run():
                 if len(data)!=784 or not any(data[16:]):continue
                 result={'cold_boot_to_first_nonzero_s':time.monotonic()-start,'engine':info['engine'],'ifs_sha256':hashlib.sha256((VM/'ifs.bin').read_bytes()).hexdigest(),'physical_playback':False}
                 print(result,flush=True)
-                (ROOT/'docs/evidence/full/boot.json').write_text(json.dumps(result,indent=2)+'\n')
+                (dest/'boot.json').write_text(json.dumps(result,indent=2)+'\n')
                 return
         except (OSError,ConnectionError,ValueError):time.sleep(.04)
     raise TimeoutError('No audio from guest, check autostart.log')

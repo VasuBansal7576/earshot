@@ -51,9 +51,11 @@ Optional `/proc/boot/attach_probe.so` interposes secpol_resmgr_attach to report
 path/type/flags/errno. It is a local diagnostic build, not a runtime dependency.
 The original standard guest's data and captured stub runs remain intact.
 
-Coordinator timebox: stop secure debugging by **2026-12-12 00:03 IST** if SSH
-and all standard services are not working; boot standard and finish the real
-product runs first. No standard guest is to be modified merely to hide this
-blocker. Do not call this QPLMS: no QPLMS binary/docs were found; SDK provides
-QNX System Launch and Monitor (`slm`), and runtime currently uses its explicit
-small waitpid supervisor.
+## Superseding restart evidence
+
+The initial search missed QPLMS in the SDK target tree. The real deployment now uses
+`usr/sbin/plms`, `usr/sbin/plmsctrl` and `usr/lib/libplms.so.1` from the local
+AArch64 SDP installation. See the [worker configuration](workers.plms) and
+[restart measurements](../docs/evidence/revision/plms.json). The custom
+supervisor only observes worker changes in this profile. Stub and injected-delay
+modes still use its waitpid path.

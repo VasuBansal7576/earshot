@@ -1,0 +1,6 @@
+{
+  "cold_boot_to_first_nonzero_s": 7.549451750004664,
+  "engine": "onnxruntime",
+  "ifs_sha256": "f7af46a4b8388d82bf31644afeed70e548ff8f5b6afc3f9e37a2ccbac5938f3f",
+  "physical_playback": false
+}

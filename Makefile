@@ -21,8 +21,11 @@ compare:
 	$(PY) bridge/comparison.py
 test:
 	$(PY) tests/audio_contract.py
+	clang -O3 tests/confirmation.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/confirm
+	core/out/confirm
 	$(PY) tests/transitions.py
 	$(PY) tests/source_trace.py
+	$(PY) tests/endurance_controls.py
 	$(PY) bridge/loop_delay.py --self-test
 	hearing/.venv/bin/python hearing/verify_reference.py
 gate: test
@@ -31,7 +34,7 @@ timing:
 	$(PY) qnx/timing_run.py
 	qnx/kernel_trace.sh
 endurance:
-	@test ! -e bridge/out/endurance || { echo 'Archive the existing bridge/out/endurance directory first.'; exit 1; }
+	@test ! -e bridge/out/endurance-v2 || { echo 'Archive the existing bridge/out/endurance-v2 directory first.'; exit 1; }
 	bash qnx/secure/appliance.sh
 	$(PY) qnx/cold_boot.py
 	$(PY) qnx/endurance.py
@@ -42,8 +45,10 @@ classes:
 	models/.venv/bin/python models/score_classes.py
 	models/.venv/bin/python models/score_classes.py --guided
 	models/.venv/bin/python models/score_classes.py --mlp
+	models/.venv/bin/python models/score_classes.py --hybrid
 	models/.venv/bin/python models/balanced.py
 	models/.venv/bin/python models/balanced.py --live
+	models/.venv/bin/python models/balanced.py --hybrid
 voices:
 	models/.venv/bin/python models/voice_demo.py
 	models/.venv/bin/python models/voice_benchmark.py
@@ -57,5 +62,13 @@ trace:
 	$(PY) qnx/kill_trace.py
 studio:
 	$(PY) bridge/studio.py
+.PHONY: restart detector-time
+restart:
+	$(PY) qnx/restart_check.py
 alarm:
-	$(PY) tests/alarm_route.py
+	$(PY) tests/decoys.py 82741
+	$(PY) tests/alarm_route.py 82741
+detector-time:
+	mkdir -p core/out docs/evidence/revision
+	clang -O3 -Icore -o core/out/current_bench tests/time_detector.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c
+	core/out/current_bench

@@ -37,6 +37,18 @@ int main(void){
   int big_status=big_present?(big.ready_ns<=deadline?1:2):0,small_status=small_present?(small.ready_ns<=deadline?1:2):0;
   if(big_status==1&&!candidate_ok(&big,&raw))big_status=3;
   if(small_status==1&&!candidate_ok(&small,&raw))small_status=3;
+  /* In guided mode only the specialist estimates speech. Never combine
+   * stems with a missing, stale or invalid specialist block. */
+  if(big_status==1 && big.multitrack && !raw.has_focus){
+   if(small_status!=1)big_status=4;
+   else{
+    memcpy(big.audio,small.audio,96*sizeof(float));
+    double power=0;
+    for(int i=0;i<96;i++)power+=(double)small.audio[i]*small.audio[i];
+    big.levels[17]=(float)sqrt(power/96);
+    if(small.ready_ns>big.ready_ns)big.ready_ns=small.ready_ns;
+   }
+  }
   int ready=big_status==1;int ai_src=ready?2:0;if(ready)ai=big;
   if(!ready&&small_status==1){ready=1;ai_src=1;ai=small;}
   if(!ready&&!host_repeat)atomic_fetch_add(&c->ai_misses,1);

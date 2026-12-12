@@ -26,7 +26,7 @@ Every table value comes from the shipping-detector table in [core/REPORT](core/R
 
 ## Host contention and fault handling
 
-The [long run](docs/evidence/full/README.md#one-million-source-blocks) returned every source block while missing deadlines. The 137.826 ms worst interval cannot be heard directly in a WAV that stores consecutive source blocks. There were 3,766 completions reusing prior input. A later logger fix and new optional controls were outside the tested appliance image. The shorter runs below establish separate historical baselines.
+The [first long run](docs/evidence/full/README.md#first-recording-of-one-million-source-blocks) returned every source block while missing deadlines. The 137.826 ms worst interval cannot be heard directly in a WAV that stores consecutive source blocks. There were 3,766 completions reusing prior input. A later logger fix and new optional controls were outside the tested appliance image. The [latest QPLMS run](docs/evidence/revision/soak/endurance.json) still had 166 intervals over 12 ms. Its longest gap was 61.041 ms. The shorter runs below establish separate historical baselines.
 
 BIG worker `ai_step` wall-time p99 was **2.050715 ms** in a separate lower-load café probe and **5.976563 ms** under the canonical run's observed host activity. Even the lower-load probe was flagged for suspected contention; neither establishes a quiet-machine guarantee. Under load the ladder selected **39 RAW + 66 SMALL + 4,895 BIG** blocks: **105/5,000 = 2.1%** fallbacks, calculated from those counts. Wall time includes preemption and ORT waits; source-to-ready p99 was **7.013854 ms** in that run. These traces do not isolate a causal host/guest scheduling explanation ([capture diagnostics](qnx/HASPI_CAPTURE_REPORT.md)).
 
@@ -66,7 +66,7 @@ The scenes are not an independent held-out listening population. Capture content
 
 ## Scope still open
 
-Restarts use a custom `waitpid` supervisor. **QPLMS is not used.** SLM is included in the secure profile but is not the tested restart mechanism. Secure AI-role probes establish specific denials; base/SSH roles remain permissive development roles, and standard-image tests lacked equivalent confinement ([secure status](qnx/SECURE_STATUS.md)).
+The current real deployment uses [QPLMS](qnx/workers.plms). Stub and delay-injection runs use the earlier waitpid loop. An initialized replacement can still miss a deadline. Secure AI-role probes establish specific denials; base/SSH roles remain permissive development roles, and standard-image tests lacked equivalent confinement ([secure status](qnx/SECURE_STATUS.md)).
 
 The live bridge does not apply MSBG empathy audio. Physical-phone networking, Bluetooth selection, microphone permissions, acoustic latency and human listening remain unverified. The [listening room](site/index.html) uses recorded guest results and offline illustration. The [audio lab](site/lab.html) also includes separately labelled Mac references. The local bridge supports short file input with an existing guest. Processing is paced by the guest and the browser receives the completed recording. This does not establish live acoustic latency. [Capture details](docs/evidence/README.md)
 
@@ -74,9 +74,9 @@ Root setup, demo and evidence checks run on the prepared development Mac. A clea
 
 ## Additional experiments
 
-The [muted output test](docs/evidence/full/alarm_route.json) measured RMS over active alarm samples in 500 new synthetic scenes. All 500 triggered, yet none kept full input level over the entire event. A detector can react after the last beep. Monitored room audio still passes through a digital ceiling. The optional horn mode has no validated sensitivity or specificity. Never rely on this prototype for warnings or hearing protection.
+The original [muted output test](docs/evidence/full/alarm_route.json) measured RMS over active alarm samples in 500 new synthetic scenes. All 500 triggered, yet none kept full input level over the entire event. A detector can react after the last beep. Monitored room audio still passes through a digital ceiling. The optional horn mode has no validated sensitivity or specificity. Never rely on this prototype for warnings or hearing protection.
 
-The live guided mode trades quality for compute time. The browser studio uses saved QNX estimates with a local browser mixer outside the live safety path. Individual estimates can leak, miss a class or contain a different sound. SNR alone can reward returning very little energy, so the [measurements](docs/evidence/full/README.md) include scale-invariant scores.
+The [revised tests](docs/evidence/revision/README.md) cover a second detector and a separate speech estimate for the live guided mode. The 200-scene host score excludes fallback and timing losses. The browser studio uses saved QNX estimates with a local browser mixer outside the live safety path. Individual estimates can leak, miss a class or contain a different sound. SNR alone can reward returning very little energy, so the [measurements](docs/evidence/full/README.md) include scale-invariant scores.
 
 Voice identification is offline. It compares speaker embeddings and can reject uncertain matches. The automatic version needs separated turns and pauses. It can be wrong in noisy or crowded rooms. The application does not infer a listener's gaze or follow a moving person. Microphone and enrollment data require permission from those recorded.
 
@@ -84,7 +84,7 @@ The optional reference fitting mode compares a 16 kHz Clarity configuration at s
 
 ## Report discrepancies and historical results
 
-- **Supervision and controller priority:** the [phone mock report](phone/REPORT.md) says QPLMS restarted AI; the [lab](site/lab.html) uses the integrated architecture. Actual [guest evidence](qnx/REPORT.md) uses the custom supervisor and controller **FIFO 10**. Mock events are not runtime proof.
+- **Supervision and controller priority:** the [phone mock report](phone/REPORT.md) says QPLMS restarted AI; the [lab](site/lab.html) uses the integrated architecture. The [earlier guest run](qnx/REPORT.md) used the custom supervisor and controller **FIFO 10**. See the [QPLMS run](docs/evidence/revision/plms.json) for current evidence. Mock events are not runtime proof.
 - **Filter/startup accounting:** [shipping captures](qnx/HASPI_CAPTURE_REPORT.md) explicitly correct older **129-tap** prose to **221 taps**, and the historical **128-frame** startup label to the diagnostic's actual **192 frames**. The measured delay is **174 samples**; startup exclusion and algorithmic delay are different quantities.
 - **Siren observations:** earlier **287.869 ms** and **504.220 ms** observations differ from the shipping **510.025 ms** result in [qnx/REPORT](qnx/REPORT.md). Phases/state conditions and detector revisions differ; all miss the target, and no controlled before/after improvement is established.
 - **Model timing/validation:** standalone guest ORT BIG p99 **2.028000 ms** in [models/REPORT](models/REPORT.md) differs from integrated worker p99 **2.050715 ms** and **5.976563 ms** in [capture diagnostics](qnx/HASPI_CAPTURE_REPORT.md). Their measured boundaries/workloads differ. Earlier model prose saying last-checkpoint ONNX/QNX validation is pending is superseded by the report's final QNX section, which preserves strict state failures and the separate audio acceptance.

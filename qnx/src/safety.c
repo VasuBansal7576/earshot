@@ -9,7 +9,7 @@ int main(void){es_setup(63,1);shared_maps m=es_open(0,0,-1,-1,-1);shared_ctl *c=
 #ifndef STUB_SAFETY
   extern void safety_horn(int);safety_horn(atomic_load(&c->horn));
 #endif
-  int cls=safety_process(b.audio);if(cls){if(!atomic_load(&c->safety_class)){atomic_fetch_add(&c->alarms,1);atomic_store(&c->last_alarm_class,cls);struct timespec wall;clock_gettime(CLOCK_REALTIME,&wall);atomic_store(&c->last_alarm_unix,wall.tv_sec+wall.tv_nsec/1e9);atomic_fetch_add(&c->event_serial,1);}atomic_store(&c->safety_class,cls);atomic_store(&c->safety_until_ns,now+250000000ULL);}else atomic_store(&c->safety_class,0);
+  int cls=safety_process(b.audio);if(cls){int prev=atomic_load(&c->safety_class);if(!prev||prev!=cls){if(!prev)atomic_fetch_add(&c->alarms,1);atomic_store(&c->last_alarm_class,cls);struct timespec wall;clock_gettime(CLOCK_REALTIME,&wall);atomic_store(&c->last_alarm_unix,wall.tv_sec+wall.tv_nsec/1e9);atomic_fetch_add(&c->event_serial,1);}atomic_store(&c->safety_class,cls);atomic_store(&c->safety_until_ns,now+250000000ULL);}else atomic_store(&c->safety_class,0);
   atomic_store(&c->safety_stamp[id%ES_RING],es_now());
   atomic_store_explicit(&c->safety_id[id%ES_RING],id,memory_order_release);
  }

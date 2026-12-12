@@ -2,7 +2,7 @@
   {
     "model": "big",
     "route": "official QNX ORT1.24.4",
-    "threads": 1,
+    "threads": 2,
     "model_dir": "models/big",
     "sha256": "7b055800f02f1d8e3d98f13b95abb53431427150cbed7fdef96bd7909ae7b164"
   },

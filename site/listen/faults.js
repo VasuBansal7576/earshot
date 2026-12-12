@@ -9,7 +9,13 @@ function canvas(id){
  const g=c.getContext('2d');g.scale(ratio,ratio);return {g,w,h};
 }
 async function main(){
- const [r,file]=await Promise.all([fetch('listen/events.json'),fetch('listen/ticks.u32')]);
+ const first=new URLSearchParams(location.search).get('run')==='first';
+ $(first?'original':'latest').setAttribute('aria-current','page');
+ const folder=first?'listen/':'listen/qplms/';
+ if(!first)for(const a of document.querySelectorAll('a[href^="../docs/evidence/full/"]')){
+  a.href=a.href.replace('/evidence/full/','/evidence/revision/soak/');
+ }
+ const [r,file]=await Promise.all([fetch(folder+'events.json'),fetch(folder+'ticks.u32')]);
  if(!r.ok||!file.ok)throw Error('Missing recording');
  const data=await r.json(),buf=await file.arrayBuffer();
  if(buf.byteLength!==data.ticks*4)throw Error('Incomplete recording');

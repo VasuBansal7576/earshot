@@ -4,23 +4,25 @@
     "runtime": "1.24.4",
     "threads": 1,
     "blocks": 100000,
-    "p50_ms": 1.429166,
-    "p99_ms": 2.581583,
-    "max_ms": 18.246792,
-    "mean_ms": 1.49771964,
-    "over_3ms": 384,
-    "over_6ms": 29
+    "p50_ms": 0.896292,
+    "p99_ms": 0.950459,
+    "max_ms": 2.874375,
+    "mean_ms": 0.900054425,
+    "over_3ms": 0,
+    "over_6ms": 0,
+    "scheduling": "on -C 3 -p 21f"
   },
   "big": {
     "model": "big",
     "runtime": "1.24.4",
-    "threads": 1,
+    "threads": 2,
     "blocks": 100000,
-    "p50_ms": 3.537083,
-    "p99_ms": 6.946458,
-    "max_ms": 30.751875,
-    "mean_ms": 3.76323187,
-    "over_3ms": 99389,
-    "over_6ms": 2578
+    "p50_ms": 2.196792,
+    "p99_ms": 2.915125,
+    "max_ms": 8.351708,
+    "mean_ms": 2.19797316,
+    "over_3ms": 845,
+    "over_6ms": 22,
+    "scheduling": "on -R 6 -p 20f"
   }
 }

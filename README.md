@@ -18,11 +18,13 @@ QNX Global Hackathon · Robotics & Medical · [Project story](docs/DEVPOST.md) �
 
 Launch [Listen.command](Listen.command) or run `make demo`. Playback starts only when you press play. Try **Voice focus** to switch between two overlapping readers. Choose **Mix the room** to bring the birds back in the park or remix any of the 30 scored scenes, or explore the [four-CPU crash timeline](site/trace.html). Use the local server for these new pages. The public demo can be an earlier revision.
 
-With a [prepared QNX host](BUILD.md), run `make setup`, then `make phone` for the remote. [The codelab](docs/CODELAB.md) walks through stopping an actual worker. [Full results](docs/evidence/full/README.md) · [9 of 18 original checks passed](docs/evidence/full/README.md#how-the-original-targets-scored)
+With a [prepared QNX host](BUILD.md), run `make setup`, then `make phone` for the remote. [The codelab](docs/CODELAB.md) walks through stopping an actual worker. [Full results](docs/evidence/full/README.md) · [14 of 18 checks passed](docs/evidence/full/README.md#how-the-original-targets-scored)
 
-### A million blocks, including the misses
+### Two million blocks, including the misses
 
-In a [100-minute run](docs/evidence/full/endurance.json), QNX returned all 1,000,000 source blocks in order through 1,000 confirmed worker kills and 1,000 completed pauses. None were entirely zero. **The timing target failed.** The longest interval between outputs was 137.8 ms. [Inspect the entire run](site/faults.html) in the local listening room or [download the windows](docs/evidence/full/faults.csv). This separate speech-mode image ran under host contention. [Method, retries and limits](docs/evidence/full/README.md#one-million-source-blocks)
+In the [latest 100-minute recording](docs/evidence/revision/soak/endurance.json), all **1,000,000** source blocks came back in order. None were entirely silent. The guest handled **1,000 confirmed kills** and **1,000 pauses**. The longest interval between output completions was **61.0 ms**, and 23 crash windows exceeded 12 ms. The [earlier recording](docs/evidence/full/endurance.json) had a 137.8 ms maximum and 89 affected windows. Host load varied, so this comparison cannot isolate the effect of one change.
+
+[Explore both recordings](site/faults.html) · [Audit the latest faults](docs/evidence/revision/soak/faults.csv) · [Test methods and limits](docs/evidence/revision/README.md)
 
 ## Technological Implementation
 
@@ -34,17 +36,17 @@ All process roles and scheduling values below are observed/documented in the [ru
 
 | Guest process | Implemented responsibility | Scheduling in the secure development profile |
 |---|---|---|
-| `earshot-io` | Publishes source blocks and drives the application clock | FIFO 61, core 0 |
+| `earshot-io` | Separates socket service from the application clock | Timer FIFO 61, transport FIFO 30 |
 | `earshot-safety` | Independent non-AI alarm-pattern detector | FIFO 63, core 0 |
 | `earshot-out` | BIG → SMALL → RAW ladder, speech/residual mix, danger override, NAL-R fitting, compression and limiter | FIFO 62, core 0 |
 | `earshot-ai-big` | Full speech model or guided TFMLPNet sound groups through guest ORT | FIFO 20, cores 1–2 |
 | `earshot-ai-small` | Separate small/last fallback estimate | FIFO 21, core 3 |
-| `earshot-supervisor` | Custom `waitpid` restart loop, one per AI worker | FIFO 15 |
+| `earshot-supervisor` | Reports worker changes. QPLMS owns both real model processes | FIFO 15 |
 | `earshot-ctl` | Real `/dev/earshot/*` resource manager, HTTP/WebSocket control, serves phone HTML | FIFO 10 |
 | `earshot-trace` | Application JSONL/statistics and worker-result traces | FIFO 10 |
 | `earshot-chaos` | Actual kill, hang, AI-core CPU storm, candidate spike and siren-audio injection | FIFO 10 |
 
-QNX message passing, shared-memory rings, priorities, runmasks and resource-manager control separate output ownership from neural work. In the secure profile both AI workers enter `earshot_ai_t`; probes deny output write-open, sockets, privileged priority changes, root restoration and writable control remapping. Base services remain permissive development roles. Output denial also relies on DAC and mapping ownership. Restarts use the custom supervisor: **QPLMS is not used**, and SLM's presence is not a supervision result. [Secure status](qnx/SECURE_STATUS.md)
+QNX message passing, shared-memory rings, priorities, runmasks and resource-manager control separate output ownership from neural work. In the secure profile both AI workers enter `earshot_ai_t`; probes deny output write-open, sockets, privileged priority changes, root restoration and writable control remapping. Base services remain permissive development roles. Output denial also relies on DAC and mapping ownership. The current real deployment uses [QPLMS](qnx/workers.plms). The [restart test](docs/evidence/revision/plms.json) tracks process replacement, warm-up and the first selected block. Older recordings used a custom supervisor. [Secure status](qnx/SECURE_STATUS.md)
 
 ### What runs on the Mac
 
@@ -54,20 +56,20 @@ The Mac generates deterministic scenes with LibriSpeech speech, CIPIC spatializa
 
 | Design goal | Mechanism and evidence | Boundary of the claim |
 |---|---|---|
-| **Continuity** | Independent output and BIG → SMALL → RAW selection. The original **20-kill run** returned every block. The [longer run](docs/evidence/full/endurance.json) captured late intervals in 89 of 1,000 kill windows. [Fault report](qnx/REPORT.md) | Recorded pre-retune-detector fault run; unchanged pipeline, not universal continuity. An all-core CPU storm starved the network bridge. |
-| **Alarm override** | A non-AI detector opens raw passthrough despite slider mute. Shipping host holdout detected **500/500** events, with **10 false episodes/hour**; shipping guest siren flag took **510.025 ms**. [Core](core/REPORT.md) · [Guest](qnx/REPORT.md) | The **50 ms** target fails. Held-out yelp p99 is **4.267 s**, CO p99 **6.516 s**; repeated finite backgrounds limit the hourly estimate. [Core](core/REPORT.md) |
+| **Continuity** | The independent output process selects BIG → SMALL → RAW. The [latest run](docs/evidence/revision/soak/endurance.json) returned every source block. | 23 of 1,000 crash windows contained a gap over 12 ms. |
+| **Alarm override** | A non-AI detector opens raw passthrough despite slider mute. The original detector identified **500/500** events, with **10 false episodes/hour**; the original guest siren flag took **510.025 ms**. [Core](core/REPORT.md) · [Guest](qnx/REPORT.md) | The [new detector](docs/evidence/revision/README.md) can still miss the onset. The full-event level test fails. Do not rely on this for warnings. [Core](core/REPORT.md) |
 | **Digital peak ceiling** | Final digital limiter after fitting/mixing. An actual **+40 dB** AI-candidate spike produced peak **−6.00000049 dBFS** against a **−6 dBFS** ceiling. [Fault report](qnx/REPORT.md) | Digital sample ceiling only; no calibrated sound-pressure limit, ear protection or medical safety guarantee. |
 
-These measure **Earshot's application**, not QNX or competing OSes. Shipping DSP delay is **174 samples**, about **10.9 ms**, before transport/device delay. BIG step p99 was **2.050715 ms** in a lower-load probe and **5.976563 ms** under observed host activity; the loaded café used fallback on **105/5,000 blocks (2.1%, calculated)**. [Capture/timing report](qnx/HASPI_CAPTURE_REPORT.md) · [Full limits](LIMITS.md)
+The [new standalone model test](docs/evidence/full/benchmark.json) passed with a 2.92 ms BIG p99. [Under contention](docs/evidence/revision/benchmark_build_vm_active.json), that rose to 10.13 ms. The figures below describe older application runs. Shipping DSP delay is **174 samples**, about **10.9 ms**, before transport/device delay. BIG step p99 was **2.050715 ms** in a lower-load probe and **5.976563 ms** under observed host activity; the loaded café used fallback on **105/5,000 blocks (2.1%, calculated)**. [Capture/timing report](qnx/HASPI_CAPTURE_REPORT.md) · [Full limits](LIMITS.md)
 
 ## Design
 
-The default uses speech plus a stereo remainder. A switch on the controller enables 20 sound controls. Groups of five estimates run on demand and late results yield to a smaller speech model or raw input. A separate QNX batch renderer produces all 20 estimates using the larger model. The browser remixes them instantly. Meters indicate estimate energy, which can include other sounds.
+The default uses speech plus a stereo remainder. A switch on the controller enables 20 sound controls. The smaller model supplies speech whenever the guided controls are active. QNX joins its output to on-time ambient estimates with the same sequence number. Late groups yield to speech alone or raw input. A separate QNX batch renderer produces all 20 estimates using the larger model. The browser remixes them instantly. Meters indicate estimate energy, which can include other sounds.
 
 | Mode | Speech SNR gain | Speech SI-SNR gain | Use |
 |---|---:|---:|---|
 | [Speech](docs/evidence/full/separation.json) | +7.32 dB | +6.28 dB | Everyday demo and baseline |
-| [Live sound controls](docs/evidence/full/mlp.json) | +4.37 dB | +2.60 dB | Faster guided estimates |
+| [Live sound controls](docs/evidence/full/hybrid.json) | +7.09 dB | +6.15 dB | Dedicated speech estimate plus guided ambient tracks |
 | [Offline studio](docs/evidence/full/guided.json) | +6.72 dB | +5.68 dB | Explore individual sounds |
 
 These are host model comparisons on the same 200 seeded scenes, before the guest mixer. Live timing is a [different test](docs/evidence/full/mixer.json). The phone preference check is uncalibrated. The optional [Clarity reference path](docs/evidence/full/clarity.json) was tested separately from the original fitting used in the listening room.

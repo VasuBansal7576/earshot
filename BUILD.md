@@ -214,4 +214,11 @@ From `qnx/`, `make trace-pull` retrieves application traces and `make stop` stop
 
 ## Longer experiments
 
-Use the root targets `make trace`, `make load`, `make timing`, `make benchmark`, `make mixer`, `make studio`, `make alarm` and `make voices` separately. They write new measurements. `make classes` also requires the compact UW quality data described in [the quality guide](models/QUALITY_REPRODUCE.sh). `make benchmark` needs the reference vectors generated above. Run `make endurance` only on an idle system with the prepared image inputs and a successful real deployment. It builds a disposable, separate guest and reserves ports 2233, 7100 and 7101 for roughly 100 minutes. Preserve the previous `bridge/out/endurance` folder before another run. It never signals the primary guest.
+Use the root targets `make trace`, `make load`, `make timing`, `make benchmark`, `make mixer`, `make studio`, `make restart`, `make detector-time`, `make alarm` and `make voices` separately. They write new measurements. `make classes` also requires the compact UW quality data described in [the quality guide](models/QUALITY_REPRODUCE.sh). `make benchmark` needs the reference vectors generated above. Run `make endurance` only on an idle system with the prepared image inputs and a successful real deployment. It builds a disposable, separate guest and reserves ports 2233, 7100 and 7101 for roughly 100 minutes. Preserve the previous `bridge/out/endurance-v2` folder before another run. It never signals the primary guest.
+
+
+The default ORT deployment takes QPLMS from the host SDP and transfers it only to the local evaluation VM. The two real components are defined in [workers.plms](qnx/workers.plms). Run `make restart` on the dedicated guest with no other audio stream. It kills the primary model twenty times and captures output without playback.
+
+`make load` is for the dedicated development VM. It verifies the original io-sock priority, temporarily moves the guest TCP/IP stack from 21 to 24 for the whole sweep and restores 21 on exit. The negative control also lowers output to FIFO 10 while the hogs run. Avoid interrupting that test. Verify the stack and output priorities with `pidin` before reusing an interrupted VM.
+
+The current [measurement notes](docs/evidence/revision/README.md) separate this deployment from the first recording. Keep the historical `bridge/out/endurance` folder. New captures use `bridge/out/endurance-v2` and publish their summary under `docs/evidence/revision/soak`.

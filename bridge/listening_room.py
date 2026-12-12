@@ -24,7 +24,7 @@ DOCS = {'/'+p: ROOT/p for p in ('CREDITS.md','LIMITS.md','docs/CODELAB.md','worl
     'docs/evidence/handoff.csv','docs/evidence/scores.csv','docs/evidence/summary.json')}
 def evidence_path(url):
     if url in DOCS:return DOCS[url]
-    if re.fullmatch(r'/docs/evidence/full/[A-Za-z0-9_-]+\.(md|csv|json|jsonl|log)',url):
+    if re.fullmatch(r'/docs/evidence/(?:full|revision/soak)/[A-Za-z0-9_-]+\.(md|csv|json|jsonl|log)',url):
         path=ROOT/url[1:]
         if path.is_file() and not path.is_symlink():return path
     return None

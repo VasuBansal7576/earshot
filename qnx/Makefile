@@ -10,11 +10,12 @@ SCP = scp -O -P 2222 -i $(ROOT)/infra/state/ssh/guest -o BatchMode=yes -o Strict
 qnx:
 	cd $(ROOT) && . infra/env.sh && docker run --rm --platform linux/amd64 -v "$$QNX_SDP:/root/qnx800:ro" -v "$$QNX_LICENSE:/root/.qnx" -v "$(ROOT):/work" -w /work "$$QNX_HVF_IMAGE" bash -c 'source /root/qnx800/qnxsdp-env.sh >/dev/null && make -C qnx -f Makefile.guest PIPELINE=$(PIPELINE) SAFETY=$(SAFETY) AI=$(AI)'
 deploy: qnx
-	$(SSH) 'if [ -f /data/earshot/stop.sh ]; then /data/earshot/stop.sh; fi; mkdir -p /data/earshot'
-	$(SCP) $(BUILD)/earshot-* start.sh stop.sh $(ROOT)/phone/index.html root@127.0.0.1:/data/earshot/
+	$(SSH) 'if [ -f /data/earshot/stop.sh ]; then /data/earshot/stop.sh || exit 1; fi; mkdir -p /data/earshot'
+	$(SCP) $(BUILD)/earshot-* start.sh stop.sh workers.plms $(ROOT)/phone/index.html root@127.0.0.1:/data/earshot/
 	printf 'AI_MODE=%s\nPIPELINE_MODE=%s\nSAFETY_MODE=%s\n' '$(AI)' '$(PIPELINE)' '$(SAFETY)' > $(BUILD)/runtime.conf
 	$(SCP) $(BUILD)/runtime.conf root@127.0.0.1:/data/earshot/
 ifeq ($(AI),ort)
+	cd $(ROOT) && . infra/env.sh && cd "$$QNX_SDP/target/qnx/aarch64le" && tar -cf - usr/sbin/plms usr/sbin/plmsctrl usr/lib/libplms.so.1 | $(SSH) 'mkdir -p /data/earshot/plms && cd /data/earshot/plms && tar -xf -'
 	$(SCP) $(ROOT)/models/qnx_ort/production.tar root@127.0.0.1:/data/earshot/
 	$(SSH) 'cd /data/earshot && tar -xf production.tar'
 endif

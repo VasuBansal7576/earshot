@@ -3,5 +3,7 @@
   "denial safety control": 13,
   "denial raise20to63": 1,
   "socket probe": 1,
-  "denial control mprotect": 13
+  "denial control mprotect": 13,
+  "control probe /dev/earshot/mix": 1,
+  "control probe /dev/earshot/horn": 1
 }

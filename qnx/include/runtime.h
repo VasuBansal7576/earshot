@@ -13,7 +13,7 @@
 #define ES_PULSE_INPUT 2
 #define ES_PULSE_READY 3
 #define ES_PULSE_CHAOS 4
-#define ES_VERSION 0x45530404
+#define ES_VERSION 0x45530405
 /* Wire is little endian u64 sequence, u64 host monotonic ns, 192 f32. */
 typedef struct {uint64_t seq,host_ns;float audio[ES_SAMPLES];} wire_block;
 _Static_assert(sizeof(wire_block)==784,"wire layout");
@@ -22,14 +22,14 @@ typedef struct {
  uint64_t step_begin_ns,step_end_ns; /* Monotonic wall time around ai_step only. */
  float audio[ES_SAMPLES];
  float levels[20];
- int multitrack,has_focus;
+ int multitrack,has_focus;unsigned session;
  float focus[96];
 } audio_block;
 typedef struct { _Atomic uint64_t guard; audio_block value;} audio_slot;
 typedef struct { _Atomic uint64_t head; _Atomic int owner_pid,owner_chid,ready_pid; _Atomic uint64_t heartbeat,errors; audio_slot slot[ES_RING];} audio_ring;
 typedef struct {
  uint64_t id,seq,arrival_ns,ai_ready_ns,finish_ns;int ladder,safety,host_repeat,ai_candidate;
- int big_status,small_status; /* 0 absent at decision,1 present/on-time,2 present/late,3 invalid */
+ int big_status,small_status; /* 0 absent at decision,1 present/on-time,2 present/late,3 invalid,4 guided speech unavailable */
  uint64_t big_ready_ns,small_ready_ns,safety_ready_ns;
  float peak,gr_db;double slack_ms;
 } trace_block;

@@ -44,7 +44,16 @@ const assert=require('assert/strict');
   await p.locator('#longest').click();
   assert.equal(await p.innerText('#readout'),longest);
   await layout();
-  console.log('Fault windows, timing and navigation pass');
+  assert.match(await p.innerText('#headline'),/61.0 ms/);
+  assert.match(await p.locator('a[href$="faults.csv"]').getAttribute('href'),/revision\/soak/);
+  for(const a of await p.locator('a[href*="evidence/"]').all()){
+   assert.ok((await p.request.get(await a.evaluate(n=>n.href))).ok());
+  }
+  await p.click('#original');
+  await p.waitForFunction(()=>!document.getElementById('panel').disabled);
+  assert.match(await p.innerText('#headline'),/137.8 ms/);
+  await layout();
+  console.log('Both fault recordings, downloads and timing controls pass');
   await p.goto(new URL('index.html?scene=26',process.argv[2]).href);
   assert.equal(await p.inputValue('#scene'),'26');
   await p.click('#remix');

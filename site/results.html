@@ -28,12 +28,12 @@ th:first-child,td:first-child{text-align:left}
 <h1>What reached<br>the <em>listener?</em></h1>
 <p>Start with the sound. Then look at the model, the deadlines and the audio that came back. These experiments used a virtual machine on an M4 MacBook Air and simulated rooms.</p>
 <div class="metric" id="soak" hidden></div>
-<a class="more" href="faults.html">Inspect the longest delay and every fault ↗</a>
+<a class="more" href="faults.html">Inspect both million-block recordings ↗</a>
 </section>
 <section>
 <span class="eyebrow">01 / A fixed kitchen recording</span>
 <h2>When the CPU fills up</h2>
-<p>Each bar shows the share of output blocks handled by each audio path. We raised the priority of four competing tasks while keeping the output process at FIFO 62.</p>
+<p>Four tasks compete for the CPU. As their priority rises, each bar shows which path supplied the audio. Output runs at FIFO 62 and the network stack at priority 24.</p>
 <div class="legend"><span class="big"></span>Main model <span class="small"></span>Backup <span class="raw"></span>Raw room</div>
 <div id="load"></div>
 <p class="note" id="inversion"></p><a class="more" href="../docs/evidence/full/load.json">Inspect load runs ↓</a>
@@ -41,20 +41,20 @@ th:first-child,td:first-child{text-align:left}
 <section>
 <span class="eyebrow">02 / 200 simulated scenes</span>
 <h2>Speech or sound controls?</h2>
-<p>Speech-only mode gives the strongest average speech separation. More controls let you bring back individual sounds. They can also let in more noise.</p>
+<p>Live controls now use a separate speech model. If its estimate and the other sounds arrive together, the mixer combines them. If either misses the deadline, the mixer falls back.</p>
 <table><thead><tr><th>Mode</th><th>SNR gain</th><th>SI-SNR gain</th></tr></thead><tbody id="modescore"></tbody></table>
 <p class="note">Mean gain in dB over the original mix. These are model outputs measured on the Mac before fallback, fitting or limiting.</p>
 <details><summary>See all 20 sound types</summary>
 <p class="note">A separate 200-scene test reused source clips from a small dataset. Positive SI-SNR gain means the estimate better matched the target after adjusting for level. Negative values expose leakage and missed sounds. These tests use fixed groups of five.</p>
 <table><thead><tr><th>Sound</th><th>Scenes</th><th>Studio</th><th>Live</th></tr></thead><tbody id="types"></tbody></table>
-<p><a class="more" href="../docs/evidence/full/balanced.csv">Studio scores ↓</a> · <a class="more" href="../docs/evidence/full/balanced_live.csv">Live scores ↓</a></p></details>
+<p><a class="more" href="../docs/evidence/full/balanced.csv">Studio scores ↓</a> · <a class="more" href="../docs/evidence/full/balanced_hybrid.csv">Live scores ↓</a></p></details>
 </section>
 <section id="voices" hidden><span class="eyebrow">03 / Speaker selection</span>
 <h2>When the other person talks</h2><p id="talkers"></p><p class="note">The exchange used scripted alternating turns. The test mix used the simulated rooms. Choosing the right voice and producing clearer audio are different problems. Scores cover the accepted clips before QNX mixing.</p>
 <a class="more" href="../docs/evidence/full/voice_rooms.csv">Inspect every attempt ↓</a></section>
 <section><span class="eyebrow">04 / The original targets</span>
 <h2>What still fails?</h2>
-<p>All 500 synthetic alarm events triggered the frozen detector. A separate muted test showed that late detection can lose the start of the event, even the entire audible beep. Do not rely on Earshot for warnings.</p>
+<p>The detector can open the room while every slider is muted. It can still miss the start of an alarm, and peak limiting can reduce its level. Do not rely on Earshot for warnings.</p>
 <p id="score" class="tally"></p><div id="checks"></div>
 <p><a class="more" href="../docs/evidence/full/gate.jsonl">Download the audit and hashes ↓</a></p>
 </section>

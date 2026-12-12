@@ -1560,7 +1560,7 @@
           <li><strong>HASPI v2 outcomes vary by scene:</strong> On the 30-scene moderate eval set, Earshot beats unaided on mean (+0.090) and fitted RAW (+0.111), but scores <strong>worse than unaided on 6 of 30 scenes</strong> (and worse than fitted RAW on 2 of 30).</li>
           <li><strong>Siren override misses 50 ms target:</strong> QNX injection runs flagged sirens 0.29–0.51 s after onset (287.9 ms pre-retune, 510.0 ms shipping), failing the 50 ms goal. Held-out M4 detection is 500/500 with 10 false alerts/h (396 unique seconds looped to 3,600 s; T4 CO p99 6.52 s).</li>
           <li><strong>Simulated hearing loss (MSBG):</strong> MSBG clips use pyclarity 0.9.0 (moderate L0004), never scored by HASPI; the default listening pair is level-matched (~−23 LUFS) so the ~20+ dB simulated loudness drop does not hide intelligibility differences.</li>
-          <li><strong>Dual-mono speech &amp; supervisor:</strong> Aurchestra targets the mean of both ears (spatial cues stay on the residual and Law 2 override); <code>earshot-supervisor</code> uses a <code>waitpid</code> restart loop (no QPLMS).</li>
+          <li><strong>Dual-mono speech &amp; supervisor:</strong> Aurchestra targets the mean of both ears (spatial cues stay on the residual and Law 2 override); these older recordings used a <code>waitpid</code> loop. The current build uses <a href="results.html">QPLMS</a>.</li>
           <li><strong>Confinement &amp; measurement scope:</strong> <code>secpol</code> confines <code>earshot_ai_t</code> (EPERM/EACCES verified), while unprivileged priority ≤ 30 and dev SSH roles stay permissive. Timing/fault figures measure Earshot's own code on QEMU/HVF, never QNX OS benchmarks.</li>
         </ul>
       </div>

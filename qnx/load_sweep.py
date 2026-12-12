@@ -1,5 +1,6 @@
 """Repeat a fixed scene under bounded QNX CPU pressure. Restore FIFO 62 even if a test fails."""
 from source_trace import source_rows
+from network_priority import transport_priority
 from acceptance import SSH, ROOT, stats
 import collections,hashlib,json,subprocess,sys,time
 import numpy as np
@@ -50,7 +51,9 @@ def run():
     D.mkdir(parents=True,exist_ok=True)
     guest('echo off > /dev/earshot/tracks; echo cafe > /dev/earshot/preset; echo normal >/dev/earshot/fit')
     rows=[]
-    for name,load,prio in [('quiet',0,62),('replay',0,62),('low',12,62),('contended',20,62),('high',22,62),('inverted',22,10)]:
+    with transport_priority():
+      for name,load,prio in [('quiet',0,62),('replay',0,62),('low',12,62),('contended',20,62),('high',22,62),('inverted',22,10)]:
         rows.append(trial(name,load,prio))
-        (DEST/'load.json').write_text(json.dumps(rows,indent=2)+'\n')
+        rows[-1]['guest_network_priority']=24
+    (DEST/'load.json').write_text(json.dumps(rows,indent=2)+'\n')
 if __name__=='__main__':run()

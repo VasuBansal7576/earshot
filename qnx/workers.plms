@@ -1,0 +1,34 @@
+component "speech_big" {
+    task "main" {
+        command = "/data/earshot/earshot-ai-big"
+        args = "0 /data/earshot/models/big big"
+        cwd = "/data/earshot"
+        env = ["LD_LIBRARY_PATH=/data/earshot/lib:/proc/boot:/system/lib"]
+        stderr = "/data/earshot/logs/earshot-supervisor.log:a"
+        exec()
+    }
+    task "recovery" {
+        repair = "RESTART"
+        max_tries = 4096
+        wait_time = 10
+    }
+}
+component "speech_small" {
+    task "main" {
+        command = "/data/earshot/earshot-ai-small"
+        args = "0 /data/earshot/models/small small"
+        cwd = "/data/earshot"
+        env = ["LD_LIBRARY_PATH=/data/earshot/lib:/proc/boot:/system/lib"]
+        stderr = "/data/earshot/logs/earshot-supervisor-small.log:a"
+        exec()
+    }
+    task "recovery" {
+        repair = "RESTART"
+        max_tries = 4096
+        wait_time = 10
+    }
+}
+module "workers" {
+    "speech_big"
+    "speech_small"
+}

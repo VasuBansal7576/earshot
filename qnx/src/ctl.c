@@ -25,6 +25,20 @@ static const char *names[]={"","mix","preset","fit","stats","laws","chaos","trac
 static char readbuf[4096];
 typedef struct {int fd,ws,closing;size_t rn,tn,to;uint64_t touched;unsigned char rx[RX_CAP],tx[TX_CAP];} client;
 static client clients[CLIENTS];static char *html;static size_t html_len;
+/* Authorize both the open and the message sender. A descriptor passed
+ * to a different process must not transfer the controller's authority. */
+static int authorize_writer(resmgr_context_t *ctp) {
+ struct _client_info info;
+ if(ConnectClientInfo(ctp->info.scoid,&info,0)<0)return errno;
+ return info.cred.euid==0 ? EOK : EPERM;
+}
+static int config_open(resmgr_context_t *ctp,io_open_t *msg,iofunc_attr_t *attr,void *extra){
+ if(msg->connect.ioflag&_IO_FLAG_WR){
+  int result=authorize_writer(ctp);
+  if(result!=EOK)return result;
+ }
+ return iofunc_open_default(ctp,msg,attr,extra);
+}
 static int io_read_fn(resmgr_context_t *ctp,io_read_t *msg,iofunc_ocb_t *ocb){
  int status=iofunc_read_verify(ctp,msg,ocb,NULL);if(status)return status;int idx=(int)(ocb->attr-attrs);int xtype=msg->i.xtype&_IO_XTYPE_MASK;if(xtype!=_IO_XTYPE_NONE&&!(idx==0&&xtype==_IO_XTYPE_READDIR))return ENOSYS;
  size_t len=0,want=_IO_READ_GET_NBYTES(msg);
@@ -33,7 +47,7 @@ static int io_read_fn(resmgr_context_t *ctp,io_read_t *msg,iofunc_ocb_t *ocb){
  _IO_SET_READ_NBYTES(ctp,len);if(!len)return _RESMGR_NPARTS(0);SETIOV(ctp->iov,readbuf,len);return _RESMGR_NPARTS(1);
 }
 static int io_write_fn(resmgr_context_t *ctp,io_write_t *msg,iofunc_ocb_t *ocb){
- int st=iofunc_write_verify(ctp,msg,ocb,NULL);if(st)return st;int idx=(int)(ocb->attr-attrs);if(idx<1||idx==4||idx==5)return EACCES;size_t n=_IO_WRITE_GET_NBYTES(msg);if(n==0||n>255)return EINVAL;char b[256];int got=resmgr_msgread(ctp,b,n,sizeof(msg->i));if(got!=(int)n)return EINVAL;while(n&&(b[n-1]=='\n'||b[n-1]=='\r'||b[n-1]==' '))n--;b[n]=0;st=es_command(ctl,names[idx],b);if(st)return st;_IO_SET_WRITE_NBYTES(ctp,got);return EOK;
+ int st=authorize_writer(ctp);if(st)return st;st=iofunc_write_verify(ctp,msg,ocb,NULL);if(st)return st;int idx=(int)(ocb->attr-attrs);if(idx<1||idx==4||idx==5)return EACCES;size_t n=_IO_WRITE_GET_NBYTES(msg);if(n==0||n>255)return EINVAL;char b[256];int got=resmgr_msgread(ctp,b,n,sizeof(msg->i));if(got!=(int)n)return EINVAL;while(n&&(b[n-1]=='\n'||b[n-1]=='\r'||b[n-1]==' '))n--;b[n]=0;st=es_command(ctl,names[idx],b);if(st)return st;_IO_SET_WRITE_NBYTES(ctp,got);return EOK;
 }
 static void disconnect(client *c){if(c->fd>=0){select_detach(dpp,c->fd);close(c->fd);}memset(c,0,sizeof(*c));c->fd=-1;}
 static int queue(client *c,const void *b,size_t n){if(c->to){memmove(c->tx,c->tx+c->to,c->tn-c->to);c->tn-=c->to;c->to=0;}if(n>TX_CAP-c->tn){disconnect(c);return -1;}memcpy(c->tx+c->tn,b,n);c->tn+=n;return 0;}
@@ -88,7 +102,7 @@ int main(int argc,char **argv){
 #endif
  int bn=snprintf(banner,sizeof(banner),"<div style=\"padding:6px 10px;font:11px system-ui;background:#142b36;color:#fff;text-align:center\">QNX live | AI: %s | %s | safety: %s<br>Research prototype; simulated scenes</div>",ainame,pipename,safename);
  char *body=strstr(html,"<body>");if(body){size_t at=body-html+6;memmove(html+at+bn,html+at,html_len-at+1);memcpy(html+at,banner,bn);html_len+=bn;}
- dpp=dispatch_create();if(!dpp)es_die("dispatch_create");resmgr_connect_funcs_t cf;resmgr_io_funcs_t io;iofunc_func_init(_RESMGR_CONNECT_NFUNCS,&cf,_RESMGR_IO_NFUNCS,&io);io.read=io_read_fn;io.read64=io_read_fn;io.write=io_write_fn;io.write64=io_write_fn;resmgr_attr_t ra={.nparts_max=1,.msg_max_size=4096};
+ dpp=dispatch_create();if(!dpp)es_die("dispatch_create");resmgr_connect_funcs_t cf;resmgr_io_funcs_t io;iofunc_func_init(_RESMGR_CONNECT_NFUNCS,&cf,_RESMGR_IO_NFUNCS,&io);cf.open=config_open;io.read=io_read_fn;io.read64=io_read_fn;io.write=io_write_fn;io.write64=io_write_fn;resmgr_attr_t ra={.nparts_max=1,.msg_max_size=4096};
  for(int i=0;i<9;i++){char path[64];snprintf(path,sizeof(path),"/dev/earshot%s%s",i?"/":"",names[i]);iofunc_attr_init(&attrs[i],i?(S_IFCHR|((i==4||i==5)?0444:0644)):(S_IFDIR|0755),0,0);if(resmgr_attach(dpp,&ra,path,_FTYPE_ANY,i?0:_RESMGR_FLAG_DIR,&cf,&io,&attrs[i])<0)es_die(path);}
  int l=es_listener(7001);if(select_attach(dpp,0,l,SELECT_FLAG_READ,accept_ready,0)<0)es_die("select_attach");int pc=pulse_attach(dpp,MSG_FLAG_ALLOC_PULSE,0,tick,0);if(pc<0)es_die("pulse_attach");
  int co=message_connect(dpp,MSG_FLAG_SIDE_CHANNEL);if(co<0)es_die("message_connect");struct sigevent ev;SIGEV_PULSE_INIT(&ev,co,12,pc,0);timer_t t;if(timer_create(CLOCK_MONOTONIC,&ev,&t)<0)es_die("ctl timer");struct itimerspec its={{0,100000000},{0,100000000}};timer_settime(t,0,&its,0);

@@ -102,6 +102,7 @@ def main():
     p.add_argument('--seconds', type=float, default=60)
     p.add_argument('--host', default='127.0.0.1')
     p.add_argument('--port', type=int, default=7000)
+    p.add_argument('--io-timeout',type=float,default=10,help='Socket timeout in seconds. Does not alter the block deadline.')
     p.add_argument('--capture', type=Path, default=ROOT/'bridge/out/latest')
     p.add_argument('--no-play', action='store_true', help='explicit headless capture mode')
     args = p.parse_args()
@@ -150,7 +151,7 @@ def main():
     started = time.monotonic()
     error = None
     try:
-        with socket.create_connection((args.host,args.port+(2 if args.focus else 0)),timeout=10) as sock, \
+        with socket.create_connection((args.host,args.port+(2 if args.focus else 0)),timeout=args.io_timeout) as sock, \
                 sf.SoundFile(args.capture/'in.wav', 'w', RATE, CHANNELS, subtype='FLOAT') as fi, \
                 sf.SoundFile(args.capture/'out.wav','w', RATE, CHANNELS, subtype='FLOAT') as fo, \
                 (args.capture/'timing.csv').open('w') as ft:

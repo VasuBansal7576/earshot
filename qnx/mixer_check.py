@@ -17,6 +17,11 @@ def run():
         hit=re.search(re.escape(item)+r'.*?=-1 errno=(\d+)',log)
         if not hit:raise RuntimeError(item+' was not denied')
         denials[item]=int(hit[1])
+    for kind in ('mix','horn'):
+        item='control probe /dev/earshot/'+kind
+        hit=re.search(item+r' fd=-1 errno=(\d+)',log)
+        if not hit:raise RuntimeError(item+' was not denied')
+        denials[item]=int(hit[1])
     (E/'denials.json').write_text(json.dumps(denials,indent=2)+'\n')
     rows=[];safety=[]
     remote('echo normal >/dev/earshot/fit; echo on >/dev/earshot/tracks')
@@ -35,6 +40,7 @@ def run():
             time.sleep(.2)
             lines=remote('cd /data/earshot; if test -s trace.jsonl.previous; then tail -n 1400 trace.jsonl.previous; fi; tail -n 1400 trace.jsonl').splitlines()
             tr=source_rows(lines,before,stats()['blocks'],1000)
+            assert all(t['small_status']==1 for t in tr if t['ai_candidate']==2)
             safety.extend([(t['safety_ready_ns']-t['arrival_ns'])/1e6 for t in tr if t['safety_ready_ns']])
             y=sf.read(dest/'out.wav')[0]
             sm=json.loads((dest/'summary.json').read_text())

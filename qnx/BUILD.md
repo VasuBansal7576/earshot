@@ -25,7 +25,7 @@ The defaults are the explicit original stub build. To reproduce that mode:
 `make deploy PIPELINE=stub SAFETY=stub AI=stub`. Independent combinations
 `PIPELINE=real|stub`, `SAFETY=real|stub`, `AI=ort|stub` are supported. A real-AI
 build starts big (FIFO20, cores1–2) and small (FIFO21, core3) with separate rings
-and separate tiny waitpid supervisors. Stub AI defaults to1000us extra compute;
+under the two components in `workers.plms` on the secure image. Stub AI defaults to1000us extra compute;
 set `AI_COMPUTE_US=12000 /data/earshot/start.sh` after stopping the stack to force
 misses. Real AI defaults to no artificial occupation. `runtime.conf` records
 the deployed build choices. Header ABIs are in `qnx/include/`.
@@ -62,8 +62,7 @@ with `--secure`. QEMU diagnostics and serial output are in `infra/logs/qemu.log`
 and `qemu-console.log`; local recovery sockets are in `infra/state/`. Read
 `SECURE_STATUS.md` for policy scope, actual denials and the historical boot fixes.
 The secure profile deliberately keeps base services permissive; it confines AI,
-it is not a production hardening claim. `slm` is present, but the tested restart
-mechanism is the explicitly named tiny supervisor, not QPLMS or SLM.
+it is not a production hardening claim. The default real build deploys QPLMS from the local SDP. Stub and artificial-delay tests keep the custom supervisor. Use `make restart` at the repo root to check transitions.
 
 A QNX GCC12 vectorizer internal compiler error was observed in core/pipeline.c.
 The QNX makefile uses `-fno-tree-vectorize` for core objects only; core source is

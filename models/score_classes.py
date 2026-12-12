@@ -39,14 +39,18 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--guided',action='store_true')
     parser.add_argument('--mlp',action='store_true')
+    parser.add_argument('--hybrid',action='store_true')
     args=parser.parse_args()
+    if args.hybrid:args.mlp=True
     guided=args.guided or args.mlp
     base='mlp' if args.mlp else 'guided' if guided else 'separation'
+    if args.hybrid:base='hybrid'
     models=['mlp5'] if args.mlp else ['big5'] if guided else ['big20','big']
     labels=[2,3,13,16,17] if guided else None
     DEST.mkdir(exist_ok=True,parents=True)
     scenes=sorted((ROOT.parent/'world/out/eval').glob('scene_*'))
     assert len(scenes)==200
+    specialist=ort_session('small',1,'last') if args.hybrid else None
     rows=[]
     with (DEST/(base+'.csv')).open('w') as f:
         writer=csv.writer(f,lineterminator="\n")
@@ -57,6 +61,7 @@ def main():
                 x,sr=sf.read(d/'mix_binaural.wav',dtype='float32')
                 assert sr==16000
                 pred=stream(s,name,x,labels)
+                if specialist:pred[labels.index(17)]=stream(specialist,'small',x)[0]
                 for label,files in MAPPING.items():
                     if name=='big' and label!='speech': continue
                     paths=[d/'stems'/(a+'.wav') for a in files]
@@ -66,9 +71,10 @@ def main():
                     if np.max(abs(ref))<1e-7: continue
                     out=pred[labels.index(CLASSES.index(label)) if guided else CLASSES.index(label) if name=='big20' else 0]
                     delta=scores(ref,out)-scores(ref,x.mean(axis=1))
-                    row=[name,d.name,label,*delta]
+                    row=['hybrid' if args.hybrid else name,d.name,label,*delta]
                     rows.append(row);writer.writerow(row)
                 if i%10==0:print(name,i,flush=True);f.flush()
+    if args.hybrid:models=['hybrid']
     summary={}
     for name in models:
         summary[name]={}

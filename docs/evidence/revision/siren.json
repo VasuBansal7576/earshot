@@ -1,0 +1,17 @@
+{
+  "name": "refreshed-siren",
+  "input_frames": 144000,
+  "output_frames": 144000,
+  "unexpected_silent_blocks": 0,
+  "chaos_action": "inject_siren",
+  "received": 1500,
+  "silent_blocks": 0,
+  "seq_errors": 0,
+  "engine": "onnxruntime",
+  "alarms": 1,
+  "last_alarm": {
+    "type": "siren",
+    "t": 1797030526.103296
+  },
+  "alarms_before": 0
+}

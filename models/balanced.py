@@ -26,9 +26,12 @@ class Quota(SpeechSirenQuota):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--live',action='store_true')
+    parser.add_argument('--hybrid',action='store_true')
     args=parser.parse_args()
+    if args.hybrid:args.live=True
     name='mlp5' if args.live else 'big5'
     tag='balanced_live' if args.live else 'balanced'
+    if args.hybrid:tag='balanced_hybrid'
     torch.set_num_threads(1)
     opts=json.loads((ROOT/'downloads/big5/config.json').read_text())['onflight_test_data_args']
     hrtf=str(DATA/'hrtf/CIPIC/test_hrtf.txt')
@@ -39,6 +42,7 @@ def main():
     ds.multi_ch_simulator=LoggedCIPIC(hrtf,16000)
     assert ds.fg_sounds==CLASSES
     other=[i for i in range(20) if i!=17]
+    specialist=ort_session('small',1,'last') if args.hybrid else None
     session=ort_session(name,1,'last')
     rows=[]
     with (DEST/(tag+'.csv')).open('w') as fp:
@@ -59,6 +63,7 @@ def main():
                 classes=sorted(set(active)&set(group))
                 if not classes:continue
                 out=stream(session,name,audio,group)
+                if specialist and 17 in group:out[group.index(17)]=stream(specialist,'small',audio)[0]
                 for k in classes:
                     y=ref[active.index(k)]
                     assert np.any(y)

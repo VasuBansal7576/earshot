@@ -1,0 +1,7 @@
+{
+  "denial output shm": 13,
+  "denial safety control": 13,
+  "denial raise20to63": 1,
+  "socket probe": 1,
+  "denial control mprotect": 13
+}

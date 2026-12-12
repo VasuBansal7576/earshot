@@ -8,17 +8,18 @@ at any uint64 value and increases by one per packet; discontinuities disconnect.
 Only one connection is active. Payloads have no gain normalization.
 
 The host primes four packets (bounded network pipeline), then sends one new
-packet per response. IO has exactly two complete packet slots for its jitter
-buffer; a partial receive lives in a separate bounded packet. All sockets use
-nonblocking I/O; partial sends/receives are retained. Transmit backlog is bounded
-at 64 blocks; overflow disconnects and increments `tx_drops`. The TCP socket and
-kernel also have finite buffers; the 2-block application buffer is not a claim
-that TCP holds only two packets.
+packet per response. The FIFO 30 transport thread owns socket calls, retains
+partial packets and exchanges whole records with the FIFO 61 timer through two
+64-entry single-producer queues. Playback starts after two complete packets.
+Session IDs prevent queued responses crossing connections. Overflow increments
+`tx_drops` and discards that response. The next sequence mismatch stops the
+host capture. Kernel socket buffers are separate.
 
 IO owns the CLOCK_MONOTONIC 6 ms pulse timer. On tick N it releases a new input
 block and wakes safety and AI. On tick N+1 it pulses output for that input;
 output uses the exact same sequence's AI only if `ready_ns <= arrival_ns+6 ms`,
-otherwise raw. Output never waits on AI. During a connected host stall, output
+otherwise it tries SMALL and then raw. Guided estimates require an on-time
+SMALL speech candidate and a matching on-time ambient bank for the same block. Output never waits on AI. During a connected host stall, output
 continues on every pulse using the held last raw block; trace marks `host_repeat`.
 IO sends one response per distinct source packet, so host-stall hold blocks stay
 in the guest trace and do not create duplicate-sequence TCP responses. IO sends completed outputs at its next

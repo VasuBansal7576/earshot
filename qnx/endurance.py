@@ -1,13 +1,32 @@
 """Paced endurance test on the isolated guest. Never signal the development VM."""
-import hashlib,json,os,random,subprocess,time,threading,sys,signal,math
+import hashlib,json,random,subprocess,time,threading,sys
+from http.client import HTTPException
 from pathlib import Path
-from cold_boot import ROOT,SSH,stats
+from cold_boot import ROOT,SSH,stats as query_stats
 import soundfile as sf
 import numpy as np
 
-D=ROOT/'bridge/out/endurance'
-E=ROOT/'docs/evidence/full'
+D=ROOT/'bridge/out/endurance-v2'
+E=ROOT/'docs/evidence/revision/soak'
 clock=time.monotonic
+def stats():
+    # Heartbeat polling must not tear down an independent PCM stream.
+    for attempt in range(15):
+        try:return query_stats()
+        except (OSError,ValueError,HTTPException):
+            if attempt==14:raise
+            time.sleep(.25)
+
+def signal_worker(cmd,pid):
+    try:
+        return subprocess.run(SSH+[cmd],capture_output=True,text=True,timeout=45)
+    except (subprocess.TimeoutExpired,OSError):
+        if cmd.startswith('kill -STOP') and pid>1 and stats()['ai_pid']==pid:
+            # A timed-out remote shell may have missed the CONT.
+            try:subprocess.run(SSH+[f'kill -CONT {pid}'],timeout=20,check=False)
+            except (subprocess.TimeoutExpired,OSError):pass
+        return subprocess.CompletedProcess([],124,'','unconfirmed control delivery')
+
 def log(record):
     with (D/'events.jsonl').open('a') as f:f.write(json.dumps(record)+'\n')
 def pull(final=False):
@@ -28,6 +47,7 @@ def wait_for(proc,t):
         time.sleep(min(.2,max(0,t-clock())))
 def run():
     D.mkdir(parents=True,exist_ok=False)
+    E.mkdir(parents=True,exist_ok=True)
     (D/'events.jsonl').touch()
     before=stats()
     assert before['engine']=='onnxruntime' and before['ai_ready_pid']>0
@@ -37,11 +57,11 @@ def run():
     rng.shuffle(schedule)
     pauses=[rng.uniform(.1,5) if a=='hang' else 0 for a in schedule]
     gaps=[rng.uniform(.65,2.1) for _ in schedule]
-    scale=(5970-sum(pauses))/sum(gaps)
+    scale=(5820-sum(pauses))/sum(gaps)
     stop=threading.Event()
     thread=threading.Thread(target=archive,args=(stop,),daemon=True);thread.start()
     base=clock()
-    stream=subprocess.Popen([sys.executable,ROOT/'bridge/earshot_world.py','--port','7100','--no-play','--scene','talk_with_friend','--seconds','6000','--capture',D],stdout=(D/'bridge.log').open('w'),stderr=subprocess.STDOUT)
+    stream=subprocess.Popen([sys.executable,ROOT/'bridge/earshot_world.py','--port','7100','--io-timeout','120','--no-play','--scene','talk_with_friend','--seconds','6000','--capture',D],stdout=(D/'bridge.log').open('w'),stderr=subprocess.STDOUT)
     retry=subprocess.Popen([sys.executable,ROOT/'qnx/complete_trials.py'])
     try:
         due=base+3
@@ -49,6 +69,10 @@ def run():
             due+=gap*scale
             wait_for(stream,due)
             st=stats()
+            until=clock()+12
+            while (st['ai_pid']<=1 or st['ai_pid']!=st['ai_ready_pid']) and clock()<until:
+                time.sleep(.1)
+                st=stats()
             pid=int(st['ai_pid'])
             if pid<=1 or pid!=st['ai_ready_pid']:
                 log(dict(action=action,error='worker unavailable',i=i));continue
@@ -58,7 +82,7 @@ def run():
                 cmd=f'kill -STOP {pid} && (sleep {pause:.4f}; kill -CONT {pid})'
             elif action=='kill':cmd='echo kill_ai > /dev/earshot/chaos'
             else:cmd=f'echo {action} > /dev/earshot/chaos'
-            result=subprocess.run(SSH+[cmd],capture_output=True,text=True,timeout=12)
+            result=signal_worker(cmd,pid)
             due+=pause
             after=stats()
             if action=='kill':
@@ -67,14 +91,15 @@ def run():
             log(dict(action=action,requested_s=pause,host_s=t-base,duration_s=clock()-t,rc=result.returncode,
                      stderr=result.stderr,pid=pid,after=after['ai_pid'],blocks=st['blocks'],silent=after['silent_blocks'],i=i))
             if i%25==0:print(i,st['blocks'],after['silent_blocks'],flush=True)
-        stream.wait(timeout=600)
+        # Preserve slow runs in full. A genuine stream error is still fatal.
+        if stream.wait(timeout=1600):raise RuntimeError('Capture failed')
     finally:
         stop.set();thread.join()
-        if stream.poll() is None:retry.terminate()
+        if stream.poll()!=0:retry.terminate()
         if stream.poll() is None:stream.terminate();stream.wait()
         pull(True)
         (D/'after.json').write_text(json.dumps(stats()))
-    retry.wait(timeout=60)
+    retry.wait(timeout=100)
     summarize()
 
 def summarize():

@@ -22,7 +22,9 @@ def main():
                 records.append(dict(action=a.chaos,host_request_ns=t));print(json.dumps(records[-1]),flush=True)
             for i in range(a.kills):
                 if proc.poll() is not None:raise RuntimeError('stream exited before all kills')
-                old=stats()['ai_pid'];start=time.monotonic_ns()
+                old=stats()['ai_pid']
+                if old<=1:raise RuntimeError('No valid worker PID')
+                start=time.monotonic_ns()
                 result=subprocess.run(SSH+[f'kill -9 {old}'],text=True,capture_output=True,timeout=5)
                 if result.returncode:raise RuntimeError(result.stderr)
                 deadline=time.monotonic()+4
@@ -63,5 +65,5 @@ def main():
     s['rms_by_second']=levels
     (folder/'rms.json').write_text(json.dumps(levels,indent=2)+'\n')
     (folder/'acceptance.json').write_text(json.dumps(s,indent=2)+'\n');print(json.dumps(s,indent=2),flush=True)
-    if summary['received']!=round(a.seconds*16000/96) or unexpected or post_startup_near_silent or summary['seq_errors']:raise SystemExit(1)
+    if summary['received']!=int(np.ceil(a.seconds*16000/96)) or unexpected or post_startup_near_silent or summary['seq_errors']:raise SystemExit(1)
 if __name__=='__main__':main()

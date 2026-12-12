@@ -1,6 +1,30 @@
 /* Extend the frozen host reference in this translation unit only. Keep
  * its private, single-thread-owned engine state scoped to each process. */
+#include "../../core/adapter.h"
+#include "../../core/confirmation.h"
+#define pipeline_process original_pipeline_process
+#define safety_init original_safety_init
+#define safety_process original_safety_process
 #include "../../core/adapter.c"
+#undef pipeline_process
+void pipeline_process(const float raw[192],const float *ai,int source,int cls,
+                      float out[192],pipeline_stats *st){
+    /* Code 5 is a provisional high tone. Every alarm uses the same
+     * stereo bypass. Do not label an isolated pulse as a specific alarm. */
+    original_pipeline_process(raw,ai,source,cls==5?2:cls,out,st);
+    if(st&&cls==5)st->safety_class=5;
+}
+#undef safety_init
+#undef safety_process
+static Confirmation confirmation;
+void safety_init(void){
+    original_safety_init();
+    confirmation = (Confirmation){0};
+}
+int safety_process(const float raw[192]){
+    SafetyResult r=safety_state_process(&safety_engine,raw);
+    return confirm_pattern(&confirmation,&safety_engine,r);
+}
 void safety_horn(int enable) { safety_engine.enable_horn = !!enable; }
 void pipeline_personal(const double *taps) {
     memcpy(output_engine.fit.taps, taps, sizeof(output_engine.fit.taps));

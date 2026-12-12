@@ -5,19 +5,20 @@
     "hog_priority": 0,
     "received": 1400,
     "all_zero": 0,
-    "host_repeat": 2,
+    "host_repeat": 1,
     "drops": 0,
     "trace_records": 1400,
     "ladder": {
-      "RAW": 9,
-      "BIG": 1368,
-      "SMALL": 23
+      "RAW": 14,
+      "BIG": 1254,
+      "SMALL": 132
     },
-    "max_rtt_ms": 75.684833,
+    "max_rtt_ms": 75.08075,
     "peak": 0.5011872053146362,
-    "elapsed_over_12ms": 0,
-    "output_hash": "03f4c3d4dc7d80967617cf252c913054cc511f88b655cc008cbcb83646870b23",
-    "target_si_snr_db": 7.945502059302894
+    "elapsed_over_12ms": 2,
+    "output_hash": "5e9c2ed0e35dc5722f16973ba7e6d73d2c11ada3cbc9ffcea15d50c8803fd2a3",
+    "target_si_snr_db": 6.06482782363117,
+    "guest_network_priority": 24
   },
   {
     "name": "replay",
@@ -25,19 +26,20 @@
     "hog_priority": 0,
     "received": 1400,
     "all_zero": 0,
-    "host_repeat": 2,
+    "host_repeat": 1,
     "drops": 0,
     "trace_records": 1400,
     "ladder": {
-      "RAW": 10,
-      "BIG": 1359,
-      "SMALL": 31
+      "RAW": 13,
+      "BIG": 1262,
+      "SMALL": 125
     },
-    "max_rtt_ms": 76.431291,
+    "max_rtt_ms": 73.222917,
     "peak": 0.5011872053146362,
-    "elapsed_over_12ms": 0,
-    "output_hash": "9d37131f623eb61101e2d5672d3566f35fb0d2f1e9657bde4f66c24d1674a956",
-    "target_si_snr_db": 7.735976819942704
+    "elapsed_over_12ms": 1,
+    "output_hash": "9f8e21c4451887b82f829c62be921114bb2c1a4e8337e0a9a7f1d19f23bc9334",
+    "target_si_snr_db": 4.428403786637724,
+    "guest_network_priority": 24
   },
   {
     "name": "low",
@@ -45,19 +47,20 @@
     "hog_priority": 12,
     "received": 1400,
     "all_zero": 0,
-    "host_repeat": 4,
+    "host_repeat": 13,
     "drops": 0,
     "trace_records": 1400,
     "ladder": {
-      "RAW": 10,
-      "BIG": 918,
-      "SMALL": 472
+      "RAW": 60,
+      "BIG": 912,
+      "SMALL": 428
     },
-    "max_rtt_ms": 77.973333,
+    "max_rtt_ms": 80.653833,
     "peak": 0.5011872053146362,
-    "elapsed_over_12ms": 0,
-    "output_hash": "f5bc5aa9a63971aae79973c790e2ac9c2283a2dcd344b4158531c2911a482a8a",
-    "target_si_snr_db": 2.403230076244725
+    "elapsed_over_12ms": 2,
+    "output_hash": "09cac9b66a175317546dd9539e40489c9989c3d2acd5b0b399767c5285c4a984",
+    "target_si_snr_db": 2.5199892205901335,
+    "guest_network_priority": 24
   },
   {
     "name": "contended",
@@ -65,19 +68,20 @@
     "hog_priority": 20,
     "received": 1400,
     "all_zero": 0,
-    "host_repeat": 2,
+    "host_repeat": 5,
     "drops": 0,
     "trace_records": 1400,
     "ladder": {
-      "RAW": 4,
-      "BIG": 556,
-      "SMALL": 840
+      "RAW": 92,
+      "BIG": 152,
+      "SMALL": 1156
     },
-    "max_rtt_ms": 77.66875,
+    "max_rtt_ms": 73.36625,
     "peak": 0.5011872053146362,
-    "elapsed_over_12ms": 0,
-    "output_hash": "58eb0004f77fd604de198f3bd54bc109451b2568020d775e33222f00426dba91",
-    "target_si_snr_db": 5.5482984055155935
+    "elapsed_over_12ms": 7,
+    "output_hash": "a9c73e4feec422f7ac155b72a362356a33cc92508cf5a33a7a24c4a92411d3ec",
+    "target_si_snr_db": 3.5331298761742347,
+    "guest_network_priority": 24
   },
   {
     "name": "high",
@@ -85,19 +89,20 @@
     "hog_priority": 22,
     "received": 1400,
     "all_zero": 0,
-    "host_repeat": 31,
+    "host_repeat": 2,
     "drops": 0,
     "trace_records": 1400,
     "ladder": {
-      "RAW": 839,
-      "BIG": 470,
-      "SMALL": 91
+      "RAW": 841,
+      "SMALL": 319,
+      "BIG": 240
     },
-    "max_rtt_ms": 5020.412292,
+    "max_rtt_ms": 72.492916,
     "peak": 0.5011872053146362,
-    "elapsed_over_12ms": 2,
-    "output_hash": "c15ea82b6a353b9fb2c1ddaad08aefb988616f04fa1e78f3d53fec478daaf481",
-    "target_si_snr_db": 1.7328974409149223
+    "elapsed_over_12ms": 0,
+    "output_hash": "362c4ff7d0d119e26b84387521b0a46be6ca68f6278a65283f05f4d1dbd58820",
+    "target_si_snr_db": 1.4819953822252485,
+    "guest_network_priority": 24
   },
   {
     "name": "inverted",
@@ -105,18 +110,19 @@
     "hog_priority": 22,
     "received": 1400,
     "all_zero": 0,
-    "host_repeat": 838,
-    "drops": 348,
+    "host_repeat": 841,
+    "drops": 256,
     "trace_records": 1400,
     "ladder": {
-      "RAW": 151,
-      "BIG": 983,
-      "SMALL": 266
+      "RAW": 34,
+      "SMALL": 296,
+      "BIG": 1070
     },
-    "max_rtt_ms": 5022.669,
+    "max_rtt_ms": 5021.00625,
     "peak": 0.5011872053146362,
-    "elapsed_over_12ms": 10,
-    "output_hash": "29f6832de256851fdf37f64aa0be81054f3edf5cd27fd2333958daf9ce7488a8",
-    "target_si_snr_db": 5.017991802156417
+    "elapsed_over_12ms": 8,
+    "output_hash": "46c9b0df7e61167cd02ab554625a4a5100813a484b5462b995c073f4b924a78c",
+    "target_si_snr_db": 5.322081563568817,
+    "guest_network_priority": 24
   }
 ]

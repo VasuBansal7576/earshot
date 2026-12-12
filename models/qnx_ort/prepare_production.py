@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select one thread per worker to reduce cross-lane contention, after long audio parity passes."""
+"""Bind two BIG threads and one SMALL thread to reduce cross-lane contention, after long audio parity passes."""
 import hashlib,json,shutil,tarfile
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent;q=root/'qnx_ort';dest=q/'production';dest.mkdir(exist_ok=True)
@@ -14,9 +14,10 @@ for name in ['big5','mlp5']:
 selections=[]
 for model in ('big','small'):
  d=dest/model;d.mkdir(exist_ok=True)
- (d/'ai_engine.conf').write_text(f'model={model}\nthreads=1\n')
+ threads=2 if model=='big' else 1
+ (d/'ai_engine.conf').write_text(f'model={model}\nthreads={threads}\n')
  shutil.copyfile(root/f'out/{model}-last.onnx',d/f'{model}-last.onnx')
- selections.append({'model':model,'route':'official QNX ORT1.24.4','threads':1,
+ selections.append({'model':model,'route':'official QNX ORT1.24.4','threads':threads,
     'model_dir':f'models/{model}','sha256':hashlib.sha256((d/f'{model}-last.onnx').read_bytes()).hexdigest()})
 for model in ('mlp5','big5'):
  selections.append({'model':model,'route':'live' if model=='mlp5' else 'studio','threads_per_bank':1,

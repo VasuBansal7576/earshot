@@ -6,7 +6,12 @@ const pct=(n,t)=>Math.round(100*n/t)+'%';
 if(data.endurance){
  const r=data.endurance;
  $('soak').hidden=false;
- $('soak').textContent=r.blocks.toLocaleString('en-US')+' audio blocks · '+r.zero_pcm+' all-zero blocks · '+r.seq_errors+' sequence errors. '+r.kills.toLocaleString('en-US')+' kills and '+r.hangs.toLocaleString('en-US')+' pauses confirmed, including '+r.retries+' retries. '+r.kill_windows_over_12ms+' kill windows contained intervals over 12 ms. The longest interval between outputs was '+r.finish_interval_ms_p50_p99_max[2].toFixed(1)+' ms. The target cadence is 6 ms.';
+ $('soak').textContent='First recording · '+r.blocks.toLocaleString('en-US')+' audio blocks · '+r.zero_pcm+' all-zero blocks · '+r.seq_errors+' sequence errors. '+r.kills.toLocaleString('en-US')+' kills and '+r.hangs.toLocaleString('en-US')+' pauses confirmed, including '+r.retries+' retries. '+r.kill_windows_over_12ms+' kill windows contained intervals over 12 ms. The longest interval between outputs was '+r.finish_interval_ms_p50_p99_max[2].toFixed(1)+' ms. The target cadence is 6 ms.';
+}
+if(data.repeat){
+ const r=data.repeat,box=document.createElement('p');
+ box.textContent='QPLMS recording · '+r.blocks.toLocaleString('en-US')+' blocks, '+r.zero_pcm+' all-zero blocks and '+r.seq_errors+' sequence errors. '+r.kill_windows_over_12ms+' of '+r.kills.toLocaleString('en-US')+' kill windows exceeded 12 ms. Longest interval across the run was '+r.finish_interval_ms_p50_p99_max[2].toFixed(1)+' ms.';
+ $('soak').append(box);
 }
 for(const [i,name] of ['Baseline','Load 12','Load 20','Load 22'].entries()){
  const r=data.load[[0,2,3,4][i]],box=document.createElement('div');
@@ -16,7 +21,7 @@ for(const [i,name] of ['Baseline','Load 12','Load 20','Load 22'].entries()){
  $('load').append(box);
 }
 const high=data.load[4],low=data.load[5];
-$('inversion').textContent='With the same priority-22 load, the longest host round trip was '+high.max_rtt_ms.toFixed(1)+' ms at FIFO 62 and '+low.max_rtt_ms.toFixed(1)+' ms at FIFO 10. Transport and VM scheduling are included.';
+$('inversion').textContent='With the same priority-22 load, the longest host round trip was '+high.max_rtt_ms.toFixed(1)+' ms at FIFO 62 and '+low.max_rtt_ms.toFixed(1)+' ms at FIFO 10. Transport and VM scheduling are included. Other runs had occasional late blocks.';
 for(const [i,mode] of ['Speech only','Studio','Live controls'].entries()){
  $('modescore').insertAdjacentHTML('beforeend','<tr><td>'+mode+'</td>'+data.speech[i].map(cell).join('')+'</tr>');
 }

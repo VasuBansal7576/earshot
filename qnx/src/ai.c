@@ -45,6 +45,14 @@ static void remix(const shared_ctl *ctl,const float *stems,audio_block *b,float 
 #include <time.h>
 #include <errno.h>
 #include <string.h>
+static int deny_control(const char *path){
+ errno=0;
+ int fd=open(path,O_WRONLY);
+ int error=errno;
+ fprintf(stderr,"control probe %s fd=%d errno=%d (%s)\n",path,fd,error,strerror(error));
+ if(fd>=0)close(fd);
+ return fd<0 && error==EPERM;
+}
 /* Wrapper holds per-sample gain history for the engine's 64-sample shift. */
 int main(int argc,char **argv){
  unsigned us=argc>1?(unsigned)strtoul(argv[1],0,10):1000;int small=argc>3&&!strcmp(argv[3],"small");
@@ -90,9 +98,11 @@ int main(int argc,char **argv){
  errno=0;int sock=socket(AF_INET,SOCK_STREAM,0);fprintf(stderr,"socket probe fd=%d errno=%d (requires secpol for denial)\n",sock,errno);if(sock>=0)close(sock);
  errno=0;int rootrc=setuid(0);fprintf(stderr,"denial regain uid0 rc=%d errno=%d (%s)\n",rootrc,errno,strerror(errno));
  errno=0;int maprc=mprotect(c,sizeof(*c),PROT_READ|PROT_WRITE);fprintf(stderr,"denial control mprotect RW rc=%d errno=%d (%s)\n",maprc,errno,strerror(errno));if(maprc==0)mprotect(c,sizeof(*c),PROT_READ);
- if(secured&&(!output_denied||ctl_fd>=0||raised63||sock>=0||rootrc==0||maprc==0)){fprintf(stderr,"SECURITY DENIAL CHECK FAILED\n");return 2;}
+ int mix_denied=deny_control("/dev/earshot/mix");
+ int safety_denied=deny_control("/dev/earshot/horn");
+ if(secured&&(!mix_denied||!safety_denied||!output_denied||ctl_fd>=0||raised63||sock>=0||rootrc==0||maprc==0)){fprintf(stderr,"SECURITY DENIAL CHECK FAILED\n");return 2;}
  EarshotAGC agc;earshot_agc_init(&agc,.00517173);double gain_hist[64];for(int i=0;i<64;i++)gain_hist[i]=1;
- int mode=0,warmup=4;float delta[20]={0};
+ int mode=0,warmup=4,first=1;float delta[20]={0};
  uint64_t last=0,last_seq=0;struct _pulse p;fprintf(stderr,"AI ready pid=%d compute_us=%u\n",getpid(),us);atomic_store(&m.ai->heartbeat,es_now());atomic_store(&m.ai->ready_pid,getpid());
  for(;;){if(MsgReceivePulse(ch,&p,sizeof(p),0)<0)continue;if(p.code!=ES_PULSE_INPUT)continue;
   /* Skip stale requests when computation falls behind instead of extending backlog. */
@@ -114,7 +124,13 @@ int main(int argc,char **argv){
   for(int i=0;i<64;i++)gain_hist[i]=gain;
   if(warmup){warmup--;atomic_store(&m.ai->heartbeat,es_now());continue;}
   if(es_now()<atomic_load(&c->loud_until_ns))for(int i=0;i<96;i++)b.audio[i]*=100.0f;
-  b.ready_ns=es_now();es_put(m.ai,&b);atomic_store(&m.ai->heartbeat,b.ready_ns);
+  b.ready_ns=es_now();es_put(m.ai,&b);
+  if(first){
+   fprintf(stderr,"warmed pid=%d seq=%llu ticks=4 ready_ns=%llu\n",getpid(),
+           (unsigned long long)b.seq,(unsigned long long)b.ready_ns);
+   first=0;
+  }
+  atomic_store(&m.ai->heartbeat,b.ready_ns);
   if(out<0)out=es_connect(atomic_load(&c->out_pid),atomic_load(&c->out_chid));if(out>=0)MsgSendPulse(out,small?21:20,ES_PULSE_READY,(int)id);
  }
 }

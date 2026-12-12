@@ -1,0 +1,19 @@
+{
+  "source": {
+    "core/safety.c": "0cc3d1cc71e3503c21abc8a92d3853c8b826eda9396aaa2d4ea5610075cf752a",
+    "core/safety.h": "de2c51c71d58a582cbf48426681797f2bde8921943f0a24a184c95c2fc787ae7",
+    "core/adapter.c": "9b7a3b8ba9e4e14021aadbdc6d57d1edaf7690ed2eaac0c025360c96f4e8946a",
+    "core/confirmation.h": "d264cc4c298b5f85b21079cbc12b0319549fe6f97c3e6bc4aa1de36097c46fee",
+    "qnx/src/extended_adapter.c": "20834d45a679219eea17dad6e802cdd3e8a5f6fc16afbe2f3b55d80e5b55ac9d",
+    "core/ladder.c": "c88bae9a36b8b83bea221860bb0d8cfa747c505ab6c2abab12092f7fc3f25a2b",
+    "core/limiter.c": "445e0765adc847de486ce067fef499d4f9f966ce99d9ebee27e3d09e6e084ccb",
+    "core/pipeline.c": "5d852fedf2575333381612baffc04333e126a461a0e5042fc98a5045fd9b418e"
+  },
+  "seconds": 3600,
+  "seed": 82741,
+  "sha256": "cb5dec3924f09e4b94dd23e9e92abf1232852dd4fafb5c896fa6ef169a97ea25",
+  "backgrounds": 66,
+  "active_blocks": 0,
+  "false_alarms_per_hour": 0,
+  "events": []
+}

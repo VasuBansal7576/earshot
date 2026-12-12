@@ -28,7 +28,7 @@ The key decision was who gets to write the audio. The neural networks propose sp
 
 ## What worked and what failed
 
-I ran 100 minutes of speech through QNX, confirmed 1,000 worker kills and 1,000 pauses, and checked the returned audio against the guest clock. All one million source blocks came back in order. None were completely silent. The longest interval between outputs was 137.8 ms against a six-millisecond target. You can inspect every late interval and see which path carried the next sound.
+In a second 100-minute recording with QPLMS, I confirmed 1,000 worker kills and 1,000 pauses, and checked the returned audio against the guest clock. All one million source blocks came back in order. None were completely silent. The longest interval between outputs was 61.0 ms against a six-millisecond target. In the first recording it was 137.8 ms. You can inspect every late interval and see which path carried the next sound.
 
 A separate test boosted a candidate signal by 40 dB and the final digital peak stayed at −6 dBFS. Actual earphone volume depends on the hardware.
 
@@ -38,7 +38,7 @@ I also tested six longer recordings across three hearing profiles. The average i
 
 The voice experiment had a harder time in simulated rooms. With a sample, 130 of 200 trials improved target separation and 43 were declined. One in 200 requests for an absent reader was accepted.
 
-The alarm detector missed my timing goal. One siren took 510 ms to flag against a goal of 50 ms. In a separate muted-output test, all 500 synthetic events triggered the detector, yet none kept full input level across the whole sound. Some beeps had already ended. The detector also raised false alerts. This research prototype cannot be relied on for warnings. The scores are estimates, and no human listening study or wearable validation has been conducted.
+In 500 synthetic events with every slider muted, the revised detector opened the room 500 times and identified 498 events correctly. None retained the entire input level across the whole sound. A separate hour of decoys caused zero openings. This is a finite test on reused backgrounds. Earshot cannot be relied on for warnings. I have no human listening study or wearable validation.
 
 ## What I learned and what comes next
 
