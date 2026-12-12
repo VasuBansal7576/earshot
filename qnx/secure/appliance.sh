@@ -5,10 +5,13 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 source "$root/infra/env.sh"
 cd "$root"
 profile="$root/infra/vm/a64-appliance"
+if [[ -e "$profile" || -e docs/evidence/field/build.json ]]; then
+    echo "Preserved the existing appliance or measurements. Use make qualify in the repository root." >&2
+    exit 1
+fi
 if ps -axo command= | grep '[q]emu-system-aarch64' | grep -Fq "$profile/output/disk-qemu"; then
     echo "Appliance is running" >&2; exit 1
 fi
-rm -f "$profile/.earshot-ready"
 mkdir -p "$profile/local/snippets"
 cp infra/vm/a64/local/options "$profile/local/options"
 cp -R infra/vm/a64/local/misc_files "$profile/local/"

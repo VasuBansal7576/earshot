@@ -81,6 +81,8 @@ def check():
 
 
 def record():
+    if RECORD.exists():
+        raise FileExistsError("Kept the existing deployment record. Run make qualify for a new measurement.")
     from cold_boot import SSH as appliance, VM
     from acceptance import SSH as development
     expected = guest_files()
@@ -94,7 +96,8 @@ def record():
         "verified_guests": verified, "appliance_ifs": sha((VM / "ifs.bin").read_bytes()),
         "scope": "Guest app, engine, extracted libraries and models. The HTML is the snapshot at capture. Independent presentation changes are excluded from source checks."
     }
-    RECORD.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    with RECORD.open("x") as out:
+        out.write(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

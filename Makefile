@@ -2,6 +2,11 @@ SHELL := /bin/bash
 PY := world/.venv/bin/python
 CONFIG := PIPELINE=real SAFETY=real AI=ort
 .PHONY: setup build deploy demo phone compare test gate timing endurance load classes voices guest-test
+.PHONY: contract audit qualify evaluation-inputs
+qualify:
+	python3 qnx/qualify.py --run
+audit:
+	@if test -x $(PY); then $(PY) tests/audit.py; else uv run --no-project --python 3.11 --with numpy==2.4.6 --with soundfile==0.14.0 tests/audit.py; fi
 setup:
 	bash qnx/prepare.sh
 	@$(MAKE) build
@@ -11,6 +16,8 @@ build:
 	bash models/qnx_ort/build_qnx.sh
 	python3 models/qnx_ort/prepare_production.py
 	$(MAKE) -C qnx qnx $(CONFIG)
+	$(MAKE) front-guest
+	$(MAKE) follow-guest
 deploy:
 	$(MAKE) -C qnx deploy $(CONFIG)
 demo:
@@ -19,7 +26,7 @@ phone:
 	./Phone.command
 compare:
 	$(PY) bridge/comparison.py
-test:
+contract:
 	mkdir -p core/out
 	clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined tests/controller_policy.c -o core/out/controller-policy
 	core/out/controller-policy
@@ -27,13 +34,27 @@ test:
 	clang -std=c11 -O3 -Wall -Wextra tests/warning_path.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/warnings
 	core/out/warnings > docs/evidence/field/warnings.log
 	cat docs/evidence/field/warnings.log
+test: contract
+	$(PY) tests/qualification.py
 	clang -O3 tests/confirmation.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/confirm
 	core/out/confirm
 	$(PY) tests/transitions.py
 	$(PY) tests/source_trace.py
+	$(PY) tests/transport.py
+	clang -O2 -std=c11 -Wall -Wextra -Werror tests/frame_clock.c -o core/out/frame-clock
+	core/out/frame-clock
 	$(PY) tests/endurance_controls.py
+	$(PY) tests/timing.py
 	$(PY) tests/live_room.py
+	$(PY) tests/turn_api.py
 	node tests/playout.cjs > core/out/playout.json
+	node tests/focus_mix.cjs
+	bash direction/build.sh host
+	node tests/front_core.cjs
+	$(PY) tests/meter_scores.py --check
+	$(PY) tests/shortcut_scores.py --check
+	$(PY) tests/voice_evidence.py
+	$(PY) tests/direction_evidence.py --player
 	$(PY) bridge/loop_delay.py --self-test
 	hearing/.venv/bin/python hearing/verify_reference.py
 gate: test
@@ -47,15 +68,15 @@ timing:
 	$(PY) qnx/timing_run.py
 	qnx/kernel_trace.sh
 endurance:
-	@test ! -e bridge/out/endurance-field || { echo 'Archive the existing bridge/out/endurance-field directory first.'; exit 1; }
-	bash qnx/secure/appliance.sh
-	$(PY) qnx/cold_boot.py
-	$(PY) qnx/build_record.py --record
-	$(PY) qnx/endurance.py
-	$(PY) qnx/verify_endurance.py
+	caffeinate -i $(PY) qnx/local_soak.py
 load:
 	$(PY) qnx/load_sweep.py
-classes:
+evaluation-inputs:
+	uv pip install --python models/.venv/bin/python -r models/requirements-quality.lock.txt
+	uv pip check --python models/.venv/bin/python
+	models/.venv/bin/python models/app_inputs.py --evaluation
+	@test -s models/out/big20.onnx || models/.venv/bin/python models/export_onnx.py --models big20 --checkpoint best
+classes: evaluation-inputs
 	models/.venv/bin/python models/score_classes.py
 	models/.venv/bin/python models/score_classes.py --guided
 	models/.venv/bin/python models/score_classes.py --mlp
@@ -67,7 +88,20 @@ voices:
 	models/.venv/bin/python models/voice_demo.py
 	models/.venv/bin/python models/voice_benchmark.py
 	models/.venv/bin/python models/voice_rooms.py
-.PHONY: benchmark mixer trace studio alarm
+.PHONY: benchmark mixer trace studio alarm fitting network sound
+sound:
+	bash qnx/audio/build_guest.sh
+	bash qnx/audio/build_host.sh
+	$(PY) qnx/audio/backend.py
+	$(PY) qnx/audio/evaluate.py
+network:
+	$(PY) qnx/prime_trial.py
+	$(PY) qnx/buffer_trial.py
+fitting:
+	hearing/.venv/bin/python hearing/verify_reference.py
+	bash qnx/build_fit_probe.sh
+	hearing/.venv/bin/python hearing/fit_curves.py
+	$(PY) qnx/fitting_probe.py
 benchmark:
 	$(PY) qnx/benchmark.py
 mixer:
@@ -91,7 +125,72 @@ detector-time:
 	mkdir -p core/out docs/evidence/field
 	clang -O3 -Icore -o core/out/current_bench tests/time_detector.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c
 	core/out/current_bench
-.PHONY: portable wasm
+.PHONY: portable wasm browser-ai parity
+.PHONY: front front-guest front-study
+.PHONY: follow-guest follow-check follow-study
+follow-guest:
+	bash direction/talker/build.sh guest
+follow-check:
+	bash direction/talker/build.sh host
+	models/.venv/bin/python direction/talker/compare.py
+	$(PY) tests/turn_api.py
+follow-study: evaluation-inputs front-guest follow-guest follow-check
+	bash direction/build.sh host
+	models/.venv/bin/python direction/turn_bench.py test
+	$(PY) direction/turn_results.py
+	models/.venv/bin/python direction/turn_examples.py
+	$(PY) direction/turn_record.py
+	$(PY) web/turn.py
+	$(PY) direction/turn_results.py --check
+	$(PY) web/turn.py --check
+front-guest:
+	bash direction/build.sh guest
+front:
+	bash direction/build.sh host
+	bash direction/build.sh browser
+front-study: evaluation-inputs front-guest
+	bash direction/build.sh host
+	models/.venv/bin/python direction/scenes.py challenge
+	$(PY) direction/reference.py
+	$(PY) direction/challenge.py
+	$(PY) direction/listen.py
+	hearing/.venv/bin/python direction/listening_score.py
+	$(PY) web/front.py
+	$(PY) tests/direction_evidence.py
+	$(PY) bridge/scene_previews.py
+.PHONY: browser-deps browser-test browser-guest meters meeting
+browser-deps:
+	npm ci --prefix tests --ignore-scripts --no-fund --no-audit
+browser-test: browser-deps
+	$(PY) tests/browser.py
+browser-guest: browser-deps
+	$(PY) tests/browser.py --guest
+meters: evaluation-inputs
+	@test ! -e docs/evidence/field/meter_frames.jsonl || { echo "Existing meter measurements preserved. Use a fresh evaluation directory."; exit 1; }
+	models/.venv/bin/python models/meter_set.py
+	$(PY) qnx/meter_trial.py
+	$(PY) tests/meter_scores.py
+	models/.venv/bin/python phone/rank.py --write
+	models/.venv/bin/python models/meter_set.py --challenge
+	$(PY) qnx/meter_trial.py --challenge
+	$(PY) tests/shortcut_scores.py
+meeting:
+	$(PY) world/meeting.py
+	$(PY) qnx/meeting_trial.py
+	$(PY) bridge/scene_previews.py
+parity: evaluation-inputs reference-audio
+	$(PY) qnx/parity.py
+	models/.venv/bin/python models/bank_parity.py
+.PHONY: reference-audio
+reference-audio:
+	@test -s models/out/input_mix.wav || models/.venv/bin/python models/make_audio.py --prepare-only
+	models/.venv/bin/python models/generate_ref_vectors.py
+	models/.venv/bin/python models/long_reference.py
+browser-ai:
+	python3 web/voice_layout.py
+	bash web/build_voice.sh
+	node tests/voice_wasm.cjs
+	node tests/focus_mix.cjs
 portable:
 	mkdir -p core/out
 	clang -std=c11 -Wall -Wextra -Werror -O3 -ffp-contract=off tests/portable.c tests/alarm_route.c web/core.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/portable
