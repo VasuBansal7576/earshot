@@ -1,0 +1,108 @@
+/* One transport, sample-synchronous stems. Route changes don't seek or
+ * re-decode. An AudioContext is created only in response to Play. */
+'use strict';
+window.EarshotPlayer = class {
+  constructor(onTick, volume=.2) {
+    this.onTick = onTick;
+    this.volume = volume;
+    this.ctx = null;
+    this.duration = this.offset = this.channel = this.version = 0;
+    this.playing = false;
+    this.speed = 1;
+    this.active = [];
+    this.hidden = () => { if (document.hidden) this.pause() };
+    document.addEventListener('visibilitychange',this.hidden);
+  }
+  set(data, channel=0, rate=16000) {
+    this.clear();
+    if (!data.length || !data[0].length || data.some(x=>x.length !== data[0].length || x.length%2))
+      throw Error('Audio lengths do not match.');
+    this.data = data;
+    this.channel = channel;
+    this.rate = rate;
+    this.duration = data[0].length/rate/2;
+    this.onTick(0,false);
+  }
+  clear() {
+    this.stopSources();
+    this.data = this.buffers = null;
+    this.duration = this.offset = 0;
+  }
+  release() {
+    this.clear();
+    document.removeEventListener('visibilitychange',this.hidden);
+    this.ctx?.close();
+    this.ctx = null;
+  }
+  time() {
+    if (!this.playing) return this.offset;
+    return Math.min(this.duration,this.offset+Math.max(0,this.ctx.currentTime-this.started)*this.speed);
+  }
+  select(i) {
+    this.channel=i;
+    for(const [j,{gain}] of this.active.entries())
+      gain.gain.setTargetAtTime(i===j ? this.volume : 0,this.ctx.currentTime,.004);
+  }
+  stopSources() {
+    ++this.version;
+    this.playing=false;
+    cancelAnimationFrame(this.frame);
+    for(const {src,gain} of this.active) {
+      src.onended=null;
+      src.stop(); src.disconnect(); gain.disconnect();
+    }
+    this.active.length=0;
+  }
+  pause() {
+    this.offset=this.time();
+    this.stopSources();
+    if(this.data) this.onTick(this.offset,false);
+  }
+  seek(t, speed=this.speed) {
+    const wasPlaying = this.playing;
+    this.stopSources();
+    this.speed=speed;
+    this.offset=Math.min(Math.max(0,t),this.duration);
+    this.onTick(this.offset,false);
+    if (wasPlaying && this.offset<this.duration) this.startSources();
+  }
+  async play() {
+    if(!this.data || this.playing || document.hidden) return;
+    const version=++this.version;
+    const ctx=this.ctx ??= new AudioContext();
+    await ctx.resume();
+    if(version!==this.version || !this.data || document.hidden) return;
+    this.buffers ??= this.data.map(x=>{
+      const buffer=ctx.createBuffer(2,x.length/2,this.rate);
+      const l=buffer.getChannelData(0), r=buffer.getChannelData(1);
+      for(let i=0;i<l.length;i++) {l[i]=x[2*i];r[i]=x[2*i+1]}
+      return buffer;
+    });
+    if (this.offset>=this.duration-.001) this.offset=0;
+    this.startSources();
+  }
+  startSources() {
+    const ctx=this.ctx, version=++this.version;
+    this.active=this.buffers.map((b,i)=>{
+      const gain=ctx.createGain(),src=ctx.createBufferSource();
+      src.buffer=b;
+      src.playbackRate.value=this.speed;
+      gain.gain.value=i===this.channel ? this.volume : 0;
+      src.connect(gain).connect(ctx.destination);
+      return {gain,src};
+    });
+    this.active[0].src.onended=()=>{
+      if(version!==this.version) return;
+      this.stopSources(); this.offset=0; this.onTick(0,false);
+    };
+    this.started=ctx.currentTime+.012;
+    for(const {src} of this.active)src.start(this.started,this.offset);
+    this.playing=true;
+    const next=()=>{
+      if(version!==this.version)return;
+      this.onTick(this.time(),true);
+      this.frame=requestAnimationFrame(next);
+    };
+    next();
+  }
+};

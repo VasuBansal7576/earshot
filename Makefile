@@ -14,7 +14,7 @@ build:
 deploy:
 	$(MAKE) -C qnx deploy $(CONFIG)
 demo:
-	./Listen.command
+	./Live.command
 phone:
 	./Phone.command
 compare:
@@ -32,6 +32,7 @@ test:
 	$(PY) tests/transitions.py
 	$(PY) tests/source_trace.py
 	$(PY) tests/endurance_controls.py
+	$(PY) tests/live_room.py
 	$(PY) bridge/loop_delay.py --self-test
 	hearing/.venv/bin/python hearing/verify_reference.py
 gate: test
@@ -39,7 +40,8 @@ gate: test
 guest-test:
 	$(PY) qnx/guest_contract.py
 	$(PY) qnx/check_protocol.py
-	hearing/.venv/bin/python tests/remote.py
+	$(PY) tests/remote.py
+	$(PY) tests/live_room.py --guest
 timing:
 	$(PY) qnx/timing_run.py
 	qnx/kernel_trace.sh
@@ -88,3 +90,12 @@ detector-time:
 	mkdir -p core/out docs/evidence/field
 	clang -O3 -Icore -o core/out/current_bench tests/time_detector.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c
 	core/out/current_bench
+.PHONY: portable wasm
+portable:
+	mkdir -p core/out
+	clang -std=c11 -Wall -Wextra -Werror -O3 -ffp-contract=off tests/portable.c tests/alarm_route.c web/core.c qnx/src/extended_adapter.c core/{safety,limiter,fit,ladder,mixer,pipeline}.c -o core/out/portable
+	node tests/portable.cjs
+wasm:
+	$(PY) web/fixtures.py
+	bash web/build.sh
+	$(MAKE) portable

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Mute the room, add a warning sound and inspect every 6 ms decision. Run Earshot's C detector in your browser, even on your own audio.">
+<title>What gets through? · Earshot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/guard.css">
+</head>
+<body>
+<header>
+ <a href="index.html" class="brand"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+ <nav><a href="studio.html">Studio</a><a href="results.html">Results</a><a href="index.html#fault">Crash replay</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div><span class="eyebrow">The mute test</span><h1>What gets <em>through?</em></h1></div>
+    <p>The person wearing Earshot has muted everything. If a warning sounds, can they still hear it?</p>
+  </div>
+  <div class="test">
+    <div class="controls">
+      <div class="row"><label for="kind">Sound</label><span class="micro" id="type">Generated</span></div>
+      <select id="kind">
+        <optgroup label="Sirens">
+          <option value="wail">Slow wail</option><option value="yelp">Fast yelp</option><option value="hilo">Two-tone siren</option>
+        </optgroup>
+        <optgroup label="Alarms">
+          <option selected value="smoke">Smoke · three beeps</option><option value="co">CO · four beeps</option>
+          <option value="low">Smoke · 520 Hz</option><option value="horn">Car horn</option>
+        </optgroup>
+        <optgroup label="Controls"><option value="music">Music only</option><option value="chime">Door chime</option></optgroup>
+        <option hidden disabled id="custom" value="custom">Your recording</option>
+      </select>
+      <div id="settings">
+        <div class="row"><label for="snr">Level vs. music</label><output id="level" for="snr"></output></div>
+        <input id="snr" type="range" min="-24" max="12" value="-6" step="1">
+        <div class="row small"><span>Quieter</span><span>Louder</span></div>
+        <div class="row side"><span id="location">Coming from</span><div role="group" aria-labelledby="location">
+          <button id="left" aria-pressed="false">Left</button><button id="right" aria-pressed="true">Right</button>
+        </div></div>
+      </div>
+      <p id="no-cue" class="note" hidden>The same music, without a warning. Listen for any accidental openings.</p>
+      <div class="row" id="hornbox" hidden><label><input type="checkbox" id="horn"> Detect sustained horns</label></div>
+      <div class="drop" id="drop">
+        <input id="file" type="file" accept="audio/*" hidden>
+        <button id="pick">Choose or drop audio</button>
+        <span id="fileinfo">First 20 seconds · 25 MB max.<br> Stays in this tab.</span>
+        <button id="forget" hidden>Clear recording</button>
+      </div>
+      <p id="issue" role="alert" hidden></p>
+    </div>
+    <div class="scope" aria-busy="true">
+      <div class="row caption"><span class="micro">Mute on</span><span id="duration"></span></div>
+      <div id="readout" role="status">
+        <strong id="result">Listening…</strong><span id="subtitle">Loading the detector.</span>
+      </div>
+      <div class="chart-wrap">
+        <div class="row chart-caption"><span>Original room</span><span id="prompt-mark"></span></div>
+        <canvas id="signal" aria-hidden="true"></canvas><div id="cursor"></div>
+        <div class="row chart-caption"><span>What comes through</span><span id="state"></span></div>
+        <input id="scrub" type="range" value="0" step="1" min="0" max="1399" aria-label="Playback position and detector state">
+      </div>
+      <div class="row clock">
+        <span id="pos">0.000 s</span><span class="key"><i></i> Open <i></i> Named</span>
+        <button id="jump" disabled>Jump to opening ↗</button>
+      </div>
+      <div class="row bottom">
+        <button class="primary" id="play" disabled>▶ Play</button>
+        <div class="tabs" role="group" aria-label="What to play"><button id="raw" aria-pressed="false" disabled>Original</button><button id="routed" aria-pressed="true" disabled>Mute on</button></div>
+        <button id="restart" aria-label="Restart audio" title="Restart" disabled>↺</button>
+      </div>
+      <div class="row downloads">
+        <span id="status">Preparing…</span>
+        <div id="exports" hidden><a id="room" download="earshot-original.wav">Input</a><a id="out" download="earshot-mute.wav">Output</a><a id="trace" download="earshot-blocks.csv">CSV</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="warnings"><b>Start at low volume.</b> The examples include abrupt, high-pitched tones. No sound plays until you press play. Never use this research prototype to check a real alarm.</div>
+  <div id="examples">
+    <h2>Try to <em>break it.</em></h2>
+    <div class="challenges">
+      <button data-scene="co" data-db="-6"><b>Four short beeps ↗</b><span>Watch when the room opens and when the detector knows the pattern.</span></button>
+      <button data-scene="chime" data-db="-6"><b>Ring the doorbell ↗</b><span>Two musical notes can fool it. See how long the room stays open.</span></button>
+      <button data-scene="yelp" data-db="-18"><b>Bury a siren ↗</b><span>Try a warning that’s easy to miss. Raise the slider to find where it returns.</span></button>
+    </div>
+  </div>
+  <details>
+    <summary>How to read these results</summary>
+    <p>This browser runs the same C warning detector, stereo override and limiter as the QNX guest, compiled to WebAssembly. The test supplies a silent model estimate on time, with both mix gains muted. It exercises no neural model, operating system scheduling or real audio hardware.</p>
+    <p>Each column in the CSV represents a property of a 6 ms block. Times mark block starts. An unclassified tone can open the room before a pattern is named. A name is the algorithm’s decision. It can be wrong. The two waveforms share a scale. The output includes 64 samples of alignment delay, a one-block transition and up to 3 dB of extra gain before limiting.</p>
+    <p>We mix an original tune with generated sounds. The slider sets the ratio of sound to music energy in the nearer ear over active blocks. The other ear hears the cue 9 samples later at 55% amplitude. Your recording runs as supplied at 16 kHz, using its first two channels or duplicating mono. The files and the CSV contain no filenames or timestamps from your device.</p>
+    <p>These are interactive examples, separate from the <a href="results.html">evaluation runs</a>. An open detector can’t establish how well someone hears a signal or how loud a particular earphone will be.</p>
+  </details>
+</main>
+<footer><a href="index.html">← Listening room</a><a href="studio.html">Mix 20 sounds ↗</a></footer>
+<script src="listen/audio.js"></script>
+<script src="listen/dsp.js"></script>
+<script src="listen/transport.js"></script>
+<script src="listen/guard.js"></script>
+</body></html>

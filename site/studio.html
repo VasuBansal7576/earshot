@@ -4,7 +4,7 @@
 <title>Earshot · Mix the room</title><link rel="icon" href="data:,"><link rel="stylesheet" href="listen/room.css">
 <link rel="stylesheet" href="listen/studio.css"></head>
 <body>
-<header><a class="brand" href="index.html">Earshot</a><nav><a href="index.html#voices">Voice focus</a><a href="index.html#fault">Crash replay</a></nav></header>
+<header><a class="brand" href="index.html">Earshot</a><nav><a href="guard.html">Mute test</a><a href="index.html#voices">Voice focus</a><a href="index.html#fault">Crash replay</a></nav></header>
 <main>
 <div class="intro"><div><span class="eyebrow">Sound mixer / QNX recordings</span><h1>Keep the <em>birds.</em></h1></div>
 <p>Can you bring the birds back without turning up the whole park? Listen to the original, choose Speech, then raise Birds. Some sounds leak into other channels.</p></div>
@@ -12,19 +12,47 @@
   <label>Scene<select id="room" aria-label="Scene"></select></label>
   <button id="play" disabled>Play loop</button>
   <div class="picks" role="group" aria-label="Mix">
-   <button data-mix="room" aria-pressed="true">Original</button><button data-mix="speech">Speech</button><button data-mix="birds">Speech + birds</button>
+   <button data-mix="room" aria-pressed="true">Original</button><button data-mix="speech">Speech</button><button data-mix="birds">Speech + birds</button><button data-mix="mute">Mute all</button>
   </div>
   <span id="elapsed">0.0 s</span>
-  <div class="ruler"><div></div></div>
+  <div class="ruler"><div></div><input id="seeker" type="range" min="0" max="1000" value="0" aria-label="Preview position"></div>
 </div>
 <a class="more" id="ab" href="index.html#listen">Compare the scored recordings ↗</a>
 <p role="status" id="message">Loading the park recording…</p>
 <div id="upload-panel" hidden><label>Try my own clip <input id="studio-file" type="file" accept="audio/*"></label><p>Up to 12 seconds. Uses the local QNX guest in batch mode. Processing can take longer than playback. Use audio you have permission to process.</p></div>
+<div class="renders">
+ <div class="settings">
+  <div><span class="eyebrow">Mixdown</span><h2>Take it with you.</h2></div>
+  <div class="controls">
+    <label for="profile">Listening profile</label>
+    <select id="profile"><option value="0">No fitting</option><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Sloping</option></select>
+    <button id="bounce" disabled>Render mix</button>
+  </div>
+ </div>
+ <div class="quick">
+   <span id="info">Render to apply the warning detector, fitting and limiter in this tab.</span>
+   <div><a id="mix-link" hidden>Link to this mix ↗</a><button id="keep">Save settings</button><button id="restore" hidden>Recall</button><button id="clear-settings" hidden>Forget</button></div>
+ </div>
+ <div id="printed" hidden>
+  <div class="row">
+   <div class="tabs" role="group" aria-label="Compare rendered mix">
+     <button id="audition-in" aria-pressed="false">Original</button><button id="audition-out" aria-pressed="true">Mixdown</button>
+   </div>
+   <button id="audition" class="primary">Play mix</button>
+   <a id="save" download="earshot-mix.wav">Save WAV ↓</a>
+  </div>
+  <div class="picture"><canvas id="bands" aria-hidden="true"></canvas><div id="head"></div><input type="range" min="0" step="1" value="0" id="seek-print" aria-label="Rendered position"></div>
+  <div class="row"><span id="howmuch"></span><span id="print-state"></span></div>
+ </div>
+ <p role="status" id="ack"></p>
+</div>
 <div id="bank"></div>
 <details class="method"><summary>How does this work?</summary>
 <p>Earshot runs the University of Washington’s guided five-output model four times on QNX. Each pass estimates a different group of sounds. These recordings use the larger model. The live phone mixer uses a faster model that lets more noise through. The remaining stereo signal keeps everything the model missed. With all gains equal, the parts add back to the room.</p>
-<p>The browser mixes precomputed channels at reduced volume. The meters show estimated energy, which can come from another sound. This experiment runs outside the live alarm, fitting and limiter path. Never use it to decide whether a sound is safe to ignore.</p>
+<p>The loop previews fader changes immediately at reduced volume. Its meters show model estimates, which can include other sounds. Render mix runs the same C detector, stereo override, fitting and limiter in your browser using the recorded estimates. Open blocks appear in orange. They can restore the room even with everything muted. The detector can miss sounds and make mistakes. Never use this experiment to evaluate a real warning.</p>
+<p>A rendered WAV retains the 64-sample alignment and any fitting delay. It is the same duration as the input. We do not extend the last frame to recover the filter tail. Solo exports the selected estimate at its original level. Saved settings and links contain only slider levels, the profile and, for links, the example number. No recording is saved with them.</p>
 <a href="../docs/evidence/full/studio.json">Recording details and hashes</a></details>
 </main>
 <footer><a href="index.html">Listening room</a><a href="lab.html">Audio lab</a><a href="../CREDITS.md">Credits</a></footer>
-<script src="listen/data.js"></script><script src="listen/studio.js"></script></body></html>
+<script src="listen/data.js"></script><script src="listen/audio.js"></script><script src="listen/transport.js"></script>
+<script src="listen/studio.js"></script><script src="listen/mixdown.js"></script></body></html>

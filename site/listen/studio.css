@@ -26,3 +26,38 @@
 @media(max-width:600px){#bank{grid-template-columns:1fr}.intro{margin:28px 0}.intro h1{font-size:52px}.desk{padding:12px 12px 0;gap:9px;top:0}.desk button{font-size:13px;padding:9px 10px}.desk label{font-size:0}#play{min-width:84px}.picks{gap:6px}.picks button{white-space:nowrap}.channel{padding:15px}.channel button{min-height:40px}}
 @media(max-width:360px){.picks button{padding:8px 6px;font-size:12px}#elapsed{font-size:12px}}
 #studio-file{display:block;max-width:100%;font-size:15px;margin:8px 0}
+
+[hidden]{display:none!important}
+.ruler{position:relative;margin-bottom:8px}
+.ruler input,.picture input{position:absolute;inset:-9px 0 0;opacity:0;cursor:ew-resize;margin:0;width:100%;height:22px}
+.ruler:focus-within,.picture:focus-within{outline:2px solid var(--orange);outline-offset:3px}
+.renders{font-size:15px;margin:15px 0 28px;border-block:1px solid var(--line);padding-block:22px}
+.settings,.quick,.controls,.quick>div{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.renders h2{font-size:36px;margin:5px 0 0}
+.renders select,.renders button:not(.tabs button,.quick button){padding:10px 15px;border-radius:26px;font-size:15px;font-weight:600;background:var(--paper);border:1px solid var(--line);min-height:44px}
+.renders #bounce{background:var(--blue);color:white;min-width:138px}
+.quick{margin-top:14px;color:var(--muted)}
+.quick button,.quick a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500;min-height:36px;display:flex;align-items:center}
+#ack{font-size:14px;color:var(--blue);margin:14px 0 0}
+#ack:empty{display:none}
+#printed{background:var(--ink);color:var(--paper);padding:20px;margin-top:20px;border-radius:15px}
+#printed .row{flex-wrap:wrap;font-size:14px;gap:10px}
+#printed .tabs{flex:1;min-width:200px;max-width:340px;margin:0;background:#06171e}
+#printed #audition{background:var(--mint);border-color:var(--mint);min-width:105px;color:var(--ink)}
+#printed a{color:var(--mint)}
+.picture{position:relative;margin:18px 0}
+.picture input{inset:0;height:100%}
+#bands{display:block;width:100%;height:60px}
+#head{background:white;position:absolute;top:0;left:0;bottom:0;width:1px}
+@media(max-width:1150px){.desk{gap:10px}.picks{order:3}.ruler{order:4}}
+@media(max-width:600px){
+ .picks{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .picks button{padding:8px 6px}
+ .renders{margin:12px 0 20px;padding-block:18px}
+ .controls label{display:block;flex-basis:100%}
+ .controls{width:100%;gap:10px}
+ .renders .controls select,.renders #bounce{padding:10px 12px;min-width:0;flex:1}
+ #printed{padding:14px}
+ #printed .tabs{flex-basis:100%;max-width:none}
+ .quick>div{gap:14px}
+}
