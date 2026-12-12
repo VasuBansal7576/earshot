@@ -1,0 +1,50 @@
+[
+  {
+    "file": "01-room.png",
+    "url": "index.html?scene=14",
+    "alt": "Kitchen 14 asks how soon they can send for him. The player offers Original, Earshot and fitting alone, with simulated moderate hearing loss.",
+    "width": 1440,
+    "height": 824,
+    "sha256": "d9327d96815034a18bd4df30efc7708f95e1256a8014b7571753e3d964984389"
+  },
+  {
+    "file": "02-turn.png",
+    "url": "turn.html",
+    "alt": "The listener has turned to face reader B. Follow A tries to keep the first voice audible using the start of this recording.",
+    "width": 1440,
+    "height": 866,
+    "sha256": "ef7290211b3ef4847e2c30c3b1d61cf297696af241c5a64dc96057cca045f314"
+  },
+  {
+    "file": "03-word.png",
+    "url": "listen/words/tempest.html",
+    "alt": "Earshot stopped the main speech worker during the word “tempest”. The recording shows the first backup block and reports one late interval.",
+    "width": 1440,
+    "height": 798,
+    "sha256": "8a3c4d77bc5eed45acffcd6720380af5e0000b4a6ffa2b09156f4af1282fc357"
+  },
+  {
+    "file": "04-kernel.png",
+    "url": "trace.html",
+    "alt": "A separate recording shows a worker restart during “sail”. Four virtual CPU lanes line up with the output decisions in QNX.",
+    "width": 1440,
+    "height": 875,
+    "sha256": "095004d34f15bda9adf5915e4358ea4409ea9e71bedc46d7b24e6c916b416cc0"
+  },
+  {
+    "file": "05-delay.png",
+    "url": "faults.html?run=field#stall",
+    "alt": "Compare the saved recording with two playback simulations at actual host packet arrival times. Orange marks waiting for more audio.",
+    "width": 1440,
+    "height": 816,
+    "sha256": "7e525c497b86c0600b85343dfc5a10d108dbd14c5c8d0248f622f4a14549b2f3"
+  },
+  {
+    "file": "06-speed.png",
+    "url": "compute.html",
+    "alt": "Four QNX boots compare the same speech model with two implementations. The line marks a 4.5 millisecond time limit.",
+    "width": 1440,
+    "height": 792,
+    "sha256": "81349c9f12bbeeb91df315ae319fb30d7e3f508fdcb9ca058d5994796f6c90c6"
+  }
+]

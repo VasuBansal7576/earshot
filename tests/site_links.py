@@ -2,14 +2,17 @@
 
 import json
 import re
+import sys
 from collections import Counter
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
+sys.path.insert(0, str(ROOT / "bridge"))
+from gallery import disk_path
 SCHEMES = {"https", "mailto", "blob", "data", "tel"}
 
 
@@ -152,6 +155,10 @@ def check():
                 if not result:
                     continue
                 target, anchor = result
+                if path.is_relative_to(SITE):
+                    public = urljoin("http://room/" + path.relative_to(SITE).as_posix(), url)
+                    if disk_path(urlparse(public).path) != target:
+                        raise ValueError("unavailable from the local listening room")
                 if anchor and target in pages and anchor not in pages[target].ids:
                     # These two pages use location.hash to select a control on load.
                     live = target.name == "live.html" and anchor in pages[target].options

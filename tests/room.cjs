@@ -13,18 +13,26 @@ const assert=require('node:assert/strict'),path=require('node:path');
     p.on('request',r=>{if(/audio\/room\/\d+s?-\d\.mp3$/.test(r.url()))requests.push(r.url())});
     const shot=name=>p.screenshot({path:path.join(folder,name+'.png'),animations:'disabled'});
     await p.goto(origin);
-    const ready=()=>p.waitForFunction(()=>!!main.data&&main.data.length>=3);
+    const ready=()=>p.waitForFunction(()=>!waiting&&!!main.data&&main.slots[main.channel]===channel());
     await ready();await shot('hero');
     assert.equal(await p.inputValue('#scene'),'14');
-    assert.deepEqual(await p.evaluate(()=>[main.ctx===null,main.playing,main.data.length]),[true,false,6]);
+    assert.deepEqual(await p.evaluate(()=>[main.ctx===null,main.playing,main.slots,main.data===main.buffers]),
+      [true,false,[3,4],true]);
+    assert.equal(requests.length,2);
+    const opening=await p.evaluate(()=>performance.getEntriesByType('resource')
+      .filter(r=>/audio\/room\/14s?-\d\.mp3$/.test(r.name)).map(r=>r.decodedBodySize));
+    assert.deepEqual(opening,[73484,73484]);
+    console.log('Initial comparison',opening.reduce((a,b)=>a+b,0),'bytes. No live audio context.');
     await p.click('#play');
     await p.waitForFunction(()=>main.time()>.5);
     const a=await p.evaluate(()=>main.time());
     await p.locator('#modes button').nth(1).click();
     await p.uncheck('#sim');await p.locator('#modes button').nth(2).click();
-    const [after,channel,playing]=await p.evaluate(()=>[main.time(),main.channel,main.playing]);
-    assert.ok(after>=a&&after<a+1&&playing&&channel===2);
-    assert.equal(requests.length,6);
+    await ready();
+    await p.waitForFunction(()=>main.playing);
+    const [after,selected,playing]=await p.evaluate(()=>[main.time(),main.slots[main.channel],main.playing]);
+    assert.ok(after>=a&&after<a+1&&playing&&selected===2);
+    assert.equal(requests.length,4);
     await p.fill('#seek','850');await p.click('#again-two');
     assert.ok(await p.evaluate(()=>main.time()>2.9&&main.time()<3.9));
     await p.click('#play');assert.ok(await p.evaluate(()=>!main.playing));
@@ -103,7 +111,15 @@ const assert=require('node:assert/strict'),path=require('node:path');
     for(let i=0;i<30;i++){
       await p.selectOption('#scene',String(i));await ready();
       await p.waitForFunction(i=>current.id===i&&main.duration>5.8,i);
-      assert.ok(await p.evaluate(()=>main.data.length===6&&main.data.every(x=>x.every(Number.isFinite)&&x.some(n=>n!==0))));
+      for(const condition of [false,true]){
+        await p.locator('#sim').setChecked(condition);
+        for(const button of await p.locator('#modes button').all()){
+          await button.click();await ready();
+        }
+      }
+      assert.ok(await p.evaluate(()=>main.data.length===6&&main.data===main.buffers&&
+        main.data.every(x=>x.sampleRate===16000&&x.numberOfChannels===2&&x.duration===main.duration&&
+          [0,1].every(i=>x.getChannelData(i).every(Number.isFinite)&&x.getChannelData(i).some(n=>n!==0)))));
       assert.equal(await p.textContent('#prompt'),await p.evaluate(i=>prompts[i][0],i));
       assert.ok(await p.isVisible('#simlabel'));
       assert.ok(await p.isVisible('#reveal summary'));
@@ -112,6 +128,18 @@ const assert=require('node:assert/strict'),path=require('node:path');
     }
     assert.equal(new Set(requests).size,180);
     assert.equal(await p.locator('#chart button').count(),30);
+    await p.locator('#chart').scrollIntoViewIfNeeded();
+    await shot('room-results');
+    await p.setViewportSize({width:390,height:886});
+    await p.locator('#chart').scrollIntoViewIfNeeded();
+    await shot('room-results-mobile');
+    for(const width of [320,390,760,840,920,921,1200]){
+      await p.setViewportSize({width,height:950});
+      assert.ok(await p.locator('#chart button').evaluateAll(items=>items.every(el=>{
+        const {width,height}=el.getBoundingClientRect();
+        return width>=24&&height>=44;
+      })));
+    }
     assert.match(await p.innerText('#score-count'),/scenes/);
     assert.match(await p.textContent('#score-pairs'),/bootstrap/);
     await p.click('#best');await ready();
@@ -126,5 +154,6 @@ const assert=require('node:assert/strict'),path=require('node:path');
     await p.click('#early summary');await p.waitForFunction(()=>fault.paused);
     assert.deepEqual(errors,[]);
     console.log('PASS 30 scenes, questions, 180 MP3s, profile and score drilldown, 10 sizes, archive player.');
+    await require('./room_network.cjs')(browser,origin);
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

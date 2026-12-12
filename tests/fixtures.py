@@ -15,5 +15,6 @@ sf.write(out / "fake-mic.wav", x, sr, subtype="PCM_16")
 m = np.zeros(12 * RATE)
 for n in range(1,12,2):
     m[n*RATE:n*RATE+288] = probe()
+sf.write(out / "control.wav", m, RATE, subtype="PCM_16")
 for name, shift in [("speaker",512), ("earbud",3568)]:
     sf.write(out / f"{name}.wav", m + .3 * np.roll(m,shift), RATE, subtype="PCM_16")

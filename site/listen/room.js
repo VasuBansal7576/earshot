@@ -7,9 +7,71 @@ const options=[...featured,...scenes.map(s=>s.id).filter(i=>!featured.includes(i
 const title=s=>names[s.scene]+' / '+String(s.id).padStart(2,'0');
 for(const i of options)$('scene').add(new Option(title(scenes[i]),i));
 const diff=s=>s.score.earshot-s.score.unaided;
-let current,mode=0,pair=true,ended=false,lastPaint=0,loadTask=null,loading=false,intent=0;
+// Only the two requested recordings are needed for the opening comparison.
+// The other four share the same sample clock once the listener selects them.
+// The MP3 decoder already returns a stereo AudioBuffer at the right rate.
+// Pass it straight to the source node, keeping one copy of each decoded clip.
+class ListeningDeck extends EarshotPlayer {
+ open(id){
+   this.controller?.abort();
+   this.clear();
+   this.id=id;
+   this.controller=new AbortController();
+   this.requests=new Map();
+   this.tracks=new Map();
+   this.slots=[];
+   this.decoder??=new OfflineAudioContext(2,1,16000);
+ }
+ release(){
+   this.controller?.abort();
+   this.requests?.clear();
+   this.tracks?.clear();
+   this.decoder=null;
+   super.release();
+ }
+ fetchTrack(k){
+   const task=this.requests.get(k);
+   if(task)return task;
+   const {controller,requests,tracks}=this;
+   const name=String(this.id)+(k>=3?'s':'')+'-'+(k%3);
+   const work=(async()=>{
+     const r=await fetch(src(name),{signal:controller.signal});
+     if(!r.ok)throw Error('Audio unavailable');
+     const b=await this.decoder.decodeAudioData(await r.arrayBuffer());
+     if(controller!==this.controller||controller.signal.aborted)return;
+     if(b.numberOfChannels!==2||b.sampleRate!==16000||b.duration<5.8||b.duration>6.2)
+       throw Error('Incomplete recording');
+     if(tracks.size && b.length!==tracks.values().next().value.length)
+       throw Error('Mismatched recording length');
+     tracks.set(k,b);
+   })().catch(e=>{
+     // A failed optional track cannot invalidate, or block, the opening pair.
+     requests.delete(k);
+     throw e;
+   });
+   requests.set(k,work);
+   return work;
+ }
+ use(k,keys){
+   if(!keys.every(n=>this.slots.includes(n))){
+     // Freeze only on the first switch to an uncached recording. The caller
+     // preserves this position and honors intervening Pause or seek actions.
+     if(this.playing)throw Error('Cannot replace tracks during playback');
+     this.slots=[...this.tracks.keys()].sort((a,b)=>a-b);
+     this.data=this.buffers=this.slots.map(n=>this.tracks.get(n));
+     this.rate=16000;
+     this.duration=this.data[0].duration;
+     this.offset=Math.min(this.offset,this.duration);
+   }
+   const index=this.slots.indexOf(k);
+   if(index<0)throw Error('Missing recording');
+   this.select(index);
+ }
+}
+
+let current,mode=0,pair=true,ended=false,lastPaint=0,waiting=false,loading=false,intent=0;
 const buffered=location.protocol!=='file:' && !!window.OfflineAudioContext && !!window.AudioContext;
-const main=buffered ? new EarshotPlayer((t,playing)=>{
+const main=buffered ? new ListeningDeck((t,playing)=>{
  if(!playing||performance.now()-lastPaint>=28){lastPaint=performance.now();showMain()}
 },.36) : new Audio();
 const fault=new Audio();
@@ -61,7 +123,7 @@ function showMain(){
  $('seek').setAttribute('aria-valuetext',fmt(t));
  draw('wave',key(),t/limit);
  setText('play',loading?'Cancel':running()?'Ⅱ Pause':t>0&&!ended?'▶ Resume':pair?'▶ Play both':'▶ Play '+labels[mode]);
- setText('status',loading?'Loading audio…':labels[mode]+(pair?' · '+(mode+1)+' of 2':' · Solo'));
+ setText('status',waiting?'Loading audio…':labels[mode]+(pair?' · '+(mode+1)+' of 2':' · Solo'));
  [...$('modes').children].forEach((b,i)=>{if(b.getAttribute('aria-pressed')!==String(i===mode))b.setAttribute('aria-pressed',i===mode)});
 }
 function showFault(){
@@ -74,7 +136,7 @@ function showFault(){
  $('crash').textContent=fault.paused?'▶ Play crash':'Ⅱ Pause'
 }
 function pauseRoom(){
- ++intent;loading=false;main.pause();showMain();
+ ++intent;waiting=loading=false;main.pause();showMain();
 }
 function stopOther(){
  for(const a of document.querySelectorAll('audio'))a.pause();
@@ -88,67 +150,48 @@ function start(a){
 }
 function rewind(t){
  ended=false;
- if(buffered){if(main.data)main.seek(t)}
+ if(buffered){if(main.data)main.seek(t);else main.offset=Math.max(0,t)}
  else main.currentTime=t;
  showMain();
 }
-// All versions share one sample clock. The alternative sources are switched
-// using short gain ramps, even when the hearing-loss simulation is changed.
 function prepare(){
  if(!buffered){main.src=src(key());return}
- if(loadTask?.controller)loadTask.controller.abort();
- main.clear();
- const id=current.id,controller=new AbortController();
- const list=Array.from({length:current.levels.simulation?6:3},(_,k)=>String(id)+(k>=3?'s':'')+'-'+(k%3));
- const task=loadTask={controller};
- task.promise=(async()=>{
-   const ctx=new OfflineAudioContext(2,1,16000);
-   const decoded=await Promise.all(list.map(async k=>{
-     const r=await fetch(src(k),{signal:controller.signal});
-     if(!r.ok)throw Error('Audio unavailable');
-     return ctx.decodeAudioData(await r.arrayBuffer());
-   }));
-   if(task!==loadTask)return;
-   const frames=Math.min(...decoded.map(x=>x.length));
-   if(frames<16e3*5.8||frames>16e3*6.2)throw Error('Recording is incomplete');
-   main.set(decoded.map(b=>{
-     const a=new Float32Array(frames*2),l=b.getChannelData(0),r=b.getChannelData(1%b.numberOfChannels);
-     for(let i=0;i<frames;i++){a[i*2]=l[i];a[i*2+1]=r[i]}
-     return a;
-   }),channel());
-   showMain();
- })().catch(e=>{
-   if(task!==loadTask||e.name==='AbortError')return;
-   task.failed=true;
-   setText('status','Could not load this scene. Press Play to retry.');
- });
+ main.open(current.id);
+ selectRoom(false);
 }
-async function playRoom(){
- stopOther();
+async function selectRoom(play){
  const token=++intent;
+ const k=channel(),base=k>=3?3:0,keys=pair?[base,base+1]:[k];
+ if(play&&!running())stopOther();
  try{
-   if(buffered){
-     if(loadTask?.failed)prepare();
-     loading=!main.data;showMain();
-     await Promise.all([main.activate(),loadTask.promise]);
+   if(!keys.every(n=>main.slots.includes(n))){
+     main.pause();
+     waiting=true;loading=play;showMain();
+     await Promise.all([play?main.activate():null,...keys.map(n=>main.fetchTrack(n))]);
      if(token!==intent)return;
-     if(!main.data)throw Error('Clip unavailable');
-     loading=false;
    }
-   ended=false;
-   await main.play();showMain();
+   main.use(k,keys);
+   waiting=loading=false;
+   if(play&&!running()){ended=false;await main.play()}
+   if(token===intent)showMain();
  }catch(e){
    if(token!==intent)return;
-   loading=false;showMain();
+   waiting=loading=false;showMain();
    if(e.name!=='AbortError')setText('status','Could not play. Press Play to retry.');
  }
+}
+async function playRoom(){
+ if(buffered)return selectRoom(true);
+ stopOther();
+ const token=++intent;
+ try{ended=false;await main.play();showMain()}
+ catch(e){if(token===intent&&e.name!=='AbortError')setText('status','Could not play. Press Play to retry.')}
 }
 function switchTo(i,play=false,offset=0,sameTime=false){
  mode=i;
  if(buffered){
-   main.select(channel());
    if(!sameTime)rewind(offset);
-   if(play&&!running()&&!loading)playRoom();
+   selectRoom(play||loading);
  }else{
    main.pause();main.src=src(key());main.currentTime=offset;
    if(play)playRoom();
@@ -219,7 +262,11 @@ for(const a of (buffered?[fault]:[main,fault])){
 window.addEventListener('resize',()=>{showMain();showFault()});
 $('early').addEventListener('toggle',()=>{if($('early').open)showFault();else fault.pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseRoom();fault.pause();document.querySelectorAll('audio').forEach(a=>a.pause())}});
-window.addEventListener('pagehide',e=>{if(!e.persisted&&buffered){loadTask?.controller.abort();main.release()}});
+window.addEventListener('pagehide',e=>{
+ if(!buffered)return;
+ pauseRoom();
+ if(!e.persisted)main.release();
+});
 document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO'){pauseRoom();fault.pause();for(const a of document.querySelectorAll('audio'))if(a!==e.target)a.pause()}},true);
 function jump(id){fault.pause();choose(id);$('listen').scrollIntoView({block:'center'});$('play').focus({preventScroll:true})}
 const ordered=[...scenes].sort((a,b)=>diff(a)-diff(b));

@@ -4,6 +4,7 @@
   "private": true,
   "description": "Muted checks on a local Earshot instance using the installed Chrome",
   "devDependencies": {
+    "axe-core": "4.11.0",
     "playwright-core": "1.66.0"
   }
 }
