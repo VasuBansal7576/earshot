@@ -1,0 +1,112 @@
+#kitchen,#live,#readout,#explain{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:7%;align-items:center;padding:clamp(42px,5.75vw,80px) 0}
+#kitchen h1 em{display:block}
+#kitchen h1{font-size:clamp(60px,6.8vw,96px);line-height:.97;margin:22px 0}
+.choices .lede{margin:0 0 22px;max-width:22em}
+.inline,.caps,.time-line,.option,.legend{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.inline button,.link{min-height:44px}
+.caps,.time-line,.option{justify-content:space-between}
+button:hover:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+button:disabled{cursor:default}
+#personal,details.learn,#manual,.option{font-size:16px;border-bottom:1px solid var(--line)}
+#personal[open],.learn[open],#manual[open]{padding-bottom:16px}
+summary{cursor:pointer;font-weight:650;color:var(--blue);padding:14px 0}
+details p:first-of-type{margin-top:0}
+#personal p,.learn p,#device p,.option label,#notice{color:var(--muted)}
+#personal summary{font-size:18px}
+#personal .link,#erase,#device .black{margin-top:12px}
+#personal p:last-child{margin-bottom:0}
+#notice:empty,#rec-state:empty{display:none}
+#manual{margin:0 0 10px}
+#model{display:block;max-width:100%;min-height:44px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:18px 0 10px;font-size:16px}
+input[type="checkbox"]{width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+input[type="range"]{accent-color:var(--blue);min-width:0}
+progress{display:block;width:100%;max-width:100%;margin:12px 0;accent-color:var(--blue)}
+.black{background:var(--ink);color:var(--mint);padding:12px 20px;border-radius:30px;font-size:16px;min-height:48px;font-weight:600}
+.black.active{background:#ad2b09;color:white}
+#device{margin-top:16px}
+.option{gap:7px 11px;padding:12px 0}
+.option select{min-height:44px;max-width:100%;padding:5px 10px;background:transparent;border:1px solid #869297;border-radius:10px;font-weight:600}
+#desk{background:var(--ink);color:#fff;padding:clamp(18px,3vw,38px);border-radius:24px;box-shadow:0 8px 0 #07171f}
+#desk button,#desk label{font-size:16px}
+#desk :focus-visible{outline-color:var(--orange)}
+.caps{color:var(--mint);font-size:14px}
+#who{color:#d6e3ea}
+#layers{display:flex;gap:4px;padding:4px;border-radius:14px;background:#081923;margin-top:22px}
+#layers button{flex:1;font-size:15px;min-height:45px;border-radius:10px;line-height:1.2;padding:5px}
+#layers button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#scope{position:relative;height:clamp(119px,13vw,195px);margin:18px 0 7px}
+#scope canvas,#scope input,#playhead{position:absolute;inset:0;display:block;height:100%;width:100%;margin:0}
+#scope input{opacity:0;cursor:ew-resize}
+#scope:focus-within{outline:3px solid var(--orange);outline-offset:3px}
+#playhead{width:2px;background:#fff;pointer-events:none}
+.time-line{font:550 13px/1.5 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+#pin{color:#ffae84}
+.actions{margin:18px 0 3px;gap:6px 17px}
+#go{min-width:112px}
+#desk #begin{font-size:23px;width:36px}
+.slow{display:flex;align-items:center;cursor:pointer;gap:7px;min-height:44px}
+#slow{accent-color:var(--mint);margin:0}
+.volume{font-size:15px;color:#d4e2ea;gap:14px}
+.volume input{accent-color:var(--mint);height:40px;flex:1}
+.volume output{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+.status{border-top:1px solid #506772;margin:14px 0 0;font-size:16px;}
+.status progress{accent-color:var(--mint)}
+.status button{color:var(--mint);min-height:44px}
+#message{margin:15px 0 3px}
+#hint{color:#c9d9df;font-size:14px}
+#hint a{color:var(--mint)}
+#request{border-left:2px solid var(--blue);padding-left:6%}
+#request .option{border:0;padding:0}
+#request .inline{margin-bottom:12px}
+#request .link:not(:first-child){margin-left:auto}
+#target{font:normal 39px/1 Georgia,serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#mark{display:block;height:44px;width:100%;margin:0}
+#live p:last-child{margin-bottom:0}
+#change{font-size:clamp(54px,7vw,88px);margin:16px 0;color:var(--blue);font-variant-numeric:tabular-nums}
+#headline{display:block;font-size:clamp(24px,2.6vw,33px);letter-spacing:-.035em;line-height:1.2;font-weight:600}
+#routes{width:100%;height:68px;display:block}
+#meter .time-line{color:var(--muted)}
+.legend{font-size:15px;margin-top:12px}
+.legend span:before{content:"";background:#1d5476;display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px}
+.legend span:nth-child(2):before{background:#ce4a13}
+.legend span:nth-child(3):before{background:#818995}
+#detail{margin:14px 0}
+#counters,#explain p{color:var(--muted);font-size:16px}
+#explain{align-items:start}
+#explain p:last-child{margin-bottom:0}
+#explain h3{margin:0 0 12px;font-size:1.18em;letter-spacing:-.035em}
+#explain a{color:var(--blue)}
+.link,.legend,.time-line,#target{font-variant-numeric:tabular-nums}
+@media(max-width:1000px){
+ #kitchen,#live,#readout,#explain{gap:4%}
+ .actions{gap:4px 12px}
+ #go{min-width:96px}
+}
+@media(max-width:850px){
+ #kitchen,#live,#readout,#explain{grid-template-columns:100%;gap:28px;padding:35px 0 43px}
+ .choices .lede{max-width:31em}
+ #scope{height:160px}
+ #request{border:0;padding:0}
+ #request .inline{justify-content:flex-start}
+ #request .link:not(:first-child){margin-left:0}
+ #kitchen h1{font-size:clamp(50px,11vw,77px)}
+ #live h2{margin:12px 0}
+}
+@media(max-width:500px){
+ #scope{height:114px}
+ #layers button{font-size:14px;font-weight:580}
+ #desk{padding:18px 15px}
+ #go{min-width:86px}
+ #desk .actions button:not(#begin),#desk label,.volume,.option,#erase{font-size:15px}
+ #personal summary{font-size:17px}
+ .time-line{font-size:12px;gap:5px}
+ .option select{max-width:100%}
+ .caps{gap:6px}
+ .actions{gap:2px 12px}
+ nav{font-size:14px}
+}
+@media(forced-colors:active){#layers button[aria-pressed=true]{outline:2px solid Highlight}}
+.read-more{display:inline-block;color:var(--mint);font-size:15px;font-weight:600;min-height:34px;padding-top:9px}
+#stop{border-bottom:1px solid currentColor}
+#desk:has(#stop:not([hidden])) #hint{display:none}

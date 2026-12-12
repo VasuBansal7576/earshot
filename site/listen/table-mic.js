@@ -30,7 +30,7 @@ window.tableMicrophone = ({begin,end,accept}) => {
     end();
   }
   function discard() {
-    exit('Recording cancelled. Nothing was added to the table.');
+    exit('Recording cancelled. No new clip was added.');
     consent.checked=false;
     record.disabled=true;
   }

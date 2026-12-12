@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Put one sentence into a noisy kitchen. Switch between the room, the speaker and the QNX return through a real worker restart.">
+<title>Your voice in the kitchen · Earshot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/kitchen.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+  <nav><a href="index.html">Listening room</a><a href="table.html">Three voices ↗</a></nav>
+</header>
+<main>
+  <section id="kitchen">
+    <div class="choices">
+      <span class="eyebrow">Kitchen 14 / A new sentence</span>
+      <h1>Your voice. <em>Same dishes.</em></h1>
+      <p class="lede">Hear one sentence against the clatter. Can you still follow it when the main speech model stops?</p>
+      <details id="personal">
+        <summary>Put my voice in the kitchen</summary>
+        <p>Say something you might miss in a noisy room. Try “Leave the keys in the blue bowl by the door.”</p>
+        <p>Choose two to six seconds of speech. We use the first six seconds, mix to mono and center shorter clips.</p>
+        <input type="file" id="clip" accept="audio/*" hidden>
+        <button id="choose" class="black" disabled>Choose a recording</button>
+        <div id="recorder" hidden>
+          <label class="check"><input type="checkbox" id="consent">Everyone nearby agrees to recording.</label>
+          <div class="inline">
+            <button class="black" id="record" disabled>Record six seconds</button>
+            <button id="discard" class="link" hidden>Cancel</button>
+          </div>
+          <progress id="rec-time" max="6" value="0" aria-label="Recording time" hidden></progress>
+          <p id="rec-state" role="status"></p>
+        </div>
+        <p>Use audio you have permission to process. It stays in this tab<span id="privacy-local" hidden> unless you send the mix to QNX on this Mac</span>.</p>
+      </details>
+      <button class="link" id="erase" hidden>Clear my recording and use the example</button>
+      <div class="option">
+        <label for="level">Voice level</label>
+        <select id="level" disabled>
+          <option value="-6">Quieter · −6 dB</option>
+          <option value="0" selected>Equal to the room</option>
+          <option value="6">Louder · +6 dB</option>
+        </select>
+      </div>
+      <div class="option" id="example-options">
+        <label for="attempt">Recorded restart</label>
+        <select id="attempt" disabled>
+          <option value="0">No restart</option><option value="200">Around 1.2 s</option>
+          <option value="400" selected>Around 2.4 s</option><option value="600">Around 3.6 s</option>
+        </select>
+      </div>
+      <div id="device" hidden>
+        <p class="note" id="device-copy">Run the small UW model in this tab. This downloads 10 MB from Hugging Face or uses a checkpoint you choose. The browser has no QNX restart.</p>
+        <details id="manual"><summary>Use a model file</summary>
+          <label for="model">Small model · last.pt</label>
+          <input id="model" type="file" accept=".pt">
+        </details>
+        <button id="separate" class="black">Separate in this tab</button>
+      </div>
+      <p class="note" id="note">Start quietly. Switch mixes during playback. The recordings play at matched RMS levels.</p>
+    </div>
+    <div id="desk" aria-busy="true">
+      <div class="caps"><span class="micro" id="engine">QNX recording</span><span id="who">Example reader</span></div>
+      <div id="layers" role="group" aria-label="Choose what to hear">
+        <button data-route="0" aria-pressed="true" disabled>The kitchen</button>
+        <button data-route="1" aria-pressed="false" disabled id="result-name">Earshot</button>
+        <button data-route="2" aria-pressed="false" disabled>Voice alone</button>
+      </div>
+      <div id="scope">
+        <canvas id="waveform" aria-hidden="true"></canvas>
+        <span id="playhead"></span>
+        <input id="where" type="range" aria-label="Listen from" min="0" max="5996" value="0" step="1" disabled>
+      </div>
+      <div class="time-line"><span id="elapsed">0.00 s</span><span id="pin"></span><span>6 s</span></div>
+      <div class="inline actions">
+        <button id="go" class="primary" disabled>▶ Play</button>
+        <button id="hear-mark" hidden>Replay the switch</button>
+        <button id="begin" aria-label="Back to start" disabled>↺</button>
+        <label class="slow"><input type="checkbox" id="slow" disabled> ½ speed</label>
+      </div>
+      <div class="inline volume"><label for="volume">Playback</label><input id="volume" type="range" min="0" max="100" value="22"><output id="amount" for="volume">22%</output></div>
+      <div class="status">
+        <p id="message" role="status">Preparing the kitchen…</p>
+        <progress id="progress" max="1000" value="0" hidden aria-label="Processing the recording"></progress>
+        <button id="stop" hidden>Cancel this take</button><button id="retry" hidden>Reload the example</button>
+      </div>
+      <div id="hint"></div>
+      <a class="read-more" id="more" hidden href="#readout">Check this take ↓</a>
+    </div>
+  </section>
+  <section id="live" hidden>
+    <div>
+      <span class="eyebrow">Your Mac / Local QNX</span>
+      <h2>Pick the <em>moment.</em></h2>
+      <p>Choose a time in the phrase. QNX will process the kitchen mix and restart its main speech worker once. We’ll check where the signal landed.</p>
+      <p class="note">Use the café preset, normal profile and standard two controls. Leave the experimental horn off, disconnect the phone and keep the tab visible. <a href="live.html">Check settings ↗</a></p>
+    </div>
+    <div id="request">
+      <div class="option">
+        <label for="mark">Aim for</label>
+        <output id="target" for="mark">2.400 s</output>
+      </div>
+      <input type="range" min="150" max="830" value="400" id="mark" aria-label="Target restart time">
+      <div class="inline">
+        <button class="link" id="from-here">Use current position</button>
+        <button class="link" id="audition">Listen from just before</button>
+      </div>
+      <label class="check" id="allow-row" hidden><input type="checkbox" id="allow">Send my six-second mix to Earshot on this Mac and its local QNX guest.</label>
+      <div class="inline">
+        <button class="black" id="restart" disabled>Run and restart the AI</button>
+        <button class="link" id="steady" disabled>Run without a restart</button>
+      </div>
+      <p class="note">The separate voice stays in the tab. QNX logs timing and block peaks. Once sent, a restart cannot be cancelled.</p>
+    </div>
+  </section>
+  <section id="readout" hidden>
+    <div>
+      <span class="eyebrow">Compared with the voice alone</span>
+      <h2 id="change"></h2>
+      <p id="description"></p>
+      <details class="learn"><summary>What does this number mean?</summary>
+        <p>We know the voice before adding the dishes. The score measures how closely the result follows that waveform, including any noise in the supplied recording. A larger number means a closer match. It cannot tell us if you understood a word.</p>
+        <p>We average both channels and calculate SI-SNR after removing the fixed four-millisecond signal delay. The two listening tracks use the same 95,936 frames. Additional playback delay is separate.</p>
+        <p id="scores"></p>
+      </details>
+    </div>
+    <div id="decision">
+      <strong id="headline"></strong><p id="detail"></p>
+      <div id="meter" hidden>
+        <canvas id="routes" aria-hidden="true"></canvas>
+        <div class="time-line"><span id="low"></span><span id="high"></span></div>
+        <div class="legend"><span>Main</span><span>Backup</span><span>Room</span></div>
+        <p id="counters"></p>
+      </div>
+      <details class="learn"><summary>Keep a copy</summary>
+        <p>The stereo WAVs may contain voices, including sounds you tried to turn down. Only share audio you have permission to share. Clearing this tab leaves downloads in place.</p>
+        <div class="inline"><button class="link" id="save-in">Save kitchen WAV</button><button class="link" id="save-out">Save result WAV</button><button class="link" id="save-log">Save QNX log</button></div>
+      </details>
+    </div>
+  </section>
+  <section id="explain">
+    <div><span class="eyebrow">About this comparison</span>
+      <p>The kitchen comes from <a href="index.html?scene=14">the opening sentence</a>. We removed the original speaker and placed the new voice in the middle. The dishes, music and other reader stayed. The twelve examples use a dry recording of the original reader. There’s no hearing-loss simulation here.</p>
+    </div>
+    <div>
+      <h3>Did the restart change the sound?</h3>
+      <p>We tried twelve more readers. With each one, the restarted mix brought the voice closer to the original than the kitchen did. Every uninterrupted mix did better still. The median cost of restarting was 3.3 dB on this measure.</p>
+      <p>All 21 requests landed within 6 ms. No block went silent. Eight gaps between outputs exceeded 12 ms across the 36 runs. You hear the audio in sequence, with the waits removed.</p>
+      <p><a href="../web/kitchen/RESULTS.md">What changed after the switch ↗</a> · <a href="../web/kitchen/PROTOCOL.md">Method ↗</a> · <a href="../docs/evidence/field/kitchen/summary.json">All 36 runs ↗</a> · <a href="../docs/evidence/field/kitchen/comparison.zip" download>Get the other 24 takes ↓</a></p>
+    </div>
+  </section>
+</main>
+<footer><b>Earshot</b><p>Research prototype. No medical or hearing protection claims. <a href="../ASSETS.md">Recording credits ↗</a></p><a href="index.html">Listening room ↗</a></footer>
+<script src="listen/audio.js"></script>
+<script src="listen/transport.js"></script>
+<script src="listen/table-mic.js"></script>
+<script src="listen/kitchen-core.js"></script>
+<script src="listen/kitchen-capture.js"></script>
+<script src="listen/kitchen.js"></script>
+</body>
+</html>
