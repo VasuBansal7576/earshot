@@ -21,6 +21,7 @@ from acceptance import ROOT, SSH, stats
 from build_record import check as verify_build
 from source_trace import current
 from low_delay import audio_network
+from dev_ports import DEV
 
 D = ROOT/'bridge/out/field-hearing'
 E = ROOT/'docs/evidence/field'
@@ -65,7 +66,7 @@ def jobs():
 
 def ready():
     x=stats()
-    assert SSH[2]=='2222' and not x['streaming'] and x['engine']=='onnxruntime'
+    assert SSH[2]==str(DEV.ssh) and not x['streaming'] and x['engine']=='onnxruntime'
     assert x['pipeline']==x['safety_engine']=='core_real' and x['high_res_timer']
     assert x['ai_pid']==x['ai_ready_pid']>1 and x['small_pid']==x['small_ready_pid']>1
     return x
@@ -93,7 +94,7 @@ def configure(profile,preset):
 def pause_models(before):
     """Pin both PIDs and executable names. EOF, a timeout or a failed test resumes both."""
     big,small=int(before['ai_pid']),int(before['small_pid'])
-    assert big>1 and small>1 and big!=small and SSH[2]=='2222'
+    assert big>1 and small>1 and big!=small and SSH[2]==str(DEV.ssh)
     cmd = f"""big={big}
 small={small}
 test "$(cat /proc/$big/exefile)" = /data/earshot/earshot-ai-big || exit 2

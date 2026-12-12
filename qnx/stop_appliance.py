@@ -9,6 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from dev_ports import RECHECK
 from cold_boot import EXE, INFRA, PID, SSH, VM, stats
 
 
@@ -41,7 +42,7 @@ def recheck():
         INFRA / "vm/a64-secure/output",
         INFRA / "state/development.pid",
         INFRA / "state/development-monitor.sock",
-        "2222",
+        str(RECHECK.ssh),
         key,
         read,
     )

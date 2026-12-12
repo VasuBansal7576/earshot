@@ -4,8 +4,12 @@ SAFETY ?= stub
 AI ?= stub
 SCENE ?= talk_with_friend
 BUILD = build/$(PIPELINE)-$(SAFETY)-$(AI)
-SSH = ssh -p 2222 -i $(ROOT)/infra/state/ssh/guest -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$(ROOT)/infra/state/ssh/known_hosts root@127.0.0.1
-SCP = scp -O -P 2222 -i $(ROOT)/infra/state/ssh/guest -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$(ROOT)/infra/state/ssh/known_hosts
+DEV_PORT := $(shell python3 dev_ports.py ssh)
+ifeq ($(filter 2222 12222,$(DEV_PORT)),)
+$(error No permitted development endpoint)
+endif
+SSH = ssh -p $(DEV_PORT) -o HostKeyAlias=[127.0.0.1]:2222 -i $(ROOT)/infra/state/ssh/guest -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$(ROOT)/infra/state/ssh/known_hosts root@127.0.0.1
+SCP = scp -O -P $(DEV_PORT) -o HostKeyAlias=[127.0.0.1]:2222 -i $(ROOT)/infra/state/ssh/guest -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$(ROOT)/infra/state/ssh/known_hosts
 .PHONY: qnx deploy demo stop trace-pull
 qnx:
 	cd $(ROOT) && . infra/env.sh && docker run --rm --platform linux/amd64 -v "$$QNX_SDP:/root/qnx800:ro" -v "$$QNX_LICENSE:/root/.qnx" -v "$(ROOT):/work" -w /work "$$QNX_HVF_IMAGE" bash -c 'source /root/qnx800/qnxsdp-env.sh >/dev/null && make -C qnx -f Makefile.guest PIPELINE=$(PIPELINE) SAFETY=$(SAFETY) AI=$(AI)'

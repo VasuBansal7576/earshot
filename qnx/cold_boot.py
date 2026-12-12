@@ -3,6 +3,7 @@ import sys, json, socket, time, subprocess, struct, urllib.request, os, hashlib
 from pathlib import Path
 import soundfile as sf
 from trial_paths import selected
+from dev_ports import DEV
 
 ROOT=Path(__file__).resolve().parents[1]
 INFRA=ROOT/'infra'
@@ -43,10 +44,10 @@ def development():
     if hashlib.sha256((vm/'ifs.bin').read_bytes()).hexdigest()!=manifest:raise RuntimeError('Secure image digest mismatch')
     image=str(vm/'disk-qemu')
     if not any(image in line and 'qemu-system-aarch64' in line for line in subprocess.check_output(['ps','-axo','command='],text=True).splitlines()):
-        for port in [2222,*range(7000,7011)]:
+        for port, _ in DEV.forwards():
             with socket.socket() as s:s.bind(('127.0.0.1',port))
         os.environ.update(QEMU_HVF_LATENCY_QOS='1',QEMU_HVF_VCPU_QOS='1',QEMU_HVF_WFI_SPIN_US='250')
-        net='user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22'+''.join(f',hostfwd=tcp:127.0.0.1:{p}-:{p}' for p in range(7000,7011))
+        net=DEV.network()
         boot(vm,'development',net)
     from acceptance import SSH as dev_ssh
     for _ in range(40):

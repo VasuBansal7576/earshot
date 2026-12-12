@@ -19,6 +19,7 @@ from verify_reference import ROOT, BANDS, RATE, SETTINGS, inputs, reference
 
 sys.path.insert(0, str(ROOT/'qnx'))
 from acceptance import SSH, stats
+from dev_ports import DEV
 from build_record import BUILD, RECORD, check
 
 STEP = 64*96
@@ -45,7 +46,7 @@ def driver(host):
     if check() or stats()['streaming']:
         raise RuntimeError('Use an idle QNX development guest with the measured build')
     executable = '/tmp/earshot-fit-' + secrets.token_hex(12)
-    assert SSH[2] == '2222'
+    assert SSH[2] == str(DEV.ssh)
     actual = sha(subprocess.check_output(SSH+['cat /data/earshot/earshot-out'], timeout=20))
     assert actual == sha((BUILD/'earshot-out').read_bytes()) == json.loads(RECORD.read_text())['deployed']['earshot-out']
     try:

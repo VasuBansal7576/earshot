@@ -112,6 +112,10 @@ class Audio:
             self.stream_out.stop(); self.stream_out.close()
 
 def main():
+    import sys
+    sys.path.insert(0, str(ROOT / "qnx"))
+    from dev_ports import DEV
+
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--scene', default='talk_with_friend')
     p.add_argument('--wav', type=Path)
@@ -119,7 +123,7 @@ def main():
     p.add_argument('--mic', action='store_true')
     p.add_argument('--seconds', type=float, default=60)
     p.add_argument('--host', default='127.0.0.1')
-    p.add_argument('--port', type=int, default=7000)
+    p.add_argument('--port', type=int, default=DEV.audio)
     p.add_argument('--in-flight',type=int,choices=(4,6,8,10),default=4,
                    help='Recorded source window in 6 ms packets. Microphone sessions use four.')
     p.add_argument('--io-timeout',type=float,default=10,help='Socket timeout in seconds. Does not alter the block deadline.')

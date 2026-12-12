@@ -12,6 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "qnx"))
 import build_record as build
+import dev_ports
 import qualify as q
 import stop_appliance as finish
 
@@ -29,6 +30,22 @@ def checks():
         base = Path(folder).resolve() / "out/recheck-fixture"
         q.stage(base)
         reject(FileExistsError, lambda: q.stage(base))
+        assert dev_ports.select(base) == dev_ports.RECHECK
+        assert not set(q.PORTS).intersection(host for host, _ in dev_ports.INTERACTIVE.forwards())
+        with patch.dict(os.environ, EARSHOT_RECHECK=str(base)):
+            reject(RuntimeError, lambda: dev_ports.select(ROOT))
+            assert dev_ports.RECHECK.network().endswith("127.0.0.1:17010-:7010")
+            script = (
+                "import acceptance as a, dev_ports as d, stop_appliance as f; "
+                "assert a.SSH[2] == f.recheck().port == '12222'; "
+                "assert d.DEV.stats=='http://127.0.0.1:17001/stats'; "
+                "assert f.APPLIANCE.port=='2233'; "
+                "assert 'HostKeyAlias=[127.0.0.1]:2222' in a.SSH"
+            )
+            subprocess.run([sys.executable, "-c", script], cwd=base / "qnx", check=True)
+            lines = subprocess.check_output(["make", "-n", "-C", "qnx", "deploy"], cwd=base, text=True)
+            assert "ssh -p 12222" in lines and "scp -O -P 12222" in lines
+            assert "ssh -p 2222 " not in lines and "scp -O -P 2222 " not in lines
         snapshot = json.loads((base / "inputs.json").read_text())
         assert sorted(k for k in snapshot if k.startswith("docs/")) == [
             "docs/evidence/field/alarm_plan.json"
@@ -60,8 +77,12 @@ def checks():
             ],
         ):
             subprocess.run(command, cwd=base, stdout=subprocess.DEVNULL, check=True)
-        trial = subprocess.run([sys.executable, "tests/gate.py", "--trial", "local"], cwd=base,
-                               stdout=subprocess.DEVNULL, check=False)
+        trial = subprocess.run(
+            [sys.executable, "tests/gate.py", "--trial", "local"],
+            cwd=base,
+            stdout=subprocess.DEVNULL,
+            check=False,
+        )
         assert trial.returncode == 1
         entries = base / "docs/evidence/field/local/gate.jsonl"
         outcomes = [json.loads(line) for line in entries.read_text().splitlines()]
@@ -82,7 +103,7 @@ def checks():
             patch.dict(os.environ, EARSHOT_RECHECK=str(base)),
         ):
             isolated = finish.recheck()
-            assert isolated.port == "2222" and isolated.vm.is_relative_to(base)
+            assert isolated.port == "12222" and isolated.vm.is_relative_to(base)
             for guest in (isolated, finish.APPLIANCE):
                 command = (
                     f"{os.getuid()} S {finish.EXE} -drive file={guest.vm}/disk-qemu,format=raw "
@@ -94,7 +115,7 @@ def checks():
                     assert finish.inspect(101, guest)
                     other = isolated if guest == finish.APPLIANCE else finish.APPLIANCE
                     reject(RuntimeError, lambda other=other: finish.inspect(101, other))
-    print("PASS fresh measurements, preserved build, occupied port, different VM disk and monitor")
+    print("PASS separate staged routes, exclusive ports, preserved build, different disk and monitor")
 
 
 if __name__ == "__main__":

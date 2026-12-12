@@ -13,6 +13,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from dev_ports import RECHECK
+
 ROOT = Path(__file__).resolve().parents[1]
 FIELD = Path("docs/evidence/field")
 
@@ -83,7 +85,7 @@ INPUTS = [
 ]
 TOOLS = ("git", "docker", "uv", "node", "clang", "ffmpeg", "ssh", "scp", "caffeinate")
 LINKS = ("state/license", "state/ssh/known_hosts", "state/ssh/guest", "vm/a64/local", "qnx-hvf-runtime")
-PORTS = (2222, 2233, *range(7000, 7011), 7100, 7101)
+PORTS = (*(port for port, _ in RECHECK.forwards()), 2233, 7100, 7101)
 
 
 def stage(dest):

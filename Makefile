@@ -13,7 +13,8 @@ audit:
 setup:
 	bash qnx/prepare.sh
 	@$(MAKE) build
-	@if ! curl -fsS --max-time 2 http://127.0.0.1:7001/stats >/dev/null; then $(MAKE) deploy; else echo 'Existing guest services preserved. Run make deploy to replace them.'; fi
+	@url=$$($(PY) qnx/dev_ports.py stats) || exit 1; \
+	if ! curl -fsS --max-time 2 "$$url" >/dev/null; then $(MAKE) deploy; else echo 'Existing guest services preserved. Run make deploy to replace them.'; fi
 build:
 	python3 models/qnx_ort/generate_shapes.py
 	bash models/qnx_ort/build_qnx.sh

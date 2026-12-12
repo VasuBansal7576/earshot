@@ -4,10 +4,11 @@ import argparse,json,subprocess,sys,time,urllib.request
 from pathlib import Path
 import numpy as np
 import soundfile as sf
+from dev_ports import DEV
 ROOT=Path(__file__).resolve().parents[1]
-SSH=['ssh','-p','2222','-i',str(ROOT/'infra/state/ssh/guest'),'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o',f'UserKnownHostsFile={ROOT}/infra/state/ssh/known_hosts','root@127.0.0.1']
+SSH=['ssh','-p',str(DEV.ssh),'-o','HostKeyAlias=[127.0.0.1]:2222','-i',str(ROOT/'infra/state/ssh/guest'),'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o',f'UserKnownHostsFile={ROOT}/infra/state/ssh/known_hosts','root@127.0.0.1']
 def stats():
-    with urllib.request.urlopen('http://127.0.0.1:7001/stats',timeout=2) as r:return json.load(r)
+    with urllib.request.urlopen(DEV.stats,timeout=2) as r:return json.load(r)
 def main():
     p=argparse.ArgumentParser();p.add_argument('--name',default='stub-baseline');p.add_argument('--kills',type=int,default=0);p.add_argument('--seconds',type=float,default=60);p.add_argument('--wav',type=Path);p.add_argument('--chaos',choices=['cpu_storm','hang_ai','loud_attack','inject_siren']);a=p.parse_args()
     folder=ROOT/'bridge/out'/a.name;folder.mkdir(parents=True,exist_ok=True)

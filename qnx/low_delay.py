@@ -45,7 +45,8 @@ def audio_network(*, appliance=False):
         from cold_boot import SSH
     else:
         from acceptance import SSH
-    if SSH[2] != ('2233' if appliance else '2222') or SSH[-1] != 'root@127.0.0.1':
+    from dev_ports import DEV
+    if SSH[2] != ('2233' if appliance else str(DEV.ssh)) or SSH[-1] != 'root@127.0.0.1':
         raise RuntimeError('Expected the dedicated QNX VM')
     lock = ROOT / 'infra/state' / ('audio-ack-' + SSH[2] + '.lock')
     with lock.open('a') as stream:
