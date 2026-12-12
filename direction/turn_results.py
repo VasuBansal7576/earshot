@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "models"))
 from fetch_voice import FILES
-from follow_rule import choose, original
+from follow_rule import choose, native, original
 
 FIELD = ROOT / "docs/evidence/field"
 OUTPUT = ROOT / "direction/out/turn/test"
@@ -117,7 +117,27 @@ def check_picks(room):
             and math.isfinite(option["delta_db"])
             and math.isfinite(option["advantage_db"])
         )
-    assert room["picks"] == {"room": original(s), "forward": original(s, 1), "follow": choose(s)}
+    meta = room["native"]
+    assert all(0 < meta[k] < 60 * 10**9 for k in ("voice_ns", "load_ns", "filter_ns"))
+    assert 0 < meta["host_s"] < 70 and meta["valid"] in (0, 1)
+    reference = [s[i][k] for i in (2, 3) for k in (1, 2)]
+    assert len(meta["scores"]) == 4 and all(
+        math.isfinite(v) and abs(v) <= 1.00001 for v in meta["scores"]
+    )
+    if meta["valid"]:
+        assert all(v is not None for v in reference)
+        assert max(abs(a - b) for a, b in zip(reference, meta["scores"], strict=True)) < 0.0001
+    else:
+        assert not any(meta["scores"]) and not meta["pick"]
+    assert meta["python_pick"] == choose(s)
+    assert (meta["pick"] or None) == native(meta["scores"])
+    if meta["pick"]:
+        assert 0 <= meta["estimate_max_abs"] < 1e-5
+    assert room["picks"] == {
+        "room": original(s),
+        "forward": original(s, 1),
+        "follow": meta["pick"] or None,
+    }
 
 
 def report(plan, rows, encoded):
@@ -126,6 +146,7 @@ def report(plan, rows, encoded):
         "direction/turn_bench.py",
         "direction/turn_scenes.py",
         "direction/turn_pcm.py",
+        "direction/talker/guest_voice.py",
         "direction/scenes.py",
         "direction/guest.py",
         "direction/front.c",
@@ -137,6 +158,25 @@ def report(plan, rows, encoded):
     assert all(digest((ROOT / name).read_bytes()) == h for name, h in plan["source"].items())
     assert plan["voice"] == {name: v[1] for name, v in FILES.items()}
     assert plan["spatial"] == read(FIELD / "direction.json")["programs"]["qnx"]
+    assert set(plan["native"]["sources"]) == {
+        "direction/front.h",
+        "direction/front.c",
+        "direction/parameters.inc",
+        *(
+            "direction/talker/" + n
+            for n in (
+                "main.c",
+                "features.c",
+                "features.h",
+                "speaker.c",
+                "speaker.h",
+                "thresholds.h",
+                "build.sh",
+            )
+        ),
+    }
+    assert all(digest((ROOT / k).read_bytes()) == h for k, h in plan["native"]["sources"].items())
+    assert valid_sha(plan["native"]["app"]) and plan["native"]["model"] == FILES["speaker.onnx"][1]
     assert len(rows) == 160
     targets = Counter()
     for i, r in enumerate(rows):
@@ -162,8 +202,35 @@ def report(plan, rows, encoded):
         }
         for j in range(4)
     ]
+    runs = [r[k] for r in rows for k in ("present", "absent")]
+    metadata = [r["native"] for r in runs]
+
+    def timings(values):
+        return [
+            statistics.median(values),
+            statistics.quantiles(values, n=100, method="inclusive")[98],
+            max(values),
+        ]
+
+    errors = [
+        abs(r["cosines"][i][j] - r["native"]["scores"][(i - 2) * 2 + j - 1])
+        for r in runs
+        if r["native"]["valid"]
+        for i in (2, 3)
+        for j in (1, 2)
+    ]
     return {
         "plan": plan,
+        "native": {
+            "requests": len(runs),
+            "agreement": sum(m["python_pick"] == (m["pick"] or None) for m in metadata),
+            "valid": sum(m["valid"] for m in metadata),
+            "max_cosine_error": max(errors),
+            "load_s_p50_p99_max": timings([m["load_ns"] / 1.0e9 for m in metadata]),
+            "filter_s_p50_p99_max": timings([m["filter_ns"] / 1.0e9 for m in metadata]),
+            "speaker_s_p50_p99_max": timings([m["voice_ns"] / 1.0e9 for m in metadata]),
+            "host_request_s_p50_p99_max": timings([m["host_s"] for m in metadata]),
+        },
         "trials_sha256": digest(encoded),
         "protocol_sha256": digest((ROOT / "direction/TURNS.md").read_bytes()),
         "summary": results,

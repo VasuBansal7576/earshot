@@ -11,6 +11,7 @@ from aiohttp import web, ClientSession, ClientTimeout
 import numpy as np
 
 import clips
+import follow_clip
 import live
 
 ROOT = live.ROOT
@@ -19,7 +20,8 @@ PUBLIC = {"/" + p for p in (
     "README.md", "BUILD.md", "CREDITS.md", "LIMITS.md", "docs/CODELAB.md", "world/ASSETS.md",
     "qnx/HASPI_CAPTURE_REPORT.md", "qnx/REPORT.md", "qnx/evidence/shipping/summary.json",
     "docs/evidence/handoff.csv", "docs/evidence/scores.csv", "docs/evidence/summary.json",
-    "docs/evidence/full/gate.jsonl", "qnx/workers.plms",
+    "docs/evidence/full/gate.jsonl", "qnx/workers.plms", "direction/PROTOCOL.md",
+    "direction/TURNS.md", "infra/hvf/README.md",
 )}
 MAX_INPUT = 12 + live.RATE * 4 * 53
 HEADERS = {"Cache-Control": "no-store", "X-Frame-Options": "DENY",
@@ -29,7 +31,7 @@ HEADERS = {"Cache-Control": "no-store", "X-Frame-Options": "DENY",
 
 def evidence_path(url):
     if url in PUBLIC or re.fullmatch(
-        r"/docs/evidence/(?:full|revision(?:/soak)?|field(?:/(?:soak|quiet|982451(?:-unity)?))?)/"
+        r"/docs/evidence/(?:full|revision(?:/soak)?|field(?:/(?:soak|quiet|clocks|982451(?:-unity)?))?)/"
         r"[A-Za-z0-9_-]+\.(?:md|csv|json|jsonl|log)", url
     ):
         path = ROOT / url[1:]
@@ -150,8 +152,12 @@ class Room:
             except ValueError as exc:
                 raise web.HTTPUnprocessableEntity(text=str(exc)) from exc
         focus = request.path == "/focus"
+        follow = request.path == "/follow"
         try:
-            samples = clips.parse(data, focus)
+            if follow:
+                parts = follow_clip.parse(data)
+            else:
+                samples = clips.parse(data, focus)
         except ValueError as exc:
             raise web.HTTPBadRequest(text=str(exc)) from exc
         if self.busy.locked():
@@ -167,11 +173,16 @@ class Room:
                 voice, links = None, 0
                 if focus:
                     voice, links = await asyncio.to_thread(clips.focus_estimate, data, len(samples)//8)
+                if follow:
+                    samples, voice = await asyncio.to_thread(follow_clip.estimate, parts)
+                if focus or follow:
+                    if request.transport is None or request.transport.is_closing():
+                        raise web.HTTPRequestTimeout()
                     state = await live.ready(self.client)
                 output, zero = await asyncio.to_thread(clips.render, samples, voice)
             except clips.Uncertain:
                 raise web.HTTPUnprocessableEntity(text="No confident match.")
-            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
                 raise web.HTTPServiceUnavailable(text="No complete QNX output.") from exc
             return web.Response(body=output, content_type="application/octet-stream", headers={
                 "X-Blocks": str(len(output)//live.DATA_SIZE), "X-Zero": str(zero),
@@ -184,7 +195,7 @@ class Room:
         app.router.add_get("/listen", self.stream, allow_head=False)
         app.router.add_get("/status", self.status)
         app.router.add_get("/model/{name:small|big}", self.model)
-        for route in ("/process", "/studio", "/focus", "/delay"):
+        for route in ("/process", "/studio", "/focus", "/follow", "/delay"):
             app.router.add_post(route, self.post)
         app.router.add_get("/{path:.*}", static)
         return app

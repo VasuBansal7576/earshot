@@ -104,7 +104,7 @@ async def checks(guest):
                     assert r.status == 200 and await r.read() == file.read_bytes()
                 else:
                     assert r.status == 404
-        for path in ("/focus", "/process", "/studio", "/delay"):
+        for path in ("/focus", "/process", "/studio", "/delay", "/follow"):
             assert (await client.post(path, data=b"short")).status == 403
             assert (await client.post(path, data=b"short", headers=headers)).status == 400
         assert (await client.get("/status", headers={"Host": "other.invalid"})).status == 403

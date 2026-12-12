@@ -1,11 +1,6 @@
-"""Short recording only. Compare both speakers with a noisy forward-facing cue.
+"""Host controls for the recorded voice comparisons. The interactive mode runs on QNX."""
 
-This code runs in a short-lived CPU process. Neither embeddings nor recordings
-are returned to the UI. Only a selected signal can reach the normal mixer.
-"""
-
-from follow_rule import choose
-from voice import Uncertain, normalized
+from voice import Uncertain
 
 
 def features(model, cue, forward):
@@ -32,12 +27,3 @@ def candidates(model, references, room, front):
             [float(vector @ v) if v is not None and vector is not None else None for v in references]
         )
     return sources, scores
-
-
-def match(model, cue, forward, room, front):
-    identity = features(model, cue, forward)
-    sources, scores = candidates(model, identity, room, front)
-    pick = choose(scores)
-    if pick is None:
-        raise Uncertain("No clear voice match")
-    return normalized(sources[pick]), pick

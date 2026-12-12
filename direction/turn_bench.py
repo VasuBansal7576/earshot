@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 from guest import BIN, helper, infer
+from talker.guest_voice import APP, check_voice, checker, manifest
 from turn_pcm import align, prep
 from turn_scenes import SPLITS, scenes
 
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "models"))
 import follow
 from fetch_voice import FILES
-from follow_rule import original
+from follow_rule import choose, original
 from voice import Voice, normalized
 
 OUT = ROOT / "direction/out/turn"
@@ -68,7 +69,7 @@ def spatial(view, program):
     return x, y, evidence
 
 
-def one(model, program, info, cue, present, absent):
+def one(model, program, voice, info, cue, present, absent):
     start = time.monotonic()
     a, b, evidence = spatial(cue, program)
     identity = follow.features(model, a, b)
@@ -86,8 +87,22 @@ def one(model, program, info, cue, present, absent):
         picks = {
             "room": original(scores),
             "forward": original(scores, 1),
-            "follow": follow.choose(scores),
+            "follow": choose(scores),
         }
+        if voice:
+            picked, meta = check_voice(voice, cue.stereo, view.stereo, measure=True)
+            proof["native"] = meta
+            meta["python_pick"] = picks["follow"]
+            picks["follow"] = meta["pick"] or None
+            if picked is not None:
+                first_result, signal = picked
+                assert np.array_equal(b, first_result)
+                k = picks["follow"]
+                expected = np.clip(normalized(sources[k]), -0.49, 0.49)
+                meta["estimate_max_abs"] = float(abs(signal - expected).max())
+                assert meta["estimate_max_abs"] < 1.0e-5
+                t, u = sisnr(signal, first), sisnr(signal, second)
+                choices[k] = {"delta_db": t - baseline, "advantage_db": t - u, "sha256": digest(signal)}
         record[name] = dict(**proof, baseline_db=baseline, cosines=scores, choices=choices, picks=picks)
     record["elapsed_s"] = time.monotonic() - start
     return record
@@ -105,6 +120,7 @@ def run(split):
             "direction/turn_bench.py",
             "direction/turn_scenes.py",
             "direction/turn_pcm.py",
+            "direction/talker/guest_voice.py",
             "direction/scenes.py",
             "direction/guest.py",
             "direction/front.c",
@@ -116,6 +132,7 @@ def run(split):
     }
     plan = {
         "split": split,
+        "native": manifest(APP.read_bytes()) if challenge else None,
         "source": source,
         "voice": {name: v[1] for name, v in FILES.items()},
         "spatial": sha((BIN if challenge else HOST).read_bytes()),
@@ -127,7 +144,10 @@ def run(split):
     spec.write_text(json.dumps(plan, indent=2) + "\n")
     model = Voice()
     start, count = SPLITS[split]
-    with helper() if challenge else nullcontext() as program:
+    with (
+        helper() if challenge else nullcontext() as program,
+        checker() if challenge else nullcontext() as voice,
+    ):
         for i, (info, cue, present, absent) in enumerate(scenes(split)):
             assert info["seed"] == start + i
             path = dest / f"{info['seed']}.json"
@@ -139,7 +159,7 @@ def run(split):
                     for k, v in (("first", cue), ("present", present), ("absent", absent))
                 )
                 continue
-            result = one(model, program, info, cue, present, absent)
+            result = one(model, program, voice, info, cue, present, absent)
             partial = path.with_suffix(".tmp")
             partial.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
             partial.replace(path)
