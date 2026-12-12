@@ -6,9 +6,10 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="listen/room.css">
 <link rel="stylesheet" href="listen/handoff.css">
+<link rel="stylesheet" href="listen/repeat.css">
 </head><body>
 <header><a class="brand" href="#"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
-<nav><a href="#voices">Voices</a><a href="#fault">Restart</a><a href="guard.html">Mute test</a><a href="results.html">Results</a><a href="studio.html">Studio ↗</a></nav></header>
+<nav><a href="#voices">Voices</a><a href="#fault">Restart</a><a href="taps.html">Phone</a><a href="guard.html" class="mute-link">Mute test</a><a href="results.html">Results</a><a href="studio.html">Studio ↗</a></nav></header>
 <main id="top">
 <section class="hero">
 <div><span class="eyebrow">01 / Listening room</span>
@@ -47,6 +48,7 @@
 <label class="follow-words"><input type="checkbox" id="words-follow" checked> Follow the speakers</label>
 <ol id="meeting-lines" aria-label="Meeting transcript"></ol>
 </details>
+<details id="repeat" hidden><summary>Replay a few words</summary></details>
 <details id="meeting-details"><summary>Check the answer</summary><p id="meeting-answer"></p></details>
 <div id="meeting-files"><a id="meeting-wav" download>Original WAV ↓</a><a href="../docs/evidence/field/meeting.json">Capture log ↗</a><a id="meeting-live" hidden>Run live ↗</a></div>
 </div></section>
@@ -153,16 +155,18 @@
    <span class="eyebrow">03 / The mute test</span>
    <h2>Some sounds <em>matter.</em></h2>
    <p>Turning down the room can also hide a warning. A separate listener checks the original sound every six milliseconds. If it thinks there’s a warning, it brings back both ears.</p>
-   <p class="note">Try it in your browser with the same detector code. It can miss a faint alarm or mistake a doorbell for a siren.</p>
+   <p class="note">Try it in your browser with the same detector code. Even a passing ambulance can disappear. Never rely on Earshot for warnings.</p>
  </div>
  <div class="invites">
    <a href="guard.html?sound=smoke"><span>01</span><b>Mute a smoke alarm</b><span aria-hidden="true">↗</span></a>
    <a href="guard.html?sound=chime"><span>02</span><b>Fool it with a doorbell</b><span aria-hidden="true">↗</span></a>
    <a href="guard.html#drop"><span>03</span><b>Test a recording privately</b><span aria-hidden="true">↗</span></a>
-   <a href="warnings.html"><span>04</span><b>Hear all 500 warning trials</b><span aria-hidden="true">↗</span></a>
+   <a href="warnings.html"><span>04</span><b>Explore 500 generated warnings</b><span aria-hidden="true">↗</span></a>
+   <a href="recordings.html?clip=378257"><span>05</span><b>Hear the ambulance it missed</b><span aria-hidden="true">↗</span></a>
  </div>
 </section>
 <section id="study">
+<a class="more" href="front.html#conversation">Explore 170 more rooms with two filters ↗</a>
 <span class="eyebrow">04 / All 30 scenes</span><h2>Where does it <em>help?</em></h2>
 <div class="two"><p><span id="score-count"></span> <button class="link" id="best">Hear a gain</button> or <button class="link" id="worst">hear a loss</button>.</p>
 <p>HASPI estimates speech intelligibility on a scale of 0 to 1. We used one moderate hearing profile. These are model scores on simulated scenes. No listeners were tested.</p></div>
@@ -190,11 +194,12 @@
 <a class="more" href="../docs/evidence/field/profiles.csv">Download the 18 comparisons ↓</a>
 </section>
 <section class="split" id="try">
-<div><span class="eyebrow">05 / On your own Mac</span><h2>Try your <em>own room.</em></h2><p>Test a voice against a fan, a running tap or a second conversation. The local app routes your recording or microphone to your own QNX guest. Replay the last eight seconds to catch a phrase you missed.</p><a class="more" href="../BUILD.md">Set up the QNX guest ↗</a></div>
+<div><span class="eyebrow">05 / On your own Mac</span><h2>Try your <em>own room.</em></h2><p>Test a voice against a fan, a running tap or a second conversation. The local app routes your recording or microphone to your own QNX guest. Replay the last eight seconds to catch a phrase you missed.</p><a class="more" href="taps.html">Try the recorded phone controls ↗</a><br>
+<a class="more" href="../BUILD.md">Set up the QNX guest ↗</a></div>
 <div id="local"><p>On a Mac with Earshot running in QNX, launch <strong>Live.command</strong> from the project folder. Choose a short recording or use the included kitchen sample. You’ll get the returned audio and block counts.</p><a href="listen/kitchen.wav" download>Download the kitchen input ↓</a></div>
 </section>
 <section id="limits"><span class="eyebrow">Boundaries</span><h2>What still goes wrong</h2>
-<div class="two"><p>A separate detector reopens the mix for alarm patterns. The first held-out run produced ten false openings in an hour. The revised detector opened once in a new hour of decoys. It still missed a four-beep warning and can take seconds to name a pattern. You cannot rely on it for warnings.</p><p>A digital limiter held a test spike to −6 dBFS. Earphone volume depends on hardware. This prototype is for research only. It provides no medical or hearing protection.</p></div>
+<div class="two"><p>A separate detector reopens the mix for alarm patterns. The first held-out run produced ten false openings in an hour. The revised detector opened once in a new hour of decoys. It failed to name a four-beep warning. In a separate test, 10 of 34 siren recordings stayed completely muted. You cannot rely on it for warnings.</p><p>A digital limiter held a test spike to −6 dBFS. Earphone volume depends on hardware. This prototype is for research only. It provides no medical or hearing protection.</p></div>
 <a class="more" href="faults.html">Explore 1,000,000 blocks and the longest delay ↗</a><br>
 <a class="more" href="priority.html">Hear why scheduling priority matters ↗</a><br>
 <a class="more" href="device.html">Switch between the sound card’s input and output ↗</a><br>
@@ -206,5 +211,6 @@
 <script src="listen/audio.js"></script><script src="listen/transport.js"></script>
 <script src="listen/data.js"></script><script src="listen/phrases.js"></script><script src="listen/waves.js"></script><script src="listen/room.js"></script>
 <script src="listen/handoff.js"></script>
+<script src="listen/slow.js"></script><script src="listen/repeat.js"></script>
 <script src="listen/meeting-words.js"></script><script src="listen/meeting.js"></script>
 <script src="listen/profile-data.js"></script><script src="listen/profiles.js"></script><script src="listen/voices.js"></script></body></html>

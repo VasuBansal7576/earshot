@@ -5,7 +5,7 @@
     "alt": "Kitchen 14 asks how soon they can send for him. The player offers Original, Earshot and fitting alone, with simulated moderate hearing loss.",
     "width": 1440,
     "height": 824,
-    "sha256": "d9327d96815034a18bd4df30efc7708f95e1256a8014b7571753e3d964984389"
+    "sha256": "294a39e338518e5314c6fc940bd5b764892c19cdba2c5a07dd7c4a56d56b1e92"
   },
   {
     "file": "02-turn.png",
@@ -46,5 +46,13 @@
     "width": 1440,
     "height": 792,
     "sha256": "81349c9f12bbeeb91df315ae319fb30d7e3f508fdcb9ca058d5994796f6c90c6"
+  },
+  {
+    "file": "07-phone.png",
+    "url": "taps.html",
+    "alt": "Follow eleven changes on the controller. Each tap plays part of the same QNX kitchen recording, ending with a real worker restart.",
+    "width": 1440,
+    "height": 970,
+    "sha256": "2853dcf79cb702195e2e7056b3b1ad4acadbe9b92852ed722e7d3ee67bbf46b4"
   }
 ]

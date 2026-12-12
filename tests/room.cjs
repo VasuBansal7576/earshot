@@ -86,6 +86,23 @@ const assert=require('node:assert/strict'),path=require('node:path');
         assert.ok(!await p.isChecked('#words-follow'));
         await p.check('#words-follow');
         await shot('read-along');
+        await p.click('#repeat summary');
+        await line.click();
+        await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('First · Table'));
+        await p.waitForFunction(()=>document.querySelector('#meeting-lines .word-now'));
+        await shot('meeting-repeat');
+        await p.click('#rp-play');
+        assert.equal(await p.textContent('#rp-play'),'Play both');
+        await p.selectOption('#rp-length','1');
+        await p.selectOption('#rp-speed','.65');
+        await p.click('#rp-play');
+        await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('Second · Earshot'));
+        await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('Played twice'));
+        await p.click('#rp-twice');
+        await p.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('First · Earshot'));
+        await p.click('#repeat summary');
+        await p.waitForFunction(()=>document.querySelector('#rp-mark').hidden);
+        assert.equal(await p.locator('#meeting-lines .word-now').count(),2);
       }
     }
     await p.click('#meeting-go');await p.click('#play');
