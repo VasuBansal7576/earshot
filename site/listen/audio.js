@@ -70,5 +70,30 @@ window.EarshotAudio = (() => {
       this.count = 0;
     }
   }
-  return {rate, frames, samples, decode, wav, History};
+  async function evidence(file) {
+    const response=await fetch(file.path);
+    if(!response.ok)throw Error('Missing recording.');
+    const bytes=await response.arrayBuffer();
+    if(globalThis.crypto?.subtle){
+      const digest=await crypto.subtle.digest('SHA-256',bytes);
+      const hex=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+      if(hex!==file.sha256)throw Error('The audio and its trace do not match.');
+    }
+    const dv=new DataView(bytes);
+    const uint=i=>dv.getUint32(i,true);
+    let format=0;
+    for(let pos=12;pos+8<=dv.byteLength;){
+      const len=uint(pos+4);
+      if(pos+8+len>dv.byteLength)break;
+      if(uint(pos)===0x20746d66&&len>=16)
+        format=dv.getUint16(pos+8,true)===3&&dv.getUint16(pos+10,true)===2&&uint(pos+12)===16000&&dv.getUint16(pos+22,true)===32;
+      if(uint(pos)===0x61746164&&format&&len===1400*192*4){
+        const x=new Float32Array(bytes.slice(pos+8,pos+8+len));
+        if(x.every(Number.isFinite))return x;
+      }
+      pos+=8+len+(len%2);
+    }
+    throw Error('Unrecognized stereo recording.');
+  }
+  return {rate, frames, samples, decode, wav, History, evidence};
 })();

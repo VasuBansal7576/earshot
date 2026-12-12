@@ -5,22 +5,23 @@
 <meta name="description" content="Compare 30 speech recordings, then hear a model fail mid-stream. An open hearing research prototype on QNX 8.0.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/handoff.css">
 </head><body>
 <header><a class="brand" href="#"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
-<nav><a href="#voices">Voice focus</a><a href="#fault">Crash replay</a><a href="#study">Results</a><a href="studio.html">Mix the room ↗</a></nav></header>
+<nav><a href="#voices">Voices</a><a href="#fault">Restart</a><a href="guard.html">Mute test</a><a href="results.html">Results</a><a href="studio.html">Studio ↗</a></nav></header>
 <main id="top">
 <section class="hero">
 <div><span class="eyebrow">01 / Listening room</span>
 <h1>Can you catch <br>the <em>sentence?</em></h1>
 <p class="lede">Turning up the volume turns up the dishes, too. Earshot lets you bring up speech while turning down the room.</p>
-<p class="note">A hearing research prototype running on QNX 8.0 in a virtual machine. These are recordings of simulated scenes.</p></div>
+<p class="note">A hearing research prototype running on QNX 8.0 in a virtual machine. These are recordings of simulated scenes.</p><a class="localbtn" id="local-cta" hidden href="live.html">Listen live ↗</a></div>
 <div class="deck" id="listen">
 <div class="row"><label for="scene">Scene</label><select id="scene"></select></div>
 <div id="prompt"></div>
 <div class="wave"><canvas id="wave" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in clip"></div>
 <div class="row micro"><span id="status" role="status">Ready</span><span id="time"></span></div>
 <div class="tabs" id="modes"><button>Original</button><button>Earshot</button><button>Fit only</button></div>
-<div class="row actions"><button class="primary" id="play">▶ Play both</button><button class="plain" id="replay">↺ Restart</button></div>
+<div class="row actions"><button class="primary" id="play">▶ Play both</button><button class="plain" id="again-two">−2 s</button><button class="plain" id="replay">↺ Both</button></div>
 <div class="row tail"><label id="simlabel"><input id="sim" type="checkbox" checked> Simulate moderate loss</label><span>Matched loudness</span></div>
 <details id="reveal"><summary>Reveal the words</summary><p id="answer"></p></details>
 </div>
@@ -47,15 +48,71 @@
 <div class="duet-row"><button data-hear="exchange">▷ Exchange</button><button data-hear="focus-auto">Hear its pick</button></div>
 <p>One staged success. Background chatter and short replies can confuse it.</p>
 </details></div></section>
-<section id="fault" class="split">
-<div><span class="eyebrow">02 / Recorded fault · Café</span>
+<section id="fault">
+  <div class="handoff-intro">
+    <div><span class="eyebrow">02 / A real QNX restart</span><h2>Can you hear the <em>handoff?</em></h2></div>
+    <p>We stopped the main AI during this conversation. Listen once, then reveal exactly when the backup took over.</p>
+  </div>
+  <div class="handoff">
+    <div class="handoff-stage">
+      <div class="row">
+        <span class="micro" id="clip-place">QNX output · 8.4 s</span>
+        <label id="take-choice" hidden>Take <select id="take" aria-label="Recorded take"></select></label>
+      </div>
+      <div id="words" aria-label="Approximate word positions. Choose a word to jump to it.">Preparing the recording…</div>
+      <div class="record">
+        <canvas id="roll" aria-hidden="true"></canvas>
+        <i id="needle"></i>
+        <input type="range" id="block" min="0" max="1399" step="1" value="0" aria-label="Inspect output block">
+      </div>
+      <div class="row" id="clock-line"><span id="played">0.000 s</span><span id="active-stage">Reveal to inspect</span></div>
+      <div class="row hear">
+        <button class="primary" id="hear-fail" disabled>▶ Play clip</button>
+        <div class="tabs" role="group" aria-label="Recording">
+          <button id="hear-in" aria-pressed="false" disabled>Original</button>
+          <button id="hear-out" aria-pressed="true" disabled>QNX output</button>
+        </div>
+        <button id="hear-reset" aria-label="Back to start" title="Back to start" disabled>↺</button>
+      </div>
+    </div>
+    <div class="examine">
+      <span class="micro">Inside the recording</span>
+      <div id="conceal">
+        <p>Tap a word to go back to it. The recording and the kernel trace come from the same run.</p>
+        <button id="lift" disabled>Reveal the handoff ↗</button>
+        <p class="note" id="clip-message" role="status">Loading…</p>
+      </div>
+      <div id="answer-handoff" hidden>
+        <strong id="cover"></strong>
+        <p id="covered"></p>
+        <div id="narrow" aria-hidden="true"></div>
+        <div class="row" id="narrow-key"><span>Main</span><span>Backup</span><span>Main</span></div>
+        <div class="row zoom-actions">
+          <button id="quarter">Play at ¼ speed</button>
+          <button id="normal">Play at 1×</button>
+        </div>
+        <p class="note" id="clip-details"></p>
+        <a id="from-clip" href="trace.html">Watch the same crash across four CPUs ↗</a>
+      </div>
+    </div>
+  </div>
+  <details id="inspect-handoff">
+    <summary>Inspect the original files</summary>
+    <p id="join-result"></p>
+    <div class="downloads"><a id="input-wav" download>Input WAV ↓</a><a id="output-wav" download>QNX WAV ↓</a><a id="block-csv" download>Block log ↓</a><a id="kernel-trace" download>Kernel trace ↓</a></div>
+    <p class="note">No cuts or silence removal. The two files have different levels. We play both at reduced volume. Word positions are approximate. Block positions come directly from the audio stream. A late input can cause a held tick inside the guest without adding a duplicate to the returned recording.</p>
+  </details>
+</section>
+<details id="early"><summary>Watch an earlier restart in a café</summary>
+<section id="earlier-crash" class="split">
+<div><span class="eyebrow">Archive / Café</span>
 <h2>The main AI stopped.<br><em>Did you hear it?</em></h2>
 <p>In this QNX recording, we stopped the main model mid-stream. Every six milliseconds a higher-priority QNX process chooses an available signal. Here, the smaller model covered 15 blocks before the main model returned.</p>
 <p class="note">If both models are late, the mixer can use the original sound. In a separate minute with 20 forced stops, all 10,000 blocks returned and none were all zero.</p>
 <a class="more" href="../docs/evidence/handoff.csv">Inspect the 1,000 blocks ↓</a><br>
 <a class="more" href="trace.html">Follow a second crash across four CPUs ↗</a></div>
 <div class="faultbox">
-<video id="footage" playsinline muted preload="metadata" src="listen/cafe.mp4" aria-label="QNX terminal recording of the third forced restart. The backup covered blocks 4735 through 4749."></video>
+<video id="footage" playsinline muted preload="none" src="listen/cafe.mp4" aria-label="QNX terminal recording of the third forced restart. The backup covered blocks 4735 through 4749."></video>
 <div class="row micro"><span>QNX output / 6 s</span><span id="elapsed">00.000 s</span></div>
 <div class="wave"><canvas id="trace" aria-hidden="true"></canvas><input type="range" aria-label="Crash replay position" id="scrub" min="0" max="1000" value="0"></div>
 <div class="row micro"><span>0 s</span><span class="hot">↑ 2.910 s</span><span>6 s</span></div>
@@ -65,8 +122,22 @@
 <div class="row actions"><button id="crash" class="primary">▶ Play crash</button><button class="plain" id="slow">¼ speed</button></div>
 <p class="note" id="readout">Recorded café output · real time</p>
 </div></section>
+</details>
+<section id="warning" class="split">
+ <div>
+   <span class="eyebrow">03 / The mute test</span>
+   <h2>Some sounds <em>matter.</em></h2>
+   <p>Turning down the room can also hide a warning. A separate listener checks the original sound every six milliseconds. If it thinks there’s a warning, it brings back both ears.</p>
+   <p class="note">Try it in your browser with the same detector code. It can miss a faint alarm or mistake a doorbell for a siren.</p>
+ </div>
+ <div class="invites">
+   <a href="guard.html?sound=smoke"><span>01</span><b>Mute a smoke alarm</b><span aria-hidden="true">↗</span></a>
+   <a href="guard.html?sound=chime"><span>02</span><b>Fool it with a doorbell</b><span aria-hidden="true">↗</span></a>
+   <a href="guard.html#drop"><span>03</span><b>Test a recording privately</b><span aria-hidden="true">↗</span></a>
+ </div>
+</section>
 <section id="study">
-<span class="eyebrow">03 / All 30 scenes</span><h2>Where does it <em>help?</em></h2>
+<span class="eyebrow">04 / All 30 scenes</span><h2>Where does it <em>help?</em></h2>
 <div class="two"><p>Earshot scored higher than the original mix in 24 scenes and lower in six. Even two kitchens tell different stories. <button class="link" id="best">Hear a gain</button> or <button class="link" id="worst">hear a loss</button>.</p>
 <p>HASPI estimates speech intelligibility on a scale of 0 to 1. We used one moderate hearing profile. These are model scores on simulated scenes. No listeners were tested.</p></div>
 <div class="means"><div>Original <b>0.537</b></div><div>Fit only <b>0.517</b></div><div>Earshot <b>0.627</b></div></div>
@@ -92,16 +163,18 @@
 <a class="more" href="../docs/evidence/full/profiles.csv">Download the 18 comparisons ↓</a>
 </section>
 <section class="split" id="try">
-<div><span class="eyebrow">04 / From replay to research</span><h2>Try your <em>own room.</em></h2><p>Test a voice against a fan, a running tap or a second conversation. Use the local bridge to send a recording through your own QNX guest. The public demo only plays saved clips.</p><a class="more" href="https://github.com/VasuBansal7576/earshot/blob/main/BUILD.md">Set up the QNX guest ↗</a></div>
-<div id="local"><p>On a Mac with Earshot running in QNX, launch <strong>Listen.command</strong> from the project folder. Choose a short recording or use the included kitchen sample. You’ll get the returned audio and block counts.</p><a href="listen/kitchen.wav" download>Download the kitchen input ↓</a></div>
+<div><span class="eyebrow">05 / On your own Mac</span><h2>Try your <em>own room.</em></h2><p>Test a voice against a fan, a running tap or a second conversation. The local app routes your recording or microphone to your own QNX guest. Replay the last eight seconds to catch a phrase you missed.</p><a class="more" href="https://github.com/VasuBansal7576/earshot/blob/main/BUILD.md">Set up the QNX guest ↗</a></div>
+<div id="local"><p>On a Mac with Earshot running in QNX, launch <strong>Live.command</strong> from the project folder. Choose a short recording or use the included kitchen sample. You’ll get the returned audio and block counts.</p><a href="listen/kitchen.wav" download>Download the kitchen input ↓</a></div>
 </section>
 <section id="limits"><span class="eyebrow">Boundaries</span><h2>What still goes wrong</h2>
-<div class="two"><p>A separate detector reopens the mix for alarm patterns. One test siren took 510 ms to flag against a 50 ms goal. In a separate 500-event test, some short beeps ended before the detector reacted. The held-out decoy test produced ten false alerts in one hour. You cannot rely on it for warnings.</p><p>A digital limiter held a test spike to −6 dBFS. Earphone volume depends on hardware. This prototype is for research only. It provides no medical or hearing protection.</p></div>
+<div class="two"><p>A separate detector reopens the mix for alarm patterns. The first held-out run produced ten false openings in an hour. The revised detector opened once in a new hour of decoys. It still missed a four-beep warning and can take seconds to name a pattern. You cannot rely on it for warnings.</p><p>A digital limiter held a test spike to −6 dBFS. Earphone volume depends on hardware. This prototype is for research only. It provides no medical or hearing protection.</p></div>
 <a class="more" href="faults.html">Explore 1,000,000 blocks and the longest delay ↗</a><br>
 <a class="more" href="results.html">See the measurements and all 18 targets ↗</a><br><a class="more lab" href="lab.html#laws">Explore the mixer, alarms and limiter ↗</a>
 </section>
 </main>
 <footer><b>Earshot</b><a href="https://github.com/VasuBansal7576/earshot">Source ↗</a><a href="../CREDITS.md">Credits ↗</a><a href="../LIMITS.md">Limits ↗</a>
 <p>Separation by UW Aurchestra. Modified LibriSpeech test-clean recordings by Vassil Panayotov et al. <a href="https://www.openslr.org/12/">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CIPIC HRTFs © 2001 The Regents of the University of California. All Rights Reserved. <a href="../world/ASSETS.md">Notices and ambience credits</a>.</p></footer>
+<script src="listen/audio.js"></script><script src="listen/transport.js"></script>
 <script src="listen/data.js"></script><script src="listen/waves.js"></script><script src="listen/room.js"></script>
+<script src="listen/handoff.js"></script>
 <script src="listen/profile-data.js"></script><script src="listen/profiles.js"></script><script src="listen/voices.js"></script></body></html>

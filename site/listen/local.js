@@ -1,5 +1,6 @@
 'use strict';
-$('local').innerHTML='<strong>Run a clip on this Mac</strong><p class="note">Choose a short audio file. The first 12 seconds go to the local QNX guest. Temporary bridge files are removed after processing. No microphone access.</p><button id="upload" class="localbtn">Choose audio</button> <input type="file" hidden id="audiofile" accept="audio/*"><button class="link" id="example">Use kitchen sample</button><p class="note" role="status" id="feedback"></p><div id="listenback" hidden><label>Input<audio controls></audio></label><label>QNX output<audio controls></audio></label></div>';
+$('local-cta').hidden=false;
+$('local').innerHTML='<strong>Run a clip on this Mac</strong><p class="note">Choose a short audio file. The first 12 seconds go to the local QNX guest. The bridge processes it in memory. This file test never requests a microphone.</p><button id="upload" class="localbtn">Choose audio</button> <input type="file" hidden id="audiofile" accept="audio/*"><button class="link" id="example">Use kitchen sample</button><p class="note" role="status" id="feedback"></p><div id="listenback" hidden><label>Input<audio controls></audio></label><label>QNX output<audio controls></audio></label></div>';
 $('upload').onclick=()=>$('audiofile').click();
 $('audiofile').onchange=()=>{const f=$('audiofile').files[0];if(f)processClip(f);$('audiofile').value=''};
 $('example').onclick=()=>processClip();
@@ -14,7 +15,7 @@ function wav(x){
 }
 async function processClip(f){
  const msg=$('feedback'),players=[...$('listenback').querySelectorAll('audio')];
- main.pause();fault.pause();players.forEach(a=>{a.pause();if(a.src)URL.revokeObjectURL(a.src)});
+ pauseRoom();fault.pause();players.forEach(a=>{a.pause();if(a.src)URL.revokeObjectURL(a.src)});
  $('listenback').hidden=true;$('upload').disabled=$('example').disabled=true;
  try{
   msg.textContent='Reading audio…';

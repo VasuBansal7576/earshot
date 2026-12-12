@@ -11,8 +11,18 @@ const options=[14,8,26,...scenes.map(s=>s.id).filter(i=>!questions[i])];
 const title=s=>names[s.scene]+' / '+String(s.id).padStart(2,'0');
 for(const i of options)$('scene').add(new Option(title(scenes[i]),i));
 const diff=s=>s.score.earshot-s.score.unaided;
-let current,mode=0,pair=true,pausedAt=0;
-const main=new Audio(),fault=new Audio();
+let current,mode=0,pair=true,ended=false,lastPaint=0,loadTask=null,loading=false,intent=0;
+const buffered=location.protocol!=='file:' && !!window.OfflineAudioContext && !!window.AudioContext;
+const main=buffered ? new EarshotPlayer((t,playing)=>{
+ if(!playing||performance.now()-lastPaint>=28){lastPaint=performance.now();showMain()}
+},.36) : new Audio();
+const fault=new Audio();
+fault.preload='none';
+fault.volume=.36;
+if(!buffered)main.volume=.36;
+const elapsed=()=>buffered?main.time():main.currentTime||0;
+const running=()=>buffered?main.playing:!main.paused;
+const channel=()=>mode+($('sim').checked?3:0);
 const src=k=>'audio/room/'+k+'.mp3';
 const key=()=>current.id+($('sim').checked?'s':'')+'-'+mode;
 if(location.protocol==='file:')for(const link of document.querySelectorAll('a[href^="lab.html"]'))link.href='https://vasubansal7576.github.io/earshot/site/lab.html'+link.hash;
@@ -32,7 +42,11 @@ film.addEventListener('error',()=>{film.hidden=true});
 
 const fmt=t=>(t||0).toFixed(2)+' s';
 function draw(id,k,p){
- const canvas=$(id),g=canvas.getContext('2d'),w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;
+ const canvas=$(id),g=canvas.getContext('2d'),ratio=Math.min(devicePixelRatio||1,2);
+ const w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
+ if(!w||!h)return;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ else g.clearRect(0,0,w,h);
  const data=peaks[k],dx=w/data.length;
  data.forEach((v,i)=>{
   const height=Math.max(5,v*h/100);
@@ -42,14 +56,17 @@ function draw(id,k,p){
  });
  g.fillStyle='white';g.fillRect(Math.min(w-4,p*w),0,4,h)
 }
+function setText(id,text){if($(id).textContent!==text)$(id).textContent=text}
 function showMain(){
- const t=main.currentTime||0;
- $('time').textContent=fmt(t)+' / 5.99 s';
- $('seek').value=1000*t/5.989;
- draw('wave',key(),t/5.989);
- $('play').textContent=main.paused?(pausedAt?'▶ Resume':pair?'▶ Play both':'▶ Play '+labels[mode]):'Ⅱ Pause';
- $('status').textContent=labels[mode]+(pair?' · '+(mode+1)+' of 2':' · Solo');
- [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+ if(!current)return;
+ const t=elapsed(),limit=(buffered?main.duration:0)||5.989;
+ setText('time',fmt(t)+' / '+fmt(limit));
+ $('seek').value=1000*t/limit;
+ $('seek').setAttribute('aria-valuetext',fmt(t));
+ draw('wave',key(),t/limit);
+ setText('play',loading?'Cancel':running()?'Ⅱ Pause':t>0&&!ended?'▶ Resume':pair?'▶ Play both':'▶ Play '+labels[mode]);
+ setText('status',loading?'Loading audio…':labels[mode]+(pair?' · '+(mode+1)+' of 2':' · Solo'));
+ [...$('modes').children].forEach((b,i)=>{if(b.getAttribute('aria-pressed')!==String(i===mode))b.setAttribute('aria-pressed',i===mode)});
 }
 function showFault(){
  syncVideo();
@@ -60,16 +77,90 @@ function showFault(){
  $('readout').textContent='Block '+(4250+b)+' · '+(b>=485&&b<500?'Backup model':b>=500?'Main model restored':'Main model')+' · '+(fault.playbackRate===1?'real time':'¼ speed');
  $('crash').textContent=fault.paused?'▶ Play crash':'Ⅱ Pause'
 }
-function start(a){
- for(const other of document.querySelectorAll('audio'))other.pause();
- (a===main?fault:main).pause();
- a.play().catch(e=>{if(e.name!=='AbortError')$(a===main?'status':'readout').textContent='Could not play. Retry or open in Chrome.'})
+function pauseRoom(){
+ ++intent;loading=false;main.pause();showMain();
 }
-function switchTo(i,play=false,offset=0){
- mode=i;main.pause();main.src=src(key());main.currentTime=offset;pausedAt=offset;
- if(play)start(main);showMain()
+function stopOther(){
+ for(const a of document.querySelectorAll('audio'))a.pause();
+ fault.pause();
+ window.dispatchEvent(new Event('earshot-playback'));
+}
+function start(a){
+ if(a===main){playRoom();return}
+ pauseRoom();stopOther();
+ a.play().catch(e=>{if(e.name!=='AbortError')setText('readout','Could not play the earlier recording.')});
+}
+function rewind(t){
+ ended=false;
+ if(buffered){if(main.data)main.seek(t)}
+ else main.currentTime=t;
+ showMain();
+}
+// All versions share one sample clock. The two muted sources are switched
+// using short gain ramps, even when the hearing-loss simulation is changed.
+function prepare(){
+ if(!buffered){main.src=src(key());return}
+ if(loadTask?.controller)loadTask.controller.abort();
+ main.clear();
+ const id=current.id,controller=new AbortController();
+ const list=Array.from({length:questions[id]?6:3},(_,k)=>String(id)+(k>=3?'s':'')+'-'+(k%3));
+ const task=loadTask={controller};
+ task.promise=(async()=>{
+   const ctx=new OfflineAudioContext(2,1,16000);
+   const decoded=await Promise.all(list.map(async k=>{
+     const r=await fetch(src(k),{signal:controller.signal});
+     if(!r.ok)throw Error('Audio unavailable');
+     return ctx.decodeAudioData(await r.arrayBuffer());
+   }));
+   if(task!==loadTask)return;
+   const frames=Math.min(...decoded.map(x=>x.length));
+   if(frames<16e3*5.8||frames>16e3*6.2)throw Error('Recording is incomplete');
+   main.set(decoded.map(b=>{
+     const a=new Float32Array(frames*2),l=b.getChannelData(0),r=b.getChannelData(1%b.numberOfChannels);
+     for(let i=0;i<frames;i++){a[i*2]=l[i];a[i*2+1]=r[i]}
+     return a;
+   }),channel());
+   showMain();
+ })().catch(e=>{
+   if(task!==loadTask||e.name==='AbortError')return;
+   task.failed=true;
+   setText('status','Could not load this scene. Press Play to retry.');
+ });
+}
+async function playRoom(){
+ stopOther();
+ const token=++intent;
+ try{
+   if(buffered){
+     if(loadTask?.failed)prepare();
+     loading=!main.data;showMain();
+     await Promise.all([main.activate(),loadTask.promise]);
+     if(token!==intent)return;
+     if(!main.data)throw Error('Clip unavailable');
+     loading=false;
+   }
+   ended=false;
+   await main.play();showMain();
+ }catch(e){
+   if(token!==intent)return;
+   loading=false;showMain();
+   if(e.name!=='AbortError')setText('status','Could not play. Press Play to retry.');
+ }
+}
+function switchTo(i,play=false,offset=0,sameTime=false){
+ mode=i;
+ if(buffered){
+   main.select(channel());
+   if(!sameTime)rewind(offset);
+   if(play&&!running()&&!loading)playRoom();
+ }else{
+   main.pause();main.src=src(key());main.currentTime=offset;
+   if(play)playRoom();
+ }
+ showMain();
 }
 function choose(i){
+ pauseRoom();ended=false;mode=0;
  $('remix').href='studio.html?scene='+i;
  current=scenes[i];$('scene').value=i;pair=true;
  $('sim').checked=!!questions[i];$('simlabel').hidden=!questions[i];
@@ -78,25 +169,29 @@ function choose(i){
  $('answer').textContent=questions[i]?.[1]||'';
  $('selection').textContent=title(current)+' · '+[current.score.unaided,current.score.earshot,current.score.fitted_raw].map((x,j)=>labels[j]+' '+x.toFixed(4)).join('  /  ');
  for(const b of $('chart').children)b.classList.toggle('sel',Number(b.value)===i);
- switchTo(0)
+ prepare();showMain();
 }
 $('scene').onchange=e=>choose(+e.target.value);
-$('sim').onchange=()=>switchTo(mode,!main.paused,main.currentTime);
+$('sim').onchange=()=>switchTo(mode,running(),elapsed(),true);
 $('play').onclick=()=>{
- if(!main.paused){pausedAt=main.currentTime;main.pause();return}
- if(main.ended){switchTo(pair?0:mode,true);return}
- start(main)
+ if(loading||running()){pauseRoom();return}
+ if(ended){switchTo(pair?0:mode,true);return}
+ playRoom();
 };
-main.onended=()=>{
- pausedAt=0;
+main.addEventListener('ended',()=>{
  if(pair&&mode===0)switchTo(1,true);
- else{showMain()}
-};
-$('replay').onclick=()=>{pair=true;switchTo(0,true)};
-[...$('modes').children].forEach((b,i)=>b.onclick=()=>{
- pair=false;switchTo(i,!main.paused,main.ended?0:main.currentTime)
+ else{ended=true;showMain()}
 });
-$('seek').oninput=e=>{pausedAt=main.currentTime=e.target.value*5.989/1000;showMain()};
+$('replay').onclick=()=>{pair=true;switchTo(0,true)};
+$('again-two').onclick=()=>{
+ const at=ended?(main.duration||5.989):elapsed();
+ rewind(Math.max(0,at-2));
+ if(!running()&&!loading)playRoom();
+};
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>{
+ pair=false;switchTo(i,running(),ended?0:elapsed(),!ended);
+});
+$('seek').oninput=e=>rewind(e.target.value*((buffered?main.duration:0)||5.989)/1000);
 peaks.detail.forEach((v,i)=>{
  const b=document.createElement('i');b.style.height=v+'%';if(i>=5&&i<20)b.className='b';$('zoom').append(b)
 });
@@ -107,16 +202,19 @@ $('scrub').oninput=e=>{fault.currentTime=e.target.value*.006;showFault()};
 let animation;
 function update(){
  cancelAnimationFrame(animation);
- if(!main.paused)showMain();
+ if(!buffered&&running())showMain();
  if(!fault.paused){if(fault.playbackRate===.25&&fault.currentTime>=3.24)fault.pause();showFault()}
- if(!fault.paused||!main.paused)animation=requestAnimationFrame(update)
+ if(!fault.paused||(!buffered&&running()))animation=requestAnimationFrame(update)
 }
-for(const a of [main,fault]){
+for(const a of (buffered?[fault]:[main,fault])){
  a.onplaying=update;
  a.onpause=a===main?showMain:showFault
 }
-window.onresize=()=>{showMain();showFault()};
-document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO'){main.pause();fault.pause();for(const a of document.querySelectorAll('audio'))if(a!==e.target)a.pause()}},true);
+window.addEventListener('resize',()=>{showMain();showFault()});
+$('early').addEventListener('toggle',()=>{if($('early').open)showFault();else fault.pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseRoom();fault.pause();document.querySelectorAll('audio').forEach(a=>a.pause())}});
+window.addEventListener('pagehide',e=>{if(!e.persisted&&buffered){loadTask?.controller.abort();main.release()}});
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO'){pauseRoom();fault.pause();for(const a of document.querySelectorAll('audio'))if(a!==e.target)a.pause()}},true);
 function jump(id){fault.pause();choose(id);$('listen').scrollIntoView({block:'center'});$('play').focus({preventScroll:true})}
 for(const s of [...scenes].sort((a,b)=>diff(a)-diff(b))){
  const d=diff(s),b=document.createElement('button'),bar=document.createElement('i');

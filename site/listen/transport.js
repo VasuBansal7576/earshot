@@ -1,8 +1,9 @@
 /* One transport, sample-synchronous stems. Route changes don't seek or
  * re-decode. An AudioContext is created only in response to Play. */
 'use strict';
-window.EarshotPlayer = class {
+window.EarshotPlayer = class extends EventTarget {
   constructor(onTick, volume=.2) {
+    super();
     this.onTick = onTick;
     this.volume = volume;
     this.ctx = null;
@@ -54,9 +55,11 @@ window.EarshotPlayer = class {
     this.active.length=0;
   }
   pause() {
+    const wasPlaying=this.playing;
     this.offset=this.time();
     this.stopSources();
     if(this.data) this.onTick(this.offset,false);
+    if(wasPlaying)this.dispatchEvent(new Event('pause'));
   }
   seek(t, speed=this.speed) {
     const wasPlaying = this.playing;
@@ -66,11 +69,15 @@ window.EarshotPlayer = class {
     this.onTick(this.offset,false);
     if (wasPlaying && this.offset<this.duration) this.startSources();
   }
+  activate() {
+    const ctx=this.ctx ??= new AudioContext();
+    return ctx.resume();
+  }
   async play() {
     if(!this.data || this.playing || document.hidden) return;
     const version=++this.version;
-    const ctx=this.ctx ??= new AudioContext();
-    await ctx.resume();
+    await this.activate();
+    const ctx=this.ctx;
     if(version!==this.version || !this.data || document.hidden) return;
     this.buffers ??= this.data.map(x=>{
       const buffer=ctx.createBuffer(2,x.length/2,this.rate);
@@ -94,10 +101,12 @@ window.EarshotPlayer = class {
     this.active[0].src.onended=()=>{
       if(version!==this.version) return;
       this.stopSources(); this.offset=0; this.onTick(0,false);
+      this.dispatchEvent(new Event('ended'));
     };
     this.started=ctx.currentTime+.012;
     for(const {src} of this.active)src.start(this.started,this.offset);
     this.playing=true;
+    this.dispatchEvent(new Event('play'));
     const next=()=>{
       if(version!==this.version)return;
       this.onTick(this.time(),true);

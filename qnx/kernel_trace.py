@@ -28,7 +28,7 @@ for start,end,cpu,name,thread in sorted(records):
     events.append(dict(name=name,cat='QNX scheduler',ph='X',ts=round((start-origin)*1e6/hz,3),
         dur=round((end-start)*1e6/hz,3),pid=1,tid=cpu,args={'thread':thread}))
 dest=root/'docs/evidence/field/kernel.json'
-if capture=='field-kill':
+if capture in ('field-kill','field-word'):
     sync=json.loads((d/'sync.json').read_text())
     old=sync['action']['pid']
     newer=sync['new_pid']
@@ -64,8 +64,9 @@ if capture=='field-kill':
         received=summary['received'],silent_blocks=summary['silent_blocks'],blocks=data,
         spans=[[round(e['ts']-1e6,2),e['dur'],e['tid'],e['name'].removeprefix('earshot-')]
             for e in events if e['ph']=='X' and -300000<=e['ts']-1e6<=900000])
-    (root/'site/listen/field-dispatch.json').write_text(json.dumps(timeline,separators=(',',':'))+'\n')
+    plotted='word-dispatch.json' if capture=='field-word' else 'field-dispatch.json'
+    (root/'site/listen'/plotted).write_text(json.dumps(timeline,separators=(',',':'))+'\n')
     print('kill timeline',len(data),len(timeline['spans']),timeline['drift_ns'],timeline['death_us'])
-    dest=dest.with_name('crash_kernel.json')
+    dest=dest.with_name('word_kernel.json' if capture=='field-word' else 'crash_kernel.json')
 dest.write_text(json.dumps({'traceEvents':events},separators=(',',':'))+'\n')
 print('Dispatched spans',collections.Counter(r[3] for r in records))

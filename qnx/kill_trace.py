@@ -1,11 +1,13 @@
 """Record a real process death in a QNX scheduler trace and synchronous output log."""
 from acceptance import SSH, ROOT, stats
-import json,subprocess,time,sys
-D=ROOT/'bridge/out/field-kill'
+import argparse,json,subprocess,time,sys
 def guest(script):
     return subprocess.check_output(SSH+['cd /data/earshot && { '+script+'; }'],timeout=30)
-def run():
-    D.mkdir(parents=True,exist_ok=True)
+def run(word=False):
+    name='field-word' if word else 'field-kill'
+    D=ROOT/'bridge/out'/name
+    if stats()['streaming']:raise RuntimeError('Another stream is running.')
+    D.mkdir(parents=True,exist_ok=False)
     guest('echo off > /dev/earshot/tracks; echo cafe > /dev/earshot/preset; echo normal >/dev/earshot/fit')
     before=stats()
     assert before['ai_pid']==before['ai_ready_pid']>1 and before['engine']=='onnxruntime'
@@ -13,7 +15,15 @@ def run():
         app=subprocess.Popen([sys.executable,ROOT/'bridge/earshot_world.py','--seconds','8.4','--no-play',
             '--scene','talk_with_friend','--capture',D],stdout=f,stderr=f)
         try:
-            time.sleep(2)
+            # Start the ~550 ms tracer pre-roll by source count. Host-side
+            # process launch and module import times should not place the kill.
+            target=before['source_blocks']+(556 if word else 324)
+            timeout=time.monotonic()+7
+            time.sleep((target-before['source_blocks'])*.006-.08)
+            while stats()['source_blocks']<target:
+                if app.poll() is not None or time.monotonic()>timeout:
+                    raise RuntimeError("No running capture")
+                time.sleep(.018)
             assert app.poll() is None and stats()['blocks']>before['blocks']+40
             start=json.loads(guest('./earshot-clock'))
             guest('tracelogger -n 350 -f /dev/shmem/earshot-crash.kev & logger=$!; sleep 0.55; echo kill_ai > /dev/earshot/chaos; wait $logger')
@@ -27,7 +37,12 @@ def run():
     action=json.loads(guest('tail -n 1 logs/earshot-chaos.log'))
     assert action['pid']==before['ai_pid']!=after['ai_pid'] and action['action']==1 and not action['rc']
     assert after['ai_ready_pid']==after['ai_pid']>1
-    (D/'output.jsonl').write_bytes(guest('tail -n 1500 trace.jsonl'))
+    # A trace rotation in the middle of these 1,400 blocks must not truncate the recording.
+    (D/'output.jsonl').write_bytes(guest('if test -f trace.jsonl.previous; then tail -n 1500 trace.jsonl.previous; fi; tail -n 1500 trace.jsonl'))
     (D/'sync.json').write_text(json.dumps(dict(before=start,after=end,action=action,new_pid=after['ai_pid'])))
-    subprocess.run(['bash','qnx/kernel_trace.sh','field-kill'],cwd=ROOT,check=True)
-if __name__=='__main__':run()
+    subprocess.run(['bash','qnx/kernel_trace.sh',name],cwd=ROOT,check=True)
+    subprocess.run([sys.executable,'web/crash_demo.py'],cwd=ROOT,check=True)
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--word',action='store_true',help='Target the spoken word “sail” in the deterministic source')
+    run(p.parse_args().word)
