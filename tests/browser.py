@@ -16,8 +16,8 @@ sys.path.insert(0,str(ROOT/'bridge'))
 from listening_room import Room
 from phone_link import fixture as phone_fixture
 
-STANDARD=('gallery','room','rejoin_live','table','conversation','blind','questions','studio','personal','remix','carry','focus','guard','warnings','recordings','taps','priority','handoff','words',
-          'device','front','turn','results','compute','archive','presets','offline','phone','pair','loop','session')
+STANDARD=('gallery','room','rejoin_live','explore','table','kitchen','conversation','passing','lookup','find','return','blind','questions','studio','personal','remix','carry','focus','guard','warnings','recordings','taps','priority','handoff','words',
+          'device','front','turn','results','endurance','compute','archive','presets','offline','phone','pair','loop','session')
 GUEST=('live','experience','monitor','loop_guest','inspect','target')
 EXTRA=('accessibility','engines','inspect_fixture','target_fixture')
 
@@ -48,7 +48,7 @@ async def run(args):
             argv=[url,folder]
             if name=='phone':
                 argv.append('--guided')
-            elif name in ('turn','carry','pair','rejoin_live','table') and args.guest:
+            elif name in ('turn','carry','pair','rejoin_live','table','kitchen','find') and args.guest:
                 argv.append('--guest')
             elif name=='experience':
                 argv=['http://127.0.0.1:7001/',url]

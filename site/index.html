@@ -7,10 +7,12 @@
 <link rel="stylesheet" href="listen/room.css">
 <link rel="stylesheet" href="listen/handoff.css">
 <link rel="stylesheet" href="listen/spot.css">
+<link rel="stylesheet" href="listen/explore.css">
 <link rel="stylesheet" href="listen/repeat.css">
 </head><body>
 <header><a class="brand" href="#"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
-<nav><a href="#voices">Voices</a><a href="#fault">Restart</a><a href="taps.html">Phone</a><a href="guard.html" class="mute-link">Mute test</a><a href="results.html">Results</a><a href="studio.html">Studio ↗</a></nav></header>
+<nav><a href="#voices">Voices</a><a href="#fault">Restart</a><a href="taps.html">Phone</a><a href="guard.html" class="mute-link">Mute test</a><a href="results.html">Results</a><a href="studio.html" class="explore-studio">Studio ↗</a>
+<button type="button" id="explore-open" aria-haspopup="dialog" aria-controls="explore" hidden><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>Explore</button></nav></header>
 <main id="top">
 <section class="hero">
 <div><span class="eyebrow">01 / Listening room</span>
@@ -28,7 +30,7 @@
 <details id="reveal"><summary>Reveal the words</summary><p id="answer"></p><a id="next-fault" href="#fault" hidden>Can you hear the AI stop? ↓</a></details>
 </div>
 </section>
-<div class="under"><span>Start quietly. Headphones help.</span><span><a class="try-file" href="front.html">Follow a voice in front ↗</a></span><span><a href="focus.html">Your recording ↗</a></span><span><a href="compare.html#words">Catch six details ↗</a></span><span><a href="compare.html">Compare blind ↗</a></span><span><a download="Earshot.html" href="offline.html">Offline demo ↓</a></span></div>
+<div class="under"><span>Start quietly. Headphones help.</span><span><a class="try-file" href="front.html">Follow a voice in front ↗</a></span><span><a href="kitchen.html">Your voice in this kitchen ↗</a></span><span><a href="compare.html#words">Catch six details ↗</a></span><span><a href="compare.html">Compare blind ↗</a></span><span><a download="Earshot.html" href="offline.html">Offline demo ↓</a></span></div>
 <section class="split" id="meeting">
 <div>
 <span class="eyebrow">A recorded meeting / Edinburgh</span>
@@ -60,6 +62,7 @@
 <p>Who says “tent”? Play Both, then restart and try Focus A. Switch to B mid-sentence to follow the other reader.</p>
 <p class="note">The Mac matches a four-second sample and separates two voices offline. QNX mixes the selected voice, checks the original room for alarms and limits the result. These replays use different sentences for the sample and the test.</p>
 <a class="more" href="results.html#voices">See 200 voice trials, including missed matches ↗</a><br>
+<a class="more" href="table.html">Find your own voice at a table ↗</a><br>
 <a class="more" href="turn.html">Try following one voice after you turn ↗</a><br>
 <a class="more" href="studio.html">Mix 20 types of sound ↗</a><br><a class="more" href="../docs/evidence/full/voice_qnx.json">Inspect the guest captures ↓</a>
 </div>
@@ -128,6 +131,7 @@
         <p class="note" id="clip-details"></p>
         <a id="from-clip" href="trace.html">Watch the same crash across four CPUs ↗</a>
         <a href="trace.html#choose-word">Choose a different word ↗</a>
+        <a href="return.html">Hear the replacement pick up the sentence ↗</a>
       </div>
     </div>
   </div>
@@ -222,4 +226,135 @@
 <script src="listen/handoff.js"></script>
 <script src="listen/slow.js"></script><script src="listen/repeat.js"></script>
 <script src="listen/meeting-words.js"></script><script src="listen/meeting.js"></script>
-<script src="listen/profile-data.js"></script><script src="listen/profiles.js"></script><script src="listen/voices.js"></script></body></html>
+<script src="listen/profile-data.js"></script><script src="listen/profiles.js"></script><script src="listen/voices.js"></script>
+<dialog id="explore" aria-labelledby="explore-title">
+  <div class="explore-head">
+    <div><h2 id="explore-title">Explore Earshot</h2>
+      <button id="explore-close" type="button" aria-label="Close guide" autofocus>×</button>
+    </div>
+    <label class="explore-bar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 17l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+      <input type="search" id="explore-query" maxlength="80" aria-label="Search all topics" placeholder="Search for a sound, test or tool" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    </label>
+    <div id="explore-topics" role="group" aria-label="Topics">
+      <button type="button" data-topic="First" aria-pressed="true">Start here</button>
+      <button type="button" data-topic="Voice" aria-pressed="false">Voices</button>
+      <button type="button" data-topic="Mix" aria-pressed="false">Mix</button>
+      <button type="button" data-topic="QNX" aria-pressed="false">QNX</button>
+      <button type="button" data-topic="Tests" aria-pressed="false">Tests</button>
+    </div>
+  </div>
+  <div id="explore-text" role="status"></div>
+  <div id="explore-items" role="list" aria-label="Destinations">
+    <div role="listitem" data-in="First" data-find="dishes pans voice compare scene loss speech volume">
+      <a href="#listen"><strong>Catch the sentence</strong><span>Here</span><small>Play the same kitchen twice. What changed?</small></a>
+    </div>
+    <div role="listitem" data-in="First Voice QNX" data-find="solo make my own voice kitchen speech mono restart marker phone record">
+      <a href="kitchen.html"><strong>Your voice in the kitchen</strong><span>Replay + local mix</span><small>Put your sentence over the dishes. On QNX, choose the moment to restart.</small></a>
+    </div>
+    <div role="listitem" data-in="First Voice" data-find="slow down transcript ami overlapping voices edinburgh">
+      <a href="#meeting"><strong>Four people at one table</strong><span>Here</span><small>Slow down a few words from a real meeting.</small></a>
+    </div>
+    <div role="listitem" data-in="First Voice" data-find="mono headphones microphone choose seats direction spatial simulation personal talkers">
+      <a href="table.html"><strong>Find one voice</strong><span>In this tab</span><small>Turn toward three speakers at a table. You can be one of them.</small></a>
+    </div>
+    <div role="listitem" data-in="First QNX" data-find="restart fail recovery backup killed speech model crash sail">
+      <a href="#fault"><strong>The AI stops mid-word</strong><span>Here</span><small>Try to hear the switch before revealing the handoff.</small></a>
+    </div>
+    <div role="listitem" data-in="First Mix" data-find="mobile control faders levels presets restart">
+      <a href="taps.html"><strong>Eleven phone taps</strong><span>Replay</span><small>Hear each change as it reached the QNX mixer.</small></a>
+    </div>
+    <div role="listitem" data-in="First Mix" data-find="audio file voice vocal upload local private process export">
+      <a href="focus.html"><strong>Try your recording</strong><span>In this tab</span><small>Lift speech in a private clip. The model is a 10 MB download.</small></a>
+    </div>
+    <div role="listitem" data-in="First Mix" data-find="warning alarm override ambient bypass safety">
+      <a href="guard.html"><strong>Mute everything</strong><span>In this tab</span><small>Play a siren or a doorbell. Try a file of your own.</small></a>
+    </div>
+    <div role="listitem" data-in="First Mix QNX" data-find="real time microphone mac qr fault recording" data-needs-guest hidden>
+      <a href="live.html"><strong>Listen live</strong><span>Local QNX</span><small>Use a built-in scene, pair your phone or replay your last phrase.</small></a>
+    </div>
+    <div role="listitem" data-in="Voice" data-find="target speaker identity conversation listener" hidden>
+      <a href="#voices"><strong>Pick one voice</strong><span>Here</span><small>Hear two people together, then try to follow just one.</small></a>
+    </div>
+    <div role="listitem" data-in="Voice" data-find="direction angle left right head noise recording spatial" hidden>
+      <a href="front.html"><strong>Face forward</strong><span>In this tab</span><small>Listen in 180 rooms or try your own stereo clip.</small></a>
+    </div>
+    <div role="listitem" data-in="Voice" data-find="direction head identify wrong speaker tracking refusal target" hidden>
+      <a href="turn.html"><strong>Turn to a different person</strong><span>Replay</span><small>Follow one reader through a turn, including a wrong match.</small></a>
+    </div>
+    <div role="listitem" data-in="Voice" data-find="conversation 57 override cafe car warning alarm room direction" hidden>
+      <a href="passing.html"><strong>When a siren passes</strong><span>Replay</span><small>What changes if the same people talk without the siren?</small></a>
+    </div>
+    <div role="listitem" data-in="Voice" data-find="whisper captions transcript text ASR speech qnx" hidden>
+      <a href="lookup.html"><strong>What was that word?</strong><span>Replay</span><small>Check a speech recognizer’s guesses against the recording.</small></a>
+    </div>
+    <div role="listitem" data-in="Voice" data-find="answers question preference blind quiz" hidden>
+      <a href="compare.html#words"><strong>Six details</strong><span>Exercise</span><small>Hide the labels and see what you can catch.</small></a>
+    </div>
+    <div role="listitem" data-in="Voice" data-find="offline research blind consent study pilot form trial score" hidden>
+      <a href="session.html"><strong>24 different readers</strong><span>Exercise</span><small>Answer once per sentence. Save a private summary if you like.</small></a>
+    </div>
+    <div role="listitem" data-in="Mix" data-find="studio equalizer levels voice background faders mixer personal audio file own recording offline editable html copy" hidden>
+      <a href="studio.html"><strong>Mix a scene</strong><span>In this tab</span><small>Adjust 20 sounds in the park or your own clip. Keep an editable copy.</small></a>
+    </div>
+    <div role="listitem" data-in="Mix" data-find="blind preference profile favorite studio mix" hidden>
+      <a href="compare.html#presets"><strong>Pick a preset by ear</strong><span>Exercise</span><small>Compare settings without seeing their names.</small></a>
+    </div>
+    <div role="listitem" data-in="Mix" data-find="mild moderate sloping simulation loss fitting" hidden>
+      <a href="#profiles"><strong>Three hearing profiles</strong><span>Here</span><small>Compare a simulated change in hearing across six rooms.</small></a>
+    </div>
+    <div role="listitem" data-in="Mix" data-find="blind preference listening comparisons survey" hidden>
+      <a href="compare.html"><strong>Choose between two mixes</strong><span>Exercise</span><small>Try both versions before revealing their names.</small></a>
+    </div>
+    <div role="listitem" data-in="Mix" data-find="live launch qnx phone pairing control microphone input" hidden>
+      <a href="#try"><strong>Use your own room</strong><span>Here</span><small>See the ways to try a file or use the app on your Mac.</small></a>
+    </div>
+    <div role="listitem" data-in="Mix" data-find="pocket demo portable download no setup" hidden>
+      <a href="offline.html"><strong>Take the demo offline</strong><span>Offline</span><small>Open a smaller listening room in a single file.</small></a>
+    </div>
+    <div role="listitem" data-in="QNX" data-find="recovery checkpoint state after crash fallback Arm memory restart" hidden>
+      <a href="return.html"><strong>Pick up mid-sentence</strong><span>Replay</span><small>Did saving the model’s memory help? Compare real QNX restarts blind.</small></a>
+    </div>
+    <div role="listitem" data-in="QNX" data-find="kernel trace events crash backup fail block handoff kill death" hidden>
+      <a href="trace.html#choose-word"><strong>Choose the word</strong><span>Replay</span><small>Inspect a restart at eight points in a sentence.</small></a>
+    </div>
+    <div role="listitem" data-in="QNX" data-find="scheduling priority contention raw small model pressure stress" hidden>
+      <a href="priority.html"><strong>Hear the effect of CPU load</strong><span>Replay</span><small>Play the same sentence with less time for the AI.</small></a>
+    </div>
+    <div role="listitem" data-in="QNX" data-find="virtio snd pcm QSA pulse device virtual card" hidden>
+      <a href="device.html"><strong>Through a sound card</strong><span>Replay</span><small>Trace real guest audio through the virtual sound driver.</small></a>
+    </div>
+    <div role="listitem" data-in="QNX" data-find="arm neon big model ONNX performance benchmark optimization SIMD" hidden>
+      <a href="compute.html"><strong>One thread for speech</strong><span>Data</span><small>Compare inference speed, audio error and CPU use.</small></a>
+    </div>
+    <div role="listitem" data-in="QNX" data-find="delay guest intervals stress timing failures latency hang kill soak" hidden>
+      <a href="faults.html"><strong>Find a late block</strong><span>Data</span><small>Inspect the gaps around 1,000 restarts and 1,000 pauses.</small></a>
+    </div>
+    <div role="listitem" data-in="QNX Tests" data-find="timing stress long playback endurance buffers worklet failure soak latency" hidden>
+      <a href="endurance.html"><strong>A million blocks at a time</strong><span>Data</span><small>Compare guest clocks and playback under repeated failures.</small></a>
+    </div>
+    <div role="listitem" data-in="Tests" data-find="pass fail stats failure criteria goals requirements" hidden>
+      <a href="results.html#targets"><strong>The original 18 targets</strong><span>Data</span><small>See the measurements and the checks that missed.</small></a>
+    </div>
+    <div role="listitem" data-in="Tests" data-find="mute alarm warning override YAMNet ambulance safety car traffic field recordings" hidden>
+      <a href="recordings.html"><strong>Real sirens and horns</strong><span>Replay</span><small>Hear what the detector missed in a passing ambulance.</small></a>
+    </div>
+    <div role="listitem" data-in="Tests" data-find="siren beep detector sound alarm safety generated missed test" hidden>
+      <a href="warnings.html"><strong>One it missed</strong><span>Replay</span><small>Inspect all 500 trials, including a missed four-beep alarm.</small></a>
+    </div>
+    <div role="listitem" data-in="Tests" data-find="HASPI results clarity speech scores scenes quality simulation" hidden>
+      <a href="#study"><strong>All 30 rooms</strong><span>Here</span><small>Compare speech scores and hear where the model did worse.</small></a>
+    </div>
+    <div role="listitem" data-in="Tests" data-find="snr compression quality levels numbers results performance profile study thresholds" hidden>
+      <a href="results.html"><strong>Explore the measurements</strong><span>Data</span><small>Check separation, delay, fitting and listening scores.</small></a>
+    </div>
+    <div role="listitem" data-in="Tests" data-find="earbuds bluetooth latency delay headphones acoustic mic speaker" hidden>
+      <a href="loop.html"><strong>Measure an acoustic loop</strong><span>Equipment</span><small>A separate test for a phone, a Mac and an audio route.</small></a>
+    </div>
+    <div role="listitem" data-in="Tests" data-find="safety trust failures warning limitations device hearing protection" hidden>
+      <a href="#limits"><strong>What still goes wrong</strong><span>Here</span><small>See the limits of these recordings and measurements.</small></a>
+    </div>
+  </div>
+</dialog>
+<script src="listen/explore.js"></script>
+</body></html>

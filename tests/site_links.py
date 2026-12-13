@@ -77,6 +77,14 @@ def documents():
         "web",
         "qnx/audio",
         "infra/hvf",
+        "infra/ticks",
+        "captions",
+        "recovery",
+        "web/kitchen",
+        "models/c_infer/accelerate",
+        "world/recordings",
+        "world/recordings/readers",
+        "world/recordings/second",
         "models/qnx_ort",
     ):
         yield from (ROOT / folder).glob("*.md")

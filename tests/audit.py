@@ -25,6 +25,7 @@ CHECKS = [
     ("tests/fader_rejections.py",),
     ("tests/monitor_evidence.py",),
     ("world/recordings/report.py", "--check"),
+    ("world/recordings/readers/check.py",),
     ("world/recordings/second/score.py", "--check"),
     ("world/recordings/second/tests.py", "--archive"),
     ("web/studio_pack.py", "--check"),
@@ -50,6 +51,28 @@ CHECKS = [
     ("tests/audit_mutations.py",),
     ("web/offline.py", "--check"),
     ("web/session/build.py", "--check"),
+    ("tests/recheck.py", "--check"),
+    ("tests/held_input.py",),
+    ("web/voice_speed/report.py", "--check"),
+    ("web/stems/study.py", "--check"),
+    ("direction/table/report.py", "--check"),
+    ("infra/ticks/report.py", "--check"),
+    ("direction/conversation/report_control.py",),
+    ("tests/without_siren.py", "--records"),
+    ("web/passing.py",),
+    ("web/openings.py",),
+    ("web/kitchen/report.py", "check"),
+    ("web/kitchen/after.py", "check"),
+    ("recovery/controls.py",),
+    ("recovery/evidence.py", "--check"),
+    ("recovery/player.py", "--check"),
+    ("tests/words.py",),
+    ("captions/study.py", "--check"),
+    ("web/word_lookup.py", "--check"),
+    ("models/c_infer/accelerate/endurance_trial.py", "--check"),
+    ("tests/long_audio/verify.py", "--check"),
+    ("web/gradual/study.py", "--check"),
+    ("web/long_results.py", "--check"),
 ]
 
 
@@ -74,6 +97,8 @@ def main():
     subprocess.run(["node", "tests/loop_core.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/saved_takes.cjs", "--check"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/repeat.cjs"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tests/kitchen_controls.cjs"], cwd=ROOT, check=True)
+    subprocess.run(["node", "tests/kitchen_capture.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/spot.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/live_reports.cjs"], cwd=ROOT, check=True)
     subprocess.run(["node", "tests/mix_snapshot.cjs"], cwd=ROOT, check=True)

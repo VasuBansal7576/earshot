@@ -225,9 +225,9 @@ This is a local kit. No accounts were changed and nothing in this kit has been s
 
 ## 1. Run the demo
 
-Open [the local kit](Open%20Earshot.html) in a browser. Start at low volume. You can watch the film with captions, try a short listening demo, inspect a restart, answer 24 questions or compare model timings without an internet connection. The long exercise uses simulated hearing loss. No human results are included.
+Open [the local kit](Open%20Earshot.html) in a browser. Start at low volume. You can watch the film with captions, try a short listening demo, find your own voice at a simulated table, remix 20 sounds in a park, inspect a restart, answer 24 questions or compare model timings without an internet connection. The long exercise uses simulated hearing loss. No human results are included.
 
-For the complete recorded listening room, double-click Listen.command on a Mac or run §python3 -I -S Earshot.py§ here with Python 3.9 or newer. The launcher checks the source ZIP and serves its public files on this computer only. Leave the terminal open until you finish, then press Control-C. No packages, extraction, QNX installation or account are required. The optional browser speech model requires a separate download or a matching local checkpoint. Running new QNX experiments requires the full build.
+For the complete recorded listening room, double-click Listen.command on a Mac or run §python3 -I -S Earshot.py§ here with Python 3.9 or newer. The launcher checks the source ZIP and serves its public files on this computer only. Leave the terminal open until you finish, then press Control-C. No packages, extraction, QNX installation or account are required. To separate a new recording in the browser, download the relevant model or supply a matching checkpoint. The offline mixer already has all 20 park estimates. Running new QNX experiments requires the full build.
 
 The full project is in Source/Earshot.zip. Extract it before using the commands in BUILD.md. For a local verification of the recorded results, run make audit from the extracted Earshot directory with the listed prerequisites.
 
@@ -288,8 +288,18 @@ def assemble(out, ref, claat):
     for name in ("Earshot.mp4", "Earshot.vtt", "Earshot.srt", "Cover.png", "Thumbnail.jpg"):
         shutil.copy2(MASTER / name, out / name)
     shutil.copy2(ROOT / "site/offline.html", out / "Earshot-demo.html")
+    subprocess.run(
+        [sys.executable, ROOT / "web/remix/build.py", "--example", out / "Earshot-studio.html"],
+        cwd=ROOT,
+        check=True,
+    )
     shutil.copy2(ROOT / "site/session.html", out / "Earshot-listen.html")
     shutil.copy2(ROOT / "site/listen/words/tempest.html", out / "Earshot-tempest.html")
+    subprocess.run(
+        [sys.executable, ROOT / "web/table_copy.py", out / "Earshot-table.html"],
+        cwd=ROOT,
+        check=True,
+    )
     subprocess.run(
         [sys.executable, ROOT / "web/phone_copy.py", out / "Earshot-phone.html"],
         cwd=ROOT,

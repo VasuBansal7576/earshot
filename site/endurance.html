@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Inspect four Chrome playback queues over a million QNX audio blocks. Compare the original Earshot measurements with a fresh build.">
+<title>A hundred minutes · Earshot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/room.css">
+<link rel="stylesheet" href="listen/endurance.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path d="M3 15v5m8-12v18m8-23v28m8-20v12m8-9v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Earshot</a>
+  <nav><a href="#rebuild">Fresh build ↓</a><a href="results.html">All measurements ↗</a></nav>
+</header>
+<main>
+  <section class="hero" id="running">
+    <div>
+      <span class="eyebrow">One stream / Four players</span>
+      <h1>Did the sound <em>stop?</em></h1>
+      <p class="lede">QNX can send every word and a listener can still miss one. What happens when the browser runs out of sound?</p>
+      <p>We sent 100 minutes of audio to four players at once. Each held back a different amount before starting. During playback we repeatedly stopped the speech model inside QNX.</p>
+      <p class="note">A live Chrome audio graph with its output muted. Our measurements end before any speaker, headset or human ear.</p>
+    </div>
+    <div id="timeline">
+      <div class="row">
+        <label class="micro" for="window">Source time</label>
+        <output id="period" for="window">Loading…</output>
+      </div>
+      <div id="scope">
+        <div id="ticks" aria-hidden="true"><span>Arrivals</span><span>30 ms</span><span>120 ms</span><span>480 ms</span><span>720 ms</span></div>
+        <div>
+          <svg id="raster" aria-hidden="true" viewBox="0 0 1005 230" preserveAspectRatio="none"></svg>
+          <input id="window" type="range" min="0" max="200" value="0" aria-describedby="bins" disabled>
+          <div class="row" id="ends"><span>0 min</span><span>50</span><span>100 + tail</span></div>
+        </div>
+      </div>
+      <p id="bins">Each bar shows the longest gap between arrivals over 30 seconds of source audio. Orange marks a reported playback wait.</p>
+      <div class="row" id="jumps">
+        <button id="largest" disabled>Longest gap</button>
+        <button id="waiting" disabled>Most waiting</button>
+        <button id="next" disabled>Next wait →</button>
+      </div>
+      <p id="selected" role="status"></p>
+    </div>
+  </section>
+  <div class="under">
+    <span>Recorded simulation on QNX 8.0 in QEMU · Apple Silicon</span>
+    <a href="faults.html?run=field#stall">Hear a delay from the earlier test ↗</a>
+  </div>
+  <p id="error" role="alert"></p>
+  <noscript><p>Turn on JavaScript for the charts or download the <a href="../docs/evidence/field/listening/summary.json">Chrome results</a> and <a href="../docs/evidence/recheck/summary.json">fresh build report</a>.</p></noscript>
+  <div id="report" hidden>
+    <section id="browser">
+      <div class="intro">
+        <span class="eyebrow">01 / Measured during playback</span>
+        <h2>What did Chrome play?</h2>
+        <p class="lede" id="verdict"></p>
+        <p id="requests"></p>
+      </div>
+      <div id="players"></div>
+      <p id="player-note" class="note"></p>
+      <details>
+        <summary>How we checked every player</summary>
+        <p>One million six-millisecond blocks carry 200 repeats of the same conversation. Each player gets the same samples. We kept sending for 256 more blocks so the players with a longer queue could reach the end. The last narrow band on the chart covers that extra 1.536 seconds.</p>
+        <p>A separate observer counts silent frames after the first sound. Our test also checks for discarded samples, pauses, missed callbacks and whether a player read at least 96 million input frames. A run of 96 zeros in both channels is enough to fail our test. A nonzero recording can still be too quiet to hear.</p>
+        <p>Startup runs from the first packet to the first playing callback. Queue reports arrive about every 256 ms. We place changes in the group that received the report. A wait can span groups. This timing cannot tie an individual pause to an exact packet or worker restart.</p>
+        <div id="observers"></div>
+        <p id="coverage"></p>
+      </details>
+      <div class="sources">
+        <a href="../docs/LONG_PLAYBACK.md">Test plan ↗</a>
+        <a href="../docs/evidence/field/listening/summary.json">Results ↗</a>
+        <a href="../docs/evidence/field/listening/stream.json.gz" download>Packet and queue logs ↓</a>
+      </div>
+    </section>
+
+    <section id="replay">
+      <div class="intro">
+        <span class="eyebrow">02 / Replay the packet times</span>
+        <h2>Can we start sooner?</h2>
+        <p>A long queue takes time to fill. Try starting after 120 ms and playing up to 0.25% slower, so the reserve can grow toward 720 ms. An early stall can still empty it.</p>
+      </div>
+      <div class="controls">
+        <label>Packet times
+          <select id="clock">
+            <option value="quiet">Original · dedicated Mac</option>
+            <option value="soak">Earlier · mixed use</option>
+            <option value="fresh">Fresh build</option>
+            <option value="arm">Arm engine</option>
+            <option value="chrome">Chrome arrivals</option>
+          </select>
+        </label>
+        <label>Duration
+          <select id="length">
+            <option value="full">100 minutes</option>
+            <option value="first">First 30 seconds</option>
+          </select>
+        </label>
+      </div>
+      <div class="pair">
+        <div>
+          <div class="key"><span>Startup</span><span>Waiting after startup</span></div>
+          <div id="bars"></div>
+        </div>
+        <div id="insight"><p id="conclusion" role="status"></p><p id="test"></p></div>
+      </div>
+      <p class="note">These are simulations with a steady audio clock. The bars leave out delay from playing more slowly. Changes in speed can affect pitch. Recording reserves are unavailable for microphones.</p>
+      <details>
+        <summary>Inspect the queue and the five conditions</summary>
+        <div id="queues"></div>
+        <p>We set the conditions in advance for two new recordings, the fresh build and the Arm engine. To qualify, gradual startup must meet all five on both. The other three clocks show how the same idea behaves under different conditions.</p>
+        <div id="conditions"></div>
+      </details>
+      <div class="sources">
+        <a href="../docs/GRADUAL.md">Test plan ↗</a>
+        <a href="../docs/evidence/field/gradual.json">Five replays ↗</a>
+        <a href="results.html#reserve">Earlier experiments ↗</a>
+      </div>
+    </section>
+
+    <section id="guest">
+      <div class="intro">
+        <span class="eyebrow">03 / Inside the virtual machine</span>
+        <h2>Where did time go?</h2>
+        <p>Each row uses a separate recording of one million source blocks. Compare the time between output decisions inside QNX with the time between returns on the Mac. A late block can still arrive intact.</p>
+      </div>
+      <label class="choice">Measure
+        <select id="quantity">
+          <option value="late">QNX intervals over 12 ms</option>
+          <option value="restart">Restart windows with a gap over 12 ms</option>
+          <option value="worst">Longest QNX interval</option>
+          <option value="hostLate">Mac intervals over 12 ms</option>
+          <option value="hostWorst">Longest interval on the Mac</option>
+          <option value="repeats">Reused input blocks</option>
+          <option value="zero">All-zero returns</option>
+          <option value="order">Sequence errors</option>
+        </select>
+      </label>
+      <div id="runs"></div>
+      <p class="note">Restart windows cover half a second after each kill request. We recorded these four runs with playback off. Host load, builds and settings vary. The live Chrome test above used its own run and a different number of packets in flight.</p>
+      <details>
+        <summary>Check the optional Arm engine against its own goals</summary>
+        <p id="arm-info"></p>
+        <div id="arm-checks"></div>
+      </details>
+      <div class="sources">
+        <a href="compute.html">Short crossover test ↗</a>
+        <a href="../models/c_infer/accelerate/ENDURANCE.md">Arm test plan ↗</a>
+        <a href="../docs/evidence/field/native/long/endurance.json">Arm results ↗</a>
+        <a href="../docs/evidence/field/native/long/returns.ns.gz" download>Arm packet times ↓</a>
+      </div>
+    </section>
+
+    <section id="rebuild">
+      <div class="intro">
+        <span class="eyebrow">04 / Original and fresh build</span>
+        <h2>Did the results hold up?</h2>
+        <p>We started in an empty directory, checked the source downloads, rebuilt both QNX images and repeated the 18 original tests on the same Mac. We kept both sets of results.</p>
+        <p id="repeat" class="lede"></p>
+      </div>
+      <details>
+        <summary>Compare builds and isolated model speeds</summary>
+        <p id="inputs"></p>
+        <div id="bench"></div>
+        <p class="note">Boot ends at the first nonzero return from the cold appliance. Each model ran in isolation for 100,000 steps. The 99th percentile is the time at or below which 99% of the observed steps finished.</p>
+      </details>
+      <div class="row" id="filter">
+        <label><input type="checkbox" id="failed">Only failed checks in either run</label>
+        <span id="count" role="status"></span>
+      </div>
+      <div id="card"></div>
+      <div class="sources">
+        <a href="results.html#targets">Original scorecard ↗</a>
+        <a href="../docs/evidence/recheck/summary.json">Fresh scorecard ↗</a>
+        <a href="../docs/evidence/recheck/measures.zip" download>Fresh measurements ↓</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <a class="brand" href="index.html">Earshot</a>
+  <p>Explore the <a href="trace.html">word where the model stopped</a> or <a href="index.html#fault">hear the recording</a>.</p>
+</footer>
+<script src="listen/endurance.js"></script>
+</body>
+</html>

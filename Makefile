@@ -41,6 +41,17 @@ arm-demo:
 arm-test:
 	$(PY) tests/arm_routes.py
 	node tests/arm_session.cjs --guest
+.PHONY: recovery-check recovery-build recovery-pilot
+recovery-check:
+	bash recovery/build.sh controls
+	$(PY) recovery/controls.py
+	$(PY) recovery/evidence.py --check
+	$(PY) recovery/player.py --check
+recovery-build:
+	bash recovery/build.sh model
+	bash recovery/build.sh guest
+recovery-pilot:
+	$(PY) recovery/capture.py pilot
 phone:
 	./Phone.command
 .PHONY: empathy compare-long
@@ -78,8 +89,12 @@ test: contract
 	$(PY) tests/deferred_trace.py
 	$(PY) tests/timing.py
 	$(PY) tests/live_room.py
+	$(PY) tests/find_api.py
 	$(PY) tests/phone_link.py
 	$(PY) tests/table_api.py
+	$(PY) tests/kitchen_api.py
+	node tests/kitchen_controls.cjs
+	node tests/kitchen_capture.cjs
 	$(PY) tests/phrase_trace.py
 	$(PY) tests/arm_routes.py
 	$(PY) world/recordings/second/tests.py
@@ -219,11 +234,71 @@ conversation-study: evaluation-inputs conversation-guest
 	@test ! -e docs/evidence/field/conversation.json || { echo "Existing conversation results preserved. Use a fresh measurement directory."; exit 1; }
 	bash direction/conversation/build.sh host
 	$(PY) direction/conversation/guest_pair.py
+	@test -s direction/out/challenge/manifest.json && test -s direction/out/challenge/stereo.npy || models/.venv/bin/python direction/scenes.py challenge
 	$(PY) direction/conversation/measure.py angle
 	$(PY) direction/conversation/measure.py capture
 	hearing/.venv/bin/python direction/conversation/score_clips.py
 	$(PY) direction/conversation/results.py --publish
 	$(PY) web/conversation.py --publish
+	$(PY) web/conversation_trace.py --publish
+.PHONY: passing-study passing-check
+passing-study:
+	@test -s docs/evidence/field/conversation.json && test -d direction/out/conversation || { echo "Keep the raw captures from make conversation-study first."; exit 1; }
+	@test ! -e docs/evidence/field/without-siren/summary.json || { echo "Existing results preserved. Use a separate working copy for a new measurement."; exit 1; }
+	$(PY) direction/conversation/subtract.py prepare
+	$(PY) direction/conversation/subtract.py record
+	hearing/.venv/bin/python direction/conversation/score_control.py --workers 2
+	$(PY) direction/conversation/report_control.py --publish
+	$(PY) web/passing.py --publish
+	$(PY) web/openings.py --publish
+	$(MAKE) passing-check
+passing-check:
+	$(PY) tests/without_siren.py --records
+	$(PY) web/passing.py
+	$(PY) web/openings.py
+
+.PHONY: readers-prepare readers-study readers-check
+readers-prepare:
+	$(PY) world/recordings/readers/study.py prepare
+readers-study: readers-prepare
+	@test ! -e docs/evidence/field/readers/summary.json || { echo "Keep existing results and use a separate checkout."; exit 1; }
+	$(PY) world/recordings/readers/study.py record
+	$(PY) world/recordings/readers/check.py --publish
+	$(MAKE) readers-check
+readers-check:
+	$(PY) world/recordings/readers/check.py
+
+.PHONY: lookup-build lookup-study lookup-check
+lookup-build:
+	bash captions/build.sh --fetch
+lookup-study:
+	@test ! -e docs/evidence/field/words/lookup.json || { echo "Use a separate checkout to keep recorded results." ; exit 1; }
+	$(PY) tests/words.py --guest
+	$(PY) captions/study.py --sources
+	$(PY) captions/study.py --record
+	$(PY) captions/study.py --publish
+	$(PY) web/word_lookup.py --publish
+	$(MAKE) lookup-check
+lookup-check:
+	$(PY) tests/find_api.py
+	$(PY) tests/words.py
+	$(PY) captions/study.py --check
+	$(PY) web/word_lookup.py --check
+.PHONY: kitchen-study kitchen-check
+kitchen-study:
+	@test ! -e docs/evidence/field/kitchen/summary.json || { echo "Existing results preserved. Use a separate working copy for a new measurement."; exit 1; }
+	$(PY) web/kitchen/study.py prepare
+	$(PY) web/kitchen/study.py record
+	$(PY) web/kitchen/report.py publish
+	$(PY) web/kitchen/after.py publish
+	$(MAKE) kitchen-check
+kitchen-check:
+	node tests/kitchen_controls.cjs
+	node tests/kitchen_capture.cjs
+	$(PY) tests/kitchen_api.py
+	$(PY) web/kitchen/report.py controls
+	$(PY) web/kitchen/report.py check
+	$(PY) web/kitchen/after.py check
 front:
 	bash direction/build.sh host
 	bash direction/build.sh browser

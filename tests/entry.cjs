@@ -23,7 +23,7 @@ const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
   assert.equal(sha(f('Earshot-demo.html')),sha(path.resolve(__dirname,'../site/offline.html')));
   assert.equal(sha(f('Earshot-listen.html')),sha(path.resolve(__dirname,'../site/session.html')));
   assert.equal(sha(f('Earshot-tempest.html')),sha(path.resolve(__dirname,'../site/listen/words/tempest.html')));
-  assert.deepEqual(Object.keys(entry.offline),['demo','listen','performance','phone','tempest'].map(n=>'Earshot-'+n+'.html'));
+  assert.deepEqual(Object.keys(entry.offline),['demo','listen','performance','phone','studio','table','tempest'].map(n=>'Earshot-'+n+'.html'));
   for(const [name,hash] of Object.entries(entry.offline))assert.equal(sha(f(name)),hash);
   assert.equal(proof.captions.count,timeline.captions);
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
@@ -99,6 +99,8 @@ const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
       await page.goBack();
       await page.waitForSelector('a.primary');
     };
+    await visit('table',()=>require('./table_file.cjs')(page));
+    await visit('studio',()=>require('./remix_file.cjs').example(page));
     await visit('phone',async()=>{
       await page.waitForSelector('#spot:visible');
       await page.click('#restart');
@@ -133,6 +135,6 @@ const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
     assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
     await require('./gallery.cjs')(browser,dir);
     console.log('PASS standalone entry folder, 10 widths, '+times.length+' chapters, '+timeline.captions+
-      ' timed cues, muted film, four offline activities and no outside requests');
+      ' timed cues, muted film, six offline activities and no outside requests');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

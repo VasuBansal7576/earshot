@@ -48,12 +48,20 @@ const checks={
    await page.locator('#modes button').nth(1).click();
    assert.ok(await page.evaluate(()=>main.playing&&main.time()>.1));
    await page.click('#play');
+   await page.click('#explore-open');
+   await page.fill('#explore-query','kernel');
+   assert(await page.isVisible('#explore-items a[href="trace.html#choose-word"]'));
+   await page.click('#explore-close');
    await page.selectOption('#agenda','controls');
    await page.click('#meeting-words summary');
    await page.locator('#meeting-lines button').filter({hasText:'four or five'}).click();
    await page.waitForFunction(()=>document.querySelector('#meeting-go').textContent.includes('Pause'));
    await page.locator('#meeting-versions button').nth(1).click();
    await page.click('#meeting-go');
+   await page.click('#repeat summary');
+   await page.locator('#meeting-lines button').filter({hasText:'four or five'}).click();
+   await page.waitForFunction(()=>document.querySelector('#rp-state').textContent.includes('First · Table'));
+   await page.click('#rp-play');
    assert.ok(await page.evaluate(()=>silentConnections>2&&!main.playing));
  },
  'offline.html':async page=>{
@@ -63,6 +71,12 @@ const checks={
      await page.click('#play');
      await page.waitForFunction(()=>document.querySelector('#play span').textContent==='Pause');
      await page.click('#play');
+     if(key==='crash'){
+       await page.click('#heard-none');
+       await page.click('#jump');
+       assert.match(await page.innerText('#spot-result'),/no change/);
+       assert.ok(!await page.isVisible('#your-spot'));
+     }
    }
    assert.ok(await page.evaluate(()=>silentConnections>0));
  },
@@ -76,6 +90,7 @@ const checks={
      return {n:pcm.length,peak:pcm.reduce((a,v)=>Math.max(a,Math.abs(v)),0)};
    });
    assert.ok(stats.n>=190000&&stats.peak>0&&stats.peak<.50119);
+   await require('./personal.cjs').runSample(page);
  },
  'focus.html#across':async page=>{
    await page.locator('#separate:enabled').waitFor();
@@ -96,6 +111,129 @@ const checks={
    await page.waitForFunction(()=>+document.getElementById('position').value>20);
    await page.click('[data-path=front]');
    await page.click('#play');
+   await page.click('[data-take="combined"]');
+   await page.fill('#conversation-seek','550');
+   assert.match(await page.innerText('#conversation-readout'),/Siren/);
+   await page.click('#conversation-play');
+   await page.waitForFunction(()=>+document.getElementById('conversation-seek').value>570);
+   await page.click('[data-take="speech"]');
+   await page.click('#conversation-play');
+   assert.ok(await page.evaluate(()=>silentConnections>0));
+ },
+ 'table.html':async page=>{
+   await page.locator('#play:enabled').waitFor();
+   assert.equal(await page.innerText('#engine'),'QNX recording');
+   await page.click('#solo');
+   await page.waitForFunction(()=>+document.getElementById('seek').value>15);
+   await page.click('[data-seat="0"]');
+   await page.click('#guess');
+   await page.waitForSelector('#outcome');
+   assert.equal(await page.locator('#numbers tr').count(),3);
+   assert.match(await page.innerText('#parity'),/browser and QNX/);
+   await page.click('#retry');
+   assert.equal(await page.getAttribute('[data-seat].target','aria-pressed'),'true');
+   await page.click('#play');
+   assert.ok(await page.evaluate(()=>silentConnections>0));
+ },
+ 'kitchen.html':async page=>{
+   await page.locator('#go:enabled').waitFor();
+   await page.locator('#readout:visible').waitFor();
+   assert.equal(await page.textContent('#engine'),'QNX recording');
+   await page.click('#go');
+   await page.waitForFunction(()=>+document.getElementById('where').value>100);
+   await page.click('#layers [data-route="1"]');
+   await page.click('#layers [data-route="2"]');
+   await page.click('#go');
+   assert.ok(Number(await page.inputValue('#where'))>100);
+   await page.selectOption('#attempt','0');
+   await page.locator('#go:enabled').waitFor();
+   assert.equal(await page.innerText('#pin'),'No signal');
+   assert.ok(await page.evaluate(()=>silentConnections>0));
+ },
+ 'return.html':async page=>{
+   await page.locator('#play:enabled').waitFor();
+   await page.click('#play');
+   await page.waitForFunction(()=>+document.getElementById('seek').value>90);
+   await page.locator('#versions button').last().click();
+   await page.locator('#attempt button:enabled').last().click();
+   await page.locator('#reveal:visible').waitFor();
+   assert.ok(await page.evaluate(()=>silentConnections>0));
+   await page.click('#play');
+ },
+ 'lookup.html':async page=>{
+   await page.click('#show');
+   await page.click('#play');
+   await page.waitForFunction(()=>+document.getElementById('seek').value>10);
+   await page.click('[data-route=front]');
+   await page.click('#play');
+   assert.ok(Number(await page.inputValue('#seek'))>10);
+   await page.click('#matrix summary');
+   assert.equal(await page.locator('#table a').count(),120);
+   assert.ok(await page.evaluate(()=>silentConnections>=5));
+ },
+ 'endurance.html':async page=>{
+   await page.waitForSelector('#report');
+   await page.fill('#window','200');
+   assert.match(await page.innerText('#period'),/Tail/);
+   await page.selectOption('#clock','chrome');
+   await page.selectOption('#length','first');
+   assert.equal(await page.locator('#bars .bar').count(),4);
+   await page.check('#failed');
+   assert.ok(await page.locator('#card details:visible').count()>=3);
+ },
+ 'passing.html':async page=>{
+   await page.locator('#scene:enabled').waitFor();
+   await page.fill('#seek','500');
+   await page.click('#play');
+   await page.waitForFunction(()=>+document.getElementById('seek').value>510);
+   await page.click('[data-scene="without"]');
+   await page.click('[data-mode="combined"]');
+   await page.click('#play');
+   assert.ok(Number(await page.inputValue('#seek'))>510);
+   assert.equal(await page.locator('#plot circle').count(),58);
+   assert.ok(await page.evaluate(()=>silentConnections>=10));
+   await page.click('#open-get');
+   await page.locator('#open-play:enabled').waitFor({timeout:20000});
+   await page.click('#open-clear');
+   await page.locator('#open-ready[data-mask="0"]').waitFor();
+   await page.click('#open-reset');
+   await page.locator('#open-play:enabled').waitFor();
+   await page.click('#open-play');
+   await page.waitForFunction(()=>+document.getElementById('open-seek').value>100);
+   await page.click('#open-play');
+ },
+ 'session.html':async page=>{
+   await page.check('input[value="C"]');
+   await page.click('#begin');
+   assert.equal(await page.locator('#options button').count(),0);
+   await page.click('#play');
+   await page.locator('#options button').first().waitFor({timeout:16000});
+   assert.equal(await page.locator('#options button').count(),4);
+   await page.locator('#options button').last().click();
+   assert.match(await page.innerText('#count'),/form c \/ 2 of 24/i);
+   await page.click('#end');
+   await page.click('#discard');
+   assert.ok(await page.isVisible('#welcome'));
+   assert.equal(await page.innerText('#question'),'');
+ },
+ 'taps.html':async page=>{
+   await page.locator('#spot:visible').waitFor();
+   await page.click('#restart');
+   await page.waitForFunction(()=>document.querySelector('#snapshot').textContent.includes('tap 11'));
+   await page.click('#spot');
+   await page.waitForFunction(()=>document.querySelector('#play').textContent==='Pause tap');
+   await page.click('#play');
+   assert.ok(await page.evaluate(()=>silentConnections>0));
+ },
+ 'recordings.html?clip=378257':async page=>{
+   await page.locator('#model-clip:visible').waitFor();
+   await page.click('#model-details summary');
+   assert.equal(await page.locator('#model-criteria li').count(),5);
+   await page.click('#go');
+   await page.waitForFunction(()=>+document.getElementById('point').value>.06);
+   await page.click('[data-route="1"]');
+   await page.click('#go');
+   assert.equal(await page.getAttribute('[data-route="1"]','aria-pressed'),'true');
    assert.ok(await page.evaluate(()=>silentConnections>0));
  },
  'compare.html#presets':async page=>{
@@ -112,10 +250,13 @@ const checks={
   const [origin,folder]=process.argv.slice(2);
   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+\/$/);
   const log=[];
+  const names=process.env.EARSHOT_ENGINE_VIEWS?.split(',')||Object.keys(checks);
+  assert.ok(names.length&&names.every(view=>Object.hasOwn(checks,view))&&new Set(names).size===names.length);
   for(const engine of [webkit,firefox]){
     const browser=await engine.launch({headless:true});
     try{
-      for(const [view,exercise] of Object.entries(checks)){
+      for(const view of names){
+        const exercise=checks[view];
         const page=await browser.newPage({viewport:{width:1024,height:860},reducedMotion:'reduce'});
         page.setDefaultTimeout(10000);
         const errors=[],name=engine.name()+'-'+view.split('.')[0];
@@ -144,6 +285,7 @@ const checks={
       }
     }finally{await browser.close()}
   }
-  assert.equal(log.length,12);assert.equal(log.filter(r=>r.errors.length).length,0);
-  console.log('PASS 12 muted WebKit and Firefox checks at three desktop window widths.');
+  assert.equal(log.length,2*names.length);
+  assert.equal(log.filter(r=>r.errors.length).length,0);
+  console.log('PASS',log.length,'muted WebKit and Firefox checks at three desktop window widths.');
 })().catch(e=>{console.error(e);process.exitCode=1});

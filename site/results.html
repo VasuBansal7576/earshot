@@ -118,7 +118,7 @@ summary{padding:4px 0}
 <h1>What came <em>back?</em></h1>
 <p>Start with the sound. Then look at the model, the deadlines and the audio that came back. These experiments used a virtual machine on an M4 MacBook Air and simulated rooms.</p>
 <div id="soak" class="metric"></div>
-<div class="row jumps"><a class="more" href="faults.html">Inspect every output tick ↗</a><a class="more" href="#targets">All 18 targets ↓</a></div>
+<div class="row jumps"><a class="more" href="faults.html">Inspect every output tick ↗</a><a class="more" href="endurance.html">100 minutes in Chrome ↗</a><a class="more" href="#targets">All 18 targets ↓</a></div>
 <details id="previous"><summary>Compare the million-block runs</summary>
   <p class="note">Each row covers 100 minutes of source audio. The tests changed over time. Click a run to inspect how it was measured.</p>
   <table><thead><tr><th>Recording</th><th>Held ticks</th><th>Over 12 ms</th><th>Worst</th></tr></thead><tbody id="runs"></tbody></table>
@@ -308,6 +308,7 @@ summary{padding:4px 0}
 <h2>What still fails?</h2>
 <p>The detector can open the room while every slider is muted. It can still miss the start of an alarm, and peak limiting can reduce its level. Do not rely on Earshot for warnings.</p>
 <p><a href="warnings.html" class="more">Listen to all 500 warning trials ↗</a> · <a href="guard.html" class="more">Make your own test ↗</a></p>
+<p><a href="endurance.html#rebuild" class="more">Compare all 18 with a fresh build ↗</a></p>
 <p id="score" class="tally"></p><div id="checks"></div>
 <p><a class="more" href="../docs/evidence/field/gate.jsonl">Download the audit and hashes ↓</a></p>
 </section>

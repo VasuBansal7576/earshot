@@ -1,51 +1,59 @@
 # Earshot
 
-**Turn down the room. Keep the conversation going when the AI stops.**
-
-[Try the listening room](https://vasubansal7576.github.io/earshot/site/) · [Source](https://github.com/VasuBansal7576/earshot) · [Build and test](https://github.com/VasuBansal7576/earshot/blob/main/BUILD.md)
+**Turn down the dishes. Follow one voice. Hear what happens when the AI stops mid-word.**
 
 ## Inspiration
 
-Imagine asking someone in a noisy kitchen when help will arrive. You hear the person talking, but miss the two words that matter most. Turning up the volume also turns up the dishes.
+[Listen to this kitchen](../site/index.html?scene=14). How soon can they send for him?
 
-I wanted to make speech easier to follow. Then I ran into a second question. If the software that brings out the voice crashes, what happens to the next word?
+Three words tell you when to expect him. They’re easy to miss, and turning up the volume makes the dishes louder too. I wanted a mixer that could bring forward the person I care about. That raised a second question. If the software helping me hear fails, who delivers the next syllable?
 
-## What it does
+I built Earshot on a Mac with QNX 8.0 in an ARM64 QEMU virtual machine. It’s a hearing research prototype. You can try the recorded experiments without an account, a microphone or a board.
 
-Open the listening room and press **Play both**. How soon can they send for him? You'll hear the same sentence twice at matched loudness, first in the original mix, then through Earshot. The opening uses an illustration of moderate hearing loss. You can turn that off, compare fitting alone, and hear all 30 scored scenes.
+## Design
 
-What if the noise is another person? In **Voice focus**, listen for the word “tent” as two readers talk over each other. I gave Earshot a few seconds of one reader saying something different. Switch between the two voices. The Mac handles this experiment offline. QNX gets the selected voice and the original room.
+Press **Play both**. You hear the same kitchen sentence twice at matched loudness, with a simulation of moderate hearing loss. Reveal the words. Switch the simulation off or compare hearing-profile adjustments alone.
 
-Then play the café recording. I stopped the main AI process while sound was flowing through QNX. The smaller model took over for 15 audio blocks. At normal speed that is just 90 milliseconds. Slow the replay down to see exactly where it happened.
+Next, [listen for the handoff](../site/index.html#fault). I stopped the main speech process during this recording. Mark the change you hear or choose **No change heard**. Reveal the backup interval, then compare it with your mark at quarter speed. The [kernel trace](../site/trace.html) shows what ran on each CPU.
 
-The intended first users are engineers evaluating hearing algorithms. A team can compare a new model with fitting alone, listen to the cases it makes worse, then check what reaches the output during a failure. With a running guest, the local version can process a recording from your own room.
+With a [local QNX guest](../BUILD.md), you can pick the word yourself. Or press **Repeat 2 s** while a recording plays. Listen to the words you missed while QNX keeps processing. The player catches up over the next ten seconds.
 
-## How I built it
+## Technological implementation
 
-I ran the University of Washington's Aurchestra speech separator inside QNX 8.0 on ARM64 using QEMU on my Mac. A phone browser controls 20 sound types and the hearing profile. The listening room lets anyone remix the 30 scenes from QNX recordings, take a blind preference test or inspect a crash on a four-CPU timeline. The Mac supplies simulated stereo scenes and collects the output.
+I exported the University of Washington’s Aurchestra models for ONNX Runtime on QNX. Two workers estimate speech in parallel. Every six milliseconds a higher-priority process selects a timely estimate or uses aligned room audio. It applies gain, compression and a digital limiter. A separate detector can restore the stereo room when every slider is muted.
 
-The key decision was who gets to write the audio. The neural networks propose speech estimates. A higher-priority QNX process chooses a result every six milliseconds, falls back to the original mix when needed, applies fitting and limits digital peaks. An independent detector can restore the surroundings for alarm patterns. QNX messages, a resource manager, CPU runmasks and a security policy separate these jobs. The worker's write-open probe on the output failed as intended.
+During “sail,” the backup carried 24 blocks, or 144 milliseconds of sound. QPLMS restarted the worker. Both workers run under a policy that denies them write access to the output. The [codelab](CODELAB.md) follows this restart from a kernel event to the recorded samples.
 
-## What worked and what failed
+The [phone controller](../site/taps.html) adjusts the mix through a QNX resource manager. I also tested a [VirtIO sound driver](../site/device.html) with a virtual sound card and file endpoints. An optional [single-core Arm engine](../site/compute.html) cut the main model’s 99th-percentile step time by 28% and 26% in two paired comparisons. Both engines still had late outputs.
 
-In a second 100-minute recording with QPLMS, I confirmed 1,000 worker kills and 1,000 pauses, and checked the returned audio against the guest clock. All one million source blocks came back in order. None were completely silent. The longest interval between outputs was 61.0 ms against a six-millisecond target. In the first recording it was 137.8 ms. You can inspect every late interval and see which path carried the next sound.
+## Innovation and AI creativity
 
-A separate test boosted a candidate signal by 40 dB and the final digital peak stayed at −6 dBFS. Actual earphone volume depends on the hardware.
+A replacement starts halfway through a sentence it never heard. I tried saving the model’s recent state and replaying missed input inside the new worker. [Listen before you reveal the versions](../site/return.html). In two comparisons on twelve readers, the restart cost fell by a median 2.62 and 2.69 dB in a speech separation score. The backup carried three more blocks. I kept this experiment separate because the saved state can contain information about a voice.
 
-I used HASPI v2 to estimate speech intelligibility across 30 simulated scenes with one moderate hearing profile. Earshot averaged 0.627, compared with 0.537 for the original mix and 0.517 for fitting alone. Earshot beat the original in 24 scenes and lost in six. Compare **Kitchen 08** and **Kitchen 26** to hear why the average alone is insufficient.
+Turning up speech can bring out two people at once. I trained a small stereo filter to favor the person in front. [Find a voice at a table](../site/table.html). You can even replace one speaker with your own voice. In 18 arrangements of the same three excerpts, facing the right seat improved the separation score every time. All 36 wrong directions made it worse.
 
-I also tested six longer recordings across three hearing profiles. The average improved for each profile. One café example got worse. This is why I made it possible to hear the misses, open that exact room in the mixer, and see the scores alongside the source audio.
+What happens when you look away? In 160 simulated turns where the speaker stayed, the offline QNX matcher made 104 useful selections and declined 56 times. When the speaker left, it picked someone else twice in 160 trials. [Hear a success and a mistake](../site/turn.html).
 
-The voice experiment had a harder time in simulated rooms. With a sample, 130 of 200 trials improved target separation and 43 were declined. One in 200 requests for an absent reader was accepted.
+## Potential impact
 
-In 500 synthetic events with every slider muted, the revised detector opened the room 500 times and identified 498 events correctly. None retained the entire input level across the whole sound. A separate hour of decoys caused zero openings. This is a finite test on reused backgrounds. Earshot cannot be relied on for warnings. I have no human listening study or wearable validation.
+A researcher can compare an algorithm with fitting alone on the same sentence and inspect failures. In [Studio](../site/studio.html), try bringing the birds back without raising every other sound. You can process a permitted recording locally in your browser, adjust 20 estimated sound classes and save an editable offline copy.
 
-## What I learned and what comes next
+For one moderate hearing profile, the HASPI speech intelligibility model scored Earshot higher on **20 of 30** simulated scenes. The mean rose from 0.537 to 0.598. Ten scenes got worse. [Café 12](../site/index.html?scene=12) is one of them.
 
-A good average can hide the sentence the listener needed. I would start with the six regressions, test unseen rooms and speakers, and compare the predictions with listener judgments. A hardware prototype would also need calibrated output and a measurement of the full microphone-to-ear delay.
+A [listening exercise](../site/session.html) plays 24 different readers once each before revealing the answer choices. Four balanced forms vary which processing each reader receives. Only synthetic answers have been used to check scoring.
 
-## Attribution and evidence
+## What broke and what comes next
 
-I used AI coding assistants and synthetic narration. UW supplied the trained Aurchestra models. The offline reader experiment uses SepFormer and WeSpeaker. My work connects it to QNX, assigns output ownership, handles deadline misses and process failures, and makes individual outcomes audible and inspectable.
+In a 100-minute test with 1,000 kills and 1,000 pauses, all one million source blocks returned in order. None were entirely silent. But 239 output intervals exceeded 12 ms, including gaps in 45 restart windows. The longest gap was 54.83 ms. The [scorecard](evidence/field/RESULTS.md) also records a failed security check. QNX denied all tested operations, but three memory operations returned a different error code than I expected.
 
-[Full results](evidence/full/README.md) · [QNX codelab](CODELAB.md) · [Guest runtime](../qnx/REPORT.md) · [Security](../qnx/SECURE_STATUS.md) · [Per-block replay](evidence/handoff.csv) · [Scores](evidence/scores.csv) · [Limits](../LIMITS.md) · [Sources and licences](../CREDITS.md)
+I [rebuilt the guest from scratch](evidence/recheck/README.md) on the same Mac. The 20-of-30 hearing result held. The rebuild passed 14 of 18 tests, down from 15. Under CPU load, a single block took longer than 12 ms to reach the output.
+
+With the faders muted, 496 of 500 generated warnings got the right name and reached at least their original RMS level over the event. On separate field recordings, the detector opened for 24 of 34 siren clips. [A passing ambulance](../site/recordings.html?clip=378257) stayed silent from beginning to end.
+
+No person has been tested with Earshot. The next steps are calibrated hardware, microphone-to-ear delay measurements and a study that includes the sentences Earshot made harder to hear. Never rely on it for medical care or warnings.
+
+## Built with
+
+I used AI assistance for research, implementation, testing, design and editing. Kokoro-82M narrates the film. Earshot builds on UW Aurchestra, WeSpeaker, SepFormer, ONNX Runtime, Clarity, qnx-hvf, QEMU and QNX SDP 8.0.
+
+[Source guide](../README.md) · [Build and verification](../BUILD.md) · [QNX tutorial](CODELAB.md) · [Credits and licences](../CREDITS.md) · [Limits](../LIMITS.md)

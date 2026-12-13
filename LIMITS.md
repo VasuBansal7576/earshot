@@ -1,92 +1,83 @@
-# Earshot limitations
+# What the evidence can tell you
 
-Earshot is an open-source AI hearing-aid **research prototype**, not a medical device, certified alarm system or hearing-protection product. It has no clinical, subjective-listening or calibrated acoustic safety validation. Measurements below describe Earshot's own code and transport, not QNX benchmarks or OS comparisons ([rules check](docs/RULES_CHECK.md), [runtime report](qnx/REPORT.md)).
+Earshot is research software for comparing hearing algorithms and investigating failures. **Never depend on it for medical care, warnings, hearing protection or communication in hazardous situations.** There is no clinical study, calibrated output or physical wearable test. Start at a low volume. The demonstrations contain sudden tones and changes in level.
 
-## Test environment and latency
+The [scorecard](docs/evidence/field/RESULTS.md) and [test inputs](docs/evidence/README.md) describe the recorded build. Measurements are for Earshot on one Mac. They do not characterize other QNX systems.
 
-- Scenes are simulated binaural mixtures made from recorded speech, environmental assets, generated alarms and HRTFs. They are not recordings from ear microphones. The optional Mac microphone path duplicates mono and lacks scene ground truth ([world report](world/REPORT.md), [QNX build notes](qnx/BUILD.md)).
-- The target is QNX 8.0.0 aarch64le in qnx-hvf QEMU/HVF on an M4 MacBook Air, not a hearing-aid chip. SDP 8.0/GCC 12.2.0 and the official QNX ONNX Runtime 1.24.4 route are documented in [BUILD](BUILD.md), [infra status](infra/STATUS.md) and [model report](models/REPORT.md). These results do not predict another physical device.
-- The block period is 6 ms at 16,000 Hz, not end-to-end latency. The shipping DSP path has **174 samples** of alignment/filter delay: 64 model/raw alignment plus 110 samples of group delay from the 221-tap FIR. That is **10.875 ms (about 10.9 ms)**, calculated from the measured sample count and sample rate; network, buffering, device and Bluetooth delays are additional ([impulse calibration](qnx/HASPI_CAPTURE_REPORT.md), [sample-rate contract](models/REPORT.md)). Earlier stub transport medians are not acoustic latency measurements ([runtime report](qnx/REPORT.md)).
+## A complete recording can still contain late sound
 
-## The danger detector misses latency goals
+The regular signal path runs in a four-vCPU QNX 8.0 AArch64 guest on an M4 MacBook Air with QEMU/HVF. Timing in this VM includes scheduling outside the guest.
 
-The three laws are design goals with bounded evidence, not unconditional guarantees. Guest siren onset-to-flag observations span **287.869 ms** in an earlier isolated run to **510.025 ms** in the shipping retuned run, approximately **0.29–0.51 s**. The shipping onset has uncertainty of one **6 ms** block. These are different phases/state conditions, not a controlled speed comparison. The original **50 ms** target remains unmet ([QNX report](qnx/REPORT.md)).
+| Clock | What it measures |
+| --- | --- |
+| Audio content | 96 stereo frames at 16 kHz take **6 ms** to play. The normal path aligns the model and room by 64 samples. The standard fitted path adds 110 samples of group delay from the 221-tap filter, for 174 samples or **10.875 ms** of signal delay. [Calibration](qnx/HASPI_CAPTURE_REPORT.md) |
+| Model computation | Main p99 was 2.658 ms in isolation. The first 100,000 completed main steps under paced streaming reached 4.577 ms. The time excludes model work that never produced a result. [Complete stream accounting](docs/evidence/field/STREAM.md) |
+| Optimized speech | [Two paired comparisons](models/c_infer/accelerate/RESULTS.md) used separate guest boots. Faster model steps left 13 and 20 long guest intervals in the two Arm runs. CPU time across a VM cannot predict the battery life of a device. |
+| Guest output | The interval between consecutive completions includes any held inputs. The [fault ledger](site/faults.html) preserves intervals above 12 ms. Late dispatches count even when the first missed deadline originated outside QNX. |
+| Host return | The recorded TCP clock includes buffering, the VM and host scheduling. Packets can arrive in groups after a stall. [Protocol](qnx/PROTOCOL.md) |
+| Listening | Playback reserve adds delay. [Queue replays](docs/PLAYBACK.md) use recorded arrivals and simulated Web Audio callbacks. They cannot establish acoustic delay or detect every audible glitch. A [marker test](bridge/loop_delay.py) needs a separate, physical recording for that question. |
 
-The final frozen host detector evaluation detected **500/500** simulated events within **10 s** observation windows; its per-class p99 latencies remain substantial ([core report](core/REPORT.md)):
+A file can play continuously after a run whose output stopped arriving on time. The [restart recording](site/index.html#fault) preserves the 1,400 returned source blocks in order. The timeline also contains three held ticks and two guest finish intervals longer than 12 ms. Source-only comparisons show three such gaps when the held ticks are removed. [The exercise](docs/CODELAB.md) explains why. A nonzero digital block can be perceptually silent. A waveform continuity check cannot establish the absence of clicks.
 
-| Class | Held-out p99 latency, seconds |
-|---|---:|
-| Wail siren | 3.074 |
-| Yelp siren | 4.267 |
-| Hi-lo siren | 3.517 |
-| Smoke/T3 | 2.243 |
-| CO/T4 | 6.516 |
+The [mixed-use run](docs/evidence/field/soak/endurance.json) and [dedicated run](docs/evidence/field/quiet/endurance.json) have different host conditions and spin settings. We counted 152 guest intervals above 12 ms in mixed use and 239 on the dedicated run. At least one such interval occurred in 29 and 45 restart windows respectively. Their worst intervals were 47.68 and 54.83 ms. A difference between them cannot identify a single cause. See the [controlled clock study](infra/hvf/README.md) and [trace transfer experiment](docs/TRANSFERS.md). The [VirtIO driver](qnx/audio/README.md) uses a virtual device and file endpoints on a separate guest. Its timing cannot be transferred to the TCP application or Bluetooth earbuds.
 
-Every table value comes from the shipping-detector table in [core/REPORT](core/REPORT.md); the CO case is longer than a casual “about 6.5 s” description suggests. The observed false-alert count was **10 episodes/hour**, on playback containing only **396 unique seconds** repeated/cropped into an hour. This is a scene/seed holdout sharing source recordings, HRTFs and synthesis family, reused across project rounds, not a pristine emergency corpus or a guaranteed future alert rate. Development CO misses remain in that report. The measured detector-call duration is distinct from time required to recognize an alarm pattern.
+In a [third run on a rebuilt guest](docs/evidence/recheck/README.md), 205 intervals exceeded 12 ms. The longest guest interval fell to 25.72 ms while the longest wait between packets arriving on the Mac rose to 161.11 ms. Under a separate high CPU load, an input took more than 12 ms to reach the output once. The fresh build passed 14 of the original 18 checks, one fewer than the first build.
 
-## Host contention and fault handling
+## A missed alarm can matter more than the mean
 
-The [first long run](docs/evidence/full/README.md#first-recording-of-one-million-source-blocks) returned every source block while missing deadlines. The 137.826 ms worst interval cannot be heard directly in a WAV that stores consecutive source blocks. There were 3,766 completions reusing prior input. A later logger fix and new optional controls were outside the tested appliance image. The [latest QPLMS run](docs/evidence/revision/soak/endurance.json) still had 166 intervals over 12 ms. Its longest gap was 61.041 ms. The shorter runs below establish separate historical baselines.
+**A passing ambulance can disappear entirely.** All 1,880 blocks of [this recording](site/recordings.html?clip=378257) stayed muted. In [288 recordings from seven FSD50K labels](world/recordings/README.md), 10 of the 34 siren files never opened the room. Only 20 produced a siren response. The optional horn rule named none of the 31 horn files and marked two dishes and pans clips as horns. Fifteen horn files opened on other responses. File labels describe whole clips, which can contain several sounds at once. These counts cannot predict whether someone would hear a particular vehicle.
 
-BIG worker `ai_step` wall-time p99 was **2.050715 ms** in a separate lower-load café probe and **5.976563 ms** under the canonical run's observed host activity. Even the lower-load probe was flagged for suspected contention; neither establishes a quiet-machine guarantee. Under load the ladder selected **39 RAW + 66 SMALL + 4,895 BIG** blocks: **105/5,000 = 2.1%** fallbacks, calculated from those counts. Wall time includes preemption and ORT waits; source-to-ready p99 was **7.013854 ms** in that run. These traces do not isolate a causal host/guest scheduling explanation ([capture diagnostics](qnx/HASPI_CAPTURE_REPORT.md)).
+Mute can also open on an ordinary recording. With every fader muted, the default detector opened on [59 of 5,323 audiobook recordings](world/recordings/readers/RESULTS.md) and gave a siren response on 37 of them. We did not screen these for background sounds. [Hear the examples](site/recordings.html#books).
 
-The earlier all-core CPU storm starved the guest network bridge: a nominal **15 s** capture took **18.38 s**, with **554 held blocks**, despite continued guest output processing. The phone storm was narrowed to AI cores. All-core transport continuity remains unproven ([QNX report](qnx/REPORT.md)).
+The [second detector](world/recordings/second/README.md) flagged that ambulance 780 ms into the file. The model also missed eight of 20 horns in a separate check at −12 dBFS. It runs as an offline experiment. The flags neither restore the audio nor establish that a listener would have time to react.
 
-The real-AI kill run returned **zero exact-zero output blocks** across **20 kills**, with all replacements initialized. This bounds that recorded run; it does not establish universal continuity. Those fault runs used the pre-retune detector; the pipeline was unchanged, and they are not shipping-detector fault retests ([QNX report](qnx/REPORT.md)).
+The detector can open a stereo bypass before it knows the name of a warning. It can respond late, open on unrelated sounds or choose the wrong pattern. In the [500-event test](docs/evidence/field/982451/alarm_route.csv), with every fader muted, it opened for all 500 and named **499** correctly. One four-beep warning never received the right name. The p99 time to a correct name was **3.767 seconds** among successful classifications. The original 50 ms recognition ambition remains unmet.
 
-## AI and hearing outcomes
+* **496 events** had both the right name and output RMS at least as high as the input over the active event. **495** met the level criterion in both ears. An average over the event can mask the loss of its beginning.
+* The bypass requests up to 3 dB of additional gain through the limiter. The [same test without extra gain](docs/evidence/field/982451-unity/alarm_route.json) had no event meeting both criteria. This is a signal-level measure. Amplification cannot recover a lost onset.
+* After removing the generated siren in [57 rooms](direction/WITHOUT_SIREN_RESULTS.md), one still opened. The first voice in Café 78 reproduced the siren label by itself. The detector can interrupt a conversation even when no alarm was added.
+* [One generated hour](docs/evidence/field/negative-982451.json) produced one false opening. It reused 66 backgrounds. An earlier detector and hour used different material. No operating rate in real traffic, music or speech follows from either experiment.
+* The [86 µs maximum](docs/evidence/field/safety_timing.json) measures compute time for one detector call on the host. Waiting for enough waveform evidence to recognize a pattern takes longer. The optional horn mode remains experimental and is outside the 500-event study.
 
-The Mac training-recipe-matched subset's selected causal big/last setting achieved mean speech SI-SNRi **7.98 dB** across **24 mixtures**; **3/24** were negative, minimum **−8.97 dB**. This is below the paper's reported figure, not a reproduction of the paper benchmark. The selected row followed comparisons on that subset, and its repeated short speech source does not represent independent speakers. The stronger offline RMS row uses future samples and is not the streaming result ([model report](models/REPORT.md)).
+[Hear the misses](site/warnings.html) or [change the background level](site/guard.html). The −6 dBFS [sample ceiling](docs/evidence/field/output.json) limits digital samples at the output process. It does not bound intersample peaks, amplifier gain, headphone sensitivity, acoustic pressure or exposure time.
 
-The selected model estimates mono speech, duplicated for playback; extracted speech does not preserve binaural localization. The mixer retains a stereo residual, but imperfect estimates do not establish exact per-source attenuation. Aurchestra is upstream work, not an Earshot-trained model ([model report](models/REPORT.md), [provenance](models/PROVENANCE.md)).
+## The scores describe these scenes
 
-Strict ORT recurrent-state tolerance failures are retained. A separate continuous audio-trajectory check passed on the tested stream; it does not prove arbitrary-length equivalence or turn numerical parity into hearing benefit ([model report](models/REPORT.md)).
+[HASPI v2](docs/evidence/field/hearing.json) compares a dry target reference at a calibrated reference level with the original or processed recording. We use the CEC2 better-ear convention. The Clarity MSBG simulation and constant-gain loudness matching are for listening. The scoring step precedes both.
 
-Shipping evaluation: **n=30 simulated scenes, moderate listener L0004**. HASPI v2 better-ear, CEC2 convention: dry anechoic reference, audiogram inside HASPI; an objective estimate, **not a listening test**. All values below come from the [shipping summary](docs/evidence/summary.json), [per-scene scores](docs/evidence/scores.csv) and [QNX scoring report](hearing/REPORT.md#qnx-outputs).
+| Moderate profile, 30 six-second scenes | Mean score | Paired difference for Earshot | 95% paired bootstrap interval |
+| --- | ---: | ---: | ---: |
+| Original room | 0.5370 | +0.0609 | +0.0075 to +0.1204 |
+| Fitting alone | 0.5006 | +0.0973 | +0.0552 to +0.1558 |
+| Earshot | 0.5979 | — | — |
 
-| Evaluation condition | Mean HASPI | 95% bootstrap CI of mean |
-|---|---:|---|
-| Earshot (AI on) | 0.6274 | [0.5113, 0.7388] |
-| Fitted RAW (no AI) | 0.5166 | [0.4056, 0.6275] |
-| Unaided mix | 0.5370 | [0.4416, 0.6339] |
+Earshot scored lower than the original in 10 scenes and lower than fitting alone in seven. In [18 longer comparisons](docs/evidence/field/profiles.csv) it improved 12. Resampling scenes cannot establish a population benefit. The simulation uses a limited set of rooms, speech sources and measured ear responses. A [recorded meeting](site/index.html#meeting) gives a listening example with real overlap and reverberation. Its headsets are a different recording perspective. They are unsuitable as an anechoic reference.
 
-| Paired comparison | Mean difference | 95% bootstrap CI of difference |
-|---|---:|---|
-| Earshot − fitted RAW | +0.1107 | [0.0575, 0.1663] |
-| Earshot − unaided | +0.0904 | [0.0361, 0.1492] |
-| Fitted RAW − unaided | -0.0204 | [-0.0557, 0.0159] |
+The six-frequency NAL-R design matches its target gains. The default compressor differed from the selected PyClarity reference by up to 7.60 dB on the measured curves. The [separate reference mode](docs/evidence/field/reference_guest.json) has a closer match. The phone's tone and preference settings have no calibration. No hearing threshold, diagnosis or treatment recommendation follows from them.
 
-Earshot was worse on **2/30 scenes versus fitted RAW** and **6/30 versus unaided**. Both Earshot paired-mean CIs exclude zero; **fitting alone did not beat unaided**, and its CI includes zero. [shipping summary](docs/evidence/summary.json) · [per-scene scores](docs/evidence/scores.csv)
+## Separation and attention can fail
 
-In a [second test](docs/evidence/full/profiles.csv) each of six 30-second recordings was scored with three hearing profiles. Mean HASPI changes were **+0.066 mild**, **+0.112 moderate** and **+0.141 sloping high-frequency**. Seventeen of 18 pairs improved. The moderate café result fell by 0.118. These recordings come from a different experiment and are excluded from the 30-scene averages.
+* The main speech estimate is mono. Copying it to both channels does not preserve the original spatial cues of a separated voice. The room remainder is stereo. Muting one estimated class may change several sounds or leave much of the selected sound. [See the fader study](docs/FADERS.md).
+* The phone's [suggested controls](docs/evidence/field/SHORTCUT_PROTOCOL.md) trade fewer false labels for more missed sounds. They have no authority over the warning path.
+* [Face forward](direction/PROTOCOL.md) assumes the desired speaker is close to the front and needs meaningful stereo cues. A duplicated mono microphone cannot supply them. The off-axis challenge demonstrates what goes wrong when the assumption fails.
+* [Follow a voice](direction/FINDINGS.md) compares two fixed views with a known change time. It processes an entire excerpt offline and can accept the wrong voice after the chosen person leaves. Continuous head motion, live identity tracking and recognition of people in a new room remain untested.
+* In [Your voice in the kitchen](site/kitchen.html), a mono reference plays equally on both channels over one fixed background. A closer match to that recording can also mean a closer match to its noise. The score cannot tell you whether a person noticed the restart or understood the words.
+* The [audio parity result](docs/evidence/field/parity.json) covers the checked output trajectories. Earlier comparisons found larger [recurrent state differences](models/REPORT.md). The numerical checks are finite and input-specific.
 
-Point estimates are truncated downward and CI bounds expanded outward to four decimal places. These are finite simulated-scene results, not clinical evidence. [QNX scoring report](hearing/REPORT.md#qnx-outputs)
+## Privacy, scope and access
 
-The scenes are not an independent held-out listening population. Capture contention flags remain in the evidence, and no sensitivity analysis excluding flagged captures was run. Earlier mix-as-processed smoke tests are not final-chain results. The shipping output already includes fitting/compression; scoring does not apply them again. MSBG is illustration only and is not scored. [QNX scoring report](hearing/REPORT.md#qnx-outputs)
+Studio’s [editable HTML export](docs/STUDIO.md) contains the original stereo sound and every estimated channel. Anyone with the file can isolate a voice you muted. It also includes the chosen profile, fader positions and playback position. A stereo WAV export contains only the rendered audio, which can still include leaked or restored sounds. Only open HTML files from trusted sources.
 
-## Scope still open
+Use audio you have permission to process. The public [speech mixer](site/focus.html) can fetch a model from Hugging Face. File audio stays in the tab. The [live route](site/live.html) sends chosen audio through a local service and the QNX guest. Recent-audio replay is optional. [Room.command](Room.command) deliberately writes a local recording after confirmation. Stopping playback does not delete exported recordings, generated evidence or user downloads.
 
-The current real deployment uses [QPLMS](qnx/workers.plms). Stub and delay-injection runs use the earlier waitpid loop. An initialized replacement can still miss a deadline. Secure AI-role probes establish specific denials; base/SSH roles remain permissive development roles, and standard-image tests lacked equivalent confinement ([secure status](qnx/SECURE_STATUS.md)).
+[Word lookup](captions/RESULTS.md) is optional and only available after stopping. It can guess the wrong word, person or time. In 24 questions the chosen answer appeared alone among the alternatives on 14 with either room or speech. They disagreed twice. With explicit permission, both saved clips go to the Mac service and local QNX guest again. Closing the result cannot recall audio already sent. The helper writes neither audio nor guesses to disk.
 
-The live bridge does not apply MSBG empathy audio. Physical-phone networking, Bluetooth selection, microphone permissions, acoustic latency and human listening remain unverified. The [listening room](site/index.html) uses recorded guest results and offline illustration. The [audio lab](site/lab.html) also includes separately labelled Mac references. The local bridge supports short file input with an existing guest. Processing is paced by the guest and the browser receives the completed recording. This does not establish live acoustic latency. [Capture details](docs/evidence/README.md)
+The [state recovery experiment](recovery/PROTOCOL.md) keeps recent neural state in volatile memory that could carry information about a voice. It uses only the published kitchen mixtures in a separate guest. We have no basis for using it with personal audio or assuming it protects against a faulty model.
 
-Root setup, demo and evidence checks run on the prepared development Mac. A clean second machine, a physical sound device inside QNX, earbud delay, a completed user study and public submission are outside the evidence. The phone remote uses a temporary secret link on a trusted LAN with no transport encryption. Close it after use.
+For a personal kitchen take the tab prepares the mix. Only a separate local Run action with consent sends that stereo mix to the Mac service and QNX. The reference stays in the tab. The guest log keeps time, decisions and block peaks. A saved kitchen WAV contains your voice. Clearing your recording in the player cannot recall files you saved.
 
-## Additional experiments
+The [phone delay test](docs/LOOP.md) records locally after permission. Its Mac counterpart passes at most six 24 ms microphone windows to the guest. Other sounds can occur during those windows. A change in acoustic delay includes all changes to the route. No physical earbud measurement is claimed.
 
-The original [muted output test](docs/evidence/full/alarm_route.json) measured RMS over active alarm samples in 500 new synthetic scenes. All 500 triggered, yet none kept full input level over the entire event. A detector can react after the last beep. Monitored room audio still passes through a digital ceiling. The optional horn mode has no validated sensitivity or specificity. Never rely on this prototype for warnings or hearing protection.
+Use only trusted private Wi-Fi for the [phone controls](docs/PHONE.md). Both relays use unencrypted HTTP. The listening room requires approval, limits the invitation to ten minutes and permits mix changes and worker faults. Anyone with the separate `make phone` link can use those controls until you stop the relay. Closing either link leaves any changed settings in place. The [worker policy](qnx/SECURE_STATUS.md) limits the two inference processes. The guest still has trusted privileged services, including SSH. Three memory protections returned `EACCES`. The strict all-`EPERM` requirement remains failed even though the attempted operations were denied.
 
-The [revised tests](docs/evidence/revision/README.md) cover a second detector and a separate speech estimate for the live guided mode. The 200-scene host score excludes fallback and timing losses. The browser studio uses saved QNX estimates with a local browser mixer outside the live safety path. Individual estimates can leak, miss a class or contain a different sound. SNR alone can reward returning very little energy, so the [measurements](docs/evidence/full/README.md) include scale-invariant scores.
-
-Voice identification is offline. It compares speaker embeddings and can reject uncertain matches. The automatic version needs separated turns and pauses. It can be wrong in noisy or crowded rooms. The application does not infer a listener's gaze or follow a moving person. Microphone and enrollment data require permission from those recorded.
-
-The optional reference fitting mode compares a 16 kHz Clarity configuration at six frequencies for three built-in profiles. Earlier listening results use the original compressor. A gain prescription or a phone preference setting cannot establish an individual hearing threshold or a safe physical sound level.
-
-## Report discrepancies and historical results
-
-- **Supervision and controller priority:** the [phone mock report](phone/REPORT.md) says QPLMS restarted AI; the [lab](site/lab.html) uses the integrated architecture. The [earlier guest run](qnx/REPORT.md) used the custom supervisor and controller **FIFO 10**. See the [QPLMS run](docs/evidence/revision/plms.json) for current evidence. Mock events are not runtime proof.
-- **Filter/startup accounting:** [shipping captures](qnx/HASPI_CAPTURE_REPORT.md) explicitly correct older **129-tap** prose to **221 taps**, and the historical **128-frame** startup label to the diagnostic's actual **192 frames**. The measured delay is **174 samples**; startup exclusion and algorithmic delay are different quantities.
-- **Siren observations:** earlier **287.869 ms** and **504.220 ms** observations differ from the shipping **510.025 ms** result in [qnx/REPORT](qnx/REPORT.md). Phases/state conditions and detector revisions differ; all miss the target, and no controlled before/after improvement is established.
-- **Model timing/validation:** standalone guest ORT BIG p99 **2.028000 ms** in [models/REPORT](models/REPORT.md) differs from integrated worker p99 **2.050715 ms** and **5.976563 ms** in [capture diagnostics](qnx/HASPI_CAPTURE_REPORT.md). Their measured boundaries/workloads differ. Earlier model prose saying last-checkpoint ONNX/QNX validation is pending is superseded by the report's final QNX section, which preserves strict state failures and the separate audio acceptance.
-- **Hearing references:** [hearing/REPORT](hearing/REPORT.md) says only a wet target exists and evaluates a pre-aid processed signal; [world/REPORT](world/REPORT.md) now supplies a dry stem, and [score_qnx.py](hearing/score_qnx.py) scores the already-fitted guest output. The older smoke-test values cannot replace the shipping scores in its newer QNX outputs section. The hearing report also describes its fixture as IDs **L0001–L0083** while selecting **L0091** for mild; [profiles.json](hearing/profiles.json) records that selected ID, but the fixture-range description needs reconciliation.
-- **Setup/security chronology:** historical “not installed/not booted” sections in [infra/STATUS](infra/STATUS.md) are superseded by its successful installation/boot section. The historical blocker in [SECURE_STATUS](qnx/SECURE_STATUS.md) is superseded by its verified secure-profile section. Preserve their chronology rather than reporting the old blockers as the current state.
+For previous recordings and changes of method, see [the archive](docs/evidence/README.md#earlier-builds). Headline figures from those builds do not apply to the current guest.
