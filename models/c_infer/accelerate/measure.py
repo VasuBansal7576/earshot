@@ -31,7 +31,7 @@ DATA = ROOT / "bridge/out/native"
 REF = ROOT / "models/ref_vectors"
 EVIDENCE = ROOT / "docs/evidence/field/native"
 ORDER = ("ort", "neon", "neon", "ort")
-ENGINES = {"ort": "onnxruntime", "neon": "neon-speech"}
+ENGINES = {"ort": "onnxruntime", "neon": "neon-speech", "fill": "neon-speech"}
 MODELS = ("small", "big")
 
 
@@ -187,10 +187,14 @@ def replace_speech():
     return package(objects)
 
 
-def capture(folder, variant, identity, *, smoke=False):
+def capture(folder, variant, identity, *, smoke=False, extra=None):
+    """extra: guest path -> local file, installed over the Arm files (catch-up worker only)."""
     assert not stats()["streaming"] and stats()["blocks"] == 0
+    assert (variant == "fill") == bool(extra)
     remote("sh stop.sh")
-    installed = replace_speech() if variant == "neon" else {}
+    installed = replace_speech() if variant in ("neon", "fill") else {}
+    if extra:
+        installed |= package(extra)
     verify_guest(SSH, read(RECORD)["deployed"] | installed)
     (folder / "boot.log").write_bytes(remote("sh start.sh"))
     remote(

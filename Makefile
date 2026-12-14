@@ -41,6 +41,13 @@ arm-demo:
 arm-test:
 	$(PY) tests/arm_routes.py
 	node tests/arm_session.cjs --guest
+.PHONY: catchup-build catchup-demo catchup-natural
+catchup-build:
+	bash recovery/gaps/build.sh guest
+catchup-demo:
+	./Arm.command --catch-up
+catchup-natural:
+	$(PY) recovery/gaps/natural.py --run
 .PHONY: recovery-check recovery-build recovery-pilot
 recovery-check:
 	bash recovery/build.sh controls

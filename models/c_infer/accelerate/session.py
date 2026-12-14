@@ -16,10 +16,19 @@ import listening_room as room
 import live
 
 
-def material():
+CATCH_UP = m.ROOT / "qnx/build/gaps/fill"
+# The clean catch-up worker measured in recovery/gaps (run.json "clean").
+CATCH_UP_SHA256 = "bbd5104f5573dbc5ac84a781aa4147120bd9002a937c372decf3fabcb416ef0a"
+CATCH_UP_ROLES = ("earshot-ai-big", "earshot-ai-small")
+
+
+def material(catch_up=False):
     if not __debug__ or m.SSH[2] != "2233" or live.Guest.ARM.audio != 7100:
         raise RuntimeError("Use the private trial configuration with checks enabled.")
     verified = test.paired()["files"]
+    if catch_up:
+        if not CATCH_UP.is_file() or m.digest(CATCH_UP) != CATCH_UP_SHA256:
+            raise FileNotFoundError("Missing the measured catch-up worker. Run make catchup-build.")
     files = {"earshot-ctl": m.BIN / "earshot-ctl", "lib/libai_neon.so": m.BIN / "libai_neon.so"}
     for name in ("ai", "ai-big", "ai-small"):
         files["earshot-" + name] = m.BIN / "earshot-ai"
@@ -29,12 +38,14 @@ def material():
         raise FileNotFoundError("Missing Arm worker. Run make arm-build on a provisioned Mac.")
     if {key: m.digest(path) for key, path in files.items()} != verified:
         raise ValueError("The local worker or weights differ from the verified four-boot comparison.")
+    if catch_up:
+        verified = verified | {role: CATCH_UP_SHA256 for role in CATCH_UP_ROLES}
     return verified
 
 
 @contextmanager
-def appliance():
-    verified = material()
+def appliance(catch_up=False):
+    verified = material(catch_up)
     print("Starting a temporary QNX guest. Allow about 20 seconds.", flush=True)
     with (
         tempfile.TemporaryDirectory(prefix="earshot-try-") as temp,
@@ -47,6 +58,8 @@ def appliance():
         )
         m.remote("sh stop.sh")
         installed = m.replace_speech()
+        if catch_up:
+            installed |= m.package({role: CATCH_UP for role in CATCH_UP_ROLES})
         if installed != verified:
             raise ValueError("The guest received a different Arm worker.")
         assert m.verify_guest(m.SSH, m.read(m.RECORD)["deployed"] | installed) == identity["guest"]
@@ -59,7 +72,8 @@ def appliance():
             assert state["blocks"] == state["source_blocks"] == state["action_serial"] == 0
             checks = test.probes(state)
             assert set(checks) == {"big", "small"}
-            print("Both Arm speech workers verified in the restricted role.", flush=True)
+            mode = " with speech catch-up" if catch_up else ""
+            print(f"Both Arm speech workers{mode} verified in the restricted role.", flush=True)
             yield {"boot": identity, "files": installed, "probes": checks}
 
 
@@ -72,11 +86,16 @@ def main():
     parser.add_argument(
         "--no-open", action="store_true", help="Print the local URL without opening a tab."
     )
+    parser.add_argument(
+        "--catch-up",
+        action="store_true",
+        help="Use the worker that replays up to four skipped inputs instead of resetting.",
+    )
     args = parser.parse_args()
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGHUP, interrupted)
     try:
-        with appliance():
+        with appliance(args.catch_up):
             asyncio.run(room.serve(args.no_open, True, live.Guest.ARM))
     except KeyboardInterrupt:
         pass
